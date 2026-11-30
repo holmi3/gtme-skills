@@ -34,8 +34,8 @@ Questions, in this order:
 
 After question 16:
 - Fill context/competitors/<name>.md for each named rival from public pages, same headings as _template.md.
-- Show me a summary: files written, lines per tag type ([source], [stated by user], [assumption]), and the QUESTIONS.md lines added.
-- Add one row to context/decisions.md for each ruling I gave that an agent might otherwise ask me again (for example the anti-ICP list, who never gets contacted, which segment goes first). Use my reason if I gave one, or "Not recorded".
+- Add one row to context/decisions.md for each ruling I gave that an agent might otherwise ask me again (for example the anti-ICP list, who never gets contacted, which segment goes first). Use my reason and what would reopen it if I gave them; otherwise write "Not recorded".
+- Show me a summary: files written, lines per tag type ([source], [stated by user], [assumption]), the decisions.md rows added, and the QUESTIONS.md lines added.
 - Append one line to loop/log.md.
 - Do not commit or push. I review the diff and commit myself.
 ```

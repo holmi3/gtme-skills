@@ -10,4 +10,4 @@ Rulings the owner has already made, so an agent does not ask again or quietly un
 
 | Date | Decision | Why | Reopen if | Lives in | Tag |
 |---|---|---|---|---|---|
-| YYYY-MM-DD | {What was decided, in one sentence. For example: "Companies under 20 employees are out, even when the signal is strong."} | {The owner's reason, in their words, or "Not recorded"} | {What would make the owner look again, or "Not recorded"} | `{file}` ({section}) | `[stated by user, YYYY-MM-DD]` |
+| YYYY-MM-DD | {What was decided, in one sentence. For example: "Companies under 20 employees are out, even when the signal is strong."} | {The owner's reason, in their words, or "Not recorded"} | {What would make the owner look again, or "Not recorded"} | `{file}` ({section}) | `[stated by user]` |
