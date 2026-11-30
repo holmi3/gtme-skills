@@ -1,0 +1,327 @@
+{
+ "name": "Dispatchly account model v1 (invented demo)",
+ "key": "domain",
+ "parts": {
+  "fit": {
+   "max": 40,
+   "unknown_note": "no trade, size or dispatch data",
+   "rules": [
+    {
+     "type": "map",
+     "column": "trade",
+     "label": "trade",
+     "points": {
+      "hvac": 14,
+      "plumbing": 12,
+      "electrical": 11,
+      "multi_trade": 14,
+      "roofing": 6
+     },
+     "names": {
+      "hvac": "heating and cooling contractor",
+      "plumbing": "plumbing contractor",
+      "electrical": "electrical contractor",
+      "multi_trade": "multi-trade home services",
+      "roofing": "roofing contractor"
+     }
+    },
+    {
+     "type": "bands",
+     "column": "technicians",
+     "label": "field crew",
+     "steps": [
+      {
+       "min": 25,
+       "max": 400,
+       "points": 14
+      },
+      {
+       "min": 401,
+       "points": 7
+      },
+      {
+       "min": 8,
+       "max": 24,
+       "points": 5
+      }
+     ]
+    },
+    {
+     "type": "bands",
+     "column": "locations",
+     "label": "branches",
+     "steps": [
+      {
+       "min": 3,
+       "points": 8
+      },
+      {
+       "min": 2,
+       "points": 5
+      },
+      {
+       "min": 1,
+       "points": 2
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "column": "residential",
+     "label": "customer mix",
+     "points": {
+      "yes": 4,
+      "no": 0
+     },
+     "names": {
+      "yes": "serves homeowners",
+      "no": "commercial only"
+     }
+    }
+   ]
+  },
+  "prize": {
+   "max": 25,
+   "unknown_note": "no crew count",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "technicians",
+     "label": "seats",
+     "steps": [
+      {
+       "min": 150,
+       "points": 15
+      },
+      {
+       "min": 75,
+       "points": 11
+      },
+      {
+       "min": 25,
+       "points": 7
+      },
+      {
+       "min": 8,
+       "points": 3
+      }
+     ]
+    },
+    {
+     "type": "bands",
+     "column": "locations",
+     "label": "branch count",
+     "steps": [
+      {
+       "min": 6,
+       "points": 10
+      },
+      {
+       "min": 3,
+       "points": 6
+      },
+      {
+       "min": 2,
+       "points": 3
+      }
+     ]
+    }
+   ]
+  },
+  "awareness": {
+   "max": 15,
+   "unknown_note": "no dispatch tool check",
+   "rules": [
+    {
+     "type": "map",
+     "column": "dispatch_tool",
+     "label": "dispatch today",
+     "points": {
+      "whiteboard_phone": 12,
+      "legacy_desktop": 10,
+      "none_found": 0
+     },
+     "names": {
+      "whiteboard_phone": "dispatches by phone and whiteboard",
+      "legacy_desktop": "older desktop dispatch tool"
+     }
+    },
+    {
+     "type": "flag",
+     "column": "online_booking",
+     "label": "takes bookings online",
+     "points": 3
+    }
+   ]
+  },
+  "timing": {
+   "max": 20,
+   "unknown_note": "no hiring, leader or deal data",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "open_tech_roles",
+     "label": "open technician roles",
+     "steps": [
+      {
+       "min": 10,
+       "points": 8
+      },
+      {
+       "min": 3,
+       "points": 5
+      },
+      {
+       "min": 1,
+       "points": 2
+      }
+     ],
+     "recency": {
+      "column": "last_job_post",
+      "multipliers": [
+       [
+        183,
+        1.0
+       ],
+       [
+        365,
+        0.85
+       ],
+       [
+        548,
+        0.65
+       ],
+       [
+        null,
+        0.4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "flag",
+     "column": "new_ops_leader",
+     "label": "new operations leader",
+     "points": 6
+    },
+    {
+     "type": "flag",
+     "column": "acquired_12m",
+     "label": "joined a group in the last 12 months",
+     "points": 6
+    }
+   ]
+  }
+ },
+ "disqualify": [
+  {
+   "column": "exclusion_reason",
+   "op": "nonblank",
+   "reason": "from_column"
+  },
+  {
+   "column": "technicians",
+   "op": "lt",
+   "value": 8,
+   "reason": "under_8_technicians"
+  }
+ ],
+ "confidence": {
+  "read_column": "page_read",
+  "min_known_parts": 3,
+  "quotable": [
+   {
+    "column": "dispatch_tool",
+    "op": "in",
+    "value": [
+     "whiteboard_phone",
+     "legacy_desktop"
+    ]
+   },
+   {
+    "column": "new_ops_leader",
+    "op": "eq",
+    "value": "yes"
+   }
+  ]
+ },
+ "bands": {
+  "hot": 62,
+  "warm": 46
+ },
+ "owner_rules": [
+  {
+   "when": [
+    {
+     "column": "acquired_12m",
+     "op": "eq",
+     "value": "yes"
+    }
+   ],
+   "owner": "VP of Operations",
+   "champion": "dispatch manager",
+   "basis": "a newly acquired company is moving onto the group's systems [assumption]"
+  },
+  {
+   "when": [
+    {
+     "column": "locations",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "owner": "Director of Operations",
+   "champion": "dispatch manager",
+   "basis": "several branches share one operations lead [assumption]"
+  },
+  {
+   "when": [],
+   "owner": "Owner or General Manager",
+   "champion": "",
+   "basis": "single-branch shops buy at the top [assumption]"
+  }
+ ],
+ "brief": {
+  "scope_bands": [
+   "hot",
+   "warm"
+  ],
+  "min_words": 35,
+  "max_words": 90,
+  "fields": {
+   "trade": "trade",
+   "hq_state": "headquarters",
+   "technicians": "field technicians",
+   "locations": "branches",
+   "dispatch_tool": "dispatch today",
+   "open_tech_roles": "open technician roles",
+   "new_ops_leader": "new operations leader",
+   "acquired_12m": "joined a group in the last 12 months",
+   "online_booking": "takes bookings online",
+   "residential": "serves homeowners"
+  },
+  "value_labels": {
+   "dispatch_tool": {
+    "whiteboard_phone": "phone and whiteboard",
+    "legacy_desktop": "an older desktop tool",
+    "none_found": "no tool named on its pages"
+   },
+   "trade": {
+    "hvac": "heating and cooling",
+    "plumbing": "plumbing",
+    "electrical": "electrical",
+    "multi_trade": "multi-trade",
+    "roofing": "roofing"
+   }
+  },
+  "banned": [
+   "score",
+   "points",
+   "band",
+   "tier",
+   "our",
+   "we",
+   "S1-"
+  ]
+ }
+}

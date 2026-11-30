@@ -1,0 +1,53 @@
+{
+ "url": "https://dispatchly.example/",
+ "title": "Dispatchly: every crew, on time",
+ "read_on": "2026-01-15",
+ "page_bg": "#fbf7f0",
+ "text": "#22252b",
+ "heading_color": "#14213d",
+ "link_color": "#c2410c",
+ "cta": {
+  "bg": "#ea580c",
+  "fg": "#ffffff",
+  "radius": "999px",
+  "label": "Book a demo"
+ },
+ "fonts": {
+  "body": "\"Work Sans\", system-ui, sans-serif",
+  "heading": "\"Bricolage Grotesque\", system-ui, sans-serif"
+ },
+ "heading_weight": "800",
+ "font_links": [
+  "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&family=Bricolage+Grotesque:wght@700;800&display=swap"
+ ],
+ "theme_color_meta": "#ea580c",
+ "background_palette": [
+  {
+   "color": "#fbf7f0",
+   "weight": 2000000
+  },
+  {
+   "color": "#14213d",
+   "weight": 500000
+  },
+  {
+   "color": "#f1e9da",
+   "weight": 400000
+  },
+  {
+   "color": "#ea580c",
+   "weight": 30000
+  }
+ ],
+ "text_palette": [
+  {
+   "color": "#22252b",
+   "weight": 5000
+  },
+  {
+   "color": "#ffffff",
+   "weight": 800
+  }
+ ],
+ "prefers_dark_site": false
+}
