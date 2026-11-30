@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="GTM Engineering skills: TAM builder, copy review, outreach learning loop">
+  <rect width="1280" height="300" rx="16" fill="#111418"/>
+  <g stroke="#1d2228" stroke-width="1">
+    <path d="M0 60H1280M0 120H1280M0 180H1280M0 240H1280"/>
+    <path d="M160 0V300M320 0V300M480 0V300M640 0V300M800 0V300M960 0V300M1120 0V300"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+    <text x="72" y="98" font-size="16" fill="#7d8590">~/gtme-skills</text>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="160" font-size="50" font-weight="700" fill="#e9edf1" letter-spacing="-0.8">GTM Engineering skills</text>
+    <text x="72" y="206" font-size="21" fill="#9aa3ad">TAM builder  ·  Copy review  ·  Outreach learning loop</text>
+  </g>
+  <g transform="translate(960 92)" xml:space="preserve" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+    <circle cx="6" cy="10" r="5" fill="#5eb39b"/><text x="22" y="15" fill="#c9d1d9">hot     6</text>
+    <circle cx="6" cy="44" r="5" fill="#8a9bb0"/><text x="22" y="49" fill="#c9d1d9">warm    8</text>
+    <circle cx="6" cy="78" r="5" fill="#545d68"/><text x="22" y="83" fill="#c9d1d9">cold    8</text>
+    <circle cx="6" cy="112" r="5" fill="none" stroke="#545d68"/><text x="22" y="117" fill="#7d8590">research 3</text>
+  </g>
+</svg>

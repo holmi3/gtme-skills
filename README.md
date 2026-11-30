@@ -1,3 +1,8 @@
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+  <img src="docs/images/banner-light.svg" alt="GTM Engineering skills" width="100%">
+</picture>
+
 # GTM Engineering skills
 
 These are skills I built and ran for go-to-market work, cleaned up so anyone can use them. Enjoy
