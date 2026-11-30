@@ -18,6 +18,7 @@ The context layer for **{Company}** ({domain}): the plain files any agent reads 
 | Who buys, signs and champions | `context/personas.md` | roles and titles, never people |
 | Public signals per segment and their sources | `context/signals.md` | |
 | Who never gets contacted | `context/suppression.md` | check before any handoff |
+| A ruling the owner already made, with its date and reason | `context/decisions.md` | an index, newest first; the rule lives in the file each row names |
 | A rival and how to position against it | `context/competitors/<name>.md` | identical headings in every file |
 | How to research and score an account cheaply | `context/research-playbook.md` | read before any run |
 | Channels, cadence, guardrails and what results have shown | `context/outreach-rules.md` | "What the results say" holds accepted learnings |
