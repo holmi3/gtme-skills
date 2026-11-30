@@ -26,6 +26,7 @@ context/
   personas.md            who buys, who signs, who champions (roles and titles, never people)
   signals.md             public signals per segment and where each one comes from
   suppression.md         who never gets contacted: customers, partners, rivals, anti-ICP rules
+  decisions.md           index of rulings the owner has made: date, decision, why, what would reopen it
   competitors/_template.md   one file per rival, identical headings
   research-playbook.md   how to research and score an account cheaply
   outreach-rules.md      channels, cadence, guardrails, and "what the results say"
@@ -57,3 +58,5 @@ prompts/
 ## Credits
 
 Inspired in part by the brainstarter skill from Jared Waxman's GTM Engineer School, which also builds a plain-file company brain from an interview and tags every line with its source. This template adds the refresh loop (agents propose, a person merges), suppression rules, and learning from real outreach results.
+
+The decisions index, and the page shape of a current answer on top with a dated trail under it, are borrowed from the open-source [gbrain](https://github.com/garrytan/gbrain) project (MIT). No code from it is used here.

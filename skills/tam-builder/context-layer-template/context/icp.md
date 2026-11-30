@@ -54,3 +54,8 @@ Weights are `[assumption]` until tested on a known set (see the score-tuning ski
 | warm | {45} to below hot, confidence medium or high | after hot is done |
 | cold | below {45}, confidence medium or high | nurture only |
 | research | confidence low | not handed to sales until a page is read |
+
+## What changed this file
+The lines above are the current answer. This is the trail behind them, newest first: one line per change, with its date and what it rested on. Rulings from the owner also get a row in `decisions.md`.
+
+- YYYY-MM-DD: {What changed, and the answer, result or source it rested on} `[tag]`
