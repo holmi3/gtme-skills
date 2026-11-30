@@ -1,0 +1,177 @@
+{
+  "client": "Dispatchly",
+  "source_url": "https://dispatchly.example/",
+  "read_on": "2026-01-15",
+  "default_mode": "light",
+  "fonts": {
+    "body": "\"Work Sans\", system-ui, sans-serif",
+    "heading": "\"Bricolage Grotesque\", system-ui, sans-serif",
+    "heading_weight": "800",
+    "css_url": "https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600&family=Bricolage+Grotesque:wght@700;800&display=swap"
+  },
+  "radius": "16px",
+  "brand_colors": [
+    "#ea580c"
+  ],
+  "light": {
+    "bg": "#fbf7f0",
+    "surface": "#f3f0e9",
+    "fg": "#22252b",
+    "heading": "#14213d",
+    "muted": "#707070",
+    "line": "#dddad4",
+    "accent": "#cd4d0b",
+    "accent_fg": "#ffffff",
+    "link": "#c3490a",
+    "hot_bg": "#cd4d0b",
+    "hot_fg": "#ffffff",
+    "warm_bg": "#f2a87e",
+    "warm_fg": "#000000",
+    "cold": "#636466",
+    "research": "#8f8f8d",
+    "out": "#8c8b86"
+  },
+  "dark": {
+    "bg": "#1f1612",
+    "surface": "#2c2420",
+    "fg": "#fdfbf8",
+    "heading": "#fdfbf8",
+    "muted": "#999490",
+    "line": "#3e3632",
+    "accent": "#cd4d0b",
+    "accent_fg": "#ffffff",
+    "link": "#ea580c",
+    "hot_bg": "#cd4d0b",
+    "hot_fg": "#ffffff",
+    "warm_bg": "#84370f",
+    "warm_fg": "#ffffff",
+    "cold": "#bab6b3",
+    "research": "#837d7a",
+    "out": "#6d6662"
+  },
+  "checks": [
+    {
+      "mode": "light",
+      "pair": "fg on bg",
+      "ratio": 14.38,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "muted on bg",
+      "ratio": 4.64,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "heading on bg",
+      "ratio": 14.96,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "link on bg",
+      "ratio": 4.6,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "hot_fg on hot_bg",
+      "ratio": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "warm_fg on warm_bg",
+      "ratio": 10.68,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "cold on bg",
+      "ratio": 5.55,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "research on bg",
+      "ratio": 3.03,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "out on bg",
+      "ratio": 3.2,
+      "ok": true
+    },
+    {
+      "mode": "light",
+      "pair": "fg on surface",
+      "ratio": 13.49,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "fg on bg",
+      "ratio": 17.2,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "muted on bg",
+      "ratio": 5.92,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "heading on bg",
+      "ratio": 17.2,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "link on bg",
+      "ratio": 4.99,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "hot_fg on hot_bg",
+      "ratio": 4.5,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "warm_fg on warm_bg",
+      "ratio": 8.29,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "cold on bg",
+      "ratio": 8.83,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "research on bg",
+      "ratio": 4.38,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "out on bg",
+      "ratio": 3.15,
+      "ok": true
+    },
+    {
+      "mode": "dark",
+      "pair": "fg on surface",
+      "ratio": 14.73,
+      "ok": true
+    }
+  ],
+  "review": [
+    "Open the page next to the client's homepage and compare: background, text, the button color, corners, font."
+  ]
+}

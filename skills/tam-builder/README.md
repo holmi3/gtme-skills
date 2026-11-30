@@ -1,31 +1,150 @@
-# TAM builder
+<div align="center">
 
-Give it a client's website and it builds them a ranked list of accounts to go after. Every account shows why it ranks. The top ones also get a likely owner and a note on what's still unknown, and the whole list comes out as one page in the client's own colors and fonts.
+<img src="docs/images/hero.png" alt="TAM builder: three ranked account pages, one per market, each in its own colors" width="100%">
 
-Everything it needs is in this folder, so you can copy it into your agent's skills directory on its own.
+[![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
+[![Python 3.8+](https://img.shields.io/badge/python-3.8%2B%2C%20standard%20library-1d3b53.svg)](#quick-start)
+[![Claude Code skill](https://img.shields.io/badge/Claude%20Code-skill-d97706.svg)](SKILL.md)
+[![Stages](https://img.shields.io/badge/stages-9-1d3b53.svg)](#how-it-works)
 
-- `SKILL.md` runs the whole flow in nine stages, and a person signs off after stages 1, 4, 7 and 8.
-- `scripts/` does the fetching, checking, scoring and rendering (Python standard library only, plus one browser script that reads the client's look).
-- `references/` has the prompts and notes the stages use.
-- `skills/scored-lead-model/` and `skills/score-tuning/` are the scoring approach and the tuning loop it uses.
-- `context-layer-template/` is the blank context layer that stage 0 copies and fills in for each client.
-- `example/` is a worked run on Relaydesk, a made up company with 28 made up accounts.
+**Give it a company's website. Get back a ranked list of the accounts they should sell to first, with the reason for every score.**
 
-## Try it
+</div>
 
+Most target account lists are a spreadsheet of logos with a score nobody can explain. Here every account says why it ranks, who likely owns the decision and what is still unknown. A rep can trust it, and a RevOps lead can change a weight and rerun it in seconds.
+
+It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent does the reading and writing. Small Python scripts do the checking and the math, so every fact can be traced back to a quote on a public page.
+
+## What you get
+
+- **A ranked list, not a pile.** Every account lands in hot, warm, cold, research or out, so sales knows who to call this week and who to leave alone.
+- **A reason for every score.** Open any row and you see the points line by line: "fit 33 = 12 B2B software + 12 size (640) + ...". No black box.
+- **Quotes that check out.** Facts come from public pages, word for word. A script throws out any quote that isn't on the saved page, so nothing made up gets into the list.
+- **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it was written from.
+- **A page in the client's own look.** It reads the client's homepage for colors, fonts and corner shape, builds a light and a dark theme, and checks the contrast. It's one HTML file that opens from disk.
+- **Weights you can drag in the meeting.** When sales asks "what if timing mattered more?", move the slider and the list re-sorts on the spot. The panel then tells you which model edits give the same result.
+- **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
+- **A person signs off** after stages 1, 4, 7 and 8. Nothing gets sent or synced to a CRM without a yes.
+
+## See it
+
+Two demo pages built with this skill, and the capstone page it grew out of. Each one takes on its client's colors.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. 24 made-up companies, light theme.</td>
+<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies, the site is dark so the page opens dark.</td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
+</tr>
+</table>
+
+The two invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py` rebuilds them). Every company there uses a `.example` domain.
+
+### Open a row
+
+<img src="docs/images/account.png" alt="An open account row with brief, likely owner and the line-by-line score" width="100%">
+
+The brief, the likely owner and why, the score part by part, and "All signals": every fact found with its quote, the date it was read and a link to the page, plus what was checked and came up empty.
+
+### Try other weights
+
+<img src="docs/images/weights.png" alt="The Try other weights panel with one slider per rule" width="100%">
+
+One slider per rule, plus the hot and warm cut-offs. Presets like "Timing counts double" for a quick what-if. Nothing on disk changes until you edit the model.
+
+## Quick start
+
+**1. See the worked example** (Python 3.8+, standard library only, no keys):
+
+```bash
+git clone https://github.com/holmi3/gtme-skills
+cd gtme-skills/skills/tam-builder/example
+bash run_example.sh
+open output/ranked.html        # or xdg-open / start
 ```
-cd example
-bash run_example.sh        # Python 3.8+, standard library only
-open output/ranked.html
+
+That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to try breaking it.
+
+**2. Install the skill.** Copy this folder into your agent's skills directory:
+
+```bash
+cp -r gtme-skills/skills/tam-builder ~/.claude/skills/
 ```
 
-That rescores the 28 accounts, checks the 14 briefs and rebuilds the page.
+**3. Ask for a TAM.** In Claude Code:
 
-The page has a "Try other weights" panel. There's one slider per rule that adds points, plus the hot and warm cut-offs, and the list re-sorts as you drag. So when sales says "what if timing mattered more", you can show them in the meeting instead of promising a rerun. It starts at the model's own weights and changes nothing on disk. If a set of weights wins, the panel lists the model.json values that give the same result (every changed point value, penalties left alone); make those edits and rescore.
+```text
+Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
+```
+
+The agent starts at stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks you only what the pages couldn't answer.
+
+**Run a single step yourself.** Each script works on its own:
+
+```bash
+python3 scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10   # read public pages politely
+python3 scripts/apply_evidence.py --model model.json --extractions extractions.jsonl \
+  --pages pages --accounts accounts.csv --evidence-out evidence.csv --report evidence_check.csv --dry-run
+python3 scripts/score.py --model model.json --file accounts.csv                 # dry run: spread and top 10
+python3 scripts/score.py --model model.json --file accounts.csv --write         # write the scores
+python3 scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv \
+  --theme theme.json --out ranked.html
+```
+
+Every script has `--help` with the full story.
+
+## How it works
+
+```mermaid
+flowchart LR
+    S0["0 · Learn the client<br/>from their site"] --> S1["1 · ICP and model ✋"]
+    S1 --> S2["2 · Account universe"]
+    S2 --> S3["3 · Read pages,<br/>check quotes"]
+    S3 --> S4["4 · Score and tune ✋"]
+    S4 --> S5["5 · Briefs and owner"]
+    S5 --> S6["6 · Page in the<br/>client's look"]
+    S6 --> S7["7 · Hand check ✋"]
+    S7 --> S8["8 · Export ✋"]
+```
+
+✋ = a person signs off before the next stage.
+
+The score has four parts, 100 points in all by default: **fit** (is this the kind of company that buys?), **prize** (how big could the deal be?), **awareness** (do they already use something like this?) and **timing** (is now a good moment?). The weights live in a JSON file, not in the code, so a change is a one-line edit and a rerun. Before rolling a model out, it's tuned on a small test set of strong, decent and bad accounts until they separate. [`SKILL.md`](SKILL.md) has every stage in full.
 
 ## How it stays honest
 
-A model (or a person) reads each page and pulls out a value with a word for word quote. A script checks that the quote is on the saved page before it counts, and another script does the scoring, so changing a weight is a one line edit and a rerun. It reads public pages politely (robots.txt, a pause between requests, nothing behind a login) and never puts people's names in the list.
+- **A model reads, a script counts.** The agent turns a page into a value from a closed list, with a quote. `score.py` turns values into points. Nobody types a score.
+- **Unknown stays unknown.** A blank is never filled with an average. Not enough read? The account goes to research, not hot.
+- **Polite reading.** It obeys robots.txt, pauses between requests, reads a few pages per company and never logs in.
+- **Disqualified, not deleted.** An account that's out keeps its reason, so nobody researches it twice.
+
+## What's in the folder
+
+| Path | What it is |
+|---|---|
+| [`SKILL.md`](SKILL.md) | the nine stages the agent follows |
+| [`scripts/`](scripts/) | fetching, quote checking, scoring, briefs, theme and page (Python standard library, plus one browser script that reads the client's look) |
+| [`references/`](references/) | the prompts and notes each stage uses, and the [model format](references/model-format.md) |
+| [`skills/scored-lead-model/`](skills/scored-lead-model/) | how the scoring model is designed |
+| [`skills/score-tuning/`](skills/score-tuning/) | the tuning loop: change one thing, rerun, log it |
+| [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
+| [`example/`](example/) | the full worked run on Relaydesk, invented data |
+| [`demos/`](demos/) | the two invented demo pages shown above |
+
+Everything it needs is in this folder, so you can copy it on its own.
+
+## FAQ
+
+**Do I need paid data tools?** No. It runs on public pages. If you already pay for a data source, stage 2 and 3 use its columns first, and any paid step at scale starts with a 10-row sample and a cost check.
+
+**Does it find contacts?** No, on purpose. It ranks companies. Who to email comes later, in your CRM or a private sheet, not in this list.
+
+**Can I use my own scoring?** Yes. Edit `model.json`. Rules can map values to points, give points for a yes, use number ranges, ratios or counts, and weight recent hiring higher than old.
+
+**Will it work with agents other than Claude Code?** Any agent that reads a `SKILL.md` and can run Python. The scripts don't depend on the agent at all.
 
 ## Author
+
 Built by Aaron Holmblad ([github.com/holmi3](https://github.com/holmi3)). MIT licensed, see [LICENSE](LICENSE).

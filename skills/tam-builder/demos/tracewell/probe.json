@@ -1,0 +1,53 @@
+{
+ "url": "https://tracewell.example/",
+ "title": "Tracewell: know before the dashboard breaks",
+ "read_on": "2026-01-15",
+ "page_bg": "#0b1016",
+ "text": "#d8e1ea",
+ "heading_color": "#f4f8fb",
+ "link_color": "#5eead4",
+ "cta": {
+  "bg": "#2dd4bf",
+  "fg": "#04201c",
+  "radius": "6px",
+  "label": "Start monitoring"
+ },
+ "fonts": {
+  "body": "\"IBM Plex Sans\", system-ui, sans-serif",
+  "heading": "\"Space Grotesk\", system-ui, sans-serif"
+ },
+ "heading_weight": "700",
+ "font_links": [
+  "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap"
+ ],
+ "theme_color_meta": "#2dd4bf",
+ "background_palette": [
+  {
+   "color": "#0b1016",
+   "weight": 2000000
+  },
+  {
+   "color": "#131b24",
+   "weight": 700000
+  },
+  {
+   "color": "#2dd4bf",
+   "weight": 40000
+  },
+  {
+   "color": "#a78bfa",
+   "weight": 20000
+  }
+ ],
+ "text_palette": [
+  {
+   "color": "#d8e1ea",
+   "weight": 5000
+  },
+  {
+   "color": "#8a97a6",
+   "weight": 1500
+  }
+ ],
+ "prefers_dark_site": true
+}

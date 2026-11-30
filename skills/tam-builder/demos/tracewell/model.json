@@ -1,0 +1,330 @@
+{
+ "name": "Tracewell account model v1 (invented demo)",
+ "key": "domain",
+ "parts": {
+  "fit": {
+   "max": 40,
+   "unknown_note": "no industry, size or data team",
+   "rules": [
+    {
+     "type": "map",
+     "column": "industry",
+     "label": "industry",
+     "points": {
+      "saas": 12,
+      "fintech": 14,
+      "marketplace": 12,
+      "health_tech": 10,
+      "media": 6
+     },
+     "names": {
+      "saas": "software company",
+      "fintech": "financial technology",
+      "marketplace": "online marketplace",
+      "health_tech": "health technology",
+      "media": "media company"
+     }
+    },
+    {
+     "type": "bands",
+     "column": "employees",
+     "label": "size",
+     "steps": [
+      {
+       "min": 150,
+       "max": 3000,
+       "points": 12
+      },
+      {
+       "min": 3001,
+       "points": 6
+      },
+      {
+       "min": 50,
+       "max": 149,
+       "points": 4
+      }
+     ]
+    },
+    {
+     "type": "bands",
+     "column": "data_team",
+     "label": "data team",
+     "steps": [
+      {
+       "min": 8,
+       "max": 80,
+       "points": 10
+      },
+      {
+       "min": 81,
+       "points": 5
+      },
+      {
+       "min": 3,
+       "max": 7,
+       "points": 3
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "column": "cloud_warehouse",
+     "label": "warehouse",
+     "points": {
+      "yes": 4,
+      "no": 0
+     },
+     "names": {
+      "yes": "runs a cloud warehouse",
+      "no": "no cloud warehouse"
+     }
+    }
+   ]
+  },
+  "prize": {
+   "max": 25,
+   "unknown_note": "no data team count",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "data_team",
+     "label": "data engineers",
+     "steps": [
+      {
+       "min": 40,
+       "points": 15
+      },
+      {
+       "min": 20,
+       "points": 11
+      },
+      {
+       "min": 8,
+       "points": 7
+      },
+      {
+       "min": 3,
+       "points": 3
+      }
+     ]
+    },
+    {
+     "type": "bands",
+     "column": "pipelines",
+     "label": "pipelines",
+     "steps": [
+      {
+       "min": 500,
+       "points": 10
+      },
+      {
+       "min": 150,
+       "points": 6
+      },
+      {
+       "min": 50,
+       "points": 3
+      }
+     ]
+    }
+   ]
+  },
+  "awareness": {
+   "max": 15,
+   "unknown_note": "no stack check",
+   "rules": [
+    {
+     "type": "map",
+     "column": "orchestration",
+     "label": "orchestration",
+     "points": {
+      "homegrown_cron": 11,
+      "managed_orchestrator": 7,
+      "none_found": 0
+     },
+     "names": {
+      "homegrown_cron": "homegrown cron jobs",
+      "managed_orchestrator": "managed orchestrator, no monitoring"
+     }
+    },
+    {
+     "type": "flag",
+     "column": "public_incident",
+     "label": "public data incident write-up",
+     "points": 4
+    }
+   ]
+  },
+  "timing": {
+   "max": 20,
+   "unknown_note": "no hiring, leader or funding data",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "open_data_roles",
+     "label": "open data roles",
+     "steps": [
+      {
+       "min": 6,
+       "points": 8
+      },
+      {
+       "min": 3,
+       "points": 5
+      },
+      {
+       "min": 1,
+       "points": 2
+      }
+     ],
+     "recency": {
+      "column": "last_job_post",
+      "multipliers": [
+       [
+        183,
+        1.0
+       ],
+       [
+        365,
+        0.85
+       ],
+       [
+        548,
+        0.65
+       ],
+       [
+        null,
+        0.4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "flag",
+     "column": "new_data_leader",
+     "label": "new head of data",
+     "points": 7
+    },
+    {
+     "type": "flag",
+     "column": "funding_12m",
+     "label": "funding in last 12 months",
+     "points": 5
+    }
+   ]
+  }
+ },
+ "disqualify": [
+  {
+   "column": "exclusion_reason",
+   "op": "nonblank",
+   "reason": "from_column"
+  },
+  {
+   "column": "employees",
+   "op": "lt",
+   "value": 50,
+   "reason": "under_50_employees"
+  }
+ ],
+ "confidence": {
+  "read_column": "page_read",
+  "min_known_parts": 3,
+  "quotable": [
+   {
+    "column": "orchestration",
+    "op": "in",
+    "value": [
+     "homegrown_cron",
+     "managed_orchestrator"
+    ]
+   },
+   {
+    "column": "new_data_leader",
+    "op": "eq",
+    "value": "yes"
+   }
+  ]
+ },
+ "bands": {
+  "hot": 68,
+  "warm": 52
+ },
+ "owner_rules": [
+  {
+   "when": [
+    {
+     "column": "new_data_leader",
+     "op": "eq",
+     "value": "yes"
+    }
+   ],
+   "owner": "Head of Data",
+   "champion": "data platform lead",
+   "basis": "a new data leader is setting the platform roadmap [assumption]"
+  },
+  {
+   "when": [
+    {
+     "column": "data_team",
+     "op": "gte",
+     "value": 20
+    }
+   ],
+   "owner": "Director of Data Engineering",
+   "champion": "analytics engineering lead",
+   "basis": "a team this size has a dedicated engineering lead [assumption]"
+  },
+  {
+   "when": [],
+   "owner": "Head of Data",
+   "champion": "",
+   "basis": "a small team buys at the top [assumption]"
+  }
+ ],
+ "brief": {
+  "scope_bands": [
+   "hot",
+   "warm"
+  ],
+  "min_words": 35,
+  "max_words": 90,
+  "fields": {
+   "industry": "industry",
+   "hq_city": "headquarters",
+   "employees": "staff",
+   "data_team": "data team",
+   "pipelines": "pipelines",
+   "orchestration": "orchestration",
+   "open_data_roles": "open data roles",
+   "new_data_leader": "new head of data",
+   "funding_12m": "funding in the last 12 months",
+   "public_incident": "public data incident write-up",
+   "cloud_warehouse": "cloud warehouse"
+  },
+  "value_labels": {
+   "orchestration": {
+    "homegrown_cron": "homegrown cron jobs",
+    "managed_orchestrator": "a managed orchestrator with no monitoring",
+    "none_found": "nothing named on its pages"
+   },
+   "industry": {
+    "saas": "software",
+    "fintech": "financial technology",
+    "marketplace": "online marketplace",
+    "health_tech": "health technology",
+    "media": "media"
+   }
+  },
+  "banned": [
+   "score",
+   "points",
+   "band",
+   "tier",
+   "our",
+   "we",
+   "S1-"
+  ]
+ }
+}
