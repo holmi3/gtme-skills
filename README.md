@@ -1,10 +1,11 @@
 # GTM Engineering skills
 
-[![TAM builder: ranked account pages in each client's own colors](skills/tam-builder/docs/images/hero.png)](skills/tam-builder/)
+These are skills I built and ran for go-to-market work, cleaned up so anyone can use them. Enjoy
 
-These are skills I built and ran for go-to-market work, cleaned up so anyone can use them. There's no real data in these copies (the examples use made up companies on `.example` domains).
-
+Market Segmentation
 - [TAM builder](skills/tam-builder/) starts from a client's website and ends with a ranked account list, a short brief for each top account, and a page in the client's own colors. The page has sliders for the weights, so you can try "what if timing mattered more" with the client and watch the list re-sort. Start here: its [README](skills/tam-builder/) has screenshots and a quick start. Everything it needs is in that folder, so you can copy it on its own, and it has its own README. Inside it are the [scored lead model](skills/tam-builder/skills/scored-lead-model/), which does the scoring, and [score tuning](skills/tam-builder/skills/score-tuning/), which adjusts it one change at a time. The [context layer template](skills/tam-builder/context-layer-template/) is the plain file "company brain" it fills in for each client.
+
+Outreach
 - [Copy review](skills/copy-review/) is a second reader for every draft. It scores how AI the draft sounds and says PASS or REVISE.
 - [Outreach learning loop](skills/outreach-learning-loop/) turns what got replies into rule changes a person approves.
 
