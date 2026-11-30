@@ -59,14 +59,14 @@ A_MODEL = {
   "confidence": {"read_column": "page_read", "min_known_parts": 3,
                  "quotable": [{"column": "dispatch_tool", "op": "in", "value": ["whiteboard_phone", "legacy_desktop"]},
                               {"column": "new_ops_leader", "op": "eq", "value": "yes"}]},
-  "bands": {"hot": 62, "warm": 46},
+  "bands": {"hot": 70, "warm": 52},
   "owner_rules": [
     {"when": [{"column": "acquired_12m", "op": "eq", "value": "yes"}], "owner": "VP of Operations", "champion": "dispatch manager",
      "basis": "a newly acquired company is moving onto the group's systems [assumption]"},
     {"when": [{"column": "locations", "op": "gte", "value": 3}], "owner": "Director of Operations", "champion": "dispatch manager",
      "basis": "several branches share one operations lead [assumption]"},
     {"when": [], "owner": "Owner or General Manager", "champion": "", "basis": "single-branch shops buy at the top [assumption]"}],
-  "brief": {"scope_bands": ["hot", "warm"], "min_words": 35, "max_words": 90,
+  "brief": {"scope_bands": ["hot", "warm"], "min_words": 30, "max_words": 90,
     "fields": {"trade": "trade", "hq_state": "headquarters", "technicians": "field technicians", "locations": "branches",
                "dispatch_tool": "dispatch today", "open_tech_roles": "open technician roles", "new_ops_leader": "new operations leader",
                "acquired_12m": "joined a group in the last 12 months", "online_booking": "takes bookings online", "residential": "serves homeowners"},
@@ -74,6 +74,10 @@ A_MODEL = {
                      "trade": {"hvac": "heating and cooling", "plumbing": "plumbing", "electrical": "electrical", "multi_trade": "multi-trade", "roofing": "roofing"}},
     "banned": ["score", "points", "band", "tier", "our", "we", "S1-"]}}
 
+# trade per name, in the same order as A_NAMES, so a name never contradicts its trade
+A_TRADES = ["hvac", "plumbing", "electrical", "multi_trade", "hvac", "multi_trade", "plumbing", "hvac", "electrical", "multi_trade",
+  "hvac", "plumbing", "electrical", "hvac", "plumbing", "hvac", "multi_trade", "electrical", "roofing", "hvac", "plumbing",
+  "hvac", "multi_trade", "electrical"]
 A_NAMES = ["Copperline Heating & Air", "Northgate Plumbing Co", "Brightwire Electric", "Harborview Home Services", "Tallpine Comfort",
   "Redfern Mechanical", "Bluebell Plumbing", "Sunridge HVAC", "Ironleaf Electric", "Meadowlark Home Pros", "Granite Peak Air",
   "Westbrook Rooter", "Oakhollow Electric", "Pinecrest Heating", "Cedar & Sons Plumbing", "Lakeshore Comfort Group",
@@ -86,7 +90,7 @@ def a_rows(rng):
     for i, n in enumerate(A_NAMES):
         dom = n.lower().replace("&", "and").replace(" ", "-").replace(".", "") + ".example"
         dom = dom.replace("-co.example", ".example")
-        trade = rng.choice(["hvac", "plumbing", "electrical", "multi_trade", "hvac", "roofing"])
+        trade = A_TRADES[i]
         tech = rng.choice([6, 12, 18, 30, 44, 60, 85, 120, 160, 220, 480])
         locs = 1 if tech < 20 else rng.choice([1, 2, 3, 4, 6, 8])
         rows.append({"domain": dom, "company": n, "hq_state": rng.choice(STATES), "trade": trade, "technicians": tech, "locations": locs,
@@ -97,25 +101,26 @@ def a_rows(rng):
           "last_job_post": rng.choice(["2025-12-10", "2025-11-02", "2025-08-19", "2025-03-30"]),
           "new_ops_leader": rng.choice(["yes", "no", "no", "no"]), "acquired_12m": rng.choice(["yes", "no", "no", "no"]),
           "page_read": rng.choice(["yes", "yes", "yes", "no"]), "exclusion_reason": ""})
-    rows[0].update(trade="multi_trade", technicians=140, locations=6, dispatch_tool="whiteboard_phone", open_tech_roles=11, new_ops_leader="yes", page_read="yes", residential="yes")
-    rows[1].update(trade="plumbing", technicians=88, locations=4, dispatch_tool="legacy_desktop", acquired_12m="yes", page_read="yes", open_tech_roles=6, residential="yes")
-    rows[2].update(trade="electrical", technicians=64, locations=3, dispatch_tool="whiteboard_phone", page_read="yes", open_tech_roles=4, online_booking="yes")
+    rows[0].update(technicians=140, locations=6, dispatch_tool="whiteboard_phone", open_tech_roles=11, new_ops_leader="yes", page_read="yes", residential="yes")
+    rows[1].update(technicians=88, locations=4, dispatch_tool="legacy_desktop", acquired_12m="yes", page_read="yes", open_tech_roles=6, residential="yes")
+    rows[2].update(technicians=64, locations=3, dispatch_tool="whiteboard_phone", page_read="yes", open_tech_roles=4, online_booking="yes")
     rows[-1]["exclusion_reason"] = "existing_customer"
     return rows
 
 def a_brief(p):
     f = p["facts"]
     tool = f.get("dispatch today", "")
-    s = f"{p['company']} is a {f.get('trade','')} contractor based in {f.get('headquarters','')} with {f.get('field technicians','')} field technicians across {f.get('branches','')} branches."
+    t = f.get('trade', '')
+    s = f"{p['company']} is {'an' if t[:1] in 'aeiou' else 'a'} {t} contractor based in {f.get('headquarters','')} with {f.get('field technicians','')} field technicians across {f.get('branches','')} branches."
     if tool and tool != "no tool named on its pages":
-        s += f" Its job posts say the team dispatches with {tool}."
+        s += f" Its job posts say the team dispatches {'by' if tool.startswith('phone') else 'with'} {tool}."
     if f.get("open technician roles") not in (None, "", "0"):
         s += f" It is hiring, with {f['open technician roles']} open technician roles."
     if f.get("new operations leader") == "yes":
         s += " A new operations leader started recently."
     if f.get("joined a group in the last 12 months") == "yes":
         s += " It joined a larger services group this year, so its systems are up for review."
-    champ = f" with the {p['champion']} as champion" if p.get("champion") else ""
+    champ = f", with the {p['champion']} as champion" if p.get("champion") else ""
     s += f" Start with the {p['owner']}{champ}, and lead with fewer missed appointments per crew."
     return s
 
@@ -145,7 +150,7 @@ B_MODEL = {
   "confidence": {"read_column": "page_read", "min_known_parts": 3,
                  "quotable": [{"column": "orchestration", "op": "in", "value": ["homegrown_cron", "managed_orchestrator"]},
                               {"column": "new_data_leader", "op": "eq", "value": "yes"}]},
-  "bands": {"hot": 60, "warm": 44},
+  "bands": {"hot": 68, "warm": 52},
   "owner_rules": [
     {"when": [{"column": "new_data_leader", "op": "eq", "value": "yes"}], "owner": "Head of Data", "champion": "data platform lead",
      "basis": "a new data leader is setting the platform roadmap [assumption]"},
@@ -160,6 +165,9 @@ B_MODEL = {
                      "industry": {"saas": "software", "fintech": "financial technology", "marketplace": "online marketplace", "health_tech": "health technology", "media": "media"}},
     "banned": ["score", "points", "band", "tier", "our", "we", "S1-"]}}
 
+# industry per name, in the same order as B_NAMES
+B_IND = ["saas", "saas", "marketplace", "fintech", "marketplace", "health_tech", "media", "saas", "fintech", "saas", "saas",
+  "saas", "marketplace", "saas", "saas", "fintech", "saas", "fintech", "marketplace", "marketplace", "saas", "media"]
 B_NAMES = ["Quillmark", "Ferrous Labs", "Parcelpine", "Lumen Ledger", "Orbitcart", "Halcyon Health Data", "Driftwood Media",
   "Stackharbor", "Northbeam Pay", "Wrenfield", "Glassline Analytics", "Pebblepoint", "Tidewater Markets", "Corvid Systems",
   "Mapleforge", "Sablecrest Bank Tech", "Brambleworks", "Kitefin", "Juniper Rail", "Oxbow Commerce", "Vellum Cloud", "Saltmarsh Media"]
@@ -167,11 +175,11 @@ CITIES = ["Austin", "Denver", "Chicago", "Toronto", "Seattle", "Boston", "Atlant
 
 def b_rows(rng):
     rows = []
-    for n in B_NAMES:
+    for i, n in enumerate(B_NAMES):
         dom = n.lower().replace(" ", "") + ".example"
         emp = rng.choice([30, 80, 160, 240, 420, 650, 900, 1400, 2200, 5200])
         rows.append({"domain": dom, "company": n, "hq_city": rng.choice(CITIES),
-          "industry": rng.choice(["saas", "fintech", "marketplace", "health_tech", "media", "saas"]), "employees": emp,
+          "industry": B_IND[i], "employees": emp,
           "data_team": max(2, int(emp * rng.choice([0.01, 0.02, 0.03, 0.05]))), "pipelines": rng.choice([40, 90, 200, 380, 650]),
           "cloud_warehouse": rng.choice(["yes", "yes", "no"]),
           "orchestration": rng.choice(["homegrown_cron", "managed_orchestrator", "none_found", ""]),
@@ -179,14 +187,15 @@ def b_rows(rng):
           "last_job_post": rng.choice(["2025-12-14", "2025-10-08", "2025-06-21", "2025-02-11"]),
           "new_data_leader": rng.choice(["yes", "no", "no"]), "funding_12m": rng.choice(["yes", "no"]),
           "page_read": rng.choice(["yes", "yes", "yes", "no"]), "exclusion_reason": ""})
-    rows[0].update(industry="fintech", employees=900, data_team=36, pipelines=650, orchestration="homegrown_cron", new_data_leader="yes", open_data_roles=7, page_read="yes", cloud_warehouse="yes")
-    rows[1].update(industry="saas", employees=650, data_team=24, pipelines=380, orchestration="managed_orchestrator", funding_12m="yes", open_data_roles=5, page_read="yes", cloud_warehouse="yes")
+    rows[0].update(employees=900, data_team=36, pipelines=650, orchestration="homegrown_cron", new_data_leader="yes", open_data_roles=7, page_read="yes", cloud_warehouse="yes")
+    rows[1].update(employees=650, data_team=24, pipelines=380, orchestration="managed_orchestrator", funding_12m="yes", open_data_roles=5, page_read="yes", cloud_warehouse="yes")
     rows[-1]["exclusion_reason"] = "competitor"
     return rows
 
 def b_brief(p):
     f = p["facts"]
-    s = f"{p['company']} is a {f.get('industry','')} company in {f.get('headquarters','')} with {f.get('staff','')} staff and a data team of {f.get('data team','')} running about {f.get('pipelines','')} pipelines."
+    t = f.get('industry', '')
+    s = f"{p['company']} is {'an' if t[:1] in 'aeiou' else 'a'} {t} company in {f.get('headquarters','')} with {f.get('staff','')} staff and a data team of {f.get('data team','')} running about {f.get('pipelines','')} pipelines."
     o = f.get("orchestration", "")
     if o and o != "nothing named on its pages":
         s += f" Its engineering job posts describe {o}."
@@ -196,7 +205,7 @@ def b_brief(p):
         s += " A new head of data joined recently."
     if f.get("funding in the last 12 months") == "yes":
         s += " It raised funding in the last 12 months."
-    champ = f" with the {p['champion']} as champion" if p.get("champion") else ""
+    champ = f", with the {p['champion']} as champion" if p.get("champion") else ""
     s += f" Start with the {p['owner']}{champ}, and open with how often a broken pipeline reaches a dashboard before anyone notices."
     return s
 

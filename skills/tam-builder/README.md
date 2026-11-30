@@ -11,9 +11,9 @@
 
 </div>
 
-Most target account lists are a spreadsheet of logos with a score nobody can explain. This one is different: every account says why it ranks, who likely owns the decision and what is still unknown. A rep can trust it, and a RevOps lead can change a weight and rerun it in seconds.
+Most target account lists are a spreadsheet of logos with a score nobody can explain. Here every account says why it ranks, who likely owns the decision and what is still unknown. A rep can trust it, and a RevOps lead can change a weight and rerun it in seconds.
 
-It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent does the reading and writing. Small Python scripts do the checking and the math, so every number can be traced back to a quote on a public page.
+It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent does the reading and writing. Small Python scripts do the checking and the math, so every fact can be traced back to a quote on a public page.
 
 ## What you get
 
@@ -28,15 +28,15 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent doe
 
 ## See it
 
-Three pages built this way. Each one takes on its client's colors.
+Two demo pages built with this skill, and the capstone page it grew out of. Each one takes on its client's colors.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for heating, plumbing and electrical contractors. 24 made-up companies, light theme.</td>
+<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. 24 made-up companies, light theme.</td>
 <td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies, the site is dark so the page opens dark.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only. The header explains the four score parts in plain words before anyone sees a number.</td>
+<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
 </tr>
 </table>
 
@@ -84,12 +84,12 @@ The agent starts at stage 0: it reads the client's site, drafts a context layer 
 **Run a single step yourself.** Each script works on its own:
 
 ```bash
-python scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10   # read public pages politely
-python scripts/apply_evidence.py --model model.json --extractions extractions.jsonl \
+python3 scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10   # read public pages politely
+python3 scripts/apply_evidence.py --model model.json --extractions extractions.jsonl \
   --pages pages --accounts accounts.csv --evidence-out evidence.csv --report evidence_check.csv --dry-run
-python scripts/score.py --model model.json --file accounts.csv                 # dry run: spread and top 10
-python scripts/score.py --model model.json --file accounts.csv --write         # write the scores
-python scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv \
+python3 scripts/score.py --model model.json --file accounts.csv                 # dry run: spread and top 10
+python3 scripts/score.py --model model.json --file accounts.csv --write         # write the scores
+python3 scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv \
   --theme theme.json --out ranked.html
 ```
 

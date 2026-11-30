@@ -246,8 +246,8 @@
   ]
  },
  "bands": {
-  "hot": 62,
-  "warm": 46
+  "hot": 70,
+  "warm": 52
  },
  "owner_rules": [
   {
@@ -286,7 +286,7 @@
    "hot",
    "warm"
   ],
-  "min_words": 35,
+  "min_words": 30,
   "max_words": 90,
   "fields": {
    "trade": "trade",
