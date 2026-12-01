@@ -15,8 +15,8 @@ wrote anything later in the same conversation. Small groups (n under 10) are a h
 
 | Shape | Length | Sent | Replied | Rate |
 |---|---|---|---|---|
-| asks a question | 25 to 70 words | 6 | 6 | 100% |
-| asks a question | under 25 words | 5 | 3 | 60% |
+| asks a question | 25 to 70 words | 5 | 5 | 100% |
+| asks a question | under 25 words | 6 | 4 | 67% |
 | asks for a call or time | under 25 words | 5 | 2 | 40% |
 | asks for a call or time | over 70 words | 1 | 0 | 0% |
 | asks for a call or time | 25 to 70 words | 3 | 0 | 0% |

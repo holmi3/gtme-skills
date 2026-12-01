@@ -5,11 +5,11 @@ worked, and fix anything that breaks a hard rule (say what you changed).
 
 ### connection-note, 2026-03, replied
 
-> Hey [NAME], the GTM operations role caught my eye. Do you have 5 minutes this week to chat?
+> Hey [NAME], saw the GTM operations opening on your team. Could we talk for ten minutes on Wednesday?
 
 ### connection-note, 2026-03, replied
 
-> Hi [NAME], the revenue operations analyst role on your team caught my eye. Do you have 5 minutes this week to chat about it?
+> Hi [NAME], noticed you're hiring a revenue operations analyst. Is there a good time this week for a short call about the team?
 
 ### dm, 2026-03, replied
 
@@ -25,11 +25,11 @@ worked, and fix anything that breaks a hard rule (say what you changed).
 
 ### dm, 2026-03, replied
 
-> Hi [NAME], I'm moving into RevOps after running ops for a 40 person team. What's one report you wish every new analyst knew how to build?
+> Hi [NAME], I'm moving into RevOps and teaching myself SQL on pipeline data. Do you remember which query you ran most in your first month?
 
 ### dm, 2026-03, replied
 
-> Hi [NAME], I'm moving into RevOps and teaching myself SQL on pipeline data. Do you remember which query you ran most in your first month?
+> Hi [NAME], I'm moving into RevOps after six years running a warehouse team. What's one report you wish every new analyst knew how to build?
 
 ### dm, 2026-03, replied
 
@@ -37,7 +37,7 @@ worked, and fix anything that breaks a hard rule (say what you changed).
 
 ### dm, 2026-03, replied
 
-> Hi [NAME], I'm getting into RevOps and building small reporting projects to learn. What would make a portfolio project stand out to you when hiring?
+> Hi [NAME], I'm getting into RevOps and building small reporting projects to learn. What's the first dashboard you'd want a new hire to rebuild?
 
 ### dm, 2026-03, replied
 
@@ -49,15 +49,15 @@ worked, and fix anything that breaks a hard rule (say what you changed).
 
 ### connection-note, 2026-03, accepted
 
-> Hi [NAME], very interested in the revenue analyst opening. Could I grab 5 minutes this week?
+> Hi [NAME], I'm interested in the revenue analyst opening. Got time for a short call this week?
 
 ### connection-note, 2026-03, accepted
 
-> Hi [NAME], the RevOps role looks right up my alley. Any chance you have 10 minutes this week?
+> Hey [NAME], I'm applying for the sales ops opening on your team. Open to a short call this week?
 
 ### connection-note, 2026-03, accepted
 
-> Hey [NAME], very interested in the sales ops role. Could I get 5 minutes of your time to learn more?
+> Hi [NAME], the RevOps analyst posting fits what I've been building toward. Free for a short call Thursday?
 
 ### connection-note, 2026-03, accepted
 
@@ -81,4 +81,4 @@ worked, and fix anything that breaks a hard rule (say what you changed).
 
 ### dm, 2026-03, no reply
 
-> Hi [NAME], I'm interested in RevOps roles and I've been building practice dashboards. Would you have 15 minutes for a call to talk about your team?
+> Hi [NAME], I'm interested in RevOps roles and I've been building practice dashboards. Can we set up a 15 minute call to talk about your team?

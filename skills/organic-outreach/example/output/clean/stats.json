@@ -3,9 +3,9 @@
     "messages": 30,
     "replied": 11,
     "words_per_message_median": 21.0,
-    "sentence_len_mean": 11.0,
-    "sentence_len_stdev": 4.4,
-    "contractions_per_100w": 3.67,
+    "sentence_len_mean": 10.9,
+    "sentence_len_stdev": 4.5,
+    "contractions_per_100w": 4.47,
     "questions_per_msg": 0.73,
     "exclaims_per_msg": 0.1,
     "top_openers": [
@@ -44,6 +44,10 @@
         12
       ],
       [
+        "team",
+        10
+      ],
+      [
         "moving",
         9
       ],
@@ -52,15 +56,15 @@
         9
       ],
       [
-        "team",
-        8
-      ],
-      [
         "revenue",
         8
       ],
       [
-        "week",
+        "call",
+        8
+      ],
+      [
+        "time",
         7
       ],
       [
@@ -68,19 +72,19 @@
         6
       ],
       [
-        "learn",
-        6
-      ],
-      [
-        "time",
-        6
-      ],
-      [
-        "minutes",
-        6
-      ],
-      [
         "analyst",
+        6
+      ],
+      [
+        "week",
+        6
+      ],
+      [
+        "first",
+        6
+      ],
+      [
+        "what's",
         5
       ],
       [
@@ -88,7 +92,11 @@
         5
       ],
       [
-        "first",
+        "saw",
+        5
+      ],
+      [
+        "learn",
         5
       ],
       [
@@ -100,7 +108,7 @@
         5
       ],
       [
-        "what's",
+        "new",
         4
       ],
       [
@@ -108,7 +116,7 @@
         4
       ],
       [
-        "saw",
+        "building",
         4
       ],
       [
@@ -120,20 +128,12 @@
         4
       ],
       [
-        "call",
+        "opening",
         4
       ],
       [
-        "role",
+        "short",
         4
-      ],
-      [
-        "ops",
-        3
-      ],
-      [
-        "new",
-        3
       ],
       [
         "build",
@@ -144,11 +144,11 @@
         3
       ],
       [
-        "stage",
+        "you're",
         3
       ],
       [
-        "building",
+        "stage",
         3
       ],
       [
@@ -174,16 +174,16 @@
         8
       ],
       [
+        "your team",
+        7
+      ],
+      [
         "revenue operations",
         7
       ],
       [
         "this week",
-        6
-      ],
-      [
-        "your team",
-        6
+        5
       ],
       [
         "hello name",
@@ -202,7 +202,7 @@
         4
       ],
       [
-        "to learn",
+        "name saw",
         4
       ],
       [
@@ -218,11 +218,11 @@
         4
       ],
       [
-        "have minutes",
+        "a short",
         4
       ],
       [
-        "minutes this",
+        "short call",
         4
       ],
       [
@@ -230,11 +230,11 @@
         3
       ],
       [
-        "name saw",
+        "to learn",
         3
       ],
       [
-        "i hope",
+        "what's the",
         3
       ]
     ]
@@ -242,10 +242,10 @@
   "replied": {
     "messages": 11,
     "replied": 11,
-    "words_per_message_median": 25,
-    "sentence_len_mean": 11.1,
+    "words_per_message_median": 24,
+    "sentence_len_mean": 11,
     "sentence_len_stdev": 2.9,
-    "contractions_per_100w": 4.18,
+    "contractions_per_100w": 5.32,
     "questions_per_msg": 1.0,
     "exclaims_per_msg": 0.0,
     "top_openers": [
@@ -273,10 +273,14 @@
       ],
       [
         "team",
-        5
+        6
       ],
       [
         "first",
+        5
+      ],
+      [
+        "saw",
         4
       ],
       [
@@ -292,15 +296,15 @@
         3
       ],
       [
-        "saw",
-        3
-      ],
-      [
-        "ops",
+        "what's",
         2
       ],
       [
         "one",
+        2
+      ],
+      [
+        "new",
         2
       ],
       [
@@ -336,6 +340,10 @@
         2
       ],
       [
+        "opening",
+        2
+      ],
+      [
         "scoring",
         2
       ],
@@ -344,31 +352,15 @@
         2
       ],
       [
-        "role",
-        2
-      ],
-      [
-        "caught",
-        2
-      ],
-      [
-        "eye",
-        2
-      ],
-      [
-        "minutes",
-        2
-      ],
-      [
-        "week",
-        2
-      ],
-      [
-        "chat",
-        2
-      ],
-      [
         "after",
+        1
+      ],
+      [
+        "six",
+        1
+      ],
+      [
+        "years",
         1
       ],
       [
@@ -376,7 +368,15 @@
         1
       ],
       [
-        "person",
+        "warehouse",
+        1
+      ],
+      [
+        "report",
+        1
+      ],
+      [
+        "wish",
         1
       ]
     ],
@@ -410,6 +410,10 @@
         3
       ],
       [
+        "name saw",
+        3
+      ],
+      [
         "a demo",
         2
       ],
@@ -418,11 +422,11 @@
         2
       ],
       [
-        "name saw",
+        "to learn",
         2
       ],
       [
-        "to learn",
+        "the first",
         2
       ],
       [
@@ -430,46 +434,42 @@
         2
       ],
       [
-        "caught my",
+        "saw the",
         2
       ],
       [
-        "my eye",
+        "opening on",
         2
       ],
       [
-        "eye do",
-        2
+        "revops after",
+        1
       ],
       [
-        "have minutes",
-        2
+        "after six",
+        1
       ],
       [
-        "minutes this",
-        2
+        "six years",
+        1
       ],
       [
-        "this week",
-        2
+        "years running",
+        1
       ],
       [
-        "week to",
-        2
-      ],
-      [
-        "to chat",
-        2
+        "running a",
+        1
       ]
     ]
   },
   "no_reply": {
     "messages": 19,
     "replied": 0,
-    "words_per_message_median": 20,
+    "words_per_message_median": 19,
     "sentence_len_mean": 10.9,
     "sentence_len_stdev": 5.1,
-    "contractions_per_100w": 3.39,
+    "contractions_per_100w": 4.0,
     "questions_per_msg": 0.58,
     "exclaims_per_msg": 0.16,
     "top_openers": [
@@ -508,6 +508,10 @@
         7
       ],
       [
+        "call",
+        7
+      ],
+      [
         "time",
         6
       ],
@@ -536,23 +540,15 @@
         4
       ],
       [
+        "team",
+        4
+      ],
+      [
         "love",
         4
       ],
       [
         "connect",
-        4
-      ],
-      [
-        "learn",
-        4
-      ],
-      [
-        "call",
-        4
-      ],
-      [
-        "minutes",
         4
       ],
       [
@@ -580,19 +576,19 @@
         3
       ],
       [
-        "team",
+        "learn",
         3
       ],
       [
-        "more",
+        "minute",
         3
       ],
       [
-        "interested",
+        "analyst",
         3
       ],
       [
-        "very",
+        "short",
         3
       ],
       [
@@ -617,6 +613,10 @@
       ],
       [
         "thing",
+        2
+      ],
+      [
+        "doing",
         2
       ]
     ],
@@ -674,7 +674,7 @@
         3
       ],
       [
-        "learn more",
+        "your team",
         3
       ],
       [
@@ -682,34 +682,34 @@
         3
       ],
       [
-        "interested in",
+        "time for",
+        3
+      ],
+      [
+        "a minute",
+        3
+      ],
+      [
+        "minute call",
+        3
+      ],
+      [
+        "call this",
         3
       ],
       [
         "in revenue",
         3
-      ],
-      [
-        "i'm moving",
-        2
-      ],
-      [
-        "revops what's",
-        2
-      ],
-      [
-        "what's the",
-        2
       ]
     ]
   },
   "connection-note": {
     "messages": 10,
     "replied": 2,
-    "words_per_message_median": 19.5,
-    "sentence_len_mean": 10.8,
-    "sentence_len_stdev": 3.6,
-    "contractions_per_100w": 2.0,
+    "words_per_message_median": 19.0,
+    "sentence_len_mean": 10.7,
+    "sentence_len_stdev": 3.9,
+    "contractions_per_100w": 3.92,
     "questions_per_msg": 0.5,
     "exclaims_per_msg": 0.1,
     "top_openers": [
@@ -736,19 +736,27 @@
         5
       ],
       [
-        "minutes",
-        5
+        "short",
+        4
       ],
       [
-        "role",
+        "call",
         4
+      ],
+      [
+        "analyst",
+        3
       ],
       [
         "week",
-        4
+        3
       ],
       [
-        "learn",
+        "team",
+        3
+      ],
+      [
+        "opening",
         3
       ],
       [
@@ -760,35 +768,15 @@
         3
       ],
       [
-        "analyst",
+        "you're",
         2
       ],
       [
-        "caught",
-        2
-      ],
-      [
-        "eye",
-        2
-      ],
-      [
-        "chat",
+        "time",
         2
       ],
       [
         "hey",
-        2
-      ],
-      [
-        "very",
-        2
-      ],
-      [
-        "interested",
-        2
-      ],
-      [
-        "more",
         2
       ],
       [
@@ -812,11 +800,19 @@
         2
       ],
       [
+        "learn",
+        2
+      ],
+      [
         "opportunities",
         2
       ],
       [
         "gtm",
+        2
+      ],
+      [
+        "saw",
         2
       ],
       [
@@ -828,7 +824,19 @@
         2
       ],
       [
-        "team",
+        "noticed",
+        1
+      ],
+      [
+        "hiring",
+        1
+      ],
+      [
+        "good",
+        1
+      ],
+      [
+        "applying",
         1
       ],
       [
@@ -837,14 +845,6 @@
       ],
       [
         "ops",
-        1
-      ],
-      [
-        "get",
-        1
-      ],
-      [
-        "time",
         1
       ]
     ],
@@ -858,15 +858,15 @@
         4
       ],
       [
-        "minutes this",
+        "a short",
+        4
+      ],
+      [
+        "short call",
         4
       ],
       [
         "this week",
-        4
-      ],
-      [
-        "have minutes",
         3
       ],
       [
@@ -878,55 +878,55 @@
         3
       ],
       [
-        "the revenue",
-        2
-      ],
-      [
-        "caught my",
-        2
-      ],
-      [
-        "my eye",
-        2
-      ],
-      [
-        "eye do",
-        2
-      ],
-      [
-        "week to",
-        2
-      ],
-      [
-        "to chat",
-        2
-      ],
-      [
         "hey name",
         2
       ],
       [
-        "name very",
+        "opening on",
         2
       ],
       [
-        "very interested",
+        "your team",
         2
       ],
       [
-        "interested in",
-        2
-      ],
-      [
-        "to learn",
-        2
-      ],
-      [
-        "learn more",
+        "call this",
         2
       ],
       [
         "hello name",
+        2
+      ],
+      [
+        "i came",
+        2
+      ],
+      [
+        "came across",
+        2
+      ],
+      [
+        "across your",
+        2
+      ],
+      [
+        "your profile",
+        2
+      ],
+      [
+        "profile and",
+        2
+      ],
+      [
+        "i'd love",
+        2
+      ],
+      [
+        "in revenue",
+        2
+      ],
+      [
+        "operations and",
         2
       ]
     ]
@@ -934,10 +934,10 @@
   "dm": {
     "messages": 18,
     "replied": 8,
-    "words_per_message_median": 24.5,
+    "words_per_message_median": 24.0,
     "sentence_len_mean": 11.1,
     "sentence_len_stdev": 4.7,
-    "contractions_per_100w": 4.33,
+    "contractions_per_100w": 4.75,
     "questions_per_msg": 0.83,
     "exclaims_per_msg": 0.06,
     "top_openers": [
@@ -980,15 +980,19 @@
         6
       ],
       [
+        "first",
+        5
+      ],
+      [
         "time",
         5
       ],
       [
-        "crm",
+        "what's",
         4
       ],
       [
-        "first",
+        "crm",
         4
       ],
       [
@@ -1000,11 +1004,11 @@
         4
       ],
       [
-        "what's",
+        "one",
         3
       ],
       [
-        "one",
+        "new",
         3
       ],
       [
@@ -1032,12 +1036,8 @@
         3
       ],
       [
-        "ops",
-        2
-      ],
-      [
-        "new",
-        2
+        "minute",
+        3
       ],
       [
         "that's",
@@ -1126,6 +1126,14 @@
         3
       ],
       [
+        "a minute",
+        3
+      ],
+      [
+        "minute call",
+        3
+      ],
+      [
         "what's one",
         2
       ],
@@ -1154,15 +1162,7 @@
         2
       ],
       [
-        "revops what's",
-        2
-      ],
-      [
-        "your first",
-        2
-      ],
-      [
-        "i hope",
+        "what's the",
         2
       ]
     ]

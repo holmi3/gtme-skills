@@ -1,7 +1,7 @@
 # Facts about Sam Rivera (made-up demo persona)
 
 ## Now
-- Ran operations for a 40 person team for four years; moving into RevOps. (2026-03)
+- Ran a warehouse team for six years; moving into RevOps. (2026-03)
 - Looking for a RevOps analyst or sales ops role. (2026-03)
 
 ## Proof

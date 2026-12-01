@@ -25,7 +25,7 @@ Copy `templates/facts.md`. Ask the user, do not infer: current role or situation
 Walk through `skills/copy-review/references/hard-rules.md`. Ask: any topic you never raise? Any phrase you never use about your work? That becomes H6. Ask whether the channel lengths in `skills/copy-review/references/channels.md` match what won in the tally, and change both that file and `CHANNELS` in `lint.py` if not.
 
 ## 6. Check it works
-Draft one message the user actually needs this week, run it through review, and ask: "would you send this as is?" Every edit they make is a voice note. Add it to the profile ("changed 'Would you have' to 'Do you have'"). These edits are the fastest training there is.
+Draft one message the user actually needs this week, run it through review, and ask: "would you send this as is?" Every edit they make is a voice note. Add it to the profile ("changed 'I would be grateful for' to 'Could you'"). These edits are the fastest training there is.
 
 ## Redo
 Export again every month or two and rerun `voice_corpus.py all`. The learning loop compares the new tally with the old one.

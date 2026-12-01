@@ -13,9 +13,9 @@ Why it likely worked: one line of who, one question they can answer in a text. C
 Why it likely worked: a real hook, and a question with a fun answer.
 
 ### 3. connection-note, Mar 2026, accepted and replied
-> Hey [NAME], the GTM operations role caught my eye. Do you have 5 minutes this week to chat?
+> Hey [NAME], saw the GTM operations opening on your team. Could we talk for ten minutes on Wednesday?
 
-Why it likely worked: short, names the role, one small ask.
+Why it likely worked: short, names the opening, one small ask with a day in it.
 
 ## What not to do (no reply)
 

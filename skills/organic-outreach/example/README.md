@@ -20,7 +20,7 @@ A real run also writes `work/` (raw import) and `names_to_mask.txt`, which hold 
 
 ## What the tally says
 
-From 30 made-up sends: first touches of 25 to 70 words that asked one question got 6 of 6 replies, first touches of that length or longer that asked for a call or time got 0 of 4, and both "just following up" bumps got nothing. With n this small these are hints, and `sam/voice-profile.md` says so.
+From 30 made-up sends: first touches of 25 to 70 words that asked one question got 5 of 5 replies, first touches of that length or longer that asked for a call or time got 0 of 4, and both "just following up" bumps got nothing. With n this small these are hints, and `sam/voice-profile.md` says so.
 
 ## One draft, start to finish
 

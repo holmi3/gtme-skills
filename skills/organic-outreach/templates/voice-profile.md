@@ -25,7 +25,7 @@ Target register: {for example "clean business casual in my own words: my contrac
 
 ## Edits I made to drafts
 Every time you change a draft before sending, add one line: what it said, what you changed it to, date.
-- {"Would you have 5 minutes" -> "Do you have 5 minutes", 2026-01-10}
+- {"I would be grateful for your thoughts" -> "Could you tell me", 2026-01-10}
 
 ## What got replies
 Kept up to date by the outreach learning loop. Full numbers in `reply-tally.md`.

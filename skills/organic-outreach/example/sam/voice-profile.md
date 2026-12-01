@@ -19,7 +19,7 @@ Target register: plain business casual. Sam's contractions and short sentences, 
 
 ## How I ask
 - First DM: one question a practitioner can answer in a single text. No call ask (call asks went 0 for 4).
-- Connection note about a role: "the [role] caught my eye. Do you have 5 minutes this week to chat?"
+- Connection note about a role: name the opening, then one short call ask with a day ("Could we talk for ten minutes on Wednesday?")
 
 ## How I sign off
 - None on LinkedIn.
@@ -33,7 +33,7 @@ Target register: plain business casual. Sam's contractions and short sentences, 
 | Approach | Channel | Period | Sent | Replies | Notes |
 |---|---|---|---|---|---|
 | who I am + one practitioner question, no call ask | dm, inmail | Mar 2026 | 11 | 9 | n small, but the clearest pattern |
-| role note with a 5 minute ask | connection-note | Mar 2026 | 5 | 2 replied, 5 accepted | |
+| role note with a short call ask | connection-note | Mar 2026 | 5 | 2 replied, 5 accepted | |
 | call or time ask in the first DM | dm | Mar 2026 | 4 | 0 | 2 of the 4 also listed skills |
 
 ## Facts file

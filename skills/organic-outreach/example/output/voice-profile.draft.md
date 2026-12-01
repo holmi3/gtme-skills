@@ -8,9 +8,9 @@ section in plain words. Delete this paragraph when done.
 | | All sent | Got a reply | No reply |
 |---|---|---|---|
 | Messages | 30 | 11 | 19 |
-| Median words | 21.0 | 25 | 20 |
-| Sentence length (mean, stdev) | 11.0, 4.4 | 11.1, 2.9 | 10.9, 5.1 |
-| Contractions per 100 words | 3.67 | 4.18 | 3.39 |
+| Median words | 21.0 | 24 | 19 |
+| Sentence length (mean, stdev) | 10.9, 4.5 | 11, 2.9 | 10.9, 5.1 |
+| Contractions per 100 words | 4.47 | 5.32 | 4.0 |
 | Questions per message | 0.73 | 1.0 | 0.58 |
 | Exclamation points per message | 0.1 | 0.0 | 0.16 |
 
@@ -18,7 +18,7 @@ Openers you use most: "hi [name]" (18), "hello [name]" (5), "hey [name]" (4), "t
 
 Openers in messages that got replies: "hi [name]" (8), "hey [name]" (3)
 
-Phrases you repeat: "hi name" (18), "into revops" (11), "moving into" (9), "i'm moving" (8), "revenue operations" (7), "this week" (6), "your team" (6), "hello name" (5)
+Phrases you repeat: "hi name" (18), "into revops" (11), "moving into" (9), "i'm moving" (8), "your team" (7), "revenue operations" (7), "this week" (5), "hello name" (5)
 
 ## How I open
 - {two or three real openers, quoted, from the replied column first}
