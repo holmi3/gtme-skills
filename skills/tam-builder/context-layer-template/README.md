@@ -52,8 +52,8 @@ prompts/
 ## Pairs with
 
 - The TAM builder this template ships inside (`skills/tam-builder`): builds and scores the account list from this layer.
-- `skills/outreach-learning-loop`: turns real results into proposals against `context/outreach-rules.md` and `context/icp.md`.
-- `skills/copy-review`: the second reader every draft goes through.
+- `skills/organic-outreach/skills/outreach-learning-loop`: turns real results into proposals against `context/outreach-rules.md` and `context/icp.md`.
+- `skills/organic-outreach/skills/copy-review`: the second reader every draft goes through.
 
 ## Credits
 

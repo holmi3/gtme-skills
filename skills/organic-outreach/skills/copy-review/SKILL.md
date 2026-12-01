@@ -7,7 +7,7 @@ description: Second-reader review for outreach copy before a person sees it - an
 
 Code gets reviewed before it merges. Copy should get reviewed before a person reads it. This skill is the review step: a separate reader, with no stake in the draft, checks it and returns a verdict the drafter has to act on.
 
-It works with any drafting setup. Your voice lives in `references/voice-profile.md` (a template: fill it from your own sent messages). The rules, the reviewer prompt and the linter are generic.
+It works with any drafting setup. Your voice lives in `references/voice-profile.md` (a template: fill it from your own sent messages). Inside `organic-outreach`, use the filled files in your data folder (`my-data/voice-profile.md`, `facts.md`, `exemplars.md`) instead; the parent skill builds them from your LinkedIn export. The rules, the reviewer prompt and the linter are generic.
 
 ## Why a separate reader
 The model that wrote a draft reads its own intent into it. A reviewer that sees only the final text, the channel and the recipient context reads it the way the recipient will. So the reviewer **never** gets the drafts, the reasoning or the brief's wording.
