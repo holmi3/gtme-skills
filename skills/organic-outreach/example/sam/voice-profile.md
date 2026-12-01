@@ -32,9 +32,9 @@ Target register: plain business casual. Sam's contractions and short sentences, 
 
 | Approach | Channel | Period | Sent | Replies | Notes |
 |---|---|---|---|---|---|
-| who I am + one practitioner question | dm | Mar 2026 | 11 | 8 | n small, but the clearest pattern |
+| who I am + one practitioner question, no call ask | dm, inmail | Mar 2026 | 11 | 9 | n small, but the clearest pattern |
 | role note with a 5 minute ask | connection-note | Mar 2026 | 5 | 2 replied, 5 accepted | |
-| intro + skills list + call ask | dm | Mar 2026 | 4 | 0 | |
+| call or time ask in the first DM | dm | Mar 2026 | 4 | 0 | 2 of the 4 also listed skills |
 
 ## Facts file
 `facts.md` in this folder.
