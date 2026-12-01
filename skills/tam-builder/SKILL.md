@@ -15,12 +15,15 @@ client website --> 0 context layer + theme --> 1 ICP and model --> 2 universe --
 ```
 
 ## Ground rules (every stage)
-- **Public sources only**, unless the owner names an approved internal source. Read politely: robots.txt, a pause between requests, a few pages per company, never behind a login. Every fact gets `[source: <url>, read YYYY-MM-DD]` in an evidence file. Passive reads: no logins, no probing, no form submissions.
+- **Public sources, plus the data platforms the owner said yes to** (see Setup), or an approved internal source the owner names. Read politely: robots.txt, a pause between requests, a few pages per company, never behind a login. Every fact gets `[source: <url>, read YYYY-MM-DD]` in an evidence file. Passive reads: no logins, no probing, no form submissions.
 - **Accounts before contacts.** This skill builds and scores companies. People's names, emails and profile URLs never go into the list, the repo or the page; a later, separate step finds contacts in a CRM or a private sheet.
 - **Never invent.** A missing value is `unknown`. "Not found after reading <page>" is a finding; "not checked" is not, and never appears in a brief.
 - **A model reads, a script counts.** LLMs turn pages into closed-list values with a quote and a confidence. `scripts/score.py` turns values into points from a JSON model. Nobody types a score.
 - **Spend is approved.** Before any paid enrichment or model run at scale: run 10 rows, show the cost and the output, then ask. Test "missing data" on value columns, never on URL or ID columns.
 - **Nothing sends, nothing syncs** to a CRM without the owner's explicit go.
+
+## Setup: which data platforms do you have?
+Before stage 0, ask the owner y or n for each common data platform (Clay, Sumble, Apollo, Exa, Apify, a CRM export, and anything else they name), using the question in `references/data-platforms.md`. Stage 0 saves the answers to `<client>-context/research/platforms.md` when it copies the template. Test each `y` with one small call. Stages 2 and 3 use a platform only when it is `y`; for every `n` they use the free fallback in that file, so the build never stops for a missing tool. A `y` is not approval to spend: paid runs still start with 10 rows and a cost.
 
 ## Stage 0: learn the client from their website
 Follow `references/context-from-website.md`:
@@ -41,14 +44,14 @@ Start from the stage 0 context layer (`context/icp.md`, `positioning.md`, `perso
 Write `scoring_model.md` (spec in words) and `model.json` (the same thing as data, format in `references/model-format.md`). **Stop for approval.**
 
 ## Stage 2: universe
-Build one file, `accounts.csv`, one row per root domain (lower case, no `www`). Sources, cheapest first: job-post and technology searches per segment, company search by firmographics, lookalikes of the best known accounts (round two, not round one), public customer and partner pages. Details in `references/universe.md`.
+Build one file, `accounts.csv`, one row per root domain (lower case, no `www`). Use the platforms marked `y` in `platforms.md` and the free fallbacks for the rest (`references/data-platforms.md`). Sources, cheapest first: job-post and technology searches per segment, company search by firmographics, lookalikes of the best known accounts (round two, not round one), public customer and partner pages. Details in `references/universe.md`.
 - Keep a `list_source` column (which search or list each row came from) and `segments_all` (every segment it appeared in).
 - Dedupe by domain; fold subsidiaries and product domains into the parent only when the product is sold by the parent.
 - Move competitors and builders into `competitors.csv` and out-of-territory rows into their own file. Disqualify, never delete, everything else: a disqualified row keeps `exclusion_reason` so nobody researches it again.
 - Record the count per source and per segment in `research/YYYY-MM-DD-universe.md`.
 
 ## Stage 3: pages, extraction and the quote check
-Fill the columns the model reads. Prefer a column a data source already returns over a page read, and a page read over a model guess. For page reads:
+Fill the columns the model reads. Prefer a column a `y` platform already returns over a page read, and a page read over a model guess; with no platform, every column comes from saved pages. For page reads:
 1. **Read.** `python scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10` first; look at `pages/index.csv` and a few saved files, then run the rest (hot and warm candidates first if the list is large). It obeys robots.txt, waits between requests, saves text only, and follows each homepage's own link to careers. Blocked or JavaScript-drawn pages: read them with a browser tool and register them with `--import-text`.
 2. **Extract.** Writers (people, or model subagents in shards of about 50 domains) use `references/page-extraction-prompt.md`: one line per fact with a closed-list value, a word-for-word quote, the page URL and a confidence. Nothing else.
 3. **Check and apply.** `python scripts/apply_evidence.py --model model.json --extractions extractions.jsonl --pages pages --accounts accounts.csv --evidence-out evidence.csv --report evidence_check.csv` keeps a line only if its quote is on the saved page, its value is on the closed list and its number is in its quote. It fills blank cells, reports conflicts with values already on the list for a person to settle, writes the kept lines to `evidence.csv`, and sets the model's read column (`page_read`) on every domain with a saved page; confidence depends on it. Run with `--dry-run` first.
@@ -101,6 +104,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/page-extraction-prompt.md` | the prompt that turns saved pages into checked facts |
 | `references/client-theme.md` | reading the client's look and checking the page against it |
 | `references/model-format.md` | the model JSON: parts, rule types, disqualify, confidence, bands, owner rules, brief settings |
+| `references/data-platforms.md` | the y/n question for data platforms, what each is used for and its free fallback |
 | `references/universe.md` | building and cleaning the universe |
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |

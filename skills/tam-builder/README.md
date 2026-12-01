@@ -23,6 +23,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent doe
 - **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it was written from.
 - **A page in the client's own look.** It reads the client's homepage for colors, fonts and corner shape, builds a light and a dark theme, and checks the contrast. It's one HTML file that opens from disk.
 - **Weights you can drag in the meeting.** When sales asks "what if timing mattered more?", move the slider and the list re-sorts on the spot. The panel then tells you which model edits give the same result.
+- **Use the tools you already pay for, or none.** Before it starts, it asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export. It uses the ones you have and falls back to free public pages for the rest, so a missing tool never stops the build.
 - **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
 - **A person signs off** after stages 1, 4, 7 and 8. Nothing gets sent or synced to a CRM without a yes.
 
@@ -79,7 +80,7 @@ cp -r gtme-skills/skills/tam-builder ~/.claude/skills/
 Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
 ```
 
-The agent starts at stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks you only what the pages couldn't answer.
+It first asks which data platforms you have (y or n for each), then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks you only what the pages couldn't answer.
 
 **Run a single step yourself.** Each script works on its own:
 
@@ -99,6 +100,7 @@ Every script has `--help` with the full story.
 
 ```mermaid
 flowchart LR
+    SU["Setup · which data<br/>tools you have (y/n)"] --> S0
     S0["0 · Learn the client<br/>from their site"] --> S1["1 · ICP and model ✋"]
     S1 --> S2["2 · Account universe"]
     S2 --> S3["3 · Read pages,<br/>check quotes"]
@@ -137,7 +139,7 @@ Everything it needs is in this folder, so you can copy it on its own.
 
 ## FAQ
 
-**Do I need paid data tools?** No. It runs on public pages. If you already pay for a data source, stage 2 and 3 use its columns first, and any paid step at scale starts with a 10-row sample and a cost check.
+**Do I need paid data tools?** No. It runs on public pages. At the start it asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export. Each yes is used in stages 2 and 3, and each no gets a free fallback ([the full table](references/data-platforms.md)). A yes is not a blank check: any paid step at scale starts with a 10-row sample and a cost.
 
 **Does it find contacts?** No, on purpose. It ranks companies. Who to email comes later, in your CRM or a private sheet, not in this list.
 

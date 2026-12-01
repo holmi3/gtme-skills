@@ -3,6 +3,8 @@
 The universe is every company that could plausibly buy, before scoring. Breadth first: a TAM is a breadth list, and the score does the narrowing.
 
 ## Sources, cheapest first
+Use the data platforms the owner said yes to in `<client>-context/research/platforms.md`; for each one they said no to, take the free fallback in `data-platforms.md`.
+
 1. **Job-post and technology searches per segment.** A company whose job posts name the category, a rival tool or the defining workflow is evidence of how it works. One search per segment, saved with its exact query.
 2. **Firmographic company search** (industry, size, country) for segments defined by what the company is rather than what it does.
 3. **Public customer, partner and integration pages** of the seller and its rivals. Customers of the seller go to suppression or an expansion list, depending on the motion.
