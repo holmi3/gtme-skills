@@ -6,7 +6,7 @@ Only the client's own site and public pages about them. No logins, no forms, no 
 
 ## Steps
 
-1. **Copy the template.** `cp -r context-layer-template <client>-context` (or open the client's existing context layer and skip to step 3 for anything already filled).
+1. **Copy the template.** `cp -r context-layer-template <client>-context` (or open the client's existing context layer and skip to step 3 for anything already filled). Then write `<client>-context/research/platforms.md` from the Setup answers (format in `data-platforms.md`).
 
 2. **Read the client's pages.**
    ```

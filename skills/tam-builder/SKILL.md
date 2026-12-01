@@ -15,7 +15,7 @@ client website --> 0 context layer + theme --> 1 ICP and model --> 2 universe --
 ```
 
 ## Ground rules (every stage)
-- **Public sources, plus the data platforms the owner said yes to** (see Setup), or an approved internal source the owner names. Read politely: robots.txt, a pause between requests, a few pages per company, never behind a login. Every fact gets `[source: <url>, read YYYY-MM-DD]` in an evidence file. Passive reads: no logins, no probing, no form submissions.
+- **Public sources, plus the data platforms the owner said yes to** (see Setup), or an approved internal source the owner names. Read politely: robots.txt, a pause between requests, a few pages per company, never behind a login. Every fact gets `[source: <url>, read YYYY-MM-DD]` (or `[source: <platform>, <query or column>, pulled YYYY-MM-DD]` for a platform value) in an evidence file. Passive reads: no logins, no probing, no form submissions.
 - **Accounts before contacts.** This skill builds and scores companies. People's names, emails and profile URLs never go into the list, the repo or the page; a later, separate step finds contacts in a CRM or a private sheet.
 - **Never invent.** A missing value is `unknown`. "Not found after reading <page>" is a finding; "not checked" is not, and never appears in a brief.
 - **A model reads, a script counts.** LLMs turn pages into closed-list values with a quote and a confidence. `scripts/score.py` turns values into points from a JSON model. Nobody types a score.
@@ -23,7 +23,7 @@ client website --> 0 context layer + theme --> 1 ICP and model --> 2 universe --
 - **Nothing sends, nothing syncs** to a CRM without the owner's explicit go.
 
 ## Setup: which data platforms do you have?
-Before stage 0, ask the owner y or n for each common data platform (Clay, Sumble, Apollo, Exa, Apify, a CRM export, and anything else they name), using the question in `references/data-platforms.md`. Stage 0 saves the answers to `<client>-context/research/platforms.md` when it copies the template. Test each `y` with one small call. Stages 2 and 3 use a platform only when it is `y`; for every `n` they use the free fallback in that file, so the build never stops for a missing tool. A `y` is not approval to spend: paid runs still start with 10 rows and a cost.
+Before stage 0, ask the owner y or n for each common data platform (Clay, Sumble, Apollo, Exa, Apify, a CRM export, and anything else they name), using the question in `references/data-platforms.md`. Stage 0 writes the answers to `<client>-context/research/platforms.md` right after it copies the template (`references/context-from-website.md`, step 1). Test each `y` with one small call. Stages 2 and 3 use a platform only when it is `y`; for every `n` they use the free fallback in that file, so the build never stops for a missing tool. A `y` is not approval to spend: paid runs still start with 10 rows and a cost.
 
 ## Stage 0: learn the client from their website
 Follow `references/context-from-website.md`:

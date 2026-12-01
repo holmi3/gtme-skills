@@ -26,9 +26,9 @@ Write the answers to `<client>-context/research/platforms.md` (stage 0 creates t
 |---|---|---|
 | **Clay** | Stage 2: company search by industry, size and country. Stage 3: filling firmographic columns (headcount, industry, HQ) and enrichment columns the model reads. | Firmographics from the company's own about and careers pages (`fetch_pages.py --preset account`); leave a value `unknown` when no page says it. |
 | **Sumble** | Stage 2: job-post and technology searches per segment. Stage 3: tools in use, open roles and team sizes by function. | Read careers pages and public job boards with `fetch_pages.py`, and count only roles the saved page shows. |
-| **Apollo** | Stage 2: firmographic company search and lookalikes. Company fields only. | Same as Clay's fallback. |
+| **Apollo** | Stage 2: firmographic company search, and lookalikes if your plan has them. Company fields only. | Same as Clay's fallback. |
 | **Exa** | Stage 2 lookalikes ("companies like these five"). Stage 3: finding the right public page for a timing signal (funding, a new leader, a launch) before it is read. | The agent's ordinary web search, then `fetch_pages.py` or a browser tool with `--import-text`. |
-| **Apify** | Stage 3: reading pages a plain fetch cannot (sites drawn by JavaScript, public job boards), at volume. | A browser tool for the few pages that need it, registered with `--import-text`. |
+| **Apify** | Stage 3: reading pages a plain fetch cannot, such as sites drawn by JavaScript, or public job boards whose terms allow automated reads. Same robots.txt and pause rules, a few pages per company. | A browser tool for the few pages that need it, registered with `--import-text`. |
 | **CRM export** | Stage 2 suppression: current customers, open deals and partners, by domain. | Ask the owner for a plain list of customer domains; until then, mark the suppression check as not done in the stage 2 log. |
 
 Other sources the owner names (a funding database, a technology lookup, an intent feed) follow the same rules. Add a row to `platforms.md` saying what it is used for and what the fallback is.
