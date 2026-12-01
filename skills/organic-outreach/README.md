@@ -30,7 +30,7 @@ No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic un
 ## What you get
 
 - **Drafts in your voice.** Built from your own openers, sentence length, contractions and sign-off, with your best messages as examples to match in rhythm, never copied.
-- **What actually wins, from your data.** A reply tally like "who I am plus one question: 8 of 11 replied; intro plus skills list plus call ask: 0 of 4". Drafts lean toward what worked for you.
+- **What actually wins, from your data.** A reply tally like "who I am plus one question: 9 of 11 replied; a call ask in the first DM: 0 of 4" (from the made-up example). Drafts lean toward what worked for you.
 - **A second reader on every draft.** The [copy review](skills/copy-review/) subskill sees only the final text, scores how AI it sounds (1 to 10), checks the hard rules, the facts and the ask, and returns PASS or REVISE with the exact words to fix.
 - **No made-up facts.** Every claim about you comes from your `facts.md`. Anything missing, the agent asks.
 - **Sequence aware.** It reads what you already sent, so a follow-up never repeats the first ask or re-pitches. [Steps](references/sequence.md).

@@ -2,11 +2,11 @@
 
 Every message after the first is a step, and the step decides the shape. Work it out from what was already sent and received (the earlier note, the thread, your tracker), never from the brief alone. Count your touches since the person last wrote.
 
-The rule behind all of it: **never ask for something the thread already asks for, and never re-pitch.** The person sees the earlier note right above the new message. Repeating "could I get 5 minutes to learn more?" or restating the role tells them a bot sent it.
+The rule behind all of it: **never ask for something the thread already asks for, and never re-pitch.** The person sees the earlier note right above the new message. Asking "could we find 15 minutes to talk?" a second time, or restating the role, tells them a bot sent it.
 
 ## Step 1. Connect + note (`connection-note`)
 The first touch. Two shapes (`skills/copy-review/references/channels.md`):
-- **Open role**: first name, the role by its title, that it fits you, one light time-boxed ask. No company name, no proof, no link. Short and real is the point.
+- **Open role**: first name, the role by its title, one short ask. Keep it to a sentence or two; the opening itself is the reason for writing.
 - **Networking**: their name, the real hook, why you're connecting. The ask is optional.
 Either way, if the note asked for time, the time ask has now been made.
 
@@ -18,7 +18,7 @@ They accepted, which shows the note was read. The ask is already on the table, s
 - Pick a slot one to three business days out, in their working hours, written in their time zone. If you can't see your calendar, put "check that the time is open" under concerns, never in the message. Give each person in a batch a different slot.
 
 ## Step 3. Still quiet after the nudge
-Default: nothing. One follow-up is the limit unless you decide otherwise. Rest, then come back later with a different, smaller offer (for example "want me to send the one page version instead?").
+Default: nothing. One follow-up is the limit unless you decide otherwise. Rest, then come back later with a different, smaller offer (for example "happy to send a short write-up if that's easier than a call").
 
 ## They replied (any step)
 Switch to a `dm` inside a warm thread: thank them, reflect what they said, answer their question, then one plain ask. If they say yes to a time, confirm it in one line and ask for the best email for the invite. If they say not now, log it and rest about 90 days.

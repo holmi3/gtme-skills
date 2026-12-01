@@ -2,7 +2,7 @@
 
 Built {date} from {n} sent messages ({source: LinkedIn export, pasted emails}). Rebuild with `voice_corpus.py all` every month or two.
 
-Target register: {for example "clean business casual in my own words: my contractions and rhythm, normal capitalization, no typos"}.
+Target register: {for example "friendly and plain, like a message to a coworker I respect"}.
 
 ## How I open
 - {two or three real openers, quoted, replied first}
