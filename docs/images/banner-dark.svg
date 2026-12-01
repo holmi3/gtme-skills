@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="GTM Engineering skills: TAM builder, copy review, outreach learning loop">
+  <rect width="1280" height="300" rx="16" fill="#15181c"/>
+  <rect x="0.5" y="0.5" width="1279" height="299" rx="16" fill="none" stroke="#2a2f36"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="72" y="104" font-size="15" letter-spacing="2.4" fill="#8b939c" font-weight="600">OPEN SOURCE</text>
+    <text x="72" y="164" font-size="50" font-weight="700" fill="#e9edf1" letter-spacing="-0.8">GTM Engineering skills</text>
+    <text x="72" y="210" font-size="21" fill="#a7afb8">Agent skills for account scoring, copy review and outreach learning.</text>
+  </g>
+  <g transform="translate(900 78)">
+    <rect x="0" y="0" width="300" height="20" rx="4" fill="#e9edf1"/>
+    <rect x="0" y="34" width="248" height="20" rx="4" fill="#b9c0c8"/>
+    <rect x="0" y="68" width="204" height="20" rx="4" fill="#848c95"/>
+    <rect x="0" y="102" width="150" height="20" rx="4" fill="#555c64"/>
+    <rect x="0" y="136" width="96" height="20" rx="4" fill="#363c43"/>
+  </g>
+</svg>
