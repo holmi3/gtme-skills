@@ -1,0 +1,1382 @@
+{
+  "ALL": {
+    "messages": 30,
+    "replied": 11,
+    "words_per_message_median": 21.0,
+    "sentence_len_mean": 11.0,
+    "sentence_len_stdev": 4.4,
+    "contractions_per_100w": 3.67,
+    "questions_per_msg": 0.73,
+    "exclaims_per_msg": 0.1,
+    "top_openers": [
+      [
+        "hi [name]",
+        18
+      ],
+      [
+        "hello [name]",
+        5
+      ],
+      [
+        "hey [name]",
+        4
+      ],
+      [
+        "that's helpful",
+        1
+      ],
+      [
+        "ha, figures.",
+        1
+      ],
+      [
+        "thanks!",
+        1
+      ]
+    ],
+    "top_words": [
+      [
+        "revops",
+        14
+      ],
+      [
+        "into",
+        12
+      ],
+      [
+        "moving",
+        9
+      ],
+      [
+        "operations",
+        9
+      ],
+      [
+        "team",
+        8
+      ],
+      [
+        "revenue",
+        8
+      ],
+      [
+        "week",
+        7
+      ],
+      [
+        "one",
+        6
+      ],
+      [
+        "learn",
+        6
+      ],
+      [
+        "time",
+        6
+      ],
+      [
+        "minutes",
+        6
+      ],
+      [
+        "analyst",
+        5
+      ],
+      [
+        "crm",
+        5
+      ],
+      [
+        "first",
+        5
+      ],
+      [
+        "hello",
+        5
+      ],
+      [
+        "opportunities",
+        5
+      ],
+      [
+        "what's",
+        4
+      ],
+      [
+        "hey",
+        4
+      ],
+      [
+        "saw",
+        4
+      ],
+      [
+        "love",
+        4
+      ],
+      [
+        "connect",
+        4
+      ],
+      [
+        "call",
+        4
+      ],
+      [
+        "role",
+        4
+      ],
+      [
+        "ops",
+        3
+      ],
+      [
+        "new",
+        3
+      ],
+      [
+        "build",
+        3
+      ],
+      [
+        "demo",
+        3
+      ],
+      [
+        "stage",
+        3
+      ],
+      [
+        "building",
+        3
+      ],
+      [
+        "reporting",
+        3
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        18
+      ],
+      [
+        "into revops",
+        11
+      ],
+      [
+        "moving into",
+        9
+      ],
+      [
+        "i'm moving",
+        8
+      ],
+      [
+        "revenue operations",
+        7
+      ],
+      [
+        "this week",
+        6
+      ],
+      [
+        "your team",
+        6
+      ],
+      [
+        "hello name",
+        5
+      ],
+      [
+        "i am",
+        5
+      ],
+      [
+        "revops and",
+        4
+      ],
+      [
+        "hey name",
+        4
+      ],
+      [
+        "to learn",
+        4
+      ],
+      [
+        "operations and",
+        4
+      ],
+      [
+        "love to",
+        4
+      ],
+      [
+        "to connect",
+        4
+      ],
+      [
+        "have minutes",
+        4
+      ],
+      [
+        "minutes this",
+        4
+      ],
+      [
+        "demo crm",
+        3
+      ],
+      [
+        "name saw",
+        3
+      ],
+      [
+        "i hope",
+        3
+      ]
+    ]
+  },
+  "replied": {
+    "messages": 11,
+    "replied": 11,
+    "words_per_message_median": 25,
+    "sentence_len_mean": 11.1,
+    "sentence_len_stdev": 2.9,
+    "contractions_per_100w": 4.18,
+    "questions_per_msg": 1.0,
+    "exclaims_per_msg": 0.0,
+    "top_openers": [
+      [
+        "hi [name]",
+        8
+      ],
+      [
+        "hey [name]",
+        3
+      ]
+    ],
+    "top_words": [
+      [
+        "revops",
+        9
+      ],
+      [
+        "into",
+        8
+      ],
+      [
+        "moving",
+        6
+      ],
+      [
+        "team",
+        5
+      ],
+      [
+        "first",
+        4
+      ],
+      [
+        "analyst",
+        3
+      ],
+      [
+        "crm",
+        3
+      ],
+      [
+        "hey",
+        3
+      ],
+      [
+        "saw",
+        3
+      ],
+      [
+        "ops",
+        2
+      ],
+      [
+        "one",
+        2
+      ],
+      [
+        "lead",
+        2
+      ],
+      [
+        "demo",
+        2
+      ],
+      [
+        "stage",
+        2
+      ],
+      [
+        "which",
+        2
+      ],
+      [
+        "most",
+        2
+      ],
+      [
+        "building",
+        2
+      ],
+      [
+        "learn",
+        2
+      ],
+      [
+        "pipeline",
+        2
+      ],
+      [
+        "scoring",
+        2
+      ],
+      [
+        "operations",
+        2
+      ],
+      [
+        "role",
+        2
+      ],
+      [
+        "caught",
+        2
+      ],
+      [
+        "eye",
+        2
+      ],
+      [
+        "minutes",
+        2
+      ],
+      [
+        "week",
+        2
+      ],
+      [
+        "chat",
+        2
+      ],
+      [
+        "after",
+        1
+      ],
+      [
+        "running",
+        1
+      ],
+      [
+        "person",
+        1
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        8
+      ],
+      [
+        "into revops",
+        8
+      ],
+      [
+        "i'm moving",
+        6
+      ],
+      [
+        "moving into",
+        6
+      ],
+      [
+        "revops and",
+        4
+      ],
+      [
+        "your team",
+        4
+      ],
+      [
+        "hey name",
+        3
+      ],
+      [
+        "a demo",
+        2
+      ],
+      [
+        "demo crm",
+        2
+      ],
+      [
+        "name saw",
+        2
+      ],
+      [
+        "to learn",
+        2
+      ],
+      [
+        "your first",
+        2
+      ],
+      [
+        "caught my",
+        2
+      ],
+      [
+        "my eye",
+        2
+      ],
+      [
+        "eye do",
+        2
+      ],
+      [
+        "have minutes",
+        2
+      ],
+      [
+        "minutes this",
+        2
+      ],
+      [
+        "this week",
+        2
+      ],
+      [
+        "week to",
+        2
+      ],
+      [
+        "to chat",
+        2
+      ]
+    ]
+  },
+  "no_reply": {
+    "messages": 19,
+    "replied": 0,
+    "words_per_message_median": 20,
+    "sentence_len_mean": 10.9,
+    "sentence_len_stdev": 5.1,
+    "contractions_per_100w": 3.39,
+    "questions_per_msg": 0.58,
+    "exclaims_per_msg": 0.16,
+    "top_openers": [
+      [
+        "hi [name]",
+        10
+      ],
+      [
+        "hello [name]",
+        5
+      ],
+      [
+        "that's helpful",
+        1
+      ],
+      [
+        "ha, figures.",
+        1
+      ],
+      [
+        "thanks!",
+        1
+      ],
+      [
+        "hey [name]",
+        1
+      ]
+    ],
+    "top_words": [
+      [
+        "revenue",
+        7
+      ],
+      [
+        "operations",
+        7
+      ],
+      [
+        "time",
+        6
+      ],
+      [
+        "week",
+        5
+      ],
+      [
+        "revops",
+        5
+      ],
+      [
+        "hello",
+        5
+      ],
+      [
+        "opportunities",
+        5
+      ],
+      [
+        "one",
+        4
+      ],
+      [
+        "into",
+        4
+      ],
+      [
+        "love",
+        4
+      ],
+      [
+        "connect",
+        4
+      ],
+      [
+        "learn",
+        4
+      ],
+      [
+        "call",
+        4
+      ],
+      [
+        "minutes",
+        4
+      ],
+      [
+        "moving",
+        3
+      ],
+      [
+        "what's",
+        3
+      ],
+      [
+        "hope",
+        3
+      ],
+      [
+        "well",
+        3
+      ],
+      [
+        "passionate",
+        3
+      ],
+      [
+        "looking",
+        3
+      ],
+      [
+        "team",
+        3
+      ],
+      [
+        "more",
+        3
+      ],
+      [
+        "interested",
+        3
+      ],
+      [
+        "very",
+        3
+      ],
+      [
+        "that's",
+        2
+      ],
+      [
+        "thanks",
+        2
+      ],
+      [
+        "build",
+        2
+      ],
+      [
+        "crm",
+        2
+      ],
+      [
+        "you're",
+        2
+      ],
+      [
+        "thing",
+        2
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        10
+      ],
+      [
+        "revenue operations",
+        6
+      ],
+      [
+        "hello name",
+        5
+      ],
+      [
+        "i am",
+        5
+      ],
+      [
+        "this week",
+        4
+      ],
+      [
+        "operations and",
+        4
+      ],
+      [
+        "love to",
+        4
+      ],
+      [
+        "to connect",
+        4
+      ],
+      [
+        "moving into",
+        3
+      ],
+      [
+        "into revops",
+        3
+      ],
+      [
+        "i hope",
+        3
+      ],
+      [
+        "well i",
+        3
+      ],
+      [
+        "passionate about",
+        3
+      ],
+      [
+        "learn more",
+        3
+      ],
+      [
+        "have time",
+        3
+      ],
+      [
+        "interested in",
+        3
+      ],
+      [
+        "in revenue",
+        3
+      ],
+      [
+        "i'm moving",
+        2
+      ],
+      [
+        "revops what's",
+        2
+      ],
+      [
+        "what's the",
+        2
+      ]
+    ]
+  },
+  "connection-note": {
+    "messages": 10,
+    "replied": 2,
+    "words_per_message_median": 19.5,
+    "sentence_len_mean": 10.8,
+    "sentence_len_stdev": 3.6,
+    "contractions_per_100w": 2.0,
+    "questions_per_msg": 0.5,
+    "exclaims_per_msg": 0.1,
+    "top_openers": [
+      [
+        "hi [name]",
+        6
+      ],
+      [
+        "hey [name]",
+        2
+      ],
+      [
+        "hello [name]",
+        2
+      ]
+    ],
+    "top_words": [
+      [
+        "revenue",
+        5
+      ],
+      [
+        "operations",
+        5
+      ],
+      [
+        "minutes",
+        5
+      ],
+      [
+        "role",
+        4
+      ],
+      [
+        "week",
+        4
+      ],
+      [
+        "learn",
+        3
+      ],
+      [
+        "love",
+        3
+      ],
+      [
+        "connect",
+        3
+      ],
+      [
+        "analyst",
+        2
+      ],
+      [
+        "caught",
+        2
+      ],
+      [
+        "eye",
+        2
+      ],
+      [
+        "chat",
+        2
+      ],
+      [
+        "hey",
+        2
+      ],
+      [
+        "very",
+        2
+      ],
+      [
+        "interested",
+        2
+      ],
+      [
+        "more",
+        2
+      ],
+      [
+        "revops",
+        2
+      ],
+      [
+        "hello",
+        2
+      ],
+      [
+        "came",
+        2
+      ],
+      [
+        "across",
+        2
+      ],
+      [
+        "profile",
+        2
+      ],
+      [
+        "opportunities",
+        2
+      ],
+      [
+        "gtm",
+        2
+      ],
+      [
+        "like",
+        2
+      ],
+      [
+        "looking",
+        2
+      ],
+      [
+        "team",
+        1
+      ],
+      [
+        "sales",
+        1
+      ],
+      [
+        "ops",
+        1
+      ],
+      [
+        "get",
+        1
+      ],
+      [
+        "time",
+        1
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        6
+      ],
+      [
+        "revenue operations",
+        4
+      ],
+      [
+        "minutes this",
+        4
+      ],
+      [
+        "this week",
+        4
+      ],
+      [
+        "have minutes",
+        3
+      ],
+      [
+        "love to",
+        3
+      ],
+      [
+        "to connect",
+        3
+      ],
+      [
+        "the revenue",
+        2
+      ],
+      [
+        "caught my",
+        2
+      ],
+      [
+        "my eye",
+        2
+      ],
+      [
+        "eye do",
+        2
+      ],
+      [
+        "week to",
+        2
+      ],
+      [
+        "to chat",
+        2
+      ],
+      [
+        "hey name",
+        2
+      ],
+      [
+        "name very",
+        2
+      ],
+      [
+        "very interested",
+        2
+      ],
+      [
+        "interested in",
+        2
+      ],
+      [
+        "to learn",
+        2
+      ],
+      [
+        "learn more",
+        2
+      ],
+      [
+        "hello name",
+        2
+      ]
+    ]
+  },
+  "dm": {
+    "messages": 18,
+    "replied": 8,
+    "words_per_message_median": 24.5,
+    "sentence_len_mean": 11.1,
+    "sentence_len_stdev": 4.7,
+    "contractions_per_100w": 4.33,
+    "questions_per_msg": 0.83,
+    "exclaims_per_msg": 0.06,
+    "top_openers": [
+      [
+        "hi [name]",
+        11
+      ],
+      [
+        "hello [name]",
+        3
+      ],
+      [
+        "hey [name]",
+        2
+      ],
+      [
+        "that's helpful",
+        1
+      ],
+      [
+        "ha, figures.",
+        1
+      ]
+    ],
+    "top_words": [
+      [
+        "into",
+        11
+      ],
+      [
+        "revops",
+        11
+      ],
+      [
+        "moving",
+        8
+      ],
+      [
+        "team",
+        6
+      ],
+      [
+        "time",
+        5
+      ],
+      [
+        "crm",
+        4
+      ],
+      [
+        "first",
+        4
+      ],
+      [
+        "operations",
+        4
+      ],
+      [
+        "call",
+        4
+      ],
+      [
+        "what's",
+        3
+      ],
+      [
+        "one",
+        3
+      ],
+      [
+        "build",
+        3
+      ],
+      [
+        "week",
+        3
+      ],
+      [
+        "reporting",
+        3
+      ],
+      [
+        "hello",
+        3
+      ],
+      [
+        "revenue",
+        3
+      ],
+      [
+        "opportunities",
+        3
+      ],
+      [
+        "ops",
+        2
+      ],
+      [
+        "new",
+        2
+      ],
+      [
+        "that's",
+        2
+      ],
+      [
+        "demo",
+        2
+      ],
+      [
+        "use",
+        2
+      ],
+      [
+        "lead",
+        2
+      ],
+      [
+        "hey",
+        2
+      ],
+      [
+        "saw",
+        2
+      ],
+      [
+        "stage",
+        2
+      ],
+      [
+        "which",
+        2
+      ],
+      [
+        "exit",
+        2
+      ],
+      [
+        "rule",
+        2
+      ],
+      [
+        "most",
+        2
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        11
+      ],
+      [
+        "into revops",
+        10
+      ],
+      [
+        "i'm moving",
+        8
+      ],
+      [
+        "moving into",
+        8
+      ],
+      [
+        "i am",
+        5
+      ],
+      [
+        "revops and",
+        4
+      ],
+      [
+        "your team",
+        4
+      ],
+      [
+        "hello name",
+        3
+      ],
+      [
+        "revenue operations",
+        3
+      ],
+      [
+        "have time",
+        3
+      ],
+      [
+        "what's one",
+        2
+      ],
+      [
+        "to build",
+        2
+      ],
+      [
+        "this week",
+        2
+      ],
+      [
+        "demo crm",
+        2
+      ],
+      [
+        "hey name",
+        2
+      ],
+      [
+        "name saw",
+        2
+      ],
+      [
+        "exit rule",
+        2
+      ],
+      [
+        "revops what's",
+        2
+      ],
+      [
+        "your first",
+        2
+      ],
+      [
+        "i hope",
+        2
+      ]
+    ]
+  },
+  "inmail": {
+    "messages": 2,
+    "replied": 1,
+    "words_per_message_median": 25.5,
+    "sentence_len_mean": 10.2,
+    "sentence_len_stdev": 4.7,
+    "contractions_per_100w": 4.0,
+    "questions_per_msg": 1.0,
+    "exclaims_per_msg": 0.5,
+    "top_openers": [
+      [
+        "hi [name]",
+        1
+      ],
+      [
+        "thanks!",
+        1
+      ]
+    ],
+    "top_words": [
+      [
+        "one",
+        3
+      ],
+      [
+        "analyst",
+        2
+      ],
+      [
+        "saw",
+        1
+      ],
+      [
+        "revops",
+        1
+      ],
+      [
+        "opening",
+        1
+      ],
+      [
+        "team",
+        1
+      ],
+      [
+        "building",
+        1
+      ],
+      [
+        "pipeline",
+        1
+      ],
+      [
+        "reports",
+        1
+      ],
+      [
+        "demo",
+        1
+      ],
+      [
+        "crm",
+        1
+      ],
+      [
+        "learn",
+        1
+      ],
+      [
+        "work",
+        1
+      ],
+      [
+        "ask",
+        1
+      ],
+      [
+        "question",
+        1
+      ],
+      [
+        "first",
+        1
+      ],
+      [
+        "days",
+        1
+      ],
+      [
+        "look",
+        1
+      ],
+      [
+        "like",
+        1
+      ],
+      [
+        "thanks",
+        1
+      ],
+      [
+        "what's",
+        1
+      ],
+      [
+        "thing",
+        1
+      ],
+      [
+        "new",
+        1
+      ],
+      [
+        "usually",
+        1
+      ],
+      [
+        "gets",
+        1
+      ],
+      [
+        "wrong",
+        1
+      ],
+      [
+        "month",
+        1
+      ]
+    ],
+    "top_phrases": [
+      [
+        "hi name",
+        1
+      ],
+      [
+        "i saw",
+        1
+      ],
+      [
+        "saw the",
+        1
+      ],
+      [
+        "the revops",
+        1
+      ],
+      [
+        "revops analyst",
+        1
+      ],
+      [
+        "analyst opening",
+        1
+      ],
+      [
+        "opening on",
+        1
+      ],
+      [
+        "your team",
+        1
+      ],
+      [
+        "team i've",
+        1
+      ],
+      [
+        "been building",
+        1
+      ],
+      [
+        "building pipeline",
+        1
+      ],
+      [
+        "pipeline reports",
+        1
+      ],
+      [
+        "reports in",
+        1
+      ],
+      [
+        "a demo",
+        1
+      ],
+      [
+        "demo crm",
+        1
+      ],
+      [
+        "crm to",
+        1
+      ],
+      [
+        "to learn",
+        1
+      ],
+      [
+        "learn the",
+        1
+      ],
+      [
+        "the work",
+        1
+      ],
+      [
+        "work could",
+        1
+      ]
+    ]
+  }
+}

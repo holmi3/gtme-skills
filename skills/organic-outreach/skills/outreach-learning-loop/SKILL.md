@@ -33,6 +33,13 @@ next sends -> back to the top. 7 days after a merge, check whether the named num
 | Mirror script | `references/sync-mirror.sh` | the nightly run |
 | The files that change | a context layer (`context/outreach-rules.md`, `context/icp.md`, `QUESTIONS.md`) and a voice skill (`channels.md`, `voice-profile.md` "What got replies", exemplars) | proposals only |
 
+## Start from your LinkedIn export (no tracker needed)
+If there is no CRM or tracker yet, the export is the record of truth. Inside `organic-outreach`:
+1. Run `python3 scripts/voice_corpus.py all <export.zip> --data my-data` from the parent skill. Keep the old `reply-tally.md` as `reply-tally.<date>.md` first.
+2. Compare the new tally with the last one. Each change of 10 points or more on a group with 10+ sends is a candidate; smaller groups are hints.
+3. Candidates follow steps 3 to 5 below. The person approves each change to `voice-profile.md`, `channels.md` or the hard rules; new reply-count rows in "What got replies" are evidence and go in directly.
+Do this monthly. The export never comes from LinkedIn automatically: the person requests it in LinkedIn settings.
+
 ## Nightly
 1. **Log the day** from the records: sends, accepts, replies, calls, what went dead, per approach and channel. Counts only; a cause is a claim and needs evidence.
 2. **Promote** a pattern to the log's "patterns" list only when it held 3 or more days, with the dates it rests on.

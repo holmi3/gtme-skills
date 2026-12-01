@@ -1,0 +1,4 @@
+# Real runs keep names here; the demo leaves them out too.
+output/work/
+output/names_to_mask.txt
+output/me.txt
