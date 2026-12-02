@@ -7,7 +7,7 @@ The model is data. `scripts/score.py` holds no weights of its own, so a weight c
 |---|---|
 | `name` | shown on the page; say what changed in this version |
 | `key` | the row key column, usually `domain` |
-| `parts` | ordered map of score parts: `{"fit": {"max": 40, "unknown_note": "...", "rules": [...]}, ...}` |
+| `parts` | ordered map of score parts: `{"fit": {"max": 40, "unknown_note": "...", "rules": [...]}, ...}`. A part may also carry `"question"` ("is it the right kind of company?"), shown on its card in the scoring graph (`render_page.py --graph`) |
 | `disqualify` | conditions that zero a row and set band `out` |
 | `confidence` | how confidence is computed |
 | `bands` | `{"hot": 60, "warm": 45}` |

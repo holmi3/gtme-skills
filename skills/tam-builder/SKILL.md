@@ -83,9 +83,11 @@ The owner is a title, never a person, and every owner basis that rests on judgme
 - `both`, or `none` (the default).
 Both follow the what-if panel.
 
+**Scoring graph.** `--graph` puts the model itself at the top of the page, drawn like nodes on a board: one card per part with its question (`question` in the model's part), its points and a slider per rule, wired into a Score card (the formula and the top six), wired into a Bands card (a bar graph of every total, the band counts and the hot and warm cut-offs). Its sliders move the same what-if weights as the panel, and a count filters the list. It reads best on a list of a few hundred accounts or more; long lists show 100 rows at a time.
+
 **Score history.** Pass `--runs runs.jsonl` (stage 4, step 5) and the page lists every run of the model, newest first, on a timeline: the label and time, one stacked bar of the band counts, the counts, and the note. The newest run is marked current; while the what-if panel is in use, a dashed "What-if now (not saved)" card sits on top. After the stage 7 hand check, log the next run with `--agree <percent marked right band>` so the history shows how often the model agreed with a person.
 
-For a page that is not made for a client (an internal list, your own team's working page), `--theme themes/canvas.json` gives a built-in look instead of a client's (`references/client-theme.md`). `demos/binwright/` shows the whole set: the canvas look, both charts and three logged runs.
+For a page that is not made for a client (an internal list, your own team's working page), `--theme themes/canvas.json` gives a built-in look instead of a client's (`references/client-theme.md`). `demos/binwright/` shows the whole set on 1,800 invented distributors: the scoring graph, the canvas look, both charts and four logged runs.
 
 The theme is for a page made for that client. Do not publish a page that imitates a company to anyone else, and leave the logo out unless the client provides it.
 
@@ -110,7 +112,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `scripts/score.py` | the scorer: JSON model in, S<n>- column sets out, `--next`, `--groups`, `--test`, `--check` |
 | `scripts/brief_facts.py` | fact packs and likely owner for hot and warm rows |
 | `scripts/check_briefs.py` | holds every brief to its pack; `--apply` writes briefs onto the list |
-| `scripts/render_page.py` | the ranked page, with `--theme` for the client's look, an "All signals" section per account built from `--evidence`, a what-if weights panel, `--chart target|bands|both` and a score history from `--runs` |
+| `scripts/render_page.py` | the ranked page, with `--theme` for the client's look, an "All signals" section per account built from `--evidence`, a what-if weights panel, `--chart target|bands|both`, a scoring graph from `--graph` and a score history from `--runs` |
 | `scripts/log_run.py` | appends one run (label, time, band counts, plain note) to the score history `runs.jsonl` |
 | `themes/canvas.json` | a built-in look for pages that are not for a client |
 | `references/context-from-website.md` | stage 0: the context layer and theme from the client's website |
@@ -122,7 +124,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `example/` | the whole flow on invented data |
-| `demos/` | three invented demo pages; `binwright/` shows the canvas look, both charts and a score history |
+| `demos/` | three invented demo pages; `binwright/` is the full one: 1,800 accounts, the scoring graph, the canvas look, both charts and a score history |
 
 ## Credits
 The TAM method (breadth list first, formula scoring, readable bands for sales, hand check before any accuracy number) was learned in Jared Waxman's GTM Engineer School.

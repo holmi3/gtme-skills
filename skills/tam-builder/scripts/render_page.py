@@ -2,7 +2,7 @@
 """render_page.py: one self-contained HTML page of the ranked list, for sales to read. Standard library only.
 
     python render_page.py --model model.json --file accounts.csv --out ranked.html [--evidence evidence.csv] [--title "..."]
-                          [--theme theme.json] [--chart target|bands|both|none] [--slice-by COLUMN] [--runs runs.jsonl]
+                          [--theme theme.json] [--chart target|bands|both|none] [--slice-by COLUMN] [--runs runs.jsonl] [--graph]
 
 Reads the newest S<n>- set. Shows band tiles (click to filter), a search box, the ranked table, and per account the
 brief, the likely owner, each part's receipt and an "All signals" section. Opens from disk; no server. The only network
@@ -26,6 +26,11 @@ the panel is left off and the script says why. --no-weights leaves it off on pur
   bands   a bar graph of totals, each bar split by band, with the cut-offs as dashed lines.
   both    the two side by side. none (the default) leaves the charts out.
 Both charts follow the what-if weights panel.
+
+--graph puts a scoring graph at the top of the page, drawn like nodes on a board: one card per part (its question,
+its points and a slider per rule), wired into a Score card (the formula and the top six), wired into a Bands card (a bar
+graph of every total, the band counts and the hot and warm cut-offs). Its sliders move the same what-if weights as the
+panel. A part's "question" key in the model is shown on its card. Long lists show 100 rows at a time.
 
 --runs takes the score history log_run.py writes. The page then lists every run of the model, newest first, on a
 timeline: its label and time, one stacked bar of its band counts, the counts, and the plain note on what changed.
@@ -171,18 +176,45 @@ small.was,small.d{display:block;color:var(--muted);font-size:11px;font-weight:40
 [data-look=canvas] .k,[data-look=canvas] th{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
 [data-look=canvas] .tile,[data-look=canvas] .chart,[data-look=canvas] .run,[data-look=canvas] .wrap,[data-look=canvas] details.wt,[data-look=canvas] details.legend{box-shadow:0 1px 2px rgba(0,0,0,.25)}
 [data-look=canvas] .tile b,[data-look=canvas] td.n{font-family:var(--mono-font)}[data-look=canvas] .tile[aria-pressed=true]{outline:2px solid var(--accent)}
-</style></head><body><main>
+/* The scoring graph (--graph): parts on the left feed the score in the middle, which feeds the bands on the right. */
+main.wide{max-width:1320px}
+.graph{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr) minmax(0,1fr);column-gap:64px;align-items:start;margin:0 0 18px;--g0:var(--hot-bg);--g1:var(--warm-bg);--g2:var(--cold);--g3:var(--research)}
+.gcol{display:flex;flex-direction:column;gap:12px;min-width:0;position:relative;z-index:1}.gmid{align-self:center}
+.gw{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}.gw path{fill:none;stroke:var(--muted);stroke-width:1.2;opacity:.55}.gw circle{fill:var(--bg);stroke:var(--muted);stroke-width:1.2}
+.gn{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);overflow:hidden}
+.gh{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:none;border:0;color:inherit;font:inherit;text-align:left}button.gh{cursor:pointer}
+.gi{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--gc);color:var(--bg);font:700 14px var(--mono-font)}
+.gt{flex:1;min-width:0;display:flex;flex-direction:column}.gt small{font:500 10.5px/1.3 var(--mono-font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.gt b{font:600 16px/1.25 var(--heading-font);color:var(--heading)}
+.gv{flex:none;font:500 12.5px var(--mono-font);color:var(--muted)}.gv b{color:var(--fg);font-size:14px}
+.gch{flex:none;width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(-45deg);margin:0 2px 0 2px;transition:transform .15s}.gh[aria-expanded=true] .gch{transform:rotate(45deg)}
+.gb{padding:2px 12px 4px;border-top:1px solid var(--line)}.gb[hidden]{display:none}
+.gs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin:10px 0;font-size:13.5px}.gs span{grid-column:1}.gs input{grid-column:1;width:100%;margin:0;accent-color:var(--gc,var(--accent))}.gs output{grid-row:1/3;grid-column:2;font:700 13px var(--mono-font);min-width:2.5ch;text-align:right}
+.gfoot{margin:0;padding:8px 12px;border-top:1px solid var(--line);font:500 11.5px/1.45 var(--mono-font);color:var(--muted)}
+.gfx{margin:0;padding:10px 12px;border-top:1px solid var(--line);font:500 12.5px/1.6 var(--mono-font);color:var(--muted)}
+.glist{list-style:none;margin:0;padding:0;counter-reset:g}.glist li{counter-increment:g;border-top:1px solid var(--line)}
+.glist button{display:flex;width:100%;gap:10px;align-items:baseline;padding:7px 12px;background:none;border:0;color:inherit;font:inherit;font-size:14px;cursor:pointer;text-align:left}
+.glist button::before{content:counter(g);font:500 11px var(--mono-font);color:var(--muted);min-width:1.5ch}.glist span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.glist b{font:700 13.5px var(--mono-font)}
+.glist button:hover{background:color-mix(in srgb,var(--line) 35%,transparent)}
+#gHist{padding:12px 12px 0;border-top:1px solid var(--line)}#gHist svg{display:block;width:100%;height:auto}#gHist text{font:500 8px var(--mono-font);fill:var(--muted)}
+.graph .cut{stroke:var(--fg);stroke-width:.8;stroke-dasharray:2 2;opacity:.6}
+.gcnt{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px}
+.gk{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border:1px solid var(--line);border-radius:calc(var(--radius) * .8);background:var(--bg);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.gk small{font:500 10.5px var(--mono-font);letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.gk b{font:700 22px/1.1 var(--mono-font)}.gk[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-1px}
+.gbands .gs{margin:10px 12px}.graph .chg{color:var(--accent)}
+@media (max-width:899px){.graph{grid-template-columns:minmax(0,1fr);row-gap:12px}.gw{display:none}.gmid{align-self:stretch}}
+[data-look=canvas] .gn{box-shadow:0 1px 2px rgba(0,0,0,.25)}
+</style></head><body><main__MAINCLS__>
 <header><div><h1>__TITLE__</h1><p class="sub">__SUB__</p></div><button class="mode" id="mode" type="button">Dark</button></header>
-__PANEL____CHARTS__<div class="tiles" id="tiles"></div>
+__GRAPH____PANEL____CHARTS__<div class="tiles" id="tiles"></div>
 <input type="search" id="q" placeholder="Search company, domain, owner or brief" aria-label="Search">
 <div class="wrap"><table><thead><tr><th>#</th><th>Company</th><th>Band</th><th class="n">Total</th>__PARTHEADS__<th>Likely owner</th></tr></thead><tbody id="tb"></tbody></table></div>
 __HISTORY__<details class="legend"><summary>How to read this page</summary>__LEGEND__</details>
 <footer>__FOOT__</footer>
 </main>
 <script>
-const DATA = __DATA__; const PARTS = __PARTS__; const WT = __WT__; const SIG = __SIG__; const CH = __CH__; const RUNS = __RUNS__;
+const DATA = __DATA__; const PARTS = __PARTS__; const WT = __WT__; const SIG = __SIG__; const CH = __CH__; const RUNS = __RUNS__; const GR = __GR__; let WTX = null;
 let CUT = __CUT__; /* hot and warm cut-offs; the what-if panel moves them */
-let band = null, q = "", open = null, whatIf = false, wasOf = () => "", delta = () => "";
+let band = null, q = "", open = null, lim = 100, whatIf = false, wasOf = () => "", delta = () => "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* All signals: every evidence line for the open account. Found facts first, then what was checked with nothing found,
    then what was read but is still unknown. Labels are the model's own plain words where it has them. The link text is
@@ -205,15 +237,17 @@ function signals(r){if(!SIG)return "";const E=r.evidence||[];if(!E.length)return
  const miss=e=>`<li><b>${esc(sigLabel(e))}</b>: ${esc(sigRead(e.quote)||(sigKind(e)==="unknown"?"Read, but the page does not say.":"Checked, nothing found."))} <span class="sg-m">${esc(sigMeta(e))}</span> ${sigLink(e.url)}</li>`;
  return `<details class="sg"${sigOpen.has(r.key)?" open":""}><summary>All signals<small>${esc(sum)}</small></summary>`+(f.length?`<ul class="sg-l">${f.map(item).join("")}</ul>`:"")+(n.length?`<div class="k">Checked, nothing found</div><ul class="sg-l">${n.map(miss).join("")}</ul>`:"")+(u.length?`<div class="k">Still unknown</div><ul class="sg-l">${u.map(miss).join("")}</ul>`:"")+`</details>`}
 function tiles(){const t=document.getElementById("tiles");t.innerHTML="";for(const [b,label] of __BANDS__){const n=DATA.filter(r=>r.band===b).length;const el=document.createElement("button");el.className="tile";el.setAttribute("aria-pressed",band===b);el.innerHTML=`<b>${n}${whatIf?delta(b,n):""}</b><span class="chip ${b}">${b}</span><span class="l">${esc(label)}</span>`;el.onclick=()=>{band=band===b?null:b;render()};t.appendChild(el)}}
-function render(){tiles();const tb=document.getElementById("tb");tb.innerHTML="";const ql=q.toLowerCase();let i=0;
- for(const r of DATA){if(band&&r.band!==band)continue;if(ql&&!(r.company+r.key+r.owner+r.brief).toLowerCase().includes(ql))continue;i++;
+function render(){tiles();const tb=document.getElementById("tb");tb.innerHTML="";const ql=q.toLowerCase();let i=0,more=0;
+ for(const r of DATA){if(band&&r.band!==band)continue;if(ql&&!(r.company+r.key+r.owner+r.brief).toLowerCase().includes(ql))continue;i++;if(i>lim&&r.key!==open){more++;continue}
   const tr=document.createElement("tr");tr.className="row";tr.dataset.k=r.key;tr.innerHTML=`<td class="n">${i}</td><td><b>${esc(r.company)}</b><br><span class="k">${esc(r.key)}</span></td><td><span class="chip ${esc(r.band)}">${esc(r.band)}</span></td><td class="n">${esc(r.total)}${whatIf?wasOf(r):""}</td>`+PARTS.map(p=>`<td class="n">${esc(r.parts[p])}</td>`).join("")+`<td>${esc(r.owner)}</td>`;
   tr.onclick=()=>{open=open===r.key?null:r.key;render()};tb.appendChild(tr);
   if(open===r.key){const d=document.createElement("tr");d.className="detail";
    d.innerHTML=`<td></td><td colspan="${4+PARTS.length}">`+(r.brief?`<div class="k">Account brief</div><p>${esc(r.brief)}</p>`:"")+(r.owner?`<div class="k">Likely owner</div><p>${esc(r.owner)}${r.champion?", with the "+esc(r.champion)+" as champion":""}. <span class="k">${esc(r.owner_basis)}</span></p>`:"")+`<div class="k">Why it scores ${esc(whatIf?r._o.total:r.total)} at the model's weights (${esc(r.confidence||"no")} confidence)</div><ul>${r.why.split(" | ").map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`+signals(r)+`</td>`;tb.appendChild(d);const sg=d.querySelector("details.sg");if(sg)sg.ontoggle=()=>{sg.open?sigOpen.add(r.key):sigOpen.delete(r.key)}}}
- if(!i)tb.innerHTML=`<tr><td colspan="${5+PARTS.length}">No accounts match.</td></tr>`;charts();history()}
-document.getElementById("q").oninput=e=>{q=e.target.value;render()};
+ if(more){const m=document.createElement("tr");m.innerHTML=`<td></td><td colspan="${4+PARTS.length}"><button class="wt-b" type="button">Show ${Math.min(100,more)} more of ${more.toLocaleString()} not shown</button></td>`;m.querySelector("button").onclick=()=>{lim+=100;render()};tb.appendChild(m)}
+ if(!i)tb.innerHTML=`<tr><td colspan="${5+PARTS.length}">No accounts match.</td></tr>`;charts();history();graph()}
+document.getElementById("q").oninput=e=>{q=e.target.value;lim=100;render()};
 __CHJS__
+__GRJS__
 __WTJS__
 render();
 const root=document.documentElement,mb=document.getElementById("mode");
@@ -297,8 +331,65 @@ function update(){rescore();CUT=TH.slice();const n=norm();
  if(TH[0]!==DTH[0]||TH[1]!==DTH[1])ed.push(`bands: hot ${TH[0]}, warm ${TH[1]}`);
  $("wtEdit").innerHTML=ed.map(e=>`<li>${esc(e)}</li>`).join("");
  $("wtIf").classList.toggle("on",whatIf);chips();render()}
+WTX={W,DEF,DTH,get TH(){return TH},cap:k=>{const p=WT.parts.find(x=>x.k===k);return p?cap(p):0},
+ setW:(k,v)=>{W[k]=v;cur="";update()},setTH:(i,v)=>{TH[i]=v;if(TH[1]>TH[0]){if(i===0)TH[1]=TH[0];else TH[0]=TH[1]}cur="";update()}};
 update();
 })()}'''
+
+
+GRJS = r'''/* The scoring graph (--graph): each part's rules feed the score, and the score feeds the bands. With the what-if
+   weights on, its sliders move the same weights as the Try other weights panel; nothing on disk changes. */
+let gDone=false;
+const gC=["var(--g0)","var(--g1)","var(--g2)","var(--g3)"],gEl=id=>document.getElementById(id),gUp=s=>s.charAt(0).toUpperCase()+s.slice(1),gR=x=>Math.round(x*10)/10;
+function gBuild(){const G=gEl("graph");if(!G||!GR)return false;const X=WTX;
+ const parts=GR.parts.map((p,i)=>`<section class="gn gp" style="--gc:${gC[i%4]}">`+
+  `<button class="gh" type="button" aria-expanded="${i===0}" data-gt="${esc(p.k)}"><span class="gi">${i+1}</span><span class="gt"><small>Step 1${p.q?" · "+esc(p.q):""}</small><b>${esc(gUp(p.k))}</b></span><span class="gv"><b data-gmx="${esc(p.k)}">${p.max}</b> pts</span><span class="gch" aria-hidden="true"></span></button>`+
+  `<div class="gb"${i===0?"":" hidden"}>`+(p.rules.length?p.rules.map(x=>X?`<label class="gs"><span>${esc(gUp(x.label))}</span><output data-go="${esc(x.id)}">${x.d}</output><input type="range" min="0" max="${Math.max(8,2*x.d)}" step="1" value="${x.d}" data-gk="${esc(x.id)}" aria-label="${esc(p.k+": "+x.label)}"></label>`:`<div class="gs"><span>${esc(gUp(x.label))}</span><output>${x.d}</output></div>`).join(""):`<p class="gs">No adjustable rules.</p>`)+`</div>`+
+  `<footer class="gfoot" data-gf="${esc(p.k)}"></footer></section>`).join("");
+ const fx=GR.parts.map((p,i)=>`<b style="color:${gC[i%4]}">${esc(p.k)}</b>`).join(" + ");
+ G.innerHTML=`<svg class="gw" id="gWire" aria-hidden="true"></svg><div class="gcol gparts">${parts}</div>`+
+  `<div class="gcol gmid"><section class="gn gscore" style="--gc:var(--fg)"><div class="gh"><span class="gi">+</span><span class="gt"><small>Step 2 · Add up</small><b>Score</b></span><span class="gv">0 to <b id="gTop">${GR.top}</b></span></div><p class="gfx">score = ${fx}</p><ol class="glist" id="gList"></ol></section></div>`+
+  `<div class="gcol gend"><section class="gn gbands" style="--gc:var(--hot-bg)"><div class="gh"><span class="gi">=</span><span class="gt"><small>Step 3 · Sort</small><b>Bands</b></span><span class="gv"><b id="gN"></b> scored</span></div><div id="gHist"></div><div class="gcnt" id="gCnt"></div>`+
+  (X?`<label class="gs"><span>Hot from</span><output id="gO0"></output><input type="range" min="1" max="${2*GR.top}" id="gT0" aria-label="Hot from score"></label><label class="gs"><span>Warm from</span><output id="gO1"></output><input type="range" min="0" max="${2*GR.top}" id="gT1" aria-label="Warm from score"></label>`:"")+
+  `<footer class="gfoot" id="gFoot"></footer></section></div>`;
+ G.querySelectorAll("button[data-gt]").forEach(b=>b.onclick=()=>{const o=b.getAttribute("aria-expanded")!=="true";b.setAttribute("aria-expanded",o);b.nextElementSibling.hidden=!o;gWire()});
+ if(X){G.querySelectorAll("input[data-gk]").forEach(i=>i.addEventListener("input",()=>X.setW(i.dataset.gk,+i.value)));
+  [0,1].forEach(i=>gEl("gT"+i).addEventListener("input",e=>X.setTH(i,+e.target.value)))}
+ gEl("gCnt").addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;band=band===b.dataset.b?null:b.dataset.b;render();gEl("tiles").scrollIntoView({behavior:"smooth",block:"start"})});
+ gEl("gList").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(!b)return;open=b.dataset.k;band=null;q="";gEl("q").value="";render();
+  const tr=[...document.querySelectorAll("tr.row")].find(t=>t.dataset.k===open);if(tr)tr.scrollIntoView({block:"center",behavior:"smooth"})});
+ addEventListener("resize",gWire);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(gWire);
+ return true}
+function gWire(){const G=gEl("graph"),S=gEl("gWire");if(!G||!S)return;
+ if(getComputedStyle(S).display==="none"){S.innerHTML="";return}
+ const g=G.getBoundingClientRect(),R=e=>{const b=e.getBoundingClientRect();return{l:b.left-g.left,r:b.right-g.left,m:(b.top+b.bottom)/2-g.top}};
+ S.setAttribute("viewBox",`0 0 ${g.width} ${g.height}`);
+ const cv=(x1,y1,x2,y2)=>{const k=Math.max(24,(x2-x1)/2);return `<path d="M${x1},${y1} C${x1+k},${y1} ${x2-k},${y2} ${x2},${y2}"/><circle cx="${x1}" cy="${y1}" r="3"/><circle cx="${x2}" cy="${y2}" r="3"/>`};
+ const ps=[...G.querySelectorAll(".gp")],sc=R(G.querySelector(".gscore")),sh=R(G.querySelector(".gscore .gh")),bh=R(G.querySelector(".gbands .gh"));
+ S.innerHTML=ps.map((p,i)=>{const a=R(p),h=R(p.querySelector(".gh"));return cv(a.r,h.m,sc.l,sh.m+(i-(ps.length-1)/2)*7)}).join("")+cv(sc.r,sh.m,bh.l,bh.m)}
+function graph(){if(!GR)return;if(!gDone)gDone=gBuild();if(!gDone)return;const X=WTX,G=gEl("graph");
+ const sc=DATA.filter(r=>r.band==="hot"||r.band==="warm"||r.band==="cold"),hot=DATA.filter(r=>r.band==="hot");
+ const caps=GR.parts.map(p=>X?X.cap(p.k):p.max),capT=caps.reduce((a,b)=>a+b,0)||1;
+ GR.parts.forEach((p,i)=>{const mx=gR(caps[i]),m=G.querySelector(`[data-gmx="${CSS.escape(p.k)}"]`);m.textContent=mx;m.classList.toggle("chg",mx!==p.max);
+  const avg=hot.length?gR(hot.reduce((s,r)=>s+(+r.parts[p.k]||0),0)/hot.length):0;
+  G.querySelector(`[data-gf="${CSS.escape(p.k)}"]`).textContent=`${Math.round(100*caps[i]/capT)}% of the score · hot avg ${avg} of ${mx}`;
+  if(X)p.rules.forEach(x=>{const v=X.W[x.id],inp=G.querySelector(`[data-gk="${CSS.escape(x.id)}"]`),o=G.querySelector(`[data-go="${CSS.escape(x.id)}"]`);if(inp&&+inp.value!==v)inp.value=v;if(o){o.textContent=v;o.classList.toggle("chg",v!==x.d)}})});
+ gEl("gTop").textContent=gR(capT);
+ gEl("gList").innerHTML=sc.slice().sort((a,b)=>(+b.total||0)-(+a.total||0)).slice(0,6).map(r=>`<li><button type="button" data-k="${esc(r.key)}"><span>${esc(r.company)}</span><b>${esc(r.total)}</b></button></li>`).join("");
+ const T=GR.top,N=50,H=90,bw=300/N,bins=[...Array(N)].map(()=>({hot:0,warm:0,cold:0}));
+ sc.forEach(r=>{const i=Math.min(N-1,Math.floor(Math.max(0,+r.total||0)/T*N));bins[i][r.band]++});
+ let mx=1;bins.forEach(b=>{mx=Math.max(mx,b.hot+b.warm+b.cold)});let s="";
+ bins.forEach((b,i)=>{let y=H;["cold","warm","hot"].forEach(k=>{if(!b[k])return;const h=H*b[k]/mx;y-=h;s+=`<rect class="f-${k}" x="${(i*bw+.6).toFixed(2)}" y="${y.toFixed(1)}" width="${(bw-1.2).toFixed(2)}" height="${h.toFixed(1)}" rx="1"><title>${b[k]} ${k}, ${f1(i*T/N)} to ${f1((i+1)*T/N)}</title></rect>`})});
+ const TH=X?X.TH:[GR.bands.hot,GR.bands.warm];
+ TH.forEach(t=>{const x=Math.min(300,Math.max(0,t/T*300));s+=`<line class="cut" x1="${x}" x2="${x}" y1="0" y2="${H}"/><text x="${x}" y="${H+12}" text-anchor="middle">${t}</text>`});
+ s+=`<text x="0" y="${H+12}">0</text><text x="300" y="${H+12}" text-anchor="end">${T}</text>`;
+ const c={};DATA.forEach(r=>{c[r.band]=(c[r.band]||0)+1});
+ gEl("gHist").innerHTML=`<svg viewBox="0 0 300 ${H+16}" role="img" aria-label="${esc(`A bar graph of ${sc.length} scored totals from 0 to ${T}: ${c.hot||0} hot from ${TH[0]}, ${c.warm||0} warm from ${TH[1]}, ${c.cold||0} cold.`)}">${s}</svg>`;
+ gEl("gN").textContent=sc.length.toLocaleString();
+ gEl("gCnt").innerHTML=["hot","warm","cold","research"].map(b=>`<button type="button" class="gk" data-b="${b}" aria-pressed="${band===b}"><small><span class="sw b-${b}"></span>${b}</small><b>${(c[b]||0).toLocaleString()}${whatIf?delta(b,c[b]||0):""}</b></button>`).join("");
+ if(X)[0,1].forEach(i=>{gEl("gT"+i).value=TH[i];gEl("gO"+i).textContent=TH[i];gEl("gO"+i).classList.toggle("chg",TH[i]!==X.DTH[i])});
+ gEl("gFoot").textContent=`${(c.research||0).toLocaleString()} research rows wait for a page read and ${(c.out||0).toLocaleString()} out rows are not scored. Click a count to filter the list.`;
+ gWire()}'''
 
 
 CHJS = r'''/* Charts (--chart) and the score history (--runs). Both read DATA as it stands, so they follow the what-if panel. */
@@ -509,6 +600,7 @@ def main():
                     help="a picture of the whole list: a round target, a bar graph of totals by band, both, or none")
     ap.add_argument("--slice-by", help="the column for the target's slices; default: the model's chart.slice_by")
     ap.add_argument("--runs", help="the score history log_run.py writes (runs.jsonl)")
+    ap.add_argument("--graph", action="store_true", help="a scoring graph at the top: each part's rules feed the score, the score feeds the bands")
     a = ap.parse_args()
     model = json.loads(Path(a.model).read_text(encoding="utf-8"))
     theme = json.loads(Path(a.theme).read_text(encoding="utf-8")) if a.theme else None
@@ -565,6 +657,12 @@ def main():
             note = "on"
         else:
             note = f"left out, because the model does not reproduce the scores on the file ({problem}); rescore, or pass the --as-of the scoring run used"
+    gr_spec = None
+    if a.graph:  # the same rule ids as the what-if panel, so both move the same weights
+        gr_spec = {"top": sum(model["parts"][x]["max"] for x in parts), "bands": model["bands"],
+                   "parts": [{"k": k, "max": model["parts"][k]["max"], "q": model["parts"][k].get("question", ""),
+                              "rules": [{"id": f"{k}.{i}", "label": r.get("label", r.get("column", "")), "d": rule_top(r)}
+                                        for i, r in enumerate(model["parts"][k]["rules"]) if rule_top(r) > 0]} for k in parts]}
     data.sort(key=lambda d: (order.get(d["band"], 9), -float(d["total"] or 0)))
     b = model["bands"]
     legend = ("<table><tr><th>Band</th><th>Rule</th><th>What happens</th></tr>"
@@ -575,7 +673,7 @@ def main():
               "<tr><td><span class='chip out'>out</span></td><td>disqualified (anti-ICP, customer, partner, competitor)</td><td>kept so nobody researches it again</td></tr></table>"
               "<p>Each part has a maximum: " + ", ".join(f"{x} {model['parts'][x]['max']}" for x in parts) +
               ". Fit and prize come from what the company is; the other parts only rank within that. Click any row for the brief and the receipt behind every point" + (", and All signals: every fact found on a public page, with its source" if sig_spec else "") + ".</p>")
-    sub = f"{len(rows)} accounts, scored by {model.get('name', 'the model')}"
+    sub = f"{len(rows):,} accounts, scored by {model.get('name', 'the model')}"
     foot = "Built from public sources. Every point has a receipt; click a row to see it."
     if theme and theme.get("client"):
         sub = f"Prepared for {theme['client']}. " + sub
@@ -592,6 +690,10 @@ def main():
            .replace("__CHARTS__", '<section class="charts" id="charts" aria-label="Charts of the whole list"></section>' if ch_spec else "")
            .replace("__HISTORY__", '<div class="sbar"><span><b>Score history</b>every run of the model, newest first</span></div><section class="runs" id="runs" aria-label="Score history"></section>' if runs else "")
            .replace("__CHJS__", CHJS)
+           .replace("__GRJS__", GRJS)
+           .replace("__GRAPH__", '<section class="graph" id="graph" aria-label="Scoring graph: how the parts add up to the score and the bands"></section>' if gr_spec else "")
+           .replace("__MAINCLS__", ' class="wide"' if gr_spec else "")
+           .replace("__GR__", json.dumps(gr_spec, ensure_ascii=False).replace("</", "<\\/"))
            .replace("__CH__", json.dumps(ch_spec, ensure_ascii=False).replace("</", "<\\/"))
            .replace("__RUNS__", json.dumps(runs, ensure_ascii=False).replace("</", "<\\/"))
            .replace("__CUT__", json.dumps([model["bands"]["hot"], model["bands"]["warm"]]))
@@ -602,7 +704,7 @@ def main():
            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     Path(a.out).write_text(out, encoding="utf-8")
     print(f"wrote {a.out} ({len(data)} accounts, {('theme for ' + str(theme.get('client') or theme.get('name') or 'a custom look')) if theme else 'built-in look'}; "
-          f"weights panel {note}; chart {ch_note}; score history {len(runs) if runs else 'off'})")
+          f"weights panel {note}; chart {ch_note}; score history {len(runs) if runs else 'off'}; scoring graph {'on' if gr_spec else 'off'})")
 
 
 if __name__ == "__main__":

@@ -29,15 +29,15 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent doe
 
 ## See it
 
-Three demo pages built with this skill, and the capstone page it grew out of. The two client demos take on their client's colors; Binwright uses the built-in canvas look.
+Three demo pages built with this skill, and the capstone page it grew out of. Binwright is the full-size one, in the built-in canvas look; the two client demos take on their client's colors.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. 24 made-up companies, light theme.</td>
-<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies, the site is dark so the page opens dark.</td>
+<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page: the scoring graph, with part cards and sliders feeding the score, feeding a full bar graph of 1,582 scored totals and the band counts"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 1,800 made-up distributors scored on fit (what they distribute, how many warehouses, size), need (catalog size, how stock is tracked), timing (warehouse hiring, a new site) and access (a connected ERP, a webinar, a shared trade show). The scoring graph on top, the built-in canvas look, both charts and a score history of four runs.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page in the canvas look, with the round target and the totals bar graph"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 40 made-up distributors scored on fit (what they distribute, how many warehouses, size), need (catalog size, how stock is tracked), timing (warehouse hiring, a new site) and access (a connected ERP, a webinar, a shared trade show). Built-in canvas look, both charts and a score history of three runs.</td>
+<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. A short list of 24 made-up companies in the client's light theme.</td>
+<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. A short list of 22 made-up companies; the site is dark so the page opens dark.</td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
@@ -45,6 +45,10 @@ Three demo pages built with this skill, and the capstone page it grew out of. Th
 </table>
 
 The three invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py` rebuilds them). Every company there uses a `.example` domain.
+
+### Scoring graph
+
+`--graph` draws the model at the top of the page: each part is a card with its question, its points and a slider per rule; the parts feed the Score card (the formula and the top six), and the score feeds the Bands card (a bar graph of every total, the band counts and the cut-offs). Move a slider and the whole page re-scores in the browser. Nothing on disk changes.
 
 ### Pick a chart
 

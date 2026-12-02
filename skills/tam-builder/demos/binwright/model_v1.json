@@ -5,6 +5,7 @@
   "fit": {
    "max": 40,
    "unknown_note": "no site or size data",
+   "question": "is it the right kind of distributor?",
    "rules": [
     {
      "type": "map",
@@ -84,6 +85,7 @@
   "need": {
    "max": 25,
    "unknown_note": "no catalog or system data",
+   "question": "how much do they need it?",
    "rules": [
     {
      "type": "bands",
@@ -126,6 +128,7 @@
   "timing": {
    "max": 20,
    "unknown_note": "no posts or news found",
+   "question": "is something changing now?",
    "rules": [
     {
      "type": "bands",
@@ -180,6 +183,7 @@
   "access": {
    "max": 15,
    "unknown_note": "no way in found",
+   "question": "is there a way in?",
    "rules": [
     {
      "type": "flag",
@@ -222,7 +226,7 @@
  },
  "bands": {
   "hot": 70,
-  "warm": 55
+  "warm": 60
  },
  "chart": {
   "slice_by": "industry",
