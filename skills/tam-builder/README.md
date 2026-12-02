@@ -29,7 +29,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent doe
 
 ## See it
 
-Two demo pages built with this skill, and the capstone page it grew out of. Each one takes on its client's colors.
+Three demo pages built with this skill, and the capstone page it grew out of. The two client demos take on their client's colors; Binwright uses the built-in canvas look.
 
 <table>
 <tr>
@@ -37,11 +37,26 @@ Two demo pages built with this skill, and the capstone page it grew out of. Each
 <td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies, the site is dark so the page opens dark.</td>
 </tr>
 <tr>
+<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page in the canvas look, with the round target and the totals bar graph"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 40 made-up distributors scored on fit (what they distribute, how many warehouses, size), need (catalog size, how stock is tracked), timing (warehouse hiring, a new site) and access (a connected ERP, a webinar, a shared trade show). Built-in canvas look, both charts and a score history of three runs.</td>
+</tr>
+<tr>
 <td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
 </tr>
 </table>
 
-The two invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py` rebuilds them). Every company there uses a `.example` domain.
+The three invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py` rebuilds them). Every company there uses a `.example` domain.
+
+### Pick a chart
+
+<img src="docs/images/charts.png" alt="The round target and the totals bar graph side by side" width="100%">
+
+`--chart target`, `--chart bands` or `--chart both`. The target puts every account on one board: closer to the center is a higher total, the rings are the hot and warm cut-offs, the slices are a column you pick (what each company distributes, here), and research or disqualified rows wait on the rim. Click a dot to open its row. The bar graph shows where the totals bunch up, which helps when you set the cut-offs. Both move with the weights panel. The skill asks which one you want.
+
+### Score history
+
+<img src="docs/images/history.png" alt="Score history: every run of the model, newest first, each with a stacked band bar and a short note" width="100%">
+
+Every run of the model, newest first: what it was called, when it ran, one bar of its band counts, and a sentence on what changed and why. `scripts/log_run.py` adds a run each time the model or the data changes, so anyone can see why a company moved.
 
 ### Open a row
 
@@ -133,7 +148,8 @@ The score has four parts, 100 points in all by default: **fit** (is this the kin
 | [`skills/score-tuning/`](skills/score-tuning/) | the tuning loop: change one thing, rerun, log it |
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
-| [`demos/`](demos/) | the two invented demo pages shown above |
+| [`demos/`](demos/) | the three invented demo pages shown above |
+| [`themes/`](themes/) | the built-in canvas look, for pages that are not for a client |
 
 Everything it needs is in this folder, so you can copy it on its own.
 
