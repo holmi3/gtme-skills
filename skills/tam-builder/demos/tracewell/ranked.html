@@ -225,7 +225,7 @@ function graph(){if(!GR)return;if(!gDone)gDone=gBuild();if(!gDone)return;const X
   if(X)p.rules.forEach(x=>{const v=X.W[x.id],inp=G.querySelector(`[data-gk="${CSS.escape(x.id)}"]`),o=G.querySelector(`[data-go="${CSS.escape(x.id)}"]`);if(inp&&+inp.value!==v)inp.value=v;if(o){o.textContent=v;o.classList.toggle("chg",v!==x.d)}})});
  gEl("gTop").textContent=gR(capT);
  gEl("gList").innerHTML=sc.slice().sort((a,b)=>(+b.total||0)-(+a.total||0)).slice(0,6).map(r=>`<li><button type="button" data-k="${esc(r.key)}"><span>${esc(r.company)}</span><b>${esc(r.total)}</b></button></li>`).join("");
- const T=GR.top,N=50,H=90,bw=300/N,bins=[...Array(N)].map(()=>({hot:0,warm:0,cold:0}));
+ const T=Math.max(GR.top,Math.ceil(capT)),N=50,H=90,bw=300/N,bins=[...Array(N)].map(()=>({hot:0,warm:0,cold:0}));
  sc.forEach(r=>{const i=Math.min(N-1,Math.floor(Math.max(0,+r.total||0)/T*N));bins[i][r.band]++});
  let mx=1;bins.forEach(b=>{mx=Math.max(mx,b.hot+b.warm+b.cold)});let s="";
  bins.forEach((b,i)=>{let y=H;["cold","warm","hot"].forEach(k=>{if(!b[k])return;const h=H*b[k]/mx;y-=h;s+=`<rect class="f-${k}" x="${(i*bw+.6).toFixed(2)}" y="${y.toFixed(1)}" width="${(bw-1.2).toFixed(2)}" height="${h.toFixed(1)}" rx="1"><title>${b[k]} ${k}, ${f1(i*T/N)} to ${f1((i+1)*T/N)}</title></rect>`})});
