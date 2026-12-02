@@ -6,7 +6,7 @@ S=../scripts
 AS_OF=2026-01-15                        # the example's "today", so recency multipliers never drift
 mkdir -p output
 cp input/accounts.csv output/accounts.csv
-rm -f output/evidence.csv
+rm -f output/evidence.csv output/runs.jsonl
 python3 $S/score.py --check
 
 # 0. Evidence: what the page readers extracted (input/extractions.csv) is checked against the saved pages (input/pages/,
@@ -30,6 +30,14 @@ python3 $S/score.py --model model_v3.json --file output/test_set.csv --groups
 # 2. Roll the accepted model out to the full list.
 python3 $S/score.py --model model_v3.json --file output/accounts.csv --as-of $AS_OF --write
 
+# Score history: what each model version does to the whole list, one line per run, for the page's timeline.
+python3 $S/log_run.py --model model_v1.json --file output/accounts.csv --runs output/runs.jsonl --as-of $AS_OF --at 2026-01-13T10:15 \
+  --label "v1, first run" --note "First pass: fit 40, prize 25, awareness 15, timing 20. Big consumer contact centers score like strong fits."
+python3 $S/log_run.py --model model_v2.json --file output/accounts.csv --runs output/runs.jsonl --as-of $AS_OF --at 2026-01-14T09:40 \
+  --label "v2, size ceiling added" --note "Fit now stops at the product's ceiling of about 300 agents. Separation on the test set still fails."
+python3 $S/log_run.py --model model_v3.json --file output/accounts.csv --runs output/runs.jsonl --as-of $AS_OF --at 2026-01-15T11:05 \
+  --label "v3, consumer penalty raised (current)" --note "Business-to-consumer teams lose more fit points. Strong beats decent beats bad on the test set, so this is the accepted model."
+
 # 3. Fact packs for hot and warm rows, briefs checked against them, then applied.
 python3 $S/brief_facts.py --model model_v3.json --file output/accounts.csv --evidence output/evidence.csv --out output/facts.jsonl
 python3 $S/check_briefs.py --model model_v3.json --facts output/facts.jsonl --briefs briefs.csv --apply output/accounts.csv
@@ -39,4 +47,5 @@ rm -f output/accounts.csv.bak
 #    in a browser, brand_theme.py turns that into colors for a light and a dark page. Relaydesk's homepage is invented,
 #    so its probe is a saved file here.
 python3 $S/brand_theme.py --probe input/homepage_probe.json --client "Relaydesk" --out output/theme.json
-python3 $S/render_page.py --model model_v3.json --file output/accounts.csv --evidence output/evidence.csv --out output/ranked.html --title "Relaydesk target accounts (invented example)" --theme output/theme.json --as-of $AS_OF
+python3 $S/render_page.py --model model_v3.json --file output/accounts.csv --evidence output/evidence.csv --out output/ranked.html --title "Relaydesk target accounts (invented example)" --theme output/theme.json --as-of $AS_OF \
+  --chart both --slice-by industry --runs output/runs.jsonl

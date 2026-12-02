@@ -24,6 +24,13 @@ The ranked page is something the client's team opens every day, so it should loo
 
 Without `--theme`, the page uses a neutral built-in look with the same tokens.
 
+## Built-in looks
+A page that is not for a client (your own job search, an internal list) can use a look from `themes/` instead of a probe:
+```
+python scripts/render_page.py ... --theme themes/canvas.json
+```
+`canvas.json` is a dotted board with cards like the nodes of a graph and mono labels, coral on near-black in dark mode and cobalt on warm paper in light, in Geist and Geist Mono. It opens dark. Two extra keys make it work, and any theme may use them: `"look": "canvas"` (the board and card styling) and `fonts.mono` (the label font). Its colors went through the same contrast pairs as a client theme. `demos/job-search/` is built in it.
+
 ## Limits
 - Use it for a page made for the client, about their own market. Do not publish a page that imitates a company to anyone else.
 - No logo, unless the client asks for one and provides it.

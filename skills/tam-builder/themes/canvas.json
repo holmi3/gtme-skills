@@ -1,0 +1,21 @@
+{
+ "name": "Canvas",
+ "about": "A built-in look, not a client's: a dotted board, cards like nodes on a graph, mono labels, coral on near-black in dark mode and cobalt on warm paper in light. Opens dark.",
+ "client": null,
+ "look": "canvas",
+ "default_mode": "dark",
+ "radius": "10px",
+ "fonts": {
+  "body": "Geist, 'Helvetica Neue', Arial, sans-serif",
+  "heading": "Geist, 'Helvetica Neue', Arial, sans-serif",
+  "heading_weight": "700",
+  "mono": "'Geist Mono', ui-monospace, Menlo, monospace",
+  "css_url": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+ },
+ "light": {"bg": "#f3f2ee", "surface": "#ffffff", "fg": "#17181c", "heading": "#17181c", "muted": "#5d5f66", "line": "#dcdbd6",
+  "accent": "#3b5bfd", "accent_fg": "#ffffff", "link": "#2f4ad9", "hot_bg": "#d93a40", "hot_fg": "#ffffff",
+  "warm_bg": "#e0a526", "warm_fg": "#17181c", "cold": "#2f7fa8", "research": "#7a65b8", "out": "#7c7e86"},
+ "dark": {"bg": "#15131d", "surface": "#1f1c2b", "fg": "#f1eef7", "heading": "#f1eef7", "muted": "#a7a2b8", "line": "#38344a",
+  "accent": "#ff6d5a", "accent_fg": "#15131d", "link": "#ff9b8e", "hot_bg": "#ff6d5a", "hot_fg": "#15131d",
+  "warm_bg": "#f0b84a", "warm_fg": "#15131d", "cold": "#6cc0e6", "research": "#a891db", "out": "#8a879a"}
+}

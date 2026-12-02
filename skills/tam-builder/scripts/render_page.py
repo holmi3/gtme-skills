@@ -2,7 +2,7 @@
 """render_page.py: one self-contained HTML page of the ranked list, for sales to read. Standard library only.
 
     python render_page.py --model model.json --file accounts.csv --out ranked.html [--evidence evidence.csv] [--title "..."]
-                          [--theme theme.json]
+                          [--theme theme.json] [--chart target|bands|both|none] [--slice-by COLUMN] [--runs runs.jsonl]
 
 Reads the newest S<n>- set. Shows band tiles (click to filter), a search box, the ranked table, and per account the
 brief, the likely owner, each part's receipt and an "All signals" section. Opens from disk; no server. The only network
@@ -17,6 +17,18 @@ own rule points and re-sorts the list, and the panel lists the model.json edits 
 nothing on disk. Before adding it, the script re-scores every row with the model and checks it gets the parts, totals,
 bands and confidence on the file. If any row differs (an old model, or a different --as-of than the scoring run used),
 the panel is left off and the script says why. --no-weights leaves it off on purpose.
+
+--chart adds a picture of the whole list above the band tiles; ask the owner which one they want:
+  target  a round target: every account is a dot, a higher total sits closer to the center, the rings are the hot and
+          warm cut-offs, the slices are one column (--slice-by, or "chart": {"slice_by": ..., "slice_label": ...} in the model; a number
+          column is cut by the steps of the model's bands rule on it), research and out rows wait on the rim. Click a
+          dot to open its row.
+  bands   a bar graph of totals, each bar split by band, with the cut-offs as dashed lines.
+  both    the two side by side. none (the default) leaves the charts out.
+Both charts follow the what-if weights panel.
+
+--runs takes the score history log_run.py writes. The page then lists every run of the model, newest first, on a
+timeline: its label and time, one stacked bar of its band counts, the counts, and the plain note on what changed.
 
 "All signals" is added when --evidence is passed (the file apply_evidence.py writes). In an open row, an account with
 evidence lines gets a closed section that lists each fact found, with its confidence, the date it was read, the quote
@@ -36,7 +48,8 @@ import datetime as dt  # noqa: E402
 # The built-in look when no --theme is given. Same token names brand_theme.py writes.
 DEFAULT_THEME = {
     "client": None, "default_mode": None, "radius": "4px",
-    "fonts": {"body": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading": None, "heading_weight": "650", "css_url": None},
+    "fonts": {"body": "system-ui, -apple-system, 'Segoe UI', sans-serif", "heading": None, "heading_weight": "650", "css_url": None,
+              "mono": "ui-monospace, Menlo, Consolas, monospace"},
     "light": {"bg": "#fbfbf9", "surface": "#ffffff", "fg": "#1d1d1b", "heading": "#1d1d1b", "muted": "#64635e", "line": "#e2e1dc",
               "accent": "#1d1d1b", "accent_fg": "#ffffff", "link": "#1d1d1b", "hot_bg": "#b4321e", "hot_fg": "#ffffff",
               "warm_bg": "#f0c463", "warm_fg": "#1d1d1b", "cold": "#2f6690", "research": "#64635e", "out": "#86857f"},
@@ -46,6 +59,7 @@ DEFAULT_THEME = {
 }
 TOKENS = ["bg", "surface", "fg", "heading", "muted", "line", "accent", "accent_fg", "link", "hot_bg", "hot_fg", "warm_bg",
           "warm_fg", "cold", "research", "out"]
+LOOKS = ("canvas",)  # built-in layouts a theme can ask for with "look"; see themes/
 FONT_HOSTS = ("https://fonts.googleapis.com/", "https://fonts.bunny.net/")
 SAFE = re.compile(r"^[#\w\s.,'\"()%-]*$")  # what a font stack may contain; anything else is dropped
 COLOR = re.compile(r"^(#[0-9a-fA-F]{3,8}|(rgb|hsl)a?\([\d.,%\s/]+\))$")  # what a color token may be
@@ -75,9 +89,12 @@ def theme_css(theme):
     url = fonts.get("css_url") or ""
     link = f"@import url('{url}');" if url.startswith(FONT_HOSTS) and "'" not in url else ""
     mode = th.get("default_mode") if th.get("default_mode") in ("light", "dark") else None
-    return {"__FONTLINK__": link, "__LIGHT__": css_vars(th.get("light") or {}, d["light"]),
+    mono = fonts.get("mono") if SAFE.match(fonts.get("mono") or "") else d["fonts"]["mono"]
+    look = th.get("look") if th.get("look") in LOOKS else None
+    attrs = (f' data-theme="{mode}"' if mode else "") + (f' data-look="{look}"' if look else "")
+    return {"__FONTLINK__": link, "__MONOFONT__": mono, "__LIGHT__": css_vars(th.get("light") or {}, d["light"]),
             "__DARK__": css_vars(th.get("dark") or {}, d["dark"]), "__RADIUS__": radius, "__BODYFONT__": body,
-            "__HEADFONT__": head, "__HEADWEIGHT__": weight, "__MODEATTR__": f' data-theme="{mode}"' if mode else ""}
+            "__HEADFONT__": head, "__HEADWEIGHT__": weight, "__MODEATTR__": attrs}
 
 
 PANEL = '<details class="wt" id="wt"><summary>Try other weights<small>Move the sliders and the list re-sorts. Starts at the model\'s weights; nothing on disk changes.</small></summary><div id="wtBody"></div></details>'
@@ -90,7 +107,7 @@ PAGE = """<!doctype html>
 <title>__TITLE__</title>
 <style>
 __FONTLINK__
-:root{__LIGHT__;--radius:__RADIUS__;--body-font:__BODYFONT__;--heading-font:__HEADFONT__;--heading-weight:__HEADWEIGHT__;color-scheme:light}
+:root{__LIGHT__;--radius:__RADIUS__;--mono-font:__MONOFONT__;--body-font:__BODYFONT__;--heading-font:__HEADFONT__;--heading-weight:__HEADWEIGHT__;color-scheme:light}
 @media (prefers-color-scheme: dark){:root:not([data-theme=light]){__DARK__;color-scheme:dark}}
 :root[data-theme=dark]{__DARK__;color-scheme:dark}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--body-font)}
@@ -129,16 +146,42 @@ details.wt>summary{cursor:pointer;font-weight:600}details.wt>summary small{displ
 .wt-top{margin:6px 0 0;padding-left:20px;font-size:13px}.wt-top .mv{color:var(--muted);font-size:12px}
 .wt-form{display:inline-flex;gap:6px}.wt-form[hidden]{display:none}.wt-form input{padding:3px 8px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);color:var(--fg);font:inherit;font-size:13px}
 small.was,small.d{display:block;color:var(--muted);font-size:11px;font-weight:400}small.d{display:inline;margin-left:6px}
+.sbar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 14px;font:500 12.5px/1.4 var(--mono-font);color:var(--muted);margin:22px 2px 10px}.sbar b{color:var(--fg);margin-right:8px}
+.charts{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px;margin:0 0 16px}
+.chart{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:10px 12px;min-width:0}
+.chart h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font:600 14px/1.3 var(--body-font);margin:0 0 6px}.chart h2 small{font:500 12px var(--mono-font);color:var(--muted)}
+.chart svg{display:block;width:100%;height:auto;max-height:420px}.chart svg text{font:500 9px var(--mono-font);fill:var(--muted)}.chart svg text.n{font-weight:700;fill:var(--fg)}
+.chart .ring{fill:none;stroke:var(--line);stroke-width:1}.chart .ring.hot{stroke:var(--hot-bg);stroke-width:1.4}.chart .cut{stroke:var(--fg);stroke-width:1;stroke-dasharray:2 2;opacity:.6}
+.chart circle[data-k]{cursor:pointer}.chart circle[data-k]:hover{stroke:var(--fg);stroke-width:1.5}
+.f-hot{fill:var(--hot-bg)}.f-warm{fill:var(--warm-bg)}.f-cold{fill:var(--cold)}.f-research{fill:var(--research)}.f-out{fill:var(--out)}
+.b-hot{background:var(--hot-bg)}.b-warm{background:var(--warm-bg)}.b-cold{background:var(--cold)}.b-research{background:var(--research)}.b-out{background:var(--out)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;margin:6px 0 0;padding:0;font:500 12px var(--mono-font);color:var(--muted)}.leg b{color:var(--fg)}
+.sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.runs{position:relative;padding-left:26px}.runs::before{content:"";position:absolute;left:9px;top:14px;bottom:14px;border-left:1.6px solid var(--line)}
+.run{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:11px 13px;margin-bottom:10px}
+.run::before{content:"";position:absolute;left:-22px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:1.6px solid var(--muted)}
+.run.cur::before{background:var(--accent);border-color:var(--accent)}.run.wi{border-style:dashed;border-color:var(--accent)}
+.run h3{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;font:600 15px/1.3 var(--body-font);margin:0}.run h3 small{font:500 12px var(--mono-font);color:var(--muted)}
+.rbar{display:flex;height:13px;border-radius:4px;overflow:hidden;margin:8px 0 6px;background:var(--line)}.rbar i{display:block;height:100%}
+.rc{display:flex;flex-wrap:wrap;gap:2px 14px;font:500 12px var(--mono-font);color:var(--muted)}.rc b{color:var(--fg)}.run p{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+/* The canvas look (theme "look": "canvas"): a dotted board, cards like nodes, mono labels. */
+[data-look=canvas] body{background:radial-gradient(circle,color-mix(in srgb,var(--fg) 14%,transparent) 1px,transparent 1.6px) 0 0/18px 18px,var(--bg)}
+[data-look=canvas] header{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:14px 16px;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+[data-look=canvas] h1{letter-spacing:-.025em;font-size:28px}[data-look=canvas] .sub,[data-look=canvas] .k,[data-look=canvas] th,[data-look=canvas] .tile span.l{font-family:var(--mono-font)}
+[data-look=canvas] .k,[data-look=canvas] th{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+[data-look=canvas] .tile,[data-look=canvas] .chart,[data-look=canvas] .run,[data-look=canvas] .wrap,[data-look=canvas] details.wt,[data-look=canvas] details.legend{box-shadow:0 1px 2px rgba(0,0,0,.25)}
+[data-look=canvas] .tile b,[data-look=canvas] td.n{font-family:var(--mono-font)}[data-look=canvas] .tile[aria-pressed=true]{outline:2px solid var(--accent)}
 </style></head><body><main>
 <header><div><h1>__TITLE__</h1><p class="sub">__SUB__</p></div><button class="mode" id="mode" type="button">Dark</button></header>
-__PANEL__<div class="tiles" id="tiles"></div>
+__PANEL____CHARTS__<div class="tiles" id="tiles"></div>
 <input type="search" id="q" placeholder="Search company, domain, owner or brief" aria-label="Search">
 <div class="wrap"><table><thead><tr><th>#</th><th>Company</th><th>Band</th><th class="n">Total</th>__PARTHEADS__<th>Likely owner</th></tr></thead><tbody id="tb"></tbody></table></div>
-<details class="legend"><summary>How to read this page</summary>__LEGEND__</details>
+__HISTORY__<details class="legend"><summary>How to read this page</summary>__LEGEND__</details>
 <footer>__FOOT__</footer>
 </main>
 <script>
-const DATA = __DATA__; const PARTS = __PARTS__; const WT = __WT__; const SIG = __SIG__;
+const DATA = __DATA__; const PARTS = __PARTS__; const WT = __WT__; const SIG = __SIG__; const CH = __CH__; const RUNS = __RUNS__;
+let CUT = __CUT__; /* hot and warm cut-offs; the what-if panel moves them */
 let band = null, q = "", open = null, whatIf = false, wasOf = () => "", delta = () => "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 /* All signals: every evidence line for the open account. Found facts first, then what was checked with nothing found,
@@ -164,12 +207,13 @@ function signals(r){if(!SIG)return "";const E=r.evidence||[];if(!E.length)return
 function tiles(){const t=document.getElementById("tiles");t.innerHTML="";for(const [b,label] of __BANDS__){const n=DATA.filter(r=>r.band===b).length;const el=document.createElement("button");el.className="tile";el.setAttribute("aria-pressed",band===b);el.innerHTML=`<b>${n}${whatIf?delta(b,n):""}</b><span class="chip ${b}">${b}</span><span class="l">${esc(label)}</span>`;el.onclick=()=>{band=band===b?null:b;render()};t.appendChild(el)}}
 function render(){tiles();const tb=document.getElementById("tb");tb.innerHTML="";const ql=q.toLowerCase();let i=0;
  for(const r of DATA){if(band&&r.band!==band)continue;if(ql&&!(r.company+r.key+r.owner+r.brief).toLowerCase().includes(ql))continue;i++;
-  const tr=document.createElement("tr");tr.className="row";tr.innerHTML=`<td class="n">${i}</td><td><b>${esc(r.company)}</b><br><span class="k">${esc(r.key)}</span></td><td><span class="chip ${esc(r.band)}">${esc(r.band)}</span></td><td class="n">${esc(r.total)}${whatIf?wasOf(r):""}</td>`+PARTS.map(p=>`<td class="n">${esc(r.parts[p])}</td>`).join("")+`<td>${esc(r.owner)}</td>`;
+  const tr=document.createElement("tr");tr.className="row";tr.dataset.k=r.key;tr.innerHTML=`<td class="n">${i}</td><td><b>${esc(r.company)}</b><br><span class="k">${esc(r.key)}</span></td><td><span class="chip ${esc(r.band)}">${esc(r.band)}</span></td><td class="n">${esc(r.total)}${whatIf?wasOf(r):""}</td>`+PARTS.map(p=>`<td class="n">${esc(r.parts[p])}</td>`).join("")+`<td>${esc(r.owner)}</td>`;
   tr.onclick=()=>{open=open===r.key?null:r.key;render()};tb.appendChild(tr);
   if(open===r.key){const d=document.createElement("tr");d.className="detail";
    d.innerHTML=`<td></td><td colspan="${4+PARTS.length}">`+(r.brief?`<div class="k">Account brief</div><p>${esc(r.brief)}</p>`:"")+(r.owner?`<div class="k">Likely owner</div><p>${esc(r.owner)}${r.champion?", with the "+esc(r.champion)+" as champion":""}. <span class="k">${esc(r.owner_basis)}</span></p>`:"")+`<div class="k">Why it scores ${esc(whatIf?r._o.total:r.total)} at the model's weights (${esc(r.confidence||"no")} confidence)</div><ul>${r.why.split(" | ").map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`+signals(r)+`</td>`;tb.appendChild(d);const sg=d.querySelector("details.sg");if(sg)sg.ontoggle=()=>{sg.open?sigOpen.add(r.key):sigOpen.delete(r.key)}}}
- if(!i)tb.innerHTML=`<tr><td colspan="${5+PARTS.length}">No accounts match.</td></tr>`}
+ if(!i)tb.innerHTML=`<tr><td colspan="${5+PARTS.length}">No accounts match.</td></tr>`;charts();history()}
 document.getElementById("q").oninput=e=>{q=e.target.value;render()};
+__CHJS__
 __WTJS__
 render();
 const root=document.documentElement,mb=document.getElementById("mode");
@@ -241,7 +285,7 @@ function save(){const name=$("wtName").value.trim().slice(0,40);if(!name){$("wtN
  CUSTOM[id]={name,w:{...W},th:TH.slice(),at:new Date().toISOString()};store();cur="c:"+id;$("wtForm").hidden=true;update()}
 $("wtOk").onclick=save;$("wtName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();save()}if(e.key==="Escape")$("wtCancel").onclick()});
 $("wtReset").onclick=()=>{resetW();cur="def";update()};
-function update(){rescore();const n=norm();
+function update(){rescore();CUT=TH.slice();const n=norm();
  box.querySelectorAll("input[data-k]").forEach(i=>{const k=i.dataset.k;i.value=W[k];const o=box.querySelector(`[data-o="${CSS.escape(k)}"]`);o.textContent=W[k];o.classList.toggle("chg",W[k]!==DEF[k])});
  [0,1].forEach(i=>{$("wtTh"+i).value=TH[i];$("wtO"+i).textContent=TH[i];$("wtO"+i).classList.toggle("chg",TH[i]!==DTH[i])});
  WT.parts.forEach(p=>{const v=whatIf?r1(cap(p)*n):p.max,el=box.querySelector(`[data-mx="${CSS.escape(p.k)}"]`);el.textContent=`up to ${v}`;el.classList.toggle("chg",v!==p.max)});
@@ -255,6 +299,111 @@ function update(){rescore();const n=norm();
  $("wtIf").classList.toggle("on",whatIf);chips();render()}
 update();
 })()}'''
+
+
+CHJS = r'''/* Charts (--chart) and the score history (--runs). Both read DATA as it stands, so they follow the what-if panel. */
+const BORD=["hot","warm","cold","research","out"];
+const hsh=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+const f1=x=>Math.round(x*10)/10;
+function targetSvg(){
+ const Z=340,c=Z/2,Ro=c-40,R=Ro*0.9,T=CH.top,names=CH.slice?CH.slice.names:[""],n=names.map(()=>0);
+ DATA.forEach(r=>{n[r.sl||0]++});
+ /* each slice's width follows its count, with a floor so a small slice still shows */
+ const all=n.reduce((a,b)=>a+b,0)||1,floor=names.length>1?0.06:0;let sh=n.map(x=>x?Math.max(floor,x/all):0);const st=sh.reduce((a,b)=>a+b,0)||1;sh=sh.map(x=>x/st);
+ let a=-Math.PI/2;const seg=sh.map(x=>{const g={a0:a,w:x*2*Math.PI};a+=g.w;return g});
+ const rad=v=>R*Math.pow((T-Math.max(0,Math.min(T,v)))/T,0.75);
+ let s=`<circle class="ring" cx="${c}" cy="${c}" r="${R}"/><circle class="ring" cx="${c}" cy="${c}" r="${rad(CUT[1]).toFixed(1)}"/><circle class="ring hot" cx="${c}" cy="${c}" r="${rad(CUT[0]).toFixed(1)}"/>`;
+ if(names.length>1)seg.forEach(g=>{if(g.w)s+=`<line class="ring" x1="${c}" y1="${c}" x2="${(c+Math.cos(g.a0)*Ro).toFixed(1)}" y2="${(c+Math.sin(g.a0)*Ro).toFixed(1)}"/>`});
+ s+=`<text x="${c+3}" y="${(c-rad(CUT[0])-3).toFixed(1)}">${CUT[0]}</text><text x="${c+3}" y="${(c-rad(CUT[1])-3).toFixed(1)}">${CUT[1]}</text>`;
+ const cnt={};const dots={hot:"",warm:"",cold:"",research:"",out:""};
+ DATA.forEach(r=>{const g=seg[r.sl||0],h1=hsh(r.key),h2=hsh(r.key+"~"),rim=r.band==="research"||r.band==="out";cnt[r.band]=(cnt[r.band]||0)+1;
+  const ang=g.a0+(0.12+0.76*((h1%1009)/1009))*g.w,rr=rim?Ro*(0.93+0.06*((h2%997)/997)):rad((+r.total||0)+((h2%997)/997)*0.9);
+  const sz=r.band==="hot"?3.2:r.band==="warm"?2.6:2;
+  (dots[r.band]??=""),dots[r.band]+=`<circle data-k="${esc(r.key)}" class="f-${esc(r.band)}" cx="${(c+Math.cos(ang)*rr).toFixed(1)}" cy="${(c+Math.sin(ang)*rr).toFixed(1)}" r="${sz}"><title>${esc(r.company)}: ${esc(r.total)}, ${esc(r.band)}${CH.slice?" · "+esc(names[r.sl||0]):""}</title></circle>`});
+ s+=["out","research","cold","warm","hot"].map(b=>dots[b]||"").join("");
+ if(names.length>1)seg.forEach((g,i)=>{if(!g.w)return;const m=g.a0+g.w/2,x=c+Math.cos(m)*(Ro+16),y=c+Math.sin(m)*(Ro+16),an=Math.cos(m)>0.25?"start":Math.cos(m)<-0.25?"end":"middle";
+  s+=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}">${esc(names[i])}</text><text class="n" x="${x.toFixed(1)}" y="${(y+10).toFixed(1)}" text-anchor="${an}">${n[i]}</text>`});
+ const rim=(cnt.research||0)+(cnt.out||0);
+ return `<div class="chart"><h2>The list as a target<small>${DATA.length} accounts</small></h2><svg viewBox="-56 0 ${Z+112} ${Z}" role="img" aria-label="${esc(`A round target of ${DATA.length} accounts: ${cnt.hot||0} hot, ${cnt.warm||0} warm, ${cnt.cold||0} cold, and ${rim} research or out on the rim. A higher total sits closer to the center.${CH.slice?" The slices are by "+CH.slice.label+".":""}`)}">${s}</svg>`+
+  `<ul class="leg"><li><span class="sw b-hot"></span><b>${cnt.hot||0}</b> hot</li><li><span class="sw b-warm"></span><b>${cnt.warm||0}</b> warm</li><li><span class="sw b-cold"></span><b>${cnt.cold||0}</b> cold</li><li><span class="sw b-out"></span><b>${rim}</b> research or out, on the rim</li></ul>`+
+  `<p class="leg">Closer to the center means a higher total.${CH.slice?" Slices are by "+esc(CH.slice.label)+".":""} Click a dot to open its row.</p></div>`}
+function bandsSvg(){
+ const T=CH.top,N=Math.max(10,Math.min(50,Math.round(T))),bw=300/N,H=80,bins=[...Array(N)].map(()=>({hot:0,warm:0,cold:0}));let off=0;
+ DATA.forEach(r=>{if(!(r.band in bins[0])){off++;return}const i=Math.min(N-1,Math.floor(Math.max(0,+r.total||0)/T*N));bins[i][r.band]++});
+ let mx=1;bins.forEach(b=>{mx=Math.max(mx,b.hot+b.warm+b.cold)});let s="";
+ bins.forEach((b,i)=>{let y=H;["cold","warm","hot"].forEach(k=>{if(!b[k])return;const h=H*b[k]/mx;y-=h;s+=`<rect class="f-${k}" x="${(i*bw+.5).toFixed(2)}" y="${y.toFixed(1)}" width="${Math.max(1,bw-1).toFixed(2)}" height="${h.toFixed(1)}" rx="1"><title>${b[k]} ${k} between ${f1(i*T/N)} and ${f1((i+1)*T/N)}</title></rect>`})});
+ CUT.forEach(t=>{const x=Math.min(300,Math.max(0,t/T*300));s+=`<line class="cut" x1="${x}" x2="${x}" y1="0" y2="${H}"/><text x="${x}" y="${H+12}" text-anchor="middle">${t}</text>`});
+ s+=`<text x="0" y="${H+12}">0</text><text x="300" y="${H+12}" text-anchor="end">${T}</text>`;
+ const c={};DATA.forEach(r=>{c[r.band]=(c[r.band]||0)+1});
+ return `<div class="chart"><h2>Totals by band<small>${DATA.length-off} scored</small></h2><svg viewBox="0 0 300 ${H+16}" role="img" aria-label="${esc(`A bar graph of totals from 0 to ${T}: ${c.hot||0} hot, ${c.warm||0} warm, ${c.cold||0} cold. Hot from ${CUT[0]}, warm from ${CUT[1]}.`)}">${s}</svg>`+
+  `<ul class="leg"><li><span class="sw b-hot"></span><b>${c.hot||0}</b> hot, ${CUT[0]}+</li><li><span class="sw b-warm"></span><b>${c.warm||0}</b> warm, ${CUT[1]} to under ${CUT[0]}</li><li><span class="sw b-cold"></span><b>${c.cold||0}</b> cold</li></ul>`+
+  `<p class="leg">${off?`${off} research and out rows are not on the graph. `:""}Each bar is one slice of the total; the dashed lines are the cut-offs.</p></div>`}
+function charts(){const B=document.getElementById("charts");if(!CH||!B)return;B.innerHTML=(CH.kind!=="bands"?targetSvg():"")+(CH.kind!=="target"?bandsSvg():"")}
+const chB=document.getElementById("charts");
+if(chB)chB.addEventListener("click",e=>{const d=e.target.closest("circle[data-k]");if(!d)return;open=d.dataset.k;band=null;q="";document.getElementById("q").value="";render();
+ const tr=[...document.querySelectorAll("tr.row")].find(t=>t.dataset.k===open);if(tr)tr.scrollIntoView({block:"center",behavior:"smooth"})});
+const when=s=>{const d=new Date(s);if(!s||isNaN(d))return esc(s||"");return d.toLocaleString([],/T/.test(s)?{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"}:{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"})};
+function runCard(r,cls){const c=r.counts||{},tot=BORD.reduce((t,k)=>t+(+c[k]||0),0);
+ return `<div class="run ${cls}"><h3>${esc(r.label)}<small>${when(r.at)}${r.agree!=null?" · agreed with the hand check "+esc(r.agree)+"%":""}</small></h3>`+
+  `<div class="rbar">${tot?BORD.map(k=>c[k]?`<i class="b-${k}" style="width:${100*c[k]/tot}%" title="${k} ${c[k]}"></i>`:"").join(""):""}</div>`+
+  `<div class="rc">${BORD.map(k=>`<span>${k} <b>${(+c[k]||0).toLocaleString()}</b></span>`).join("")}</div>${r.note?`<p>${esc(r.note)}</p>`:""}</div>`}
+function history(){const H=document.getElementById("runs");if(!RUNS||!H)return;let h="";
+ if(whatIf){const c={};DATA.forEach(r=>{c[r.band]=(c[r.band]||0)+1});h+=runCard({label:"What-if now (not saved)",counts:c,note:"The weights in the Try other weights panel. Back to model weights to return to the saved run."},"wi")}
+ h+=RUNS.map((r,i)=>runCard(r,i===0?"cur":"")).join("");H.innerHTML=h}'''
+
+
+def slice_spec(model, rows, col):
+    """Which slice of the target each row sits in: (label, names, index per row), or (None, problem).
+    A text column gives one slice per value (the eight most common, the rest as "other"); a number column is cut by the
+    steps of the model's bands rule on that column. Blank or unknown cells go to "unknown"."""
+    brief = model.get("brief") or {}
+    ch = model.get("chart") or {}
+    label = str((ch.get("slice_label") if ch.get("slice_by") == col else None) or (brief.get("fields") or {}).get(col) or col.replace("_", " "))
+    rules = [r for p in model["parts"].values() for r in p["rules"] if r.get("column") == col]
+    vals = [str(r.get(col, "")).strip() for r in rows]
+    known = [v for v in vals if v and v.lower() not in ("unknown", "n/a", "none")]
+    if not known:
+        return None, f"column {col!r} is empty"
+    def isnum(v):
+        try:
+            float(v.replace(",", ""))
+            return True
+        except ValueError:
+            return False
+    if all(isnum(v) for v in known):
+        br = next((r for r in rules if r["type"] == "bands"), None)
+        if not br:
+            return None, f"{col!r} holds numbers; add a bands rule on it to the model, or slice by a text column"
+        steps = sorted(br["steps"], key=lambda x: x.get("min", float("-inf")))
+        def nice(x):
+            x = float(x)
+            return f"{int(x):,}" if x.is_integer() else f"{x:g}"
+        names = [(f"{nice(st['min'])} to {nice(st['max'])}" if "max" in st else f"{nice(st['min'])}+") if "min" in st
+                 else f"up to {nice(st['max'])}" for st in steps]
+        idx = []
+        for v in vals:
+            i = None
+            if v and isnum(v):
+                x = float(v.replace(",", ""))
+                i = next((k for k, st in enumerate(steps) if st.get("min", float("-inf")) <= x <= st.get("max", float("inf"))), None)
+            idx.append(i)
+        if any(i is None for i in idx):
+            names.append("unknown")
+            idx = [len(names) - 1 if i is None else i for i in idx]
+        return (label, names, idx), None
+    labels = {}
+    for r in rules:
+        labels.update(r.get("names") or {})
+    labels.update((brief.get("value_labels") or {}).get(col) or {})
+    from collections import Counter
+    top = [v for v, _ in Counter(known).most_common(8)]
+    names = [str(labels.get(v, v.replace("_", " "))) for v in top]
+    if any(v and v not in top and v in known for v in vals):
+        names.append("other")
+    if any(not v or v not in known for v in vals):
+        names.append("unknown")
+    idx = [top.index(v) if v in top else names.index("other") if v in known else names.index("unknown") for v in vals]
+    return (label, names, idx), None
 
 
 def rule_top(r):
@@ -356,6 +505,10 @@ def main():
     ap.add_argument("--theme", help="theme.json from brand_theme.py; leave out for the built-in look")
     ap.add_argument("--as-of", help="the date score.py used for recency (its --as-of); default: each row's scored_on")
     ap.add_argument("--no-weights", action="store_true", help="leave out the Try other weights panel")
+    ap.add_argument("--chart", choices=["target", "bands", "both", "none"], default="none",
+                    help="a picture of the whole list: a round target, a bar graph of totals by band, both, or none")
+    ap.add_argument("--slice-by", help="the column for the target's slices; default: the model's chart.slice_by")
+    ap.add_argument("--runs", help="the score history log_run.py writes (runs.jsonl)")
     a = ap.parse_args()
     model = json.loads(Path(a.model).read_text(encoding="utf-8"))
     theme = json.loads(Path(a.theme).read_text(encoding="utf-8")) if a.theme else None
@@ -379,6 +532,24 @@ def main():
                      "parts": {x: r.get(p + x, "") for x in parts}, "why": r.get(p + "why", ""),
                      "brief": r.get("brief", ""), "owner": r.get("owner", ""), "champion": r.get("champion", ""),
                      "owner_basis": r.get("owner_basis", ""), "evidence": ev.get(r[key], [])})
+    ch_spec, ch_note = None, "none"
+    if a.chart != "none":
+        ch_spec = {"kind": a.chart, "top": sum(model["parts"][x]["max"] for x in parts), "slice": None}
+        ch_note = a.chart
+        col = a.slice_by or (model.get("chart") or {}).get("slice_by")
+        if a.chart != "bands" and col:
+            got, problem = slice_spec(model, rows, col)
+            if got:
+                ch_spec["slice"] = {"label": got[0], "names": got[1]}
+                for d, i in zip(data, got[2]):
+                    d["sl"] = i
+                ch_note += f", sliced by {col}"
+            else:
+                ch_note += f", no slices ({problem})"
+    runs = None
+    if a.runs:
+        runs = [json.loads(line) for line in open(a.runs, encoding="utf-8") if line.strip()]
+        runs = [r for _, r in sorted(enumerate(runs), key=lambda x: (str(x[1].get("at", "")), x[0]), reverse=True)]
     wt_spec, note = None, "left out (--no-weights)"
     if not a.no_weights:
         as_of = dt.date.fromisoformat(a.as_of) if a.as_of else None
@@ -418,14 +589,20 @@ def main():
            .replace("__LEGEND__", legend)
            .replace("__BANDS__", json.dumps(BANDS))
            .replace("__PARTS__", json.dumps(parts))
+           .replace("__CHARTS__", '<section class="charts" id="charts" aria-label="Charts of the whole list"></section>' if ch_spec else "")
+           .replace("__HISTORY__", '<div class="sbar"><span><b>Score history</b>every run of the model, newest first</span></div><section class="runs" id="runs" aria-label="Score history"></section>' if runs else "")
+           .replace("__CHJS__", CHJS)
+           .replace("__CH__", json.dumps(ch_spec, ensure_ascii=False).replace("</", "<\\/"))
+           .replace("__RUNS__", json.dumps(runs, ensure_ascii=False).replace("</", "<\\/"))
+           .replace("__CUT__", json.dumps([model["bands"]["hot"], model["bands"]["warm"]]))
            .replace("__PANEL__", PANEL if wt_spec else "")
            .replace("__WTJS__", WTJS if wt_spec else "")
            .replace("__WT__", json.dumps(wt_spec).replace("</", "<\\/"))
            .replace("__SIG__", json.dumps(sig_spec, ensure_ascii=False).replace("</", "<\\/"))
            .replace("__DATA__", json.dumps(data, ensure_ascii=False).replace("</", "<\\/")))
     Path(a.out).write_text(out, encoding="utf-8")
-    print(f"wrote {a.out} ({len(data)} accounts, {'theme for ' + str(theme.get('client')) if theme else 'built-in look'}; "
-          f"weights panel {note})")
+    print(f"wrote {a.out} ({len(data)} accounts, {('theme for ' + str(theme.get('client') or theme.get('name') or 'a custom look')) if theme else 'built-in look'}; "
+          f"weights panel {note}; chart {ch_note}; score history {len(runs) if runs else 'off'})")
 
 
 if __name__ == "__main__":

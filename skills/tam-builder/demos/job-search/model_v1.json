@@ -1,0 +1,316 @@
+{
+ "name": "Job search model v1 (invented demo)",
+ "key": "domain",
+ "parts": {
+  "fit": {
+   "max": 40,
+   "unknown_note": "no role or size data",
+   "rules": [
+    {
+     "type": "map",
+     "column": "role_kind",
+     "label": "kind of role",
+     "points": {
+      "gtm_engineer": 16,
+      "revops": 16,
+      "sales_ops": 12,
+      "growth_ops": 10,
+      "other": 0
+     },
+     "names": {
+      "gtm_engineer": "GTM engineer role",
+      "revops": "revenue operations role",
+      "sales_ops": "sales operations role",
+      "growth_ops": "growth operations role",
+      "other": "no matching role"
+     }
+    },
+    {
+     "type": "bands",
+     "column": "junior_posts",
+     "label": "junior-level posts",
+     "steps": [
+      {
+       "min": 2,
+       "points": 12
+      },
+      {
+       "min": 1,
+       "points": 8
+      }
+     ]
+    },
+    {
+     "type": "flag",
+     "column": "posts_name_your_tools",
+     "label": "posts name tools you use",
+     "points": 4
+    },
+    {
+     "type": "bands",
+     "column": "employees",
+     "label": "company size",
+     "steps": [
+      {
+       "min": 5,
+       "max": 49,
+       "points": 0
+      },
+      {
+       "min": 50,
+       "max": 200,
+       "points": 8
+      },
+      {
+       "min": 201,
+       "max": 1000,
+       "points": 8
+      },
+      {
+       "min": 1001,
+       "max": 2500,
+       "points": 5
+      },
+      {
+       "min": 2501,
+       "points": 2
+      }
+     ]
+    }
+   ]
+  },
+  "location": {
+   "max": 25,
+   "unknown_note": "no post location",
+   "rules": [
+    {
+     "type": "map",
+     "column": "best_location",
+     "label": "where the role is",
+     "points": {
+      "sf_bay": 25,
+      "remote_ca_hq": 18,
+      "remote_us": 15,
+      "california": 10,
+      "other_us": 4,
+      "ny_only": 0
+     },
+     "names": {
+      "sf_bay": "San Francisco Bay Area post",
+      "remote_ca_hq": "remote, California headquarters",
+      "remote_us": "remote in the US",
+      "california": "elsewhere in California",
+      "other_us": "elsewhere in the US",
+      "ny_only": "New York only"
+     }
+    }
+   ]
+  },
+  "timing": {
+   "max": 20,
+   "unknown_note": "no post or funding data",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "posts_90d",
+     "label": "matching posts, last 90 days",
+     "steps": [
+      {
+       "min": 5,
+       "points": 8
+      },
+      {
+       "min": 3,
+       "points": 6
+      },
+      {
+       "min": 1,
+       "points": 3
+      }
+     ],
+     "recency": {
+      "column": "last_post",
+      "multipliers": [
+       [
+        45,
+        1.0
+       ],
+       [
+        90,
+        0.75
+       ],
+       [
+        null,
+        0.4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "flag",
+     "column": "raised_24m",
+     "label": "raised in the last 2 years",
+     "points": 8
+    },
+    {
+     "type": "flag",
+     "column": "open_on_board",
+     "label": "role open on their own job board",
+     "points": 4
+    }
+   ]
+  },
+  "access": {
+   "max": 15,
+   "unknown_note": "no way in found",
+   "rules": [
+    {
+     "type": "flag",
+     "column": "ai_native",
+     "label": "AI-native company",
+     "points": 5
+    },
+    {
+     "type": "flag",
+     "column": "you_use_product",
+     "label": "you use their product",
+     "points": 6
+    },
+    {
+     "type": "flag",
+     "column": "posts_name_automation",
+     "label": "posts mention n8n or Zapier",
+     "points": 4
+    }
+   ]
+  }
+ },
+ "disqualify": [
+  {
+   "column": "exclusion_reason",
+   "op": "nonblank",
+   "reason": "from_column"
+  }
+ ],
+ "confidence": {
+  "read_column": "board_read",
+  "min_known_parts": 3,
+  "quotable": [
+   {
+    "column": "open_on_board",
+    "op": "eq",
+    "value": "yes"
+   }
+  ]
+ },
+ "bands": {
+  "hot": 70,
+  "warm": 55
+ },
+ "chart": {
+  "slice_by": "employees",
+  "slice_label": "company size"
+ },
+ "owner_rules": [
+  {
+   "when": [
+    {
+     "column": "employees",
+     "op": "lt",
+     "value": 50
+    }
+   ],
+   "owner": "Founder or CEO",
+   "champion": "",
+   "basis": "at under 50 people the founder hires the first operations person [assumption]"
+  },
+  {
+   "when": [
+    {
+     "column": "role_kind",
+     "op": "eq",
+     "value": "revops"
+    }
+   ],
+   "owner": "Head of Revenue Operations",
+   "champion": "RevOps manager",
+   "basis": "RevOps roles usually report to the RevOps lead [assumption]"
+  },
+  {
+   "when": [
+    {
+     "column": "role_kind",
+     "op": "eq",
+     "value": "gtm_engineer"
+    }
+   ],
+   "owner": "Head of Growth",
+   "champion": "GTM engineering lead",
+   "basis": "GTM engineers often sit in growth at companies this size [assumption]"
+  },
+  {
+   "when": [],
+   "owner": "VP of Sales",
+   "champion": "sales operations lead",
+   "basis": "sales operations reports into sales [assumption]"
+  }
+ ],
+ "brief": {
+  "scope_bands": [
+   "hot",
+   "warm"
+  ],
+  "min_words": 30,
+  "max_words": 90,
+  "fields": {
+   "industry": "what it does",
+   "hq": "headquarters",
+   "employees": "people",
+   "role_kind": "kind of role",
+   "best_location": "where the role is",
+   "posts_90d": "matching posts, last 90 days",
+   "raised_24m": "raised in the last 2 years",
+   "open_on_board": "role open on their board",
+   "ai_native": "AI-native",
+   "you_use_product": "you use their product",
+   "junior_posts": "junior-level posts",
+   "posts_name_your_tools": "posts name tools you use",
+   "posts_name_automation": "posts mention n8n or Zapier"
+  },
+  "value_labels": {
+   "role_kind": {
+    "gtm_engineer": "GTM engineer",
+    "revops": "revenue operations",
+    "sales_ops": "sales operations",
+    "growth_ops": "growth operations",
+    "other": "other"
+   },
+   "best_location": {
+    "sf_bay": "the San Francisco Bay Area",
+    "remote_ca_hq": "remote, with a California headquarters",
+    "remote_us": "remote in the US",
+    "california": "elsewhere in California",
+    "other_us": "elsewhere in the US",
+    "ny_only": "New York only"
+   },
+   "industry": {
+    "ai_infra": "AI infrastructure",
+    "devtools": "developer tools",
+    "fintech": "finance software",
+    "gtm_software": "sales and marketing software",
+    "data": "data tooling",
+    "security": "security software",
+    "health": "health software"
+   }
+  },
+  "banned": [
+   "score",
+   "points",
+   "band",
+   "tier",
+   "our",
+   "we",
+   "S1-"
+  ]
+ }
+}
