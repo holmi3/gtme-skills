@@ -85,7 +85,7 @@ Both follow the what-if panel.
 
 **Score history.** Pass `--runs runs.jsonl` (stage 4, step 5) and the page lists every run of the model, newest first, on a timeline: the label and time, one stacked bar of the band counts, the counts, and the note. The newest run is marked current; while the what-if panel is in use, a dashed "What-if now (not saved)" card sits on top. After the stage 7 hand check, log the next run with `--agree <percent marked right band>` so the history shows how often the model agreed with a person.
 
-For a page that is not made for a client (a job search, an internal list), `--theme themes/canvas.json` gives a built-in look instead of a client's (`references/client-theme.md`). `demos/job-search/` shows the whole set: a job hunt scored as a TAM, with both charts and three logged runs.
+For a page that is not made for a client (an internal list, your own team's working page), `--theme themes/canvas.json` gives a built-in look instead of a client's (`references/client-theme.md`). `demos/binwright/` shows the whole set: the canvas look, both charts and three logged runs.
 
 The theme is for a page made for that client. Do not publish a page that imitates a company to anyone else, and leave the logo out unless the client provides it.
 
@@ -122,7 +122,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `example/` | the whole flow on invented data |
-| `demos/` | three invented demo pages; `job-search/` turns the flow on a job hunt, where the accounts are employers |
+| `demos/` | three invented demo pages; `binwright/` shows the canvas look, both charts and a score history |
 
 ## Credits
 The TAM method (breadth list first, formula scoring, readable bands for sales, hand check before any accuracy number) was learned in Jared Waxman's GTM Engineer School.

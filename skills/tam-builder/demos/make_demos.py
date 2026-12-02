@@ -4,9 +4,9 @@
     python3 make_demos.py
 
 Dispatchly (scheduling for home-services contractors) and Tracewell (pipeline monitoring for data teams) are made up,
-and so is every company, .example domain and number. The third, job-search, turns the same flow on a job hunt: the
-"accounts" are invented employers for someone after a RevOps or GTM engineer role in San Francisco, in the built-in
-canvas look, with both charts and a score history of three logged runs. Rows come from a seeded random generator and the briefs from a
+and so is every company, .example domain and number. The third, Binwright (bin slotting software for mid-size
+distributors, also made up), uses the built-in canvas look with both charts and a score history of three logged runs.
+Rows come from a seeded random generator and the briefs from a
 template, so this shows the scoring, brief check and page, not the page reading in stages 0 and 3 (see ../example/).
 """
 import csv, json, random, subprocess, sys
@@ -229,137 +229,128 @@ PROBES = {
    "background_palette": [{"color": "#0b1016", "weight": 2000000}, {"color": "#131b24", "weight": 700000}, {"color": "#2dd4bf", "weight": 40000}, {"color": "#a78bfa", "weight": 20000}],
    "text_palette": [{"color": "#d8e1ea", "weight": 5000}, {"color": "#8a97a6", "weight": 1500}], "prefers_dark_site": True}}
 
-# ---------------- Demo C: a job search, where the "accounts" are employers ----------------
-# The same flow works for one person's job hunt: the seller is a job seeker who wants an entry or mid-level RevOps or
-# GTM engineer role in San Francisco, and the TAM is the employers worth reaching out to. Four parts: is it the right
-# kind of role (fit), can they work there (location), are they hiring now (timing), and is there a way in (access).
-# Every employer, domain and number is invented. Owners are job titles only, never people.
-JOB_V1_1 = {
-  "name": "Job search model v1.1 (invented demo)", "key": "domain",
+# ---------------- Demo C: Binwright, in the built-in canvas look ----------------
+# Binwright (made up) sells bin slotting and pick-path software to mid-size distributors. Four parts: is it the right
+# kind of operation (fit), how much it needs it (need), is it changing now (timing), and is there a way in (access).
+# Every company, domain and number is invented. Owners are job titles only, never people.
+C_MODEL = {
+  "name": "Binwright model v1.1 (invented demo)", "key": "domain",
   "parts": {
-    "fit": {"max": 40, "unknown_note": "no role or size data", "rules": [
-      mp("role_kind", "kind of role", {"gtm_engineer": 16, "revops": 16, "sales_ops": 12, "growth_ops": 10, "other": 0},
-         {"gtm_engineer": "GTM engineer role", "revops": "revenue operations role", "sales_ops": "sales operations role",
-          "growth_ops": "growth operations role", "other": "no matching role"}),
-      bands("junior_posts", "junior-level posts", [{"min": 2, "points": 12}, {"min": 1, "points": 8}]),
-      flag("posts_name_your_tools", "posts name tools you use", 4),
-      bands("employees", "company size", [{"min": 5, "max": 49, "points": 5}, {"min": 50, "max": 200, "points": 8},
-             {"min": 201, "max": 1000, "points": 8}, {"min": 1001, "max": 2500, "points": 5}, {"min": 2501, "points": 2}])]},
-    "location": {"max": 25, "unknown_note": "no post location", "rules": [
-      mp("best_location", "where the role is", {"sf_bay": 25, "remote_ca_hq": 18, "remote_us": 15, "california": 10, "other_us": 4, "ny_only": 0},
-         {"sf_bay": "San Francisco Bay Area post", "remote_ca_hq": "remote, California headquarters", "remote_us": "remote in the US",
-          "california": "elsewhere in California", "other_us": "elsewhere in the US", "ny_only": "New York only"})]},
-    "timing": {"max": 20, "unknown_note": "no post or funding data", "rules": [
-      bands("posts_90d", "matching posts, last 90 days", [{"min": 5, "points": 8}, {"min": 3, "points": 6}, {"min": 1, "points": 3}],
+    "fit": {"max": 40, "unknown_note": "no site or size data", "rules": [
+      mp("industry", "what they distribute", {"industrial": 14, "electrical": 14, "auto_parts": 12, "medical": 12, "food_bev": 8, "home_goods": 8, "apparel": 4},
+         {"industrial": "industrial supplies", "electrical": "electrical supplies", "auto_parts": "auto parts", "medical": "medical supplies",
+          "food_bev": "food and drink", "home_goods": "home goods", "apparel": "apparel"}),
+      bands("warehouses", "warehouses", [{"min": 5, "points": 14}, {"min": 3, "points": 12}, {"min": 2, "points": 8}, {"min": 1, "max": 1, "points": 4}]),
+      bands("employees", "company size", [{"min": 50, "max": 199, "points": 6}, {"min": 200, "max": 999, "points": 12},
+             {"min": 1000, "max": 2999, "points": 8}, {"min": 3000, "points": 3}])]},
+    "need": {"max": 25, "unknown_note": "no catalog or system data", "rules": [
+      bands("sku_count", "items in the catalog", [{"min": 50000, "points": 13}, {"min": 20000, "points": 10}, {"min": 5000, "points": 6}]),
+      mp("system", "how stock is tracked", {"spreadsheets": 12, "erp_module": 10, "legacy_wms": 8, "cloud_wms": 3},
+         {"spreadsheets": "spreadsheets", "erp_module": "the ERP's stock module", "legacy_wms": "an older warehouse system", "cloud_wms": "a modern cloud warehouse system"})]},
+    "timing": {"max": 20, "unknown_note": "no posts or news found", "rules": [
+      bands("ops_posts_90d", "warehouse ops posts, last 90 days", [{"min": 5, "points": 8}, {"min": 3, "points": 6}, {"min": 1, "points": 3}],
             recency={"column": "last_post", "multipliers": [[45, 1.0], [90, 0.75], [None, 0.4]]}),
-      flag("raised_24m", "raised in the last 2 years", 8),
-      flag("open_on_board", "role open on their own job board", 4)]},
+      flag("new_site_24m", "opened a new warehouse in the last 2 years", 8),
+      flag("same_day_promise", "promises same-day shipping", 4)]},
     "access": {"max": 15, "unknown_note": "no way in found", "rules": [
-      flag("ai_native", "AI-native company", 5),
-      flag("you_use_product", "you use their product", 6),
-      flag("posts_name_automation", "posts mention n8n or Zapier", 4)]}},
+      flag("partner_erp", "runs an ERP Binwright connects to", 6),
+      flag("came_to_webinar", "someone came to a Binwright webinar", 5),
+      flag("trade_show", "exhibits at the same trade show", 4)]}},
   "disqualify": [{"column": "exclusion_reason", "op": "nonblank", "reason": "from_column"}],
-  "confidence": {"read_column": "board_read", "min_known_parts": 3,
-                 "quotable": [{"column": "open_on_board", "op": "eq", "value": "yes"}]},
+  "confidence": {"read_column": "site_read", "min_known_parts": 3,
+                 "quotable": [{"column": "new_site_24m", "op": "eq", "value": "yes"}]},
   "bands": {"hot": 70, "warm": 55},
-  "chart": {"slice_by": "employees", "slice_label": "company size"},
+  "chart": {"slice_by": "industry", "slice_label": "what they distribute"},
   "owner_rules": [
-    {"when": [{"column": "employees", "op": "lt", "value": 50}], "owner": "Founder or CEO", "champion": "",
-     "basis": "at under 50 people the founder hires the first operations person [assumption]"},
-    {"when": [{"column": "role_kind", "op": "eq", "value": "revops"}], "owner": "Head of Revenue Operations", "champion": "RevOps manager",
-     "basis": "RevOps roles usually report to the RevOps lead [assumption]"},
-    {"when": [{"column": "role_kind", "op": "eq", "value": "gtm_engineer"}], "owner": "Head of Growth", "champion": "GTM engineering lead",
-     "basis": "GTM engineers often sit in growth at companies this size [assumption]"},
-    {"when": [], "owner": "VP of Sales", "champion": "sales operations lead", "basis": "sales operations reports into sales [assumption]"}],
+    {"when": [{"column": "employees", "op": "lt", "value": 200}], "owner": "COO", "champion": "warehouse manager",
+     "basis": "at under 200 people the COO runs the warehouses [assumption]"},
+    {"when": [{"column": "warehouses", "op": "gte", "value": 3}], "owner": "VP of Distribution", "champion": "director of warehouse operations",
+     "basis": "multi-site distributors have a distribution lead [assumption]"},
+    {"when": [], "owner": "VP of Operations", "champion": "inventory control manager", "basis": "stock accuracy sits with operations [assumption]"}],
   "brief": {"scope_bands": ["hot", "warm"], "min_words": 30, "max_words": 90,
-    "fields": {"industry": "what it does", "hq": "headquarters", "employees": "people", "role_kind": "kind of role",
-               "best_location": "where the role is", "posts_90d": "matching posts, last 90 days", "raised_24m": "raised in the last 2 years",
-               "open_on_board": "role open on their board", "ai_native": "AI-native", "you_use_product": "you use their product",
-               "junior_posts": "junior-level posts", "posts_name_your_tools": "posts name tools you use", "posts_name_automation": "posts mention n8n or Zapier"},
-    "value_labels": {"role_kind": {"gtm_engineer": "GTM engineer", "revops": "revenue operations", "sales_ops": "sales operations", "growth_ops": "growth operations", "other": "other"},
-                     "best_location": {"sf_bay": "the San Francisco Bay Area", "remote_ca_hq": "remote, with a California headquarters", "remote_us": "remote in the US",
-                                       "california": "elsewhere in California", "other_us": "elsewhere in the US", "ny_only": "New York only"},
-                     "industry": {"ai_infra": "AI infrastructure", "devtools": "developer tools", "fintech": "finance software", "gtm_software": "sales and marketing software",
-                                  "data": "data tooling", "security": "security software", "health": "health software"}},
+    "fields": {"industry": "what they distribute", "hq": "headquarters", "employees": "people", "warehouses": "warehouses",
+               "sku_count": "items in the catalog", "system": "how stock is tracked", "ops_posts_90d": "warehouse ops posts, last 90 days",
+               "new_site_24m": "new warehouse in the last 2 years", "same_day_promise": "same-day shipping", "partner_erp": "runs a partner ERP",
+               "came_to_webinar": "came to a webinar", "trade_show": "same trade show"},
+    "value_labels": {"industry": {"industrial": "industrial supplies", "electrical": "electrical supplies", "auto_parts": "auto parts", "medical": "medical supplies",
+                                  "food_bev": "food and drink", "home_goods": "home goods", "apparel": "apparel"},
+                     "system": {"spreadsheets": "spreadsheets", "erp_module": "the ERP's stock module", "legacy_wms": "an older warehouse system", "cloud_wms": "a modern cloud warehouse system"}},
     "banned": ["score", "points", "band", "tier", "our", "we", "S1-"]}}
-# v1 had no points for teams under 50 people; v1.1 added them after the job seeker said small teams fit them best
-JOB_V1 = json.loads(json.dumps(JOB_V1_1))
-JOB_V1["name"] = "Job search model v1 (invented demo)"
-JOB_V1["parts"]["fit"]["rules"][3]["steps"][0]["points"] = 0
+# v1 gave single-warehouse distributors no points; v1.1 gives them some after sales calls showed big single-site catalogs buy too
+C_V1 = json.loads(json.dumps(C_MODEL))
+C_V1["name"] = "Binwright model v1 (invented demo)"
+C_V1["parts"]["fit"]["rules"][1]["steps"][3]["points"] = 0
 
-C_NAMES = ["Lumenfold", "Quarrystack", "Tidewire", "Paperkite AI", "Brasswind Labs", "Mossgate", "Orbitwell", "Kestrel Data",
-  "Halyard Pay", "Sundial Security", "Fernlight Health", "Copperleaf AI", "Inkwell Systems", "Driftline", "Northpaw", "Glassmoor",
-  "Tallgrass Analytics", "Pebblecast", "Waxwing", "Redcliff Labs", "Silo Seven", "Marigold Ops", "Cinderpath", "Bluejay Finance",
-  "Hollowlight", "Quietfield", "Saltbox AI", "Larkline", "Ember & Oak", "Truenorth Signals", "Vellum Works", "Gristmill",
-  "Starling Grid", "Thornbury Cloud", "Ploverly", "Wrenfield", "Ashgrove Data", "Moonrake", "Riverstone Talent", "Seedfund Partners"]
-C_IND = ["ai_infra", "devtools", "fintech", "gtm_software", "data", "security", "health"]
-C_HQ = ["San Francisco", "Oakland", "Palo Alto", "San Mateo", "Los Angeles", "Austin", "Seattle", "New York", "Denver", "Chicago"]
+C_NAMES = ["Lumenfold Supply", "Quarrystack", "Tidewire Electric", "Paperkite Parts", "Brasswind Industrial", "Mossgate Medical", "Orbitwell", "Kestrel Fasteners",
+  "Halyard Marine Supply", "Sundial Distributors", "Fernlight Health Supply", "Copperleaf Electric", "Inkwell Office", "Driftline Auto", "Northpaw Pet", "Glassmoor",
+  "Tallgrass Farm Supply", "Pebblecast", "Waxwing Foods", "Redcliff Tools", "Silo Seven", "Marigold Provisions", "Cinderpath", "Bluejay Bearings",
+  "Hollowlight", "Quietfield Home", "Saltbox Seafood", "Larkline", "Ember & Oak", "Truenorth Hydraulics", "Vellum Paper Co", "Gristmill Foods",
+  "Starling Wire", "Thornbury Valves", "Ploverly", "Wrenfield Apparel", "Ashgrove Lab Supply", "Moonrake", "Riverstone Logistics", "Copperpot Kitchens"]
+C_IND = ["industrial", "electrical", "auto_parts", "medical", "food_bev", "home_goods", "apparel"]
+C_HQ = ["Columbus", "Memphis", "Reno", "Indianapolis", "Dallas", "Atlanta", "Kansas City", "Allentown", "Ontario, California", "Louisville"]
 
 def c_rows(rng):
     rows = []
     for n in C_NAMES:
-        dom = n.lower().replace("&", "and").replace(" ", "").replace(".", "") + ".example"
-        hq = rng.choice(C_HQ)
-        loc = ("sf_bay" if hq in ("San Francisco", "Oakland", "Palo Alto", "San Mateo") and rng.random() < 0.8
-               else "ny_only" if hq == "New York" and rng.random() < 0.6 else rng.choice(["remote_ca_hq", "remote_us", "california", "other_us"]))
-        if loc == "remote_ca_hq" and hq not in ("San Francisco", "Oakland", "Palo Alto", "San Mateo", "Los Angeles"):
-            loc = "remote_us"
-        rows.append({"domain": dom, "company": n, "hq": hq, "industry": rng.choice(C_IND),
-          "employees": rng.choice([12, 28, 45, 70, 120, 180, 260, 420, 650, 900, 1400, 2200, 4800]),
-          "role_kind": rng.choice(["gtm_engineer", "revops", "revops", "sales_ops", "growth_ops", "other"]),
-          "junior_posts": rng.choice([0, 0, 1, 1, 2, 3]), "posts_name_your_tools": rng.choice(["yes", "no", "no"]),
-          "best_location": loc, "posts_90d": rng.choice([0, 1, 1, 2, 3, 4, 6]),
+        dom = n.lower().replace("&", "and").replace(" ", "").replace(".", "").replace(",", "") + ".example"
+        emp = rng.choice([60, 90, 140, 220, 320, 450, 650, 900, 1400, 2200, 3800])
+        rows.append({"domain": dom, "company": n, "hq": rng.choice(C_HQ), "industry": rng.choice(C_IND), "employees": emp,
+          "warehouses": rng.choice([1, 1, 2, 2, 3, 4, 6] if emp >= 300 else [1, 1, 1, 2]),
+          "sku_count": rng.choice([2500, 8000, 15000, 30000, 60000, 120000]),
+          "system": rng.choice(["spreadsheets", "erp_module", "erp_module", "legacy_wms", "legacy_wms", "cloud_wms"]),
+          "ops_posts_90d": rng.choice([0, 1, 1, 2, 3, 4, 6]),
           "last_post": rng.choice(["2026-01-08", "2025-12-20", "2025-11-05", "2025-09-14"]),
-          "raised_24m": rng.choice(["yes", "yes", "no"]), "open_on_board": rng.choice(["yes", "no", "no", ""]),
-          "ai_native": rng.choice(["yes", "no"]), "you_use_product": rng.choice(["yes", "no", "no", "no"]),
-          "posts_name_automation": rng.choice(["yes", "no", "no"]), "board_read": rng.choice(["yes", "yes", "yes", "yes", "no"]),
+          "new_site_24m": rng.choice(["yes", "no", "no"]), "same_day_promise": rng.choice(["yes", "no", ""]),
+          "partner_erp": rng.choice(["yes", "no", "no", ""]), "came_to_webinar": rng.choice(["yes", "no", "no", "no"]),
+          "trade_show": rng.choice(["yes", "no", "no"]), "site_read": rng.choice(["yes", "yes", "yes", "yes", "no"]),
           "exclusion_reason": ""})
-    rows[0].update(hq="San Francisco", employees=180, role_kind="gtm_engineer", junior_posts=2, posts_name_your_tools="yes", best_location="sf_bay",
-                   posts_90d=4, last_post="2026-01-08", raised_24m="yes", open_on_board="yes", ai_native="yes", you_use_product="yes",
-                   posts_name_automation="yes", board_read="yes", industry="ai_infra")
-    rows[1].update(hq="Oakland", employees=420, role_kind="revops", junior_posts=2, best_location="sf_bay", posts_90d=3, last_post="2026-01-08",
-                   raised_24m="yes", open_on_board="yes", ai_native="no", you_use_product="yes", board_read="yes", industry="gtm_software")
-    rows[2].update(hq="San Francisco", employees=28, role_kind="revops", junior_posts=1, best_location="sf_bay", posts_90d=1, last_post="2025-12-20",
-                   raised_24m="yes", open_on_board="yes", ai_native="yes", board_read="yes", industry="devtools")
-    rows[-2]["exclusion_reason"] = "staffing_firm"
-    rows[-1]["exclusion_reason"] = "venture_fund"
+    rows[0].update(industry="electrical", employees=450, warehouses=4, sku_count=60000, system="legacy_wms", ops_posts_90d=4, last_post="2026-01-08",
+                   new_site_24m="yes", same_day_promise="yes", partner_erp="yes", came_to_webinar="yes", trade_show="yes", site_read="yes")
+    rows[1].update(industry="industrial", employees=320, warehouses=3, sku_count=120000, system="erp_module", ops_posts_90d=3, last_post="2026-01-08",
+                   new_site_24m="yes", partner_erp="yes", came_to_webinar="no", trade_show="yes", site_read="yes")
+    rows[2].update(industry="electrical", employees=140, warehouses=1, sku_count=60000, system="spreadsheets", ops_posts_90d=2, last_post="2025-12-20",
+                   new_site_24m="no", partner_erp="yes", came_to_webinar="yes", trade_show="yes", site_read="yes")
+    rows[3].update(industry="auto_parts", employees=650, warehouses=3, sku_count=30000, system="legacy_wms", ops_posts_90d=3, last_post="2025-12-20",
+                   new_site_24m="yes", same_day_promise="yes", partner_erp="yes", trade_show="no", site_read="yes")
+    rows[-2]["exclusion_reason"] = "third_party_logistics"
+    rows[-1]["exclusion_reason"] = "existing_customer"
     return rows
 
 def c_brief(p):
     f = p["facts"]
-    ind, kind = f.get("what it does", "software"), f.get("kind of role", "")
-    s = f"{p['company']} makes {ind} and is based in {f.get('headquarters', '')}, with about {f.get('people', '')} people."
-    if kind and kind != "other":
-        s += f" It is hiring for {kind} work in {f.get('where the role is', '')}."
-    if f.get("matching posts, last 90 days") not in (None, "", "0"):
-        s += f" It posted {f['matching posts, last 90 days']} matching roles in the last 90 days."
-    if f.get("role open on their board") == "yes":
-        s += " A matching role is open on its own job board."
-    if f.get("raised in the last 2 years") == "yes":
-        s += " It raised money in the last two years."
-    if f.get("you use their product") == "yes":
-        s += " You already use its product, which is a natural opener."
+    wh = str(f.get("warehouses", ""))
+    sites = "one warehouse" if wh == "1" else f"{wh} warehouses"
+    s = (f"{p['company']} distributes {f.get('what they distribute', 'goods')} from {sites}, "
+         f"is based in {f.get('headquarters', '')} and has about {f.get('people', '')} people.")
+    if f.get("items in the catalog"):
+        s += f" It carries about {f['items in the catalog']} items and tracks stock in {f.get('how stock is tracked', 'its own system')}."
+    if f.get("warehouse ops posts, last 90 days") not in (None, "", "0"):
+        s += f" It posted {f['warehouse ops posts, last 90 days']} warehouse operations roles in the last 90 days."
+    if f.get("new warehouse in the last 2 years") == "yes":
+        s += " It opened a new warehouse in the last two years."
+    if f.get("came to a webinar") == "yes":
+        s += " Someone there came to a Binwright webinar."
     champ = f", with the {p['champion']} as a second contact" if p.get("champion") else ""
-    s += f" Reach out to the {p['owner']}{champ}, with a short note and one small ask."
+    s += f" Start with the {p['owner']}{champ}."
     return s
 
 def c_runs(d):
-    """Three logged runs, the way a real search builds up: a first pass, a fix after review, then a model change."""
+    """Three logged runs, the way a real model builds up: a first pass, a fix after review, then a model change."""
     log = S / "log_run.py"
-    (d / "model_v1.json").write_text(json.dumps(JOB_V1, indent=1))
+    (d / "model_v1.json").write_text(json.dumps(C_V1, indent=1))
     raw = list(csv.DictReader(open(d / "accounts.csv", newline="")))
     tmp = d / "_before_review.csv"
     with open(tmp, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(raw[0]), lineterminator="\n"); w.writeheader()
         for r in raw: w.writerow({**r, "exclusion_reason": ""})
     runs = d / "runs.jsonl"; runs.unlink(missing_ok=True)
-    run(log, "--model", d / "model_v1.json", "--file", tmp, "--runs", runs, "--as-of", AS_OF, "--at", "2026-01-12T22:15",
-        "--label", "v1, first run", "--note", "First pass of the formula: fit 40, location 25, timing 20, access 15, on every employer with a matching post. Sent to a fresh reviewer before anyone saw it.")
+    run(log, "--model", d / "model_v1.json", "--file", tmp, "--runs", runs, "--as-of", AS_OF, "--at", "2026-01-12T16:15",
+        "--label", "v1, first run", "--note", "First pass of the formula: fit 40, need 25, timing 20, access 15, on every distributor in the list. Sent to a fresh reviewer before anyone saw it.")
     tmp.unlink()
-    run(log, "--model", d / "model_v1.json", "--file", d / "accounts.csv", "--runs", runs, "--as-of", AS_OF, "--at", "2026-01-12T22:40",
-        "--label", "v1 after review", "--note", "The reviewer said revise. A staffing firm and a venture fund were in the list; both are now out with their reason kept. Same weights as v1.")
+    run(log, "--model", d / "model_v1.json", "--file", d / "accounts.csv", "--runs", runs, "--as-of", AS_OF, "--at", "2026-01-12T16:40",
+        "--label", "v1 after review", "--note", "The reviewer said revise. A logistics provider and an existing customer were in the list; both are now out with their reason kept. Same weights as v1.")
     run(log, "--model", d / "model.json", "--file", d / "accounts.csv", "--runs", runs, "--as-of", AS_OF, "--at", "2026-01-13T09:25",
-        "--label", "v1.1, small teams added (current)", "--note", "Teams under 50 people now get size points, because small teams are often the most open to someone early in the role. Weights otherwise unchanged.")
+        "--label", "v1.1, single-site distributors added (current)", "--note", "Distributors with one warehouse now get some fit points, because sales calls showed big single-site catalogs buy too. Weights otherwise unchanged.")
 
 def build(slug, client, model, rows, brief_fn, title, theme=None, chart="none", runs_fn=None):
     d = OUT / slug; d.mkdir(parents=True, exist_ok=True)
@@ -392,5 +383,5 @@ def build(slug, client, model, rows, brief_fn, title, theme=None, chart="none", 
 rng = random.Random(7)
 build("dispatchly", "Dispatchly", A_MODEL, a_rows(rng), a_brief, "Dispatchly target accounts (invented demo)", chart="target")
 build("tracewell", "Tracewell", B_MODEL, b_rows(random.Random(11)), b_brief, "Tracewell target accounts (invented demo)", chart="bands")
-build("job-search", None, JOB_V1_1, c_rows(random.Random(5)), c_brief, "Job search TAM: employers to reach first (invented demo)",
+build("binwright", None, C_MODEL, c_rows(random.Random(5)), c_brief, "Binwright target accounts (invented demo)",
       theme=HERE.parent / "themes" / "canvas.json", chart="both", runs_fn=c_runs)
