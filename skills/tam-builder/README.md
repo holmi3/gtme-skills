@@ -29,7 +29,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent doe
 
 ## See it
 
-Three demo pages built with this skill, and the capstone page it grew out of. The two client demos take on their client's colors; the job search uses the built-in canvas look.
+Three demo pages built with this skill, and the capstone page it grew out of. The two client demos take on their client's colors; Binwright uses the built-in canvas look.
 
 <table>
 <tr>
@@ -37,7 +37,7 @@ Three demo pages built with this skill, and the capstone page it grew out of. Th
 <td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies, the site is dark so the page opens dark.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/job-search.png" alt="Job search demo page in the canvas look, with the round target and the totals bar graph"><br><b>Job search</b> (invented): the same flow turned on a job hunt. The accounts are 40 made-up employers for someone after an entry or mid-level RevOps or GTM engineer role in San Francisco, scored on fit (is it the right kind of role), location (can you work there), timing (are they hiring now) and access (is there a way in). The likely owner is the likely hiring manager's title. Both charts and a score history of three runs.</td>
+<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page in the canvas look, with the round target and the totals bar graph"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 40 made-up distributors scored on fit (what they distribute, how many warehouses, size), need (catalog size, how stock is tracked), timing (warehouse hiring, a new site) and access (a connected ERP, a webinar, a shared trade show). Built-in canvas look, both charts and a score history of three runs.</td>
 </tr>
 <tr>
 <td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
@@ -50,7 +50,7 @@ The three invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py
 
 <img src="docs/images/charts.png" alt="The round target and the totals bar graph side by side" width="100%">
 
-`--chart target`, `--chart bands` or `--chart both`. The target puts every account on one board: closer to the center is a higher total, the rings are the hot and warm cut-offs, the slices are a column you pick (company size here), and research or disqualified rows wait on the rim. Click a dot to open its row. The bar graph shows where the totals bunch up, which helps when you set the cut-offs. Both move with the weights panel. The skill asks which one you want.
+`--chart target`, `--chart bands` or `--chart both`. The target puts every account on one board: closer to the center is a higher total, the rings are the hot and warm cut-offs, the slices are a column you pick (what each company distributes, here), and research or disqualified rows wait on the rim. Click a dot to open its row. The bar graph shows where the totals bunch up, which helps when you set the cut-offs. Both move with the weights panel. The skill asks which one you want.
 
 ### Score history
 

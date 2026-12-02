@@ -1,0 +1,311 @@
+{
+ "name": "Binwright model v1 (invented demo)",
+ "key": "domain",
+ "parts": {
+  "fit": {
+   "max": 40,
+   "unknown_note": "no site or size data",
+   "rules": [
+    {
+     "type": "map",
+     "column": "industry",
+     "label": "what they distribute",
+     "points": {
+      "industrial": 14,
+      "electrical": 14,
+      "auto_parts": 12,
+      "medical": 12,
+      "food_bev": 8,
+      "home_goods": 8,
+      "apparel": 4
+     },
+     "names": {
+      "industrial": "industrial supplies",
+      "electrical": "electrical supplies",
+      "auto_parts": "auto parts",
+      "medical": "medical supplies",
+      "food_bev": "food and drink",
+      "home_goods": "home goods",
+      "apparel": "apparel"
+     }
+    },
+    {
+     "type": "bands",
+     "column": "warehouses",
+     "label": "warehouses",
+     "steps": [
+      {
+       "min": 5,
+       "points": 14
+      },
+      {
+       "min": 3,
+       "points": 12
+      },
+      {
+       "min": 2,
+       "points": 8
+      },
+      {
+       "min": 1,
+       "max": 1,
+       "points": 0
+      }
+     ]
+    },
+    {
+     "type": "bands",
+     "column": "employees",
+     "label": "company size",
+     "steps": [
+      {
+       "min": 50,
+       "max": 199,
+       "points": 6
+      },
+      {
+       "min": 200,
+       "max": 999,
+       "points": 12
+      },
+      {
+       "min": 1000,
+       "max": 2999,
+       "points": 8
+      },
+      {
+       "min": 3000,
+       "points": 3
+      }
+     ]
+    }
+   ]
+  },
+  "need": {
+   "max": 25,
+   "unknown_note": "no catalog or system data",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "sku_count",
+     "label": "items in the catalog",
+     "steps": [
+      {
+       "min": 50000,
+       "points": 13
+      },
+      {
+       "min": 20000,
+       "points": 10
+      },
+      {
+       "min": 5000,
+       "points": 6
+      }
+     ]
+    },
+    {
+     "type": "map",
+     "column": "system",
+     "label": "how stock is tracked",
+     "points": {
+      "spreadsheets": 12,
+      "erp_module": 10,
+      "legacy_wms": 8,
+      "cloud_wms": 3
+     },
+     "names": {
+      "spreadsheets": "spreadsheets",
+      "erp_module": "the ERP's stock module",
+      "legacy_wms": "an older warehouse system",
+      "cloud_wms": "a modern cloud warehouse system"
+     }
+    }
+   ]
+  },
+  "timing": {
+   "max": 20,
+   "unknown_note": "no posts or news found",
+   "rules": [
+    {
+     "type": "bands",
+     "column": "ops_posts_90d",
+     "label": "warehouse ops posts, last 90 days",
+     "steps": [
+      {
+       "min": 5,
+       "points": 8
+      },
+      {
+       "min": 3,
+       "points": 6
+      },
+      {
+       "min": 1,
+       "points": 3
+      }
+     ],
+     "recency": {
+      "column": "last_post",
+      "multipliers": [
+       [
+        45,
+        1.0
+       ],
+       [
+        90,
+        0.75
+       ],
+       [
+        null,
+        0.4
+       ]
+      ]
+     }
+    },
+    {
+     "type": "flag",
+     "column": "new_site_24m",
+     "label": "opened a new warehouse in the last 2 years",
+     "points": 8
+    },
+    {
+     "type": "flag",
+     "column": "same_day_promise",
+     "label": "promises same-day shipping",
+     "points": 4
+    }
+   ]
+  },
+  "access": {
+   "max": 15,
+   "unknown_note": "no way in found",
+   "rules": [
+    {
+     "type": "flag",
+     "column": "partner_erp",
+     "label": "runs an ERP Binwright connects to",
+     "points": 6
+    },
+    {
+     "type": "flag",
+     "column": "came_to_webinar",
+     "label": "someone came to a Binwright webinar",
+     "points": 5
+    },
+    {
+     "type": "flag",
+     "column": "trade_show",
+     "label": "exhibits at the same trade show",
+     "points": 4
+    }
+   ]
+  }
+ },
+ "disqualify": [
+  {
+   "column": "exclusion_reason",
+   "op": "nonblank",
+   "reason": "from_column"
+  }
+ ],
+ "confidence": {
+  "read_column": "site_read",
+  "min_known_parts": 3,
+  "quotable": [
+   {
+    "column": "new_site_24m",
+    "op": "eq",
+    "value": "yes"
+   }
+  ]
+ },
+ "bands": {
+  "hot": 70,
+  "warm": 55
+ },
+ "chart": {
+  "slice_by": "industry",
+  "slice_label": "what they distribute"
+ },
+ "owner_rules": [
+  {
+   "when": [
+    {
+     "column": "employees",
+     "op": "lt",
+     "value": 200
+    }
+   ],
+   "owner": "COO",
+   "champion": "warehouse manager",
+   "basis": "at under 200 people the COO runs the warehouses [assumption]"
+  },
+  {
+   "when": [
+    {
+     "column": "warehouses",
+     "op": "gte",
+     "value": 3
+    }
+   ],
+   "owner": "VP of Distribution",
+   "champion": "director of warehouse operations",
+   "basis": "multi-site distributors have a distribution lead [assumption]"
+  },
+  {
+   "when": [],
+   "owner": "VP of Operations",
+   "champion": "inventory control manager",
+   "basis": "stock accuracy sits with operations [assumption]"
+  }
+ ],
+ "brief": {
+  "scope_bands": [
+   "hot",
+   "warm"
+  ],
+  "min_words": 30,
+  "max_words": 90,
+  "fields": {
+   "industry": "what they distribute",
+   "hq": "headquarters",
+   "employees": "people",
+   "warehouses": "warehouses",
+   "sku_count": "items in the catalog",
+   "system": "how stock is tracked",
+   "ops_posts_90d": "warehouse ops posts, last 90 days",
+   "new_site_24m": "new warehouse in the last 2 years",
+   "same_day_promise": "same-day shipping",
+   "partner_erp": "runs a partner ERP",
+   "came_to_webinar": "came to a webinar",
+   "trade_show": "same trade show"
+  },
+  "value_labels": {
+   "industry": {
+    "industrial": "industrial supplies",
+    "electrical": "electrical supplies",
+    "auto_parts": "auto parts",
+    "medical": "medical supplies",
+    "food_bev": "food and drink",
+    "home_goods": "home goods",
+    "apparel": "apparel"
+   },
+   "system": {
+    "spreadsheets": "spreadsheets",
+    "erp_module": "the ERP's stock module",
+    "legacy_wms": "an older warehouse system",
+    "cloud_wms": "a modern cloud warehouse system"
+   }
+  },
+  "banned": [
+   "score",
+   "points",
+   "band",
+   "tier",
+   "our",
+   "we",
+   "S1-"
+  ]
+ }
+}
