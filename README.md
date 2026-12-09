@@ -5,29 +5,14 @@
 
 # GTM Engineering skills
 
-These are skills I built and ran for go-to-market work, cleaned up so anyone can use them. Enjoy
+Skills I built and ran for go-to-market work, cleaned up so anyone can use them.
 
 Market Segmentation
-- [TAM builder](skills/tam-builder/) start from a client's website and end with a ranked account list, a short brief for each top account, and a page in the client's own colors, with weights and CSV export. Start here: its [README](skills/tam-builder/) 
+- [TAM builder](skills/tam-builder/) starts from a client's website and ends with a ranked account list, a short brief for each top account, and a page in the client's own colors, with weights and CSV export. Start with its [README](skills/tam-builder/).
   Inside it are the [scored lead model](skills/tam-builder/skills/scored-lead-model/), which does the scoring, and [score tuning](skills/tam-builder/skills/score-tuning/), which adjusts it one change at a time. The [context layer template](skills/tam-builder/context-layer-template/) is the plain file "company brain" it fills in for each client.
 
 Outreach
-- [Organic outreach](skills/organic-outreach/) writes easier drafts in your own voice. You export your LinkedIn messages, it learns how you write and which messages got replies, then drafts from that. It never touches LinkedIn, so there is no automation to get your account banned. Start with its [README](skills/organic-outreach/). Inside it are [copy review](skills/organic-outreach/skills/copy-review/), a second reader that scores how AI a draft sounds and says PASS or REVISE, and the [outreach learning loop](skills/organic-outreach/skills/outreach-learning-loop/), which turns what got replies into rule changes a person approves.
-
-```
-skills/
-  tam-builder/
-    skills/
-      scored-lead-model/
-      score-tuning/
-    context-layer-template/
-    scripts/  references/  example/
-  organic-outreach/
-    skills/
-      copy-review/
-      outreach-learning-loop/
-    scripts/  references/  templates/  example/
-```
+- [Organic outreach](skills/organic-outreach/) writes easier drafts in your own voice. You export your LinkedIn messages, it learns how you write and which messages got replies, then drafts from that. It never touches LinkedIn, so there is no automation to get your account banned. Start with its [README](skills/organic-outreach/). Inside are [copy review](skills/organic-outreach/skills/copy-review/), a second reader that scores how AI a draft sounds and says PASS or REVISE, and the [outreach learning loop](skills/organic-outreach/skills/outreach-learning-loop/), which turns what got replies into rule changes a person approves.
 
 Wherever there's a score, the model reads and a script does the math, so you can check every number. And nothing sends or merges until a person says yes.
 
