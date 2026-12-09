@@ -11,36 +11,36 @@
 
 </div>
 
-Most target account lists are a spreadsheet of logos with a score nobody can explain. Here every account says why it ranks, who likely owns the decision and what is still unknown. A rep can trust it, and a RevOps lead can change a weight and rerun it in seconds.
+Most target account lists are a spreadsheet of logos with a score nobody can explain. Here every account says why it ranks, who likely owns the decision and what is still unknown. A RevOps lead can change a weight and rerun it in seconds.
 
-It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent does the reading and writing. Small Python scripts do the checking and the math, so every fact can be traced back to a quote on a public page.
+It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent reads and writes; small Python scripts check and count, so every fact traces back to a quote on a public page.
 
 ## What you get
 
-- **A ranked list, not a pile.** Every account lands in hot, warm, cold, research or out, so sales knows who to call this week and who to leave alone.
-- **A reason for every score.** Open any row and you see the points line by line: "fit 33 = 12 B2B software + 12 size (640) + ...". No black box.
-- **Quotes that check out.** Facts come from public pages, word for word. A script throws out any quote that isn't on the saved page, so nothing made up gets into the list.
-- **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it was written from.
-- **A page in the client's own look.** It reads the client's homepage for colors, fonts and corner shape, builds a light and a dark theme, and checks the contrast. It's one HTML file that opens from disk.
-- **Weights you can drag in the meeting.** When sales asks "what if timing mattered more?", move the slider and the list re-sorts on the spot. The panel then tells you which model edits give the same result.
-- **Use the tools you already pay for, or none.** Before it starts, it asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export. It uses the ones you have and falls back to free public pages for the rest, so a missing tool never stops the build.
+- **A ranked list.** Every account lands in hot, warm, cold, research or out, so sales knows who to call this week and who to leave alone.
+- **A reason for every score.** Open a row and see the points line by line: "fit 33 = 12 B2B software + 12 size (640) + ...".
+- **Quotes that check out.** Facts come word for word from public pages. A script throws out any quote that isn't on the saved page.
+- **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it came from.
+- **A page in the client's own look.** It reads the homepage for colors, fonts and corner shape, builds a light and a dark theme, and checks the contrast. One HTML file that opens from disk.
+- **Weights you can drag in the meeting.** Move a slider and the list re-sorts on the spot; the panel then says which model edits give the same result.
+- **The tools you already pay for, or none.** It asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export, uses the ones you have and falls back to free public pages for the rest.
 - **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
-- **A person signs off** after stages 1, 4, 7 and 8. Nothing gets sent or synced to a CRM without a yes.
+- **A person signs off** after stages 1, 4, 7 and 8. Nothing is sent or synced to a CRM without a yes.
 
 ## See it
 
-Three demo pages built with this skill, and the capstone page it grew out of. Binwright is the full-size one, in the built-in canvas look; the two client demos take on their client's colors.
+Three demo pages built with this skill, and the capstone page it grew out of. Binwright is full size, in the built-in canvas look; the two client demos take on their client's colors.
 
 <table>
 <tr>
-<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page: the scoring graph, with part cards and sliders feeding the score, feeding a full bar graph of 1,582 scored totals and the band counts"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 1,800 made-up distributors scored on fit (what they distribute, how many warehouses, size), need (catalog size, how stock is tracked), timing (warehouse hiring, a new site) and access (a connected ERP, a webinar, a shared trade show). The scoring graph on top, the built-in canvas look, both charts and a score history of four runs.</td>
+<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page: the scoring graph, with part cards and sliders feeding the score, feeding a full bar graph of 1,582 scored totals and the band counts"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 1,800 made-up distributors scored on fit, need, timing and access, with the scoring graph, both charts and a score history of four runs.</td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. A short list of 24 made-up companies in the client's light theme.</td>
-<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. A short list of 22 made-up companies; the site is dark so the page opens dark.</td>
+<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. 24 made-up companies in the client's light theme.</td>
+<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies; the site is dark, so the page opens dark.</td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone. 1,987 live accounts scored on public signals only, rendered by the earlier capstone script before this skill's page renderer existed. The header explains the four score parts in plain words before anyone sees a number.</td>
+<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone: 1,987 live accounts scored on public signals only, rendered by the earlier capstone script. The header explains the four score parts in plain words before anyone sees a number.</td>
 </tr>
 </table>
 
@@ -48,19 +48,19 @@ The three invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py
 
 ### Scoring graph
 
-`--graph` draws the model at the top of the page: each part is a card with its question, its points and a slider per rule; the parts feed the Score card (the formula and the top six), and the score feeds the Bands card (a bar graph of every total, the band counts and the cut-offs). Move a slider and the whole page re-scores in the browser. Nothing on disk changes.
+`--graph` draws the model at the top of the page: each part is a card with its question, its points and a slider per rule. The parts feed the Score card (the formula and the top six), which feeds the Bands card (a bar graph of every total, the band counts and the cut-offs). Move a slider and the page re-scores in the browser; nothing on disk changes.
 
 ### Pick a chart
 
 <img src="docs/images/charts.png" alt="The round target and the totals bar graph side by side" width="100%">
 
-`--chart target`, `--chart bands` or `--chart both`. The target puts every account on one board: closer to the center is a higher total, the rings are the hot and warm cut-offs, the slices are a column you pick (what each company distributes, here), and research or disqualified rows wait on the rim. Click a dot to open its row. The bar graph shows where the totals bunch up, which helps when you set the cut-offs. Both move with the weights panel. The skill asks which one you want.
+`--chart target`, `--chart bands` or `--chart both` (the skill asks which). The target puts every account on one board: closer to the center is a higher total, the rings are the hot and warm cut-offs, the slices are a column you pick (here, what each company distributes), and research or disqualified rows wait on the rim. Click a dot to open its row. The bar graph shows where totals bunch up, which helps when setting cut-offs. Both move with the weights panel.
 
 ### Score history
 
 <img src="docs/images/history.png" alt="Score history: every run of the model, newest first, each with a stacked band bar and a short note" width="100%">
 
-Every run of the model, newest first: what it was called, when it ran, one bar of its band counts, and a sentence on what changed and why. `scripts/log_run.py` adds a run each time the model or the data changes, so anyone can see why a company moved.
+Every run of the model, newest first: its name, when it ran, a bar of its band counts and a sentence on what changed. `scripts/log_run.py` adds a run each time the model or data changes, so anyone can see why a company moved.
 
 ### Open a row
 
@@ -72,7 +72,7 @@ The brief, the likely owner and why, the score part by part, and "All signals": 
 
 <img src="docs/images/weights.png" alt="The Try other weights panel with one slider per rule" width="100%">
 
-One slider per rule, plus the hot and warm cut-offs. Presets like "Timing counts double" for a quick what-if. Nothing on disk changes until you edit the model.
+One slider per rule, plus the hot and warm cut-offs, and presets like "Timing counts double". Nothing on disk changes until you edit the model.
 
 ## Quick start
 
@@ -85,7 +85,7 @@ bash run_example.sh
 open output/ranked.html        # or xdg-open / start
 ```
 
-That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to try breaking it.
+That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to break it.
 
 **2. Install the skill.** Copy this folder into your agent's skills directory:
 
@@ -99,7 +99,7 @@ cp -r gtme-skills/skills/tam-builder ~/.claude/skills/
 Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
 ```
 
-It first asks which data platforms you have (y or n for each), then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks you only what the pages couldn't answer.
+It asks which data platforms you have, then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks only what the pages couldn't answer.
 
 **Run a single step yourself.** Each script works on its own:
 
@@ -113,7 +113,7 @@ python3 scripts/render_page.py --model model.json --file accounts.csv --evidence
   --theme theme.json --out ranked.html
 ```
 
-Every script has `--help` with the full story.
+Every script has `--help`.
 
 ## How it works
 
@@ -132,7 +132,7 @@ flowchart LR
 
 ✋ = a person signs off before the next stage.
 
-The score has four parts, 100 points in all by default: **fit** (is this the kind of company that buys?), **prize** (how big could the deal be?), **awareness** (do they already use something like this?) and **timing** (is now a good moment?). The weights live in a JSON file, not in the code, so a change is a one-line edit and a rerun. Before rolling a model out, it's tuned on a small test set of strong, decent and bad accounts until they separate. [`SKILL.md`](SKILL.md) has every stage in full.
+The score has four parts, 100 points by default: **fit** (is this the kind of company that buys?), **prize** (how big could the deal be?), **awareness** (do they already use something like this?) and **timing** (is now a good moment?). Weights live in a JSON file, so a change is a one-line edit and a rerun. Before rollout, the model is tuned on a small test set of strong, decent and bad accounts until they separate. [`SKILL.md`](SKILL.md) has every stage in full.
 
 ## How it stays honest
 
@@ -155,7 +155,7 @@ The score has four parts, 100 points in all by default: **fit** (is this the kin
 | [`demos/`](demos/) | the three invented demo pages shown above |
 | [`themes/`](themes/) | the built-in canvas look, for pages that are not for a client |
 
-Everything it needs is in this folder, so you can copy it on its own.
+Everything it needs is in this folder; copy it on its own.
 
 ## FAQ
 
