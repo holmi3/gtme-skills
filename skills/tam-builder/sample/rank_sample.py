@@ -3,13 +3,13 @@
     python3 rank_sample.py --rules rules.json --accounts accounts_in.json --out accounts.json [--names private_names.txt]
 
 Score = size points + event points, from two ladders in rules.json. A row with no public size gets no score and no
-tier ("Size not found") and is listed last. Order inside a tier: rows with no rival named, then switch plays, then
-unit-level rows, then score, then name. Every rule learned from reviews is a check here, so a bad row stops the build
+tier ("Size not found") and is listed last. Order inside a tier: whole-company rows with no rival named, then unit-level
+rows, then switch plays (any row with a rival named), each group by score, then name. Every rule learned from reviews is a check here, so a bad row stops the build
 instead of reaching the page. Rows that fail a hard check move to "excluded" with the reason; nothing is dropped
 silently. Python 3.8+, standard library only.
 """
 import argparse, json, re, sys
-from urllib.parse import urlparse
+from urllib.parse import unquote
 
 TIER_ORDER = {'High fit': 0, 'Medium fit': 1, 'Low fit': 2, 'Size not found': 3}
 # Only these fields reach the page; working notes stay in the input file (rule: no builder notes in embedded data).
@@ -17,7 +17,10 @@ PUBLIC_FIELDS = ('rank', 'n', 'domain', 'vertical', 'tier', 'score', 'fit', 'tim
                  'sig', 'sig_label', 'sig_short', 'employees', 'locations', 'size_show', 'band', 'size_url', 'size_src',
                  'size_src_label', 'size_asof', 'size_note', 'why', 'why_seller', 'basis', 'tim_q', 'tim_url', 'publisher',
                  'pub_date', 'date_show', 'checked', 'src_note')
-BUILDER_WORDS = re.compile(r'\b(TODO|FIXME|ICP|builder|reviewer|blocking|backfill|scraped?|Clay|placeholder|unverified)\b', re.I)
+# Working-note words that must never reach the page. Quotes (tim_q) are verbatim and not scanned.
+BUILDER_WORDS = re.compile(r'\b(TODO|FIXME|TBD|ICP|reviewer|blocking|backfill|placeholder|unverified|scraped)\b', re.I)
+TEXT_FIELDS = ('n', 'why', 'why_seller', 'basis', 'size_note', 'src_note', 'size_show', 'size_src', 'size_src_label',
+               'size_asof', 'sig_label', 'publisher', 'date_show', 'vertical', 'unit', 'rival')
 
 
 def ladder(value, steps):
@@ -40,9 +43,26 @@ def canonical_domain(d):
     return d[4:] if d.startswith('www.') else d
 
 
+def is_switch(a):
+    return a.get('lane') == 'switch' or bool(a.get('rival') or a.get('rival_url'))
+
+
+def url_slug(u):
+    """URL as lower-case words joined by '-', so 'Jane_Doe', 'jane%20doe' and 'jane+doe' all read 'jane-doe'."""
+    return '-' + re.sub(r'[^a-z0-9]+', '-', unquote(u or '').lower()).strip('-') + '-'
+
+
 def problems(a, rules, names):
     """Hard checks: any hit excludes the row (with the reason)."""
     out = []
+    if not a.get('n') or not a.get('sig'):
+        return ['missing company name or event type']
+    if a['sig'] not in rules['event_points']:
+        out.append(f'unknown event type {a["sig"]!r} (add it to event_points)')
+    for k in ('employees', 'locations'):
+        v = a.get(k)
+        if v is not None and (isinstance(v, bool) or not isinstance(v, int) or v <= 0):
+            out.append(f'{k} must be a whole number above 0 or left out, not {v!r}')
     if not a.get('tim_url') or not a.get('tim_q'):
         out.append('no openable event source (a row with no link and quote is excluded, not kept)')
     if a.get('employees') or a.get('locations'):
@@ -52,26 +72,32 @@ def problems(a, rules, names):
             out.append('size has no as-of date (write the date, or "not stated")')
     if a.get('unit') and (a.get('employees') or a.get('locations')) and a.get('size_scope') != 'unit':
         out.append('event belongs to a unit or brand but the size is the parent\'s (use the unit\'s size or leave it unknown)')
-    year = str(a.get('pub_date') or '')[:4]
-    if year and year != str(rules['event_year']) and a.get('sig') not in rules.get('old_event_sigs', []):
-        out.append(f'event dated {year}, scored as a {rules["event_year"]} event')
+    m = re.search(r'\b(19|20)\d\d\b', str(a.get('pub_date') or ''))
+    old = a.get('sig') in rules.get('old_event_sigs', [])
+    if not m:
+        out.append('event has no date with a year (pub_date)')
+    elif old and int(m.group(0)) >= rules['event_year']:
+        out.append(f'event dated {m.group(0)} but typed as an older event ({a["sig"]})')
+    elif not old and int(m.group(0)) != rules['event_year']:
+        out.append(f'event dated {m.group(0)}, scored as a {rules["event_year"]} event')
     if a.get('off_offer'):
         out.append('event has nothing to do with the seller\'s offer')
     for u in (a.get('tim_url'), a.get('size_url'), a.get('rival_url')):
-        low = (u or '').lower()
-        for n in names:
-            if n and n in low:
-                out.append('a person\'s name is in a URL')
-    for k in ('why', 'why_seller', 'size_note', 'basis', 'src_note'):
-        if BUILDER_WORDS.search(str(a.get(k) or '')):
-            out.append(f'builder wording in {k}: {BUILDER_WORDS.search(str(a[k])).group(0)}')
+        slug = url_slug(u)
+        if any(('-' + n + '-') in slug or ('-' + n.replace('-', '') + '-') in slug for n in names):
+            out.append('a person\'s name is in a URL')
+            break
+    for k in TEXT_FIELDS:
+        hit = BUILDER_WORDS.search(str(a.get(k) or ''))
+        if hit:
+            out.append(f'working-note wording in {k}: {hit.group(0)}')
     return out
 
 
 def score_row(a, rules):
     ev = rules['event_points']
-    if a['sig'] not in ev:
-        raise SystemExit(f'{a["n"]}: unknown event type {a["sig"]!r}; add it to event_points')
+    if is_switch(a):
+        a['lane'] = 'switch'
     a['tim'] = ev[a['sig']]['points']
     a.setdefault('sig_label', ev[a['sig']]['label'])
     a.setdefault('sig_short', ev[a['sig']].get('short', a['sig']))
@@ -93,7 +119,7 @@ def score_row(a, rules):
 
 
 def order_key(a):
-    return (TIER_ORDER[a['tier']], 1 if a.get('lane') == 'switch' else 0, 1 if a.get('unit') else 0,
+    return (TIER_ORDER[a['tier']], 1 if is_switch(a) else 0, 1 if a.get('unit') else 0,
             -(a['score'] if a['score'] is not None else -1), a['n'].lower())
 
 
@@ -107,18 +133,18 @@ def main():
     args = ap.parse_args()
     rules = json.load(open(args.rules))
     data = json.load(open(args.accounts))
-    names = [re.sub(r'\s+', '-', l.strip().lower()) for l in open(args.names)] if args.names else []
+    names = [url_slug(l).strip('-') for l in open(args.names) if l.strip()] if args.names else []
 
     kept, excluded, seen = [], list(data.get('excluded', [])), {}
     for a in data['accounts']:
         a['domain'] = canonical_domain(a.get('domain'))
-        key = a['domain'] or a['n'].lower()
+        key = a['domain'] or str(a.get('n', '')).lower()
         if key in seen:
             excluded.append({'n': a['n'], 'domain': a['domain'], 'cat': 'duplicate', 'reason': f'same domain as {seen[key]}'})
             continue
         bad = problems(a, rules, names)
         if bad:
-            excluded.append({'n': a['n'], 'domain': a['domain'], 'cat': 'failed check', 'reason': '; '.join(bad)})
+            excluded.append({'n': a.get('n', '(no name)'), 'domain': a['domain'], 'cat': 'failed check', 'reason': '; '.join(bad)})
             continue
         seen[key] = a['n']
         kept.append(score_row(a, rules))
@@ -127,13 +153,14 @@ def main():
     for i, a in enumerate(kept, 1):
         a['rank'] = i
     top = kept[:args.top_clean]
-    if any(a.get('lane') == 'switch' or a.get('unit') or a['score'] is None for a in top):
+    bad_top = [a for a in top if is_switch(a) or a.get('unit') or a['score'] is None]
+    if bad_top:
         raise SystemExit(f'top {args.top_clean} must be scored, whole-company rows with no rival named: '
-                         + ', '.join(f'#{a["rank"]} {a["n"]}' for a in top if a.get('lane') == 'switch' or a.get('unit') or a['score'] is None))
+                         + ', '.join(f'#{a["rank"]} {a["n"]}' for a in bad_top))
 
     public = [{k: a[k] for k in PUBLIC_FIELDS if k in a} for a in kept]
     counts = {t: sum(1 for a in kept if a['tier'] == t) for t in TIER_ORDER}
-    json.dump({'accounts': public, 'excluded': excluded, 'counts': counts}, open(args.out, 'w'), indent=1, ensure_ascii=False)
+    json.dump({'accounts': public, 'excluded': excluded, 'counts': counts, 'tiers': rules['tiers']}, open(args.out, 'w'), indent=1, ensure_ascii=False)
     print(f'{len(public)} ranked', counts, f'{len(excluded)} excluded')
     for x in excluded:
         if x.get('cat') in ('failed check', 'duplicate'):

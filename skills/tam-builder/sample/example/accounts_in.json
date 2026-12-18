@@ -285,18 +285,18 @@
   },
   {
    "n": "Northwind Clinics",
-   "domain": "https://www.Northwind-Clinics.example/",
+   "domain": "Northwind-Clinics.example",
    "vertical": "Health care",
    "sig": "cc_replace",
    "pub_date": "2026-03-04",
    "tim_q": "Duplicate.",
-   "tim_url": "https://news.https://Northwind-Clinics.example//2026/northwind-clinics",
+   "tim_url": "https://news.northwind-clinics.example/2026/northwind-clinics",
    "publisher": "Northwind Clinics newsroom",
    "checked": "2026-12-01",
    "why": "Duplicate row",
    "why_seller": "x",
    "employees": 24000,
-   "size_url": "https://www.https://Northwind-Clinics.example//about",
+   "size_url": "https://www.northwind-clinics.example/about",
    "size_asof": "2025"
   }
  ],

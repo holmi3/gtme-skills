@@ -414,5 +414,9 @@
   "Medium fit": 3,
   "Low fit": 3,
   "Size not found": 3
+ },
+ "tiers": {
+  "high": 80,
+  "medium": 60
  }
 }

@@ -10,7 +10,7 @@ A small, checked account list for one seller, as one page you can open from disk
 | `tests.js` | Playwright tests at 1280 px and 390 px: counts, order, filters, search, details, CSV against the screen, download, no sideways scroll, no "ICP" |
 | `record.js` | films the page itself at a square phone size for the GIF |
 | `scenes.py` | checks the film: first frame is a working page, caption hold times, cuts and still holds |
-| `example/` | an invented seller (Callbright) with 19 invented candidates: 15 ranked, 4 stopped by the checks |
+| `example/` | an invented seller (Callbright): 19 invented candidates (15 ranked, 4 stopped by the checks) and invented customers for the customer-fit check |
 
 ## Run the example
 ```

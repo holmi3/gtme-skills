@@ -12,28 +12,28 @@ The kit is in `sample/`: `rank_sample.py` scores, orders and checks the rows; `b
 4. **Size each row from a public, dated source** (a filing, a company page, a public profile with a date). Write the as-of date, or "not stated". No public size means the row goes to the *Size not found* group: no score, no tier, listed last. Never fill it from a paid platform value with no public link.
 5. **Exclude before you rank, and say why.** The seller itself, companies it names as customers, sponsors or partners, its owners and resellers, and rival vendors go in `excluded` with a reason. Search the seller's site, blog and newsroom for each ranked name one by one: customer pages miss a lot.
 6. **Run `rank_sample.py`.** It moves any row that fails a check into `excluded` with the reason, scores the rest, orders them and stops if the top rows are not clean.
-7. **Customer-fit check.** Score the seller's named customers blind with the same size rule, next to a few small firms that should not fit. Report the medians and the misses on the page. If customers do not score where the sample sits, the size rule is wrong: fix it before anyone sees the page.
+7. **Customer-fit check.** Score the seller's named customers blind with the same size rule, next to a few small firms that should not fit (the example computes it from `example/customers.json`). Report the medians and the misses on the page. If customers do not score where the sample sits, the size rule is wrong: fix it before anyone sees the page.
 8. **Build, test, film.** Make the page with `build_page.py` (copy `sample/example/make_example.py`), run `node sample/tests.js <page.html> <accounts.json>` at 1280 px and 390 px until it passes, then `node sample/record.js <page.html> <frames>` and encode the GIF and MP4 (commands in `sample/README.md`). Check `scenes.py` output: the first frame is a working page, not a title card, and every caption stays up at least 1.5 seconds.
 9. **Fresh review.** Someone who did not build it re-opens every link in the top rows and a spread of the rest, checks each quote is on its page, each size matches its source and date, and the page says nothing the data cannot back. At most two correction rounds; then ship what passes and list what is open.
 
 ## Rules (each one caught a real mistake)
 
-| Rule | Why it exists | Where it is enforced |
+| Rule | Why it exists | How it is held |
 |---|---|---|
 | The event and the size belong to the same company. A brand or unit event needs that unit's size, or the row goes to Size not found. | A small startup's event was once paired with a large company of a similar name, and a store brand's event borrowed its parent's headcount. | `rank_sample.py` (`unit` + `size_scope`) |
 | Every shown size has a public link and an as-of date (or "date not stated"). | Unlinked platform sizes were off by 2x or more against public filings. | `rank_sample.py` |
 | A row with no openable source is excluded, not kept with a note. | Links that did not open were left in; a reader cannot check them. | `rank_sample.py` |
-| Last year's event scores as last year's event. | An old event scored like a current one and lifted a row into the top tier. | `rank_sample.py` (`event_year`, `old_event_sigs`) |
-| Drop rows whose event has nothing to do with the seller's offer. | Off-topic events (a store opening for a phone-system seller) filled the list. | `off_offer` flag in `rank_sample.py` |
+| Every event has a dated year, and last year's event scores as last year's event. | An old event scored like a current one and lifted a row into the top tier. | `rank_sample.py` (`event_year`, `old_event_sigs`) |
+| Drop rows whose event has nothing to do with the seller's offer. | Off-topic events (a store opening for a phone-system seller) filled the list. | judgment: set `off_offer` on the row and `rank_sample.py` excludes it |
 | The first five rows are scored, whole-company, and have no rival named. | A switch play once sat at #1. | `rank_sample.py --top-clean` |
-| Switch plays (a rival names the account on a public page) get a tag and sit after clean rows in their tier, with the rival's page linked. | Readers need to see why the row is different. | `rank_sample.py` order, `tests.js` tag test |
+| Switch plays (a rival names the account on a public page) get a tag and sit last in their tier, after clean and unit rows, with the rival's page linked. Any row with a rival named is a switch play. | Readers need to see why the row is different. | `rank_sample.py` order, `tests.js` tag test |
 | No person names in URLs. | A quote link carried an executive's name in its slug. | `rank_sample.py --names` (a private, local file; never commit it) |
-| No builder notes on the page or in its embedded data. | Working notes ("blocking", "backfill") were found inside the page's JSON. | `PUBLIC_FIELDS` whitelist and the wording check in `rank_sample.py` |
+| No builder notes on the page or in its embedded data. | Working notes ("blocking", "backfill") were found inside the page's JSON. | `rank_sample.py`: only `PUBLIC_FIELDS` reach the page, and a word list is checked in their text (not in quotes); the method text you write is review only |
 | No "ICP" on the page; say "inferred profile". | You were not given the seller's ICP. | `tests.js` |
 | Contacts are "a next step", never included or downloadable; the CSV is a "preview" of the rows on screen. | The page must not promise what it does not hold. | `rankpage.html`, `tests.js` |
 | Unknown size is its own group, never the lowest tier. | Missing data is not a low score. | `rank_sample.py`, `tests.js` |
-| No "not a customer" claims; say "status unknown" when the seller's pages were checked and nothing was found. | Public pages do not list every customer. | method text (`make_example.py`) |
-| Use the seller's own rules on the #1 row (for example, a unit president is not a company-wide buyer). | A top row once failed the seller's own definition. | review step 9 |
+| No "not a customer" claims; say "status unknown" when the seller's pages were checked and nothing was found. | Public pages do not list every customer. | review only (the example's method text shows the wording) |
+| Use the seller's own rules on the #1 row (for example, a unit president is not a company-wide buyer). | A top row once failed the seller's own definition. | review only (step 9) |
 
 ## What a sample says and does not say
 

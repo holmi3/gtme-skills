@@ -19,6 +19,15 @@ cnt = collections.Counter(a['tier'] for a in A)
 rules = json.load(open(os.path.join(HERE, 'rules.json')))
 sw = sum(1 for a in A if a.get('lane') == 'switch')
 
+# Customer-fit check: the seller's named customers and a few non-fits, scored blind with the same size ladder.
+cust = json.load(open(os.path.join(HERE, 'customers.json')))
+size_pts = lambda n: next(p for f, p in rules['employee_points'] if n >= f)
+med = lambda xs: sorted(xs)[len(xs) // 2] if len(xs) % 2 else (sorted(xs)[len(xs) // 2 - 1] + sorted(xs)[len(xs) // 2]) / 2
+c_pts = [size_pts(c['employees']) for c in cust['customers']]
+n_pts = [size_pts(c['employees']) for c in cust['nonfits']]
+s_pts = [a['fit'] for a in A if a.get('employees')]
+misses = [c['n'] + f" ({c['employees']:,})" for c in cust['customers'] if size_pts(c['employees']) < 26]
+
 THEME = """:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#14213D;--muted:#5B6474;--line:#D9DCE3;--band:#14213D;--on-band:#F7F5F0;
 --hot-bg:#1F6F5C;--hot-fg:#FFFFFF;--warm-bg:#F2C14E;--warm-fg:#14213D;--r:14px;
 --body:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--display:Georgia,'Times New Roman',serif}"""
@@ -43,9 +52,9 @@ method = f"""
 <p class="mut">High fit {rules['tiers']['high']}+, Medium fit {rules['tiers']['medium']} to {rules['tiers']['high'] - 1}, Low fit under {rules['tiers']['medium']}. Companies sized by locations use the same points on a locations scale.</p>
 </div></div>
 <div class="lab" style="margin-top:22px">Order and switch plays</div>
-<p>Within each fit tier, accounts with no rival named come first, then by score. {sw} accounts are marked <span class="sw" style="margin:0">Switch play</span>: a rival's own public page names them as a customer. Rows where the event belongs to one unit are scored with that unit's size and listed after whole-company rows.</p>
+<p>Within each fit tier, whole-company accounts with no rival named come first, then rows where the event belongs to one unit (scored with that unit's own size), then switch plays, each by score. {sw} accounts are marked <span class="sw" style="margin:0">Switch play</span>: a rival's own public page names them as a customer.</p>
 <div class="lab" style="margin-top:22px">Customer-fit check</div>
-<p>Six companies Callbright names as customers were held out and scored blind with the same size rule, next to three small firms that should not fit: the customers' median is 38 size points, the sample's is 38, the non-fits' is 14. Only the size half could be tested.</p>
+<p>{len(c_pts)} companies Callbright names as customers were held out and scored blind with the same size rule, next to {len(n_pts)} small firms that should not fit: the customers' median is {med(c_pts):g} size points, the sample's is {med(s_pts):g}, the non-fits' is {med(n_pts):g}. {('Misses: ' + ', '.join(misses) + (' is a customer' if len(misses) == 1 else ' are customers') + ' too, so smaller firms buy. ') if misses else ''}Only the size half could be tested.</p>
 <div class="lab" style="margin-top:22px">Coverage</div>
 <ul class="cov">
 <li>{N} US companies: {cnt['High fit']} High fit, {cnt['Medium fit']} Medium fit, {cnt['Low fit']} Low fit, {cnt['Size not found']} Size not found.</li>

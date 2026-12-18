@@ -2,7 +2,7 @@
 // Checks the ranked sample page against its own data: counts, filters, search, details, CSV vs screen, download, 1280 px and 390 px.
 const {chromium}=require('playwright');const fs=require('fs');
 const [html,dataPath,outPath]=process.argv.slice(2);
-const A=JSON.parse(fs.readFileSync(dataPath)).accounts;
+const D=JSON.parse(fs.readFileSync(dataPath)),A=D.accounts,CUT=D.tiers||{high:80,medium:60};
 const results=[];let fails=0;
 const ok=(name,cond,info='')=>{results.push({name,pass:!!cond,info:String(info).slice(0,300)});if(!cond){fails++;console.log('FAIL',name,info)}};
 const byTier=t=>A.filter(a=>a.tier===t).length;
@@ -26,7 +26,7 @@ for(const [w,h,tag] of [[1280,900,'desktop'],[390,844,'390px']]){
  ok(T('scored rows descend within tier, lane and unit group, unknown size last'),sc.every((a,i)=>i===0||grp(sc[i-1])<grp(a)||(grp(sc[i-1])===grp(a)&&sc[i-1].score>=a.score))&&A.slice(sc.length).every(a=>a.score==null));
  if(A.some(a=>a.lane)){const sw=await p.$$eval('[data-testid=row]',rs=>rs.map(r=>!!r.querySelector('.sw')));ok(T('switch-play tag on exactly the switch rows'),sw.every((x,i)=>x===(A[i].lane==='switch')),sw.filter(Boolean).length);}
  ok(T('score = size points + event points'),sc.every(a=>a.score===a.fit+a.tim));
- ok(T('tier bands follow score'),A.every(a=>a.score==null?a.tier==='Size not found':a.tier===(a.score>=80?'High fit':a.score>=60?'Medium fit':'Low fit')));
+ ok(T('tier bands follow score'),A.every(a=>a.score==null?a.tier==='Size not found':a.tier===(a.score>=CUT.high?'High fit':a.score>=CUT.medium?'Medium fit':'Low fit')));
  // tier filters via tiles and chips
  for(const [t,c] of [['High fit','t-high'],['Medium fit','t-med'],['Low fit','t-low'],['Size not found','t-snf']]){
   await p.click(`[data-testid=tile-${c}]`);const n=await shownN();const tags=await p.$$eval('[data-testid=row] .tag',x=>x.map(e=>e.textContent));
