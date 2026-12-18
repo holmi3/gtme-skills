@@ -99,6 +99,9 @@ Follow `references/hand-check.md`: a fixed-seed sample of 25 hot accounts, one c
 - A one-paragraph summary: universe size, band counts, what the score rests on, what it does not know, the date it was built and when it goes stale.
 - Ask the owner before anything leaves the folder: emailing it, sharing a link, or a CRM import. Contacts are a separate, later step.
 
+## Ranked sample (a short list for outreach or a first meeting)
+When the ask is a small list for one seller to show in a message or a first call, not a full build, follow `references/ranked-sample.md` and use the kit in `sample/`. It infers the seller's profile from its own pages (and says so: never "your ICP"), scores size plus the best dated event of the year, puts accounts with no public size in their own "Size not found" group, runs a blind customer-fit check, and makes one tested page and a GIF filmed from it. `sample/rank_sample.py` turns each review lesson into a check: a row with no openable source, a size with no public link or date, a unit event scored with the parent's size, or last year's event scored as this year's is moved to `excluded` with the reason, and the build stops if a switch play or a unit row would sit in the top five. `sample/example/` runs it on an invented seller.
+
 ## Refreshing
 Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull the fluid signals (timing) on a schedule; fit and prize change rarely. Any change to the model goes through the iteration log, never a hand edit to a score column.
 
@@ -123,6 +126,8 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/universe.md` | building and cleaning the universe |
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
+| `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
+| `sample/` | the ranked sample kit: `rank_sample.py` (score, order, checks), `build_page.py` + `rankpage.html` (one page), `tests.js` (Playwright, 1280 and 390 px), `record.js` + `scenes.py` (GIF from the page), `example/` (invented seller) |
 | `example/` | the whole flow on invented data |
 | `demos/` | three invented demo pages; `binwright/` is the full one: 1,800 accounts, the scoring graph, the canvas look, both charts and a score history |
 
