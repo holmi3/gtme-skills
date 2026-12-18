@@ -55,7 +55,7 @@ def url_slug(u):
 def problems(a, rules, names):
     """Hard checks: any hit excludes the row (with the reason)."""
     out = []
-    if not a.get('n') or not a.get('sig'):
+    if not isinstance(a.get('n'), str) or not a['n'].strip() or not isinstance(a.get('sig'), str):
         return ['missing company name or event type']
     if a['sig'] not in rules['event_points']:
         out.append(f'unknown event type {a["sig"]!r} (add it to event_points)')

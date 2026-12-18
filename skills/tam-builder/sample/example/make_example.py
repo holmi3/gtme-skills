@@ -26,7 +26,8 @@ med = lambda xs: sorted(xs)[len(xs) // 2] if len(xs) % 2 else (sorted(xs)[len(xs
 c_pts = [size_pts(c['employees']) for c in cust['customers']]
 n_pts = [size_pts(c['employees']) for c in cust['nonfits']]
 s_pts = [a['fit'] for a in A if a.get('employees')]
-misses = [c['n'] + f" ({c['employees']:,})" for c in cust['customers'] if size_pts(c['employees']) < 26]
+low_rungs = rules['employee_points'][-2][1]  # the two smallest size rungs count as a miss
+misses = [c['n'] + f" ({c['employees']:,})" for c in cust['customers'] if size_pts(c['employees']) <= low_rungs]
 
 THEME = """:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#14213D;--muted:#5B6474;--line:#D9DCE3;--band:#14213D;--on-band:#F7F5F0;
 --hot-bg:#1F6F5C;--hot-fg:#FFFFFF;--warm-bg:#F2C14E;--warm-fg:#14213D;--r:14px;
@@ -54,7 +55,7 @@ method = f"""
 <div class="lab" style="margin-top:22px">Order and switch plays</div>
 <p>Within each fit tier, whole-company accounts with no rival named come first, then rows where the event belongs to one unit (scored with that unit's own size), then switch plays, each by score. {sw} accounts are marked <span class="sw" style="margin:0">Switch play</span>: a rival's own public page names them as a customer.</p>
 <div class="lab" style="margin-top:22px">Customer-fit check</div>
-<p>{len(c_pts)} companies Callbright names as customers were held out and scored blind with the same size rule, next to {len(n_pts)} small firms that should not fit: the customers' median is {med(c_pts):g} size points, the sample's is {med(s_pts):g}, the non-fits' is {med(n_pts):g}. {('Misses: ' + ', '.join(misses) + (' is a customer' if len(misses) == 1 else ' are customers') + ' too, so smaller firms buy. ') if misses else ''}Only the size half could be tested.</p>
+<p>{len(c_pts)} companies Callbright names as customers were held out and scored blind with the same size rule, next to {len(n_pts)} small firms that should not fit: the customers' median is {med(c_pts):g} size points, the sample's (rows sized by employees) is {med(s_pts):g}, the non-fits' is {med(n_pts):g}. {('Misses: ' + ', '.join(misses) + (' is a customer' if len(misses) == 1 else ' are customers') + ' too, so smaller firms buy. ') if misses else ''}Only the size half could be tested.</p>
 <div class="lab" style="margin-top:22px">Coverage</div>
 <ul class="cov">
 <li>{N} US companies: {cnt['High fit']} High fit, {cnt['Medium fit']} Medium fit, {cnt['Low fit']} Low fit, {cnt['Size not found']} Size not found.</li>
