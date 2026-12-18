@@ -25,6 +25,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent rea
 - **Weights you can drag in the meeting.** Move a slider and the list re-sorts on the spot; the panel then says which model edits give the same result.
 - **The tools you already pay for, or none.** It asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export, uses the ones you have and falls back to free public pages for the rest.
 - **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
+- **A short ranked sample for outreach,** when a full build is too much: 40 to 200 accounts for one seller, size plus a dated event, every size and quote linked, tested at desktop and phone widths and filmed into a GIF from the page itself ([`sample/`](sample/)).
 - **A person signs off** after stages 1, 4, 7 and 8. Nothing is sent or synced to a CRM without a yes.
 
 ## See it

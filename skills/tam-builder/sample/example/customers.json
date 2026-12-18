@@ -1,0 +1,43 @@
+{
+ "note": "Invented. Companies the seller names as customers (held out of the sample) and small firms that should not fit, with public sizes.",
+ "customers": [
+  {
+   "n": "Elmstead Health",
+   "employees": 31000
+  },
+  {
+   "n": "Wexford Mutual",
+   "employees": 14200
+  },
+  {
+   "n": "Granite Peak Bank",
+   "employees": 6100
+  },
+  {
+   "n": "Tallow Home Services",
+   "employees": 2300
+  },
+  {
+   "n": "Corvid Freight",
+   "employees": 11800
+  },
+  {
+   "n": "Bramble Pharmacy",
+   "employees": 850
+  }
+ ],
+ "nonfits": [
+  {
+   "n": "Two Oaks Studio",
+   "employees": 12
+  },
+  {
+   "n": "Pellucid Labs",
+   "employees": 45
+  },
+  {
+   "n": "Mossbank Cafe",
+   "employees": 30
+  }
+ ]
+}
