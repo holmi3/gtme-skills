@@ -29,10 +29,12 @@ Python 3.8+ (standard library) and Node with Playwright.
 |---|---|
 | `data.json` | written by `from_sample.py` or `from_tam.py`; never edited by hand |
 | `design.json` | `site`, `studied_on`, `built_by`, `title`, `fonts` (`family`, `weight`, `style`, `file` in `fonts/`), and `note`: one line each for `palette`, `type`, `signature`, `picture`, `finding` |
-| `words.json` | every sentence on the page, HTML allowed. Needs `headline`, `byline`, `method`. Counts are written `{n:all}`, `{n:tag=leader,merger}`, `{n:held=nosize}`, `{n:facet.size=10,000+}` and filled from the data; `;` joins conditions |
+| `words.json` | every sentence on the page, HTML allowed. Needs `headline`, `byline`, `method`. Counts are written `{n:all}`, `{n:tag=leader,merger}`, `{n:held=nosize}`, `{n:facet.size=10,000+}` and filled from the data; `;` joins conditions. With a customer test in the data, `{test:share}`, `{test:others_from}`, `{test:left_out}` and `{test:table}` have to appear; `build.py` asks for more when something was left out or changed, and lists every key |
 | `look.css` | the whole look, including `--tag-<key>`, `--tier-<key>` and `--part-<key>` colors on `:root`. `url(art/x.jpg)` is embedded |
 | `screen.html` | the page's own layout, with the mounts below |
 | `look.js` | the big picture, and any row, open row, chip or hover card template this design changes |
+
+A scoring point's line in `receipt` is `{text, url, quote, note}`: the open row shows the finding, links it, and puts the quote and its source under it. The points bar and the row bars take three to six points; with four or more, use short labels and a small handle, so that every weight can be read without dragging.
 
 ## Mounts in `screen.html`
 `data-word="<key>"` shows a sentence. `data-tam="..."` puts a working part in that element: `tiers` (counts that filter), `tags` (event legend that filters), `picture`, `cuts` (score graph with a handle per cut-off), `reset-cuts`, `points` (what earns the 100, with dividers), `reset-points`, `filters`, `search` (an `<input>`), `clear`, `count`, `rows`, `csv` (a `<button>`). Put `data-sticky` on a header that sticks.

@@ -39,7 +39,7 @@ Start from the stage 0 context layer (`context/icp.md`, `positioning.md`, `perso
 - size tiers (primary, confirm-floor, above-ceiling, under-floor) and territory
 - anti-ICP and suppression: the company itself, customers (by motion), partners, competitors and builders, under the size floor, regions out of scope
 - closed lists for every column an agent will fill (industry, work mode, tool in use)
-- the four score parts and their maxima (default fit 40, prize 25, awareness 15, timing 20) and the band cut-offs, set from the team's weekly capacity
+- the score parts and their maxima, four or five, picked for the leader who will use the list (how: "Picking the points" in `references/ranked-sample.md`; a starting point is fit 40, prize 25, awareness 15, timing 20), and the band cut-offs, set from the team's weekly capacity
 
 Write `scoring_model.md` (spec in words) and `model.json` (the same thing as data, format in `references/model-format.md`). **Stop for approval.**
 
@@ -112,7 +112,7 @@ Follow `references/hand-check.md`: a fixed-seed sample of 25 hot accounts, one c
 - Ask the owner before anything leaves the folder: emailing it, sharing a link, or a CRM import. Contacts are a separate, later step.
 
 ## Ranked sample (a short list for outreach or a first meeting)
-When the ask is a small list for one seller to show in a message or a first call, not a full build, follow `references/ranked-sample.md` and use the kit in `sample/`. It infers the seller's profile from its own pages (and says so: never "your ICP"), scores size plus the best dated event of the year, puts accounts with no public size in their own "Size not found" group, runs a blind customer-fit check, and makes one tested page in a design made for that seller (`references/bespoke-page.md`). `sample/rank_sample.py` turns each review lesson into a check: a row with no openable source, a size with no public link or date, a unit event scored with the parent's size, or last year's event scored as this year's is moved to `excluded` with the reason, and the build stops if a switch play or a unit row would sit in the top five. `sample/example/` runs it on an invented seller, with that seller's website next to the page.
+When the ask is a small list for one seller to show in a message or a first call, not a full build, follow `references/ranked-sample.md` and use the kit in `sample/`. It infers the seller's profile from its own pages (and says so: never "your ICP"), scores four or five points picked for that seller's sales leader (company size and the best dated event are always two), puts accounts with no public size in their own "Size not found" group, tests the score on the customers the seller names (`sample/customer_test.py`), and makes one tested page in a design made for that seller (`references/bespoke-page.md`). `sample/rank_sample.py` turns each review lesson into a check: a row with no openable source, a size with no public link or date, a unit event scored with the parent's size, or last year's event scored as this year's is moved to `excluded` with the reason, and the build stops if a switch play or a unit row would sit in the top five. `sample/example/` runs it on an invented seller, with that seller's website next to the page.
 
 ## Refreshing
 Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull the fluid signals (timing) on a schedule; fit and prize change rarely. After a refresh, rebuild the page you show from new `data.json`; the design stays, and the counts in its words update themselves. Any change to the model goes through the iteration log, never a hand edit to a score column.
@@ -141,7 +141,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
-| `sample/` | the ranked sample: `check_rows.py` (rows against their saved pages), `rank_sample.py` (score, order, checks), `fetch_icons.py`, `make_sample.py` (all steps in one command) and `example/` (Cordlark, an invented seller with its website, design and page) |
+| `sample/` | the ranked sample: `check_rows.py` (rows against their saved pages), `rank_sample.py` (score, order, checks), `customer_test.py` (does the score put the seller's own customers on top), `fetch_icons.py`, `make_sample.py` (all steps in one command) and `example/` (Cordlark, an invented seller with its website, design and page) |
 | `example/` | the whole flow on invented data |
 | `demos/` | `dispatchly/` and `tracewick/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
 

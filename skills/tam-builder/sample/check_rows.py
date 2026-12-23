@@ -10,10 +10,12 @@ A row finds its page by tim_url. --seller names the seller's own domain, whose s
 
 Stops on: a quote that is not on its page word for word ("..." may join two pieces), a page that never names the company, a
 date the page doesn't carry, a size whose number is not quoted from a saved page, a company the seller names on its own pages.
+Every fact behind an extra scoring point ("facts") is held the same way: its quote on its own page, the company named, the date.
 A row with a size needs size_q: the page's words that give it, with every number the row uses ("..." joins two pages' words).
 Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), seller_note
 (why a mention on the seller's site is not about this company).
-What it can't judge: whether "why" and "why_seller" stay inside what the page says, or whether size_q counts the right thing. That is the facts review's job.
+What it can't judge: whether "why" and "why_seller" stay inside what the page says, whether size_q counts the right thing,
+or whether a fact's value fits its quote. That is the facts review's job.
 """
 import argparse, json, re, sys, tempfile, unicodedata
 from pathlib import Path
@@ -166,6 +168,22 @@ def size_problem(x, pages):
     return None if not source or any(sizes[0] in figures(q) and says(source["text"], q) for q in parts) else f"size_q is not on the page it links to, {source['file']}: that page must give the {sizes[0]:,}"
 
 
+def fact_problem(x, f, pages):
+    page = pages.get(url_key(f.get("url")))
+    if not page:
+        return f"no saved page for {f.get('url') or '(no url)'}"
+    pieces = split(f.get("q"))
+    lost = in_order(page["text"], pieces)
+    if lost or not any(len(p.split()) >= 3 for p in pieces):
+        return f'not word for word on {page["file"]}: "{(lost or "(quote missing or under three words)")[:90]}"'
+    who = re.sub(r"\(.*?\)", "", x["n"]) if x.get("unit") else x["n"]
+    if not (named(page["cased"], names(who)) if x.get("unit") else about(page["cased"], who)):
+        return f"{page['file']} never names it, so the fact may be about someone else"
+    if f.get("date") == "not stated":
+        return None
+    return (date_problem({"pub_date": f.get("date"), "date_q": f.get("date_q")}, page) or "").replace("pub_date", "date") or None
+
+
 def in_order(text, pieces):
     """The first piece that doesn't follow the one before it on the page, or None."""
     at = 0
@@ -200,6 +218,16 @@ def check(rows, pages, seller=None):
             sized = pages.get(url_key(x.get("size_url")))
             if sized and about(sized["cased"], n) == "first word":
                 warn.append(f'{n}: its size page {sized["file"]} only says "{first_word(n)}"; check that it is the same company')
+        facts = x.get("facts") or {}
+        if not isinstance(facts, dict) or not all(isinstance(f, dict) and all(isinstance(v, str) for v in f.values()) for f in facts.values()):
+            stop.append(f'{n}: every entry in "facts" is {{"value", "q", "url", "publisher", "date"}}, all text; leave out a point you found nothing for')
+            facts = {}
+        for key, f in facts.items():
+            wrong, its = fact_problem(x, f, pages), pages.get(url_key(f.get("url")))
+            if wrong:
+                stop.append(f"{n}, {key}: {wrong}")
+            elif about(its["cased"], n) == "first word":
+                warn.append(f'{n}, {key}: {its["file"]} only says "{first_word(n)}"; check that it is the same company')
         if not page:
             stop.append(f"{n}: no saved page for {x.get('tim_url') or '(no tim_url)'}")
             continue
@@ -254,6 +282,11 @@ def self_test():
                   ("a size in words", {**osterby, "locations": 14, "size_q": "fourteen of them abroad"}, None), ("a size that is a bare number", {**good, "size_q": "900"}, "only a number"),
                   ("a linked page without the number", {**bank, "size_q": "Call Larkbridge Bank ... 2,900 employees", "size_url": "https://larkbridge.example/about"}, "that page must give"),
                   ("a unit with its parent's size", {**good, "n": "Fernhollow Pharmacy (Fernhollow Clinics)", "unit": "Fernhollow Pharmacy"}, "size_q is on"), ("a shown size that differs", {**bank, "size_show": "29,000 employees"}, "size_show"),
+                  ("a fact with its quote", {**bank, "facts": {"tools": {"value": "x", "q": "has 2,900 employees and 140 depots", "url": "https://gazette.example/b?id=2", "date": "2026-06"}}}, None),
+                  ("a fact not on its page", {**bank, "facts": {"tools": {"value": "x", "q": "runs six old systems", "url": "https://gazette.example/b?id=2", "date": "2026-06"}}}, "tools: not word for word"),
+                  ("a fact from another company's page", {**bank, "facts": {"tools": {"value": "x", "q": "names a chief", "url": "https://wire.example/d", "date": "not stated"}}}, "tools: wire.example/d.txt never names it"),
+                  ("a fact with the wrong date", {**bank, "facts": {"tools": {"value": "x", "q": "picks a new chief", "url": "https://gazette.example/b?id=2", "date": "2025-06"}}}, "tools: date is 2025-06"),
+                  ("a fact left empty", {**bank, "facts": {"tools": None}}, "leave out a point"),
                   ("a size typed as text", {**chip, "employees": "1,001,000"}, "whole number"), ("one common word left of the name", {**bank, "n": "First Group"}, "never names it")]
         warned = [("several dates on the page", {**chip, "date_q": ""}, "several dates"), ("only the first word matches", inn, "same company"),
                   ("only the first word on the size page", {**inn, "size_url": "https://wire.example/e"}, "its size page"), ("a customer's short name", {**good, "n": "Marrowstone Resorts"}, "may be named on"), ("a customer in other letters", {**good, "n": "MARROWSTONE hotels"}, "may be named on")]

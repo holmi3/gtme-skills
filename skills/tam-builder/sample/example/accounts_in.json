@@ -15,7 +15,23 @@
    "employees": 52000,
    "size_url": "https://aldermoor.example/about/facts",
    "size_q": "52,000 employees",
-   "size_asof": "Jun 30, 2026"
+   "size_asof": "Jun 30, 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The main campus switchboard was installed in 1998, and spare parts now come from resellers.",
+     "url": "https://aldermoor.example/facilities/switchboard-questions",
+     "publisher": "Aldermoor Health facilities page",
+     "date": "2026-02"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Our 340 patient call agents answer 19,000 calls on a normal weekday.",
+     "url": "https://aldermoor.example/careers/patient-call-agents",
+     "publisher": "Aldermoor Health careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Tansybrook Clinics",
@@ -32,7 +48,23 @@
    "employees": 24000,
    "size_url": "https://www.tansybrook.example/about",
    "size_q": "We are 24,000 people",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Each clinic group kept the phone system it joined with.",
+     "url": "https://tansybrook.example/newsletter/spring-2026",
+     "publisher": "Tansybrook Clinics staff newsletter",
+     "date": "2026-04"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The patient access center takes about 9,000 calls a day.",
+     "url": "https://tansybrook.example/careers/patient-access",
+     "publisher": "Tansybrook Clinics careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Pell River Medical Group",
@@ -49,7 +81,23 @@
    "employees": 11400,
    "size_url": "https://pellriver.example/careers/who-we-are",
    "size_q": "a team of 11,400",
-   "size_asof": "Aug 2026"
+   "size_asof": "Aug 2026",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "All of our practices have shared one cloud phone system since 2024.",
+     "url": "https://pellriver.example/about/technology",
+     "publisher": "Pell River Medical Group technology page",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The scheduling center has 120 people on the phones.",
+     "url": "https://pellriver.example/careers/scheduling-center",
+     "publisher": "Pell River Medical Group careers page",
+     "date": "2026-08"
+    }
+   }
   },
   {
    "n": "Kestrel Bay Health Partners",
@@ -69,7 +117,23 @@
    "size_asof": "Dec 31, 2025",
    "lane": "switch",
    "rival": "Tollhouse Voice",
-   "rival_url": "https://www.tollhousevoice.example/customers/kestrel-bay"
+   "rival_url": "https://www.tollhousevoice.example/customers/kestrel-bay",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The current platform has been in service since 2007 and is no longer sold.",
+     "url": "https://kestrelbay.example/procurement/rfp-2026-041-questions",
+     "publisher": "Kestrel Bay Health Partners procurement page",
+     "date": "2026-07"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are looking for nine nurse line operators for nights and weekends.",
+     "url": "https://kestrelbay.example/careers/nurse-line",
+     "publisher": "Kestrel Bay Health Partners careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Hollin Eye Care",
@@ -86,7 +150,23 @@
    "locations": 640,
    "size_url": "https://hollineyecare.example/press/640-offices",
    "size_q": "640 offices",
-   "size_asof": "May 2026"
+   "size_asof": "May 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Please call the office where you were fitted. Each one has its own line.",
+     "url": "https://hollineyecare.example/contact",
+     "publisher": "Hollin Eye Care contact page",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Most eye exams are still booked with a phone call to the office.",
+     "url": "https://hollineyecare.example/press/online-booking",
+     "publisher": "Hollin Eye Care press page",
+     "date": "2026-03"
+    }
+   }
   },
   {
    "n": "Osterley Senior Living",
@@ -103,7 +183,16 @@
    "employees": 8900,
    "size_url": "https://osterleyliving.example/investors/annual-report-2025",
    "size_q": "employs 8,900 people",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Families start with a phone call, so every community answers until nine at night.",
+     "url": "https://osterleyliving.example/families/first-steps",
+     "publisher": "Osterley Senior Living family guide",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Oakline Pharmacy (Oakline Health)",
@@ -122,7 +211,16 @@
    "size_q": "2,600 employees",
    "size_asof": "Mar 2026",
    "unit": "Oakline Pharmacy",
-   "size_scope": "unit"
+   "size_scope": "unit",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "A central pharmacy call center backs up the counters at lunchtime.",
+     "url": "https://oakline-health.example/pharmacy/careers",
+     "publisher": "Oakline Pharmacy careers page",
+     "date": "2026-06"
+    }
+   }
   },
   {
    "n": "Fenwater Physical Therapy",
@@ -139,7 +237,23 @@
    "locations": 230,
    "size_url": "https://fenwaterpt.example/locations",
    "size_q": "All 230 Fenwater clinics",
-   "size_asof": "Nov 2026"
+   "size_asof": "Nov 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Each clinic answers its own phone, and the front desk does its best.",
+     "url": "https://fenwaterpt.example/blog/a-day-at-the-front-desk",
+     "publisher": "Fenwater Physical Therapy blog",
+     "date": "2026-05"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are hiring 30 front desk coordinators who are good on the phone.",
+     "url": "https://fenwaterpt.example/jobs",
+     "publisher": "Fenwater Physical Therapy careers page",
+     "date": "2026-11"
+    }
+   }
   },
   {
    "n": "Quarry Lane Vet",
@@ -153,7 +267,16 @@
    "checked": "Dec 1, 2026",
    "why": "Added 25 animal hospitals since January",
    "why_seller": "Ask how many of the 25 kept their own phones along with their name. Then show one platform behind many names.",
-   "size_note": "Private company. No public employee or location count was found."
+   "size_note": "Private company. No public employee or location count was found.",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "A hospital that joins us keeps its number and its phone provider.",
+     "url": "https://quarrylane-vet.example/for-owners",
+     "publisher": "Quarry Lane Vet page for clinic owners",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Larch Street Dental",
@@ -166,11 +289,27 @@
    "publisher": "Larch Street Dental blog",
    "checked": "Dec 1, 2026",
    "why": "Added 40 practices in 2025, each with its own phones",
-   "why_seller": "The need is stated in plain words, but the event is a year old. Check whether the phones were already sorted out.",
+   "why_seller": "The need is stated in plain words. The event is a year old, but in June it still wanted fewer phone providers. Ask what has moved since.",
    "locations": 410,
    "size_url": "https://larchstreetdental.example/find-a-practice",
    "size_q": "Choose from 410 practices",
-   "size_asof": "Oct 2026"
+   "size_asof": "Oct 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "We count 61 phone providers across our practices and would like fewer.",
+     "url": "https://larchstreetdental.example/blog/operations-notes",
+     "publisher": "Larch Street Dental blog",
+     "date": "2026-06"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Nine in ten new patients call before their first visit.",
+     "url": "https://larchstreetdental.example/for-dentists",
+     "publisher": "Larch Street Dental page for dentists",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Halden Insurance",
@@ -187,7 +326,23 @@
    "employees": 61000,
    "size_url": "https://halden-insurance.example/investors/annual-report",
    "size_q": "We are 61,000 people",
-   "size_asof": "Feb 2026"
+   "size_asof": "Feb 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "Claims calls still run through a system bought in 2011.",
+     "url": "https://halden-insurance.example/investors/annual-report",
+     "publisher": "Halden Insurance annual report",
+     "date": "2026-02"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Halden runs four claims call centers with 2,600 people.",
+     "url": "https://halden-insurance.example/careers/claims",
+     "publisher": "Halden Insurance careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Larkmoor Bank",
@@ -204,7 +359,23 @@
    "employees": 18500,
    "size_url": "https://larkmoorbank.example/about/at-a-glance",
    "size_q": "a team of 18,500",
-   "size_asof": "Mar 2026"
+   "size_asof": "Mar 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Larkmoor and Ridgeway branches will stay on separate phone systems until 2027.",
+     "url": "https://larkmoorbank.example/merger/questions",
+     "publisher": "Larkmoor Bank merger questions page",
+     "date": "2026-03"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The Larkmoor contact center is open from seven to midnight, every day of the year.",
+     "url": "https://larkmoorbank.example/contact",
+     "publisher": "Larkmoor Bank contact page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Pewtergate Mutual",
@@ -221,7 +392,23 @@
    "employees": 9100,
    "size_url": "https://pewtergatemutual.example/about-us",
    "size_q": "9,100 people work here",
-   "size_asof": "not stated"
+   "size_asof": "not stated",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The agent phone system was last upgraded in 2013.",
+     "url": "https://pewtergatemutual.example/agents/phone-system-questions",
+     "publisher": "Pewtergate Mutual agent questions page",
+     "date": "2026-08"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are hiring 14 claims phone representatives in the home office.",
+     "url": "https://pewtergatemutual.example/careers/claims-phones",
+     "publisher": "Pewtergate Mutual careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Dapplemere Financial",
@@ -238,7 +425,23 @@
    "employees": 22800,
    "size_url": "https://dapplemere.example/investors/10-k-2025",
    "size_q": "employs 22,800 people",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Lending and collections each have a phone system of their own.",
+     "url": "https://dapplemere.example/careers/telephony-engineer",
+     "publisher": "Dapplemere Financial careers page",
+     "date": "2026-05"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Our 900 phone representatives work from three sites.",
+     "url": "https://dapplemere.example/about/service",
+     "publisher": "Dapplemere Financial service page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "First Tamarack Bank",
@@ -255,7 +458,16 @@
    "locations": 310,
    "size_url": "https://firsttamarack.example/branches",
    "size_q": "310 branches",
-   "size_asof": "Aug 2026"
+   "size_asof": "Aug 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Every branch has its own direct line, answered by the people you meet there.",
+     "url": "https://firsttamarack.example/branches/how-we-answer",
+     "publisher": "First Tamarack Bank branch page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Penhallow Life",
@@ -272,7 +484,23 @@
    "employees": 4300,
    "size_url": "https://penhallowlife.example/careers",
    "size_q": "4,300 employees",
-   "size_asof": "Oct 2026"
+   "size_asof": "Oct 2026",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "Penhallow moved its offices to a cloud phone service in 2023.",
+     "url": "https://penhallowlife.example/news/2023-year-in-review",
+     "publisher": "Penhallow Life newsroom",
+     "date": "2023-12"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The policy service center answers about 4,000 calls a day.",
+     "url": "https://penhallowlife.example/careers/policy-service",
+     "publisher": "Penhallow Life careers page",
+     "date": "2026-08"
+    }
+   }
   },
   {
    "n": "Old Ferry Savings",
@@ -285,11 +513,27 @@
    "publisher": "Old Ferry customer notice",
    "checked": "Dec 1, 2026",
    "why": "Told customers every branch would move to internet calling in May",
-   "why_seller": "The desk phones were due to move in May. The notice says nothing about the contact center, so that half may still be open.",
+   "why_seller": "The desk phones were due to move in May. In August the contact center was still on an old system, so start there.",
    "employees": 1250,
    "size_url": "https://oldferrysavings.example/about/our-people",
    "size_q": "We are 1,250 people",
-   "size_asof": "Jan 2026"
+   "size_asof": "Jan 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The phone system in our contact center is older than some of the people who answer it.",
+     "url": "https://oldferrysavings.example/careers/contact-center-systems",
+     "publisher": "Old Ferry Savings careers page",
+     "date": "2026-08"
+    },
+    "calls": {
+     "value": "web",
+     "q": "The fastest way to reach us is a message in the app.",
+     "url": "https://oldferrysavings.example/help",
+     "publisher": "Old Ferry Savings help page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Dunmere Title",
@@ -306,7 +550,16 @@
    "employees": 860,
    "size_url": "https://dunmeretitle.example/about",
    "size_q": "a team of 860",
-   "size_asof": "Oct 2026"
+   "size_asof": "Oct 2026",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Closing questions are best settled by phone, so call your closer.",
+     "url": "https://dunmeretitle.example/buyers/closing-day",
+     "publisher": "Dunmere Title buyer guide",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Tern Harbor Credit Union",
@@ -323,7 +576,23 @@
    "employees": 1400,
    "size_url": "https://ternharborcu.example/annual-report-2025.pdf",
    "size_q": "1,400 people work here",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "Our phone menu was recorded in 2012, on a system nobody sells any more.",
+     "url": "https://ternharborcu.example/board/report-march",
+     "publisher": "Tern Harbor Credit Union board report",
+     "date": "2026-03"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "Now hiring eight member service phone agents.",
+     "url": "https://ternharborcu.example/careers/member-phones",
+     "publisher": "Tern Harbor Credit Union careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Hobnail Outfitters",
@@ -340,7 +609,23 @@
    "employees": 12300,
    "size_url": "https://hobnailoutfitters.example/company",
    "size_q": "employs 12,300 people",
-   "size_asof": "Aug 2026"
+   "size_asof": "Aug 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Stores use six different phone systems, depending on when they opened.",
+     "url": "https://hobnailoutfitters.example/careers/store-technology",
+     "publisher": "Hobnail Outfitters careers page",
+     "date": "2026-07"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The customer care team takes 1.1 million calls a year.",
+     "url": "https://hobnailoutfitters.example/careers/customer-care",
+     "publisher": "Hobnail Outfitters careers page",
+     "date": "2026-07"
+    }
+   }
   },
   {
    "n": "Brasshinge Hardware",
@@ -357,7 +642,23 @@
    "locations": 2150,
    "size_url": "https://brasshingehardware.example/investors/store-count",
    "size_q": "2,150 stores",
-   "size_asof": "Sep 2026"
+   "size_asof": "Sep 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Call your store for stock. The number is on your receipt.",
+     "url": "https://brasshingehardware.example/help/stock",
+     "publisher": "Brasshinge Hardware help page",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "center",
+     "q": "The Brasshinge call center backs up the stores on Saturdays.",
+     "url": "https://brasshingehardware.example/careers/call-center",
+     "publisher": "Brasshinge Hardware careers page",
+     "date": "2026-06"
+    }
+   }
   },
   {
    "n": "Gantry Tire and Brake",
@@ -374,7 +675,23 @@
    "locations": 1120,
    "size_url": "https://gantrytire.example/news/mesa",
    "size_q": "The 1,120th Gantry shop",
-   "size_asof": "Jun 2026"
+   "size_asof": "Jun 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Each shop answers its own phone from seven in the morning.",
+     "url": "https://gantrytire.example/shops",
+     "publisher": "Gantry Tire and Brake shop finder",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Two out of three appointments start with a phone call.",
+     "url": "https://gantrytire.example/news/online-booking",
+     "publisher": "Gantry Tire and Brake newsroom",
+     "date": "2026-04"
+    }
+   }
   },
   {
    "n": "Trivet & Loom",
@@ -391,7 +708,23 @@
    "employees": 14700,
    "size_url": "https://trivetandloom.example/investors/annual-report",
    "size_q": "14,700 employees",
-   "size_asof": "Jan 31, 2026"
+   "size_asof": "Jan 31, 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Our two store brands still answer on two phone systems.",
+     "url": "https://trivetandloom.example/investors/questions",
+     "publisher": "Trivet & Loom investor questions page",
+     "date": "2026-08"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Customer care in Louisville already has 400 people on phones and chat.",
+     "url": "https://trivetandloom.example/careers/louisville",
+     "publisher": "Trivet & Loom careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Stallworth Furniture",
@@ -404,11 +737,27 @@
    "publisher": "The Service Line",
    "checked": "Dec 1, 2026",
    "why": "Automated its delivery calls in English and Spanish",
-   "why_seller": "Delivery calls are handled. Ask who takes the harder ones, such as returns and damage.",
+   "why_seller": "It still hires phone agents for deliveries. Ask which calls the assistant can't finish, such as returns and damage.",
    "employees": 5600,
    "size_url": "https://stallworth.example/about-us",
    "size_q": "We are 5,600 people",
-   "size_asof": "Apr 2026"
+   "size_asof": "Apr 2026",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "Stallworth stores and delivery teams share one cloud phone platform.",
+     "url": "https://stallworth.example/news/one-platform",
+     "publisher": "Stallworth Furniture newsroom",
+     "date": "2025-10"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We need 60 seasonal phone agents for deliveries.",
+     "url": "https://stallworth.example/jobs/seasonal",
+     "publisher": "Stallworth Furniture careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Cartwheel Auto Glass",
@@ -421,11 +770,20 @@
    "publisher": "Cartwheel service notice",
    "checked": "Dec 1, 2026",
    "why": "Its new call system was set to go live in mid November",
-   "why_seller": "The switch should be about two weeks old. Give it a few more, then ask how the shops are getting on with it.",
+   "why_seller": "The switch should be about two weeks old. Give it a few more, then ask how the booking center is getting on with it.",
    "employees": 2700,
    "size_url": "https://cartwheelglass.example/jobs",
    "size_q": "a team of 2,700",
-   "size_asof": "Sep 2026"
+   "size_asof": "Sep 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "Every windshield call comes to one booking center.",
+     "url": "https://cartwheelglass.example/about/how-booking-works",
+     "publisher": "Cartwheel Auto Glass about page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Sandgate Auto Group",
@@ -442,7 +800,23 @@
    "employees": 9200,
    "size_url": "https://sandgateauto.example/about",
    "size_q": "9,200 people work here",
-   "size_asof": "not stated"
+   "size_asof": "not stated",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The parts counters still use the phones that came with the buildings.",
+     "url": "https://sandgateauto.example/careers/it-manager",
+     "publisher": "Sandgate Auto Group careers page",
+     "date": "2026-06"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Most service visits are booked by phone.",
+     "url": "https://sandgateauto.example/service/book",
+     "publisher": "Sandgate Auto Group service page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Roost & Paddock",
@@ -459,7 +833,16 @@
    "employees": 3400,
    "size_url": "https://roostandpaddock.example/careers",
    "size_q": "employs 3,400 people",
-   "size_asof": "Jul 2026"
+   "size_asof": "Jul 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Every store lists its own phone number, and a person picks up.",
+     "url": "https://roostandpaddock.example/stores",
+     "publisher": "Roost & Paddock store finder",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Sorrel & Thimble",
@@ -476,7 +859,16 @@
    "employees": 8800,
    "size_url": "https://sorrelthimble.example/company-facts",
    "size_q": "8,800 employees",
-   "size_asof": "Jan 2026"
+   "size_asof": "Jan 2026",
+   "facts": {
+    "calls": {
+     "value": "web",
+     "q": "Order changes are made online, and our help pages cover the rest.",
+     "url": "https://sorrelthimble.example/help/orders",
+     "publisher": "Sorrel & Thimble help page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Lockmere Self Storage",
@@ -493,7 +885,23 @@
    "locations": 1480,
    "size_url": "https://lockmerestorage.example/investors/portfolio",
    "size_q": "1,480 sites",
-   "size_asof": "Sep 30, 2026"
+   "size_asof": "Sep 30, 2026",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "Site phones moved to one cloud service last year.",
+     "url": "https://lockmerestorage.example/investors/portfolio-notes",
+     "publisher": "Lockmere Self Storage investor page",
+     "date": "2026-09"
+    },
+    "calls": {
+     "value": "center",
+     "q": "One call center rents units by phone for all our sites on weekdays.",
+     "url": "https://lockmerestorage.example/careers/rental-desk",
+     "publisher": "Lockmere Self Storage careers page",
+     "date": "2026-05"
+    }
+   }
   },
   {
    "n": "Pinegable Home Services",
@@ -510,7 +918,23 @@
    "locations": 1250,
    "size_url": "https://pinegable.example/newsroom/sixty-branches",
    "size_q": "1,250 branches",
-   "size_asof": "Jul 2026"
+   "size_asof": "Jul 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "New branches keep the phone provider they came with for the first year.",
+     "url": "https://pinegable.example/join-pinegable",
+     "publisher": "Pinegable Home Services page for owners",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Eight out of ten jobs are booked by phone.",
+     "url": "https://pinegable.example/newsroom/spring-numbers",
+     "publisher": "Pinegable Home Services newsroom",
+     "date": "2026-05"
+    }
+   }
   },
   {
    "n": "Thistledown Apartments",
@@ -527,7 +951,23 @@
    "employees": 6300,
    "size_url": "https://thistledownliving.example/about/portfolio",
    "size_q": "We are 6,300 people",
-   "size_asof": "Mar 2026"
+   "size_asof": "Mar 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The desk phones in our leasing offices date from 2010.",
+     "url": "https://thistledownliving.example/careers/property-technology",
+     "publisher": "Thistledown Apartments careers page",
+     "date": "2026-03"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are hiring leasing agents to answer calls for 40 properties.",
+     "url": "https://thistledownliving.example/careers/leasing-calls",
+     "publisher": "Thistledown Apartments careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Bellwick Heating and Air",
@@ -544,7 +984,16 @@
    "employees": 2200,
    "size_url": "https://bellwickair.example/join-us",
    "size_q": "a team of 2,200",
-   "size_asof": "Nov 2026"
+   "size_asof": "Nov 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "One dispatch center answers the calls for all 31 of our branches.",
+     "url": "https://bellwickair.example/join-us/dispatch",
+     "publisher": "Bellwick Heating and Air careers page",
+     "date": "2026-11"
+    }
+   }
   },
   {
    "n": "Marlpit Pest Control",
@@ -561,7 +1010,23 @@
    "employees": 4900,
    "size_url": "https://marlpitpest.example/about",
    "size_q": "4,900 people work here",
-   "size_asof": "May 2026"
+   "size_asof": "May 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "The seven firms will run their own phones until next spring.",
+     "url": "https://marlpitpest.example/news/welcome-questions",
+     "publisher": "Marlpit Pest Control newsroom",
+     "date": "2026-03"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Customers mostly call, so every branch has someone on the phone by seven.",
+     "url": "https://marlpitpest.example/join-us",
+     "publisher": "Marlpit Pest Control careers page",
+     "date": "2026-08"
+    }
+   }
   },
   {
    "n": "Fennwick Property Group",
@@ -592,7 +1057,16 @@
    "employees": 190,
    "size_url": "https://eavesmoor.example/team",
    "size_q": "employs 190 people",
-   "size_asof": "not stated"
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Give us a call. That is how nearly every roof starts.",
+     "url": "https://eavesmoor.example/contact",
+     "publisher": "Eavesmoor Roofing contact page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Palisade Row Hotels",
@@ -609,7 +1083,23 @@
    "employees": 21500,
    "size_url": "https://palisaderow.example/media/fact-sheet",
    "size_q": "21,500 employees",
-   "size_asof": "Aug 2026"
+   "size_asof": "Aug 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Cormorant hotels will stay on their own reservations phone system this year.",
+     "url": "https://palisaderow.example/media/cormorant-questions",
+     "publisher": "Palisade Row Hotels newsroom",
+     "date": "2026-08"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Two reservations centers take the calls for every Palisade Row hotel.",
+     "url": "https://palisaderow.example/careers/reservations",
+     "publisher": "Palisade Row Hotels careers page",
+     "date": "2026-07"
+    }
+   }
   },
   {
    "n": "Biscuit Street",
@@ -626,7 +1116,16 @@
    "locations": 720,
    "size_url": "https://biscuitstreet.example/franchise",
    "size_q": "720 restaurants",
-   "size_asof": "Jun 2026"
+   "size_asof": "Jun 2026",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Four in ten orders still come in by phone.",
+     "url": "https://biscuitstreet.example/franchise/numbers",
+     "publisher": "Biscuit Street franchise page",
+     "date": "2026-06"
+    }
+   }
   },
   {
    "n": "Longtable Kitchens",
@@ -643,7 +1142,23 @@
    "employees": 26000,
    "size_url": "https://longtablekitchens.example/investors/proxy",
    "size_q": "We are 26,000 people",
-   "size_asof": "Dec 28, 2025"
+   "size_asof": "Dec 28, 2025",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Each restaurant picked its own phone company, and we have lost count.",
+     "url": "https://longtablekitchens.example/careers/restaurant-systems",
+     "publisher": "Longtable Kitchens careers page",
+     "date": "2026-10"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Catering orders are taken by phone at every restaurant.",
+     "url": "https://longtablekitchens.example/catering",
+     "publisher": "Longtable Kitchens catering page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Tallgrass Resorts",
@@ -660,7 +1175,23 @@
    "employees": 3800,
    "size_url": "https://tallgrassresorts.example/about",
    "size_q": "a team of 3,800",
-   "size_asof": "Jan 2026"
+   "size_asof": "Jan 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "For now, please ring the resort you are staying at.",
+     "url": "https://tallgrassresorts.example/contact",
+     "publisher": "Tallgrass Resorts contact page",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are hiring 40 agents to answer reservations calls in the new center.",
+     "url": "https://tallgrassresorts.example/careers/reservations",
+     "publisher": "Tallgrass Resorts careers page",
+     "date": "2026-02"
+    }
+   }
   },
   {
    "n": "Marigold Fitness Clubs",
@@ -677,7 +1208,23 @@
    "locations": 140,
    "size_url": "https://marigoldclubs.example/clubs",
    "size_q": "140 clubs",
-   "size_asof": "Feb 2026"
+   "size_asof": "Feb 2026",
+   "facts": {
+    "phones": {
+     "value": "desk",
+     "q": "Questions about your membership? Phone your home club.",
+     "url": "https://marigoldclubs.example/help/membership",
+     "publisher": "Marigold Fitness Clubs help page",
+     "date": "not stated"
+    },
+    "calls": {
+     "value": "web",
+     "q": "Join, pause or cancel in the app in two minutes.",
+     "url": "https://marigoldclubs.example/help/app",
+     "publisher": "Marigold Fitness Clubs help page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Pier Nine Cruises",
@@ -694,7 +1241,23 @@
    "employees": 10400,
    "size_url": "https://pierninecruises.example/investors/20-f",
    "size_q": "10,400 people work here",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "Our reservations team has worked on one cloud phone system since 2022.",
+     "url": "https://pierninecruises.example/careers/reservations-technology",
+     "publisher": "Pier Nine Cruises careers page",
+     "date": "2026-04"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Pier Nine has 380 cruise consultants on the phones.",
+     "url": "https://pierninecruises.example/careers/cruise-consultants",
+     "publisher": "Pier Nine Cruises careers page",
+     "date": "2026-09"
+    }
+   }
   },
   {
    "n": "Eelgrass Hotels",
@@ -728,7 +1291,23 @@
    "employees": 12600,
    "size_url": "https://tarrowlogistics.example/company/facts",
    "size_q": "employs 12,600 people",
-   "size_asof": "Jun 2026"
+   "size_asof": "Jun 2026",
+   "facts": {
+    "phones": {
+     "value": "mixed",
+     "q": "Keelby dispatch will keep its own phone system through the winter.",
+     "url": "https://tarrowlogistics.example/company/keelby-questions",
+     "publisher": "Tarrow Logistics newsroom",
+     "date": "2026-09"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Tarrow dispatchers answer 6,000 driver calls a day.",
+     "url": "https://tarrowlogistics.example/careers/dispatch",
+     "publisher": "Tarrow Logistics careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Satchelby Parcel",
@@ -745,7 +1324,23 @@
    "employees": 15200,
    "size_url": "https://satchelbyparcel.example/about/numbers",
    "size_q": "15,200 employees",
-   "size_asof": "Sep 2026"
+   "size_asof": "Sep 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "The missed delivery line runs on equipment from 2009.",
+     "url": "https://satchelbyparcel.example/careers/voice-engineer",
+     "publisher": "Satchelby Parcel careers page",
+     "date": "2026-10"
+    },
+    "calls": {
+     "value": "hiring",
+     "q": "We are hiring 120 phone agents for the parcel help line.",
+     "url": "https://satchelbyparcel.example/careers/help-line",
+     "publisher": "Satchelby Parcel careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Ironbridge Waste",
@@ -765,7 +1360,16 @@
    "size_asof": "Dec 31, 2025",
    "lane": "switch",
    "rival": "Pantry Hill Telecom",
-   "rival_url": "https://www.pantryhilltelecom.example/stories/ironbridge"
+   "rival_url": "https://www.pantryhilltelecom.example/stories/ironbridge",
+   "facts": {
+    "calls": {
+     "value": "hiring",
+     "q": "We need five customer phone representatives by June.",
+     "url": "https://ironbridgewaste.example/careers",
+     "publisher": "Ironbridge Waste careers page",
+     "date": "2026-05"
+    }
+   }
   },
   {
    "n": "Ashgrove Utilities",
@@ -782,7 +1386,23 @@
    "employees": 3100,
    "size_url": "https://ashgrove-utilities.example/annual-report",
    "size_q": "a team of 3,100",
-   "size_asof": "Dec 31, 2025"
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "phones": {
+     "value": "cloud",
+     "q": "The outage line and our offices moved to one cloud phone system in 2025.",
+     "url": "https://ashgrove-utilities.example/news/storm-ready",
+     "publisher": "Ashgrove Utilities newsroom",
+     "date": "2026-05"
+    },
+    "calls": {
+     "value": "center",
+     "q": "Our customer call center is staffed around the clock during storms.",
+     "url": "https://ashgrove-utilities.example/outages/how-we-answer",
+     "publisher": "Ashgrove Utilities outage page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Blackthorn Water",
@@ -799,7 +1419,23 @@
    "employees": 1700,
    "size_url": "https://blackthornwater.example/about/workforce",
    "size_q": "1,700 people work here",
-   "size_asof": "Jul 2026"
+   "size_asof": "Jul 2026",
+   "facts": {
+    "phones": {
+     "value": "old",
+     "q": "Replacement parts for the phone system are no longer made.",
+     "url": "https://blackthornwater.example/board/minutes-august",
+     "publisher": "Blackthorn Water board minutes",
+     "date": "2026-08"
+    },
+    "calls": {
+     "value": "phone",
+     "q": "Most billing questions reach us by phone.",
+     "url": "https://blackthornwater.example/customers/billing",
+     "publisher": "Blackthorn Water billing page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Crosswind Shuttle",
@@ -816,7 +1452,16 @@
    "employees": 640,
    "size_url": "https://crosswindshuttle.example/about",
    "size_q": "employs 640 people",
-   "size_asof": "Nov 2026"
+   "size_asof": "Nov 2026",
+   "facts": {
+    "calls": {
+     "value": "hiring",
+     "q": "Airport dispatchers needed. You will answer about 80 calls a shift.",
+     "url": "https://crosswindshuttle.example/jobs/dispatch",
+     "publisher": "Crosswind Shuttle careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Gristmill Foods",

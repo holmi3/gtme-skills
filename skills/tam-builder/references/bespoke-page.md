@@ -11,6 +11,7 @@ The first screen
 - [ ] It says who built it and "Not affiliated with <company>".
 
 The controls
+- [ ] The score has four or five points this company's sales leader would ask about, each named with its weight and backed by its own quote.
 - [ ] The viewer can move the tier cut-offs and the points, and the list ranks again in front of them.
 - [ ] Moved weights, filters and hover show in the picture too.
 - [ ] No control appearing or changing makes the page jump.

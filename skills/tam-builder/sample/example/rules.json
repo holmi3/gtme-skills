@@ -1,91 +1,108 @@
 {
+ "picked_for": "Head of Sales",
+ "points": [
+  {
+   "key": "size",
+   "label": "Company size",
+   "short": "Size",
+   "max": 25,
+   "asks": "Is it big enough to be worth a rollout?",
+   "because": "Cordlark sells to companies with many sites and prices by the site."
+  },
+  {
+   "key": "event",
+   "label": "Reason to call now",
+   "short": "Event",
+   "max": 30,
+   "asks": "Why would they talk to us this quarter?",
+   "because": "Its homepage says most customers come in the middle of a change."
+  },
+  {
+   "key": "phones",
+   "label": "Phones today",
+   "short": "Phones",
+   "max": 25,
+   "asks": "What are we replacing, and how badly does it need replacing?",
+   "because": "The pitch is one system in place of many, so a company already on one cloud system is a hard sale.",
+   "changes_once_bought": true,
+   "unknown": "Nothing public on its phones",
+   "values": {
+    "old": {
+     "label": "Old system, or parts and support ending",
+     "points": 25
+    },
+    "mixed": {
+     "label": "More than one phone system",
+     "points": 21
+    },
+    "desk": {
+     "label": "Each site answers its own line",
+     "points": 14
+    },
+    "cloud": {
+     "label": "Already on one cloud system",
+     "points": 4
+    }
+   }
+  },
+  {
+   "key": "calls",
+   "label": "Calls to answer",
+   "short": "Calls",
+   "max": 20,
+   "asks": "Do enough calls come in to fill a contact center seat?",
+   "because": "The contact center and Assist only pay off where people still call.",
+   "unknown": "Nothing public on its calls",
+   "values": {
+    "center": {
+     "label": "Runs a call center or dispatch floor",
+     "points": 20
+    },
+    "hiring": {
+     "label": "Hiring people to answer calls",
+     "points": 16
+    },
+    "phone": {
+     "label": "Many customers book or order by phone",
+     "points": 12
+    },
+    "web": {
+     "label": "Sends people online first",
+     "points": 3
+    }
+   }
+  }
+ ],
  "event_year": 2026,
  "old_event_sigs": [
   "y2025"
  ],
  "employee_points": [
-  [
-   50000,
-   50
-  ],
-  [
-   20000,
-   44
-  ],
-  [
-   10000,
-   38
-  ],
-  [
-   5000,
-   32
-  ],
-  [
-   2000,
-   26
-  ],
-  [
-   1000,
-   20
-  ],
-  [
-   0,
-   14
-  ]
+  [50000, 25],
+  [20000, 22],
+  [10000, 19],
+  [5000, 16],
+  [2000, 13],
+  [1000, 10],
+  [0, 6]
  ],
  "employee_bands": [
-  [
-   10000,
-   "10,000+"
-  ],
-  [
-   1000,
-   "1,000 to 9,999"
-  ],
-  [
-   0,
-   "Under 1,000"
-  ]
+  [10000, "10,000+"],
+  [1000, "1,000 to 9,999"],
+  [0, "Under 1,000"]
  ],
  "location_points": [
-  [
-   2000,
-   50
-  ],
-  [
-   1000,
-   44
-  ],
-  [
-   500,
-   38
-  ],
-  [
-   200,
-   32
-  ],
-  [
-   100,
-   26
-  ],
-  [
-   50,
-   20
-  ],
-  [
-   0,
-   14
-  ]
+  [2000, 25],
+  [1000, 22],
+  [500, 19],
+  [200, 16],
+  [100, 13],
+  [50, 10],
+  [0, 6]
  ],
  "location_bands": [
-  [
-   1000,
-   "1,000+ locations"
-  ],
-  [
-   0,
-   "Under 1,000 locations"
-  ]
+  [1000, "1,000+ locations"],
+  [0, "Under 1,000 locations"]
  ],
  "tiers": {
   "high": 80,
@@ -93,37 +110,37 @@
  },
  "event_points": {
   "cc_replace": {
-   "points": 50,
+   "points": 30,
    "label": "Replacing its contact center or phone system, 2026",
    "short": "Phone system change"
   },
   "ai_cx": {
-   "points": 46,
+   "points": 27,
    "label": "AI customer service rollout, 2026",
    "short": "AI customer service"
   },
   "merger": {
-   "points": 44,
+   "points": 26,
    "label": "Merger or acquisition joining service teams, 2026",
    "short": "Merger"
   },
   "expansion": {
-   "points": 40,
+   "points": 24,
    "label": "New sites or a new service center, 2026",
    "short": "Expansion"
   },
   "new_leader": {
-   "points": 36,
+   "points": 21,
    "label": "New customer experience leader, 2026",
    "short": "New CX leader"
   },
   "other_2026": {
-   "points": 22,
+   "points": 12,
    "label": "Other dated event, 2026",
    "short": "Other 2026 event"
   },
   "y2025": {
-   "points": 12,
+   "points": 6,
    "label": "Best event is from 2025",
    "short": "2025 event"
   }
