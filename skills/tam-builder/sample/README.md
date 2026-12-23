@@ -4,7 +4,10 @@ A small, checked account list for one seller, as one page you can open from disk
 
 | File | What it does |
 |---|---|
+| `check_rows.py` | holds every row against its saved source page: quote, company name, date, and whether the seller already names the company. `--check` runs its own test |
 | `rank_sample.py` | scores (size ladder and event ladder from `rules.json`), orders and checks every row; failed rows move to `excluded` with the reason |
+| `fetch_icons.py` | saves each company's public site icon into `icons.json` |
+| `make_sample.py` | runs every step in order, from rows to screenshots, and stops at the first problem |
 | [`../page/`](../page/README.md) | the page: working parts, build, tests and screenshots. Each seller gets its own design |
 | `example/` | an invented seller, Cordlark: its data, its invented website (`site/`), the design made from that site (`design/`) and the page (`ranked.html`) |
 
@@ -16,4 +19,11 @@ node ../page/tests.js example/ranked.html
 Python 3.8+ (standard library) and Node with Playwright. `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
 
 ## Make one for a real seller
-Keep the data format of `rules.json` and `accounts_in.json`, and take every quote, URL, size and date from public pages. Design the page from the seller's own live site ([`../references/bespoke-page.md`](../references/bespoke-page.md)); don't start from Cordlark's look. Keep any `--names` file (people's names to keep out of URLs) outside the repo.
+Keep the data format of `rules.json` and `accounts_in.json`, and take every quote, URL, size and date from public pages. Save those pages, check the rows and build:
+```
+python3 ../scripts/fetch_pages.py --domain <their domain> --preset client --out <folder>/pages          # the seller's own site
+python3 ../scripts/fetch_pages.py --domain <news site> --paths /news/<article> --out <folder>/pages     # each source page
+python3 make_sample.py <folder> --seller <their domain> --data     # rows and scores
+python3 make_sample.py <folder> --seller <their domain>            # the whole page, once there is a design
+```
+Design the page from the seller's own live site ([`../references/bespoke-page.md`](../references/bespoke-page.md)); don't start from Cordlark's look. Keep any `--names` file (people's names to keep out of URLs) outside the repo, and pass it to `make_sample.py`.

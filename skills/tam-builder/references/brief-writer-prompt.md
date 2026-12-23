@@ -24,7 +24,9 @@ Output: a CSV with columns domain, brief, note, one row per pack, in pack order.
 Also write lines.csv with columns domain, why_line, why_seller, for the page the client is shown:
 - why_line: one plain line on the best reason to call now, under 75 characters, no closing period. A fact about this
   company from the pack, for example "Opened two branches in March and is hiring 11 technicians".
-- why_seller: one or two sentences on why that fact matters to the seller. Specific to this row: if the sentence would
+- Say only what the pack says: announced, planned, in pilot and live differ, and so do "agreed to buy" and "closed".
+- why_seller: one or two sentences on why that fact matters to the seller. Make it an offer or a question, never a new
+  fact: "Ask who runs phones at the shops it bought", not "The shops still run their own phones". Specific to this row: if the sentence would
   fit any other row, rewrite it.
 The same rules hold for both: only the pack, plain words, no score language, no hype.
 Then run: python scripts/check_briefs.py --model model.json --facts <your shard> --briefs <your csv>

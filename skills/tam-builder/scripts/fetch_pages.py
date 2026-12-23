@@ -5,8 +5,8 @@
     python fetch_pages.py --domains accounts.csv --preset account --out pages --limit 50  # target accounts (stage 3)
     python fetch_pages.py --import-text saved.txt --url https://acme.example/careers --out pages   # a page a browser tool read
 
-Each page is saved as pages/<domain>/<slug>.txt: three header lines (URL, READ, SOURCE), a blank line, then the visible
-text. pages/index.csv gets one row per attempt: domain, url, status, chars, read_on, source. extract and check steps
+Each page is saved as pages/<domain>/<slug>.txt: header lines (URL, READ, SOURCE, and PUBLISHED when the page states its
+date), a blank line, then the visible text. pages/index.csv gets one row per attempt: domain, url, status, chars, read_on, source. extract and check steps
 read only these files, so every quote can be traced back to a saved page.
 
 Polite by default: it obeys robots.txt, waits --delay seconds (default 2) between requests to the same host, sends a
@@ -17,7 +17,7 @@ When the script cannot reach the web (a locked-down sandbox, a site that blocks 
 read the page with a browser tool instead, save its text, and register it with --import-text so the rest of the flow
 treats it the same way.
 """
-import argparse, csv, datetime as dt, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, csv, datetime as dt, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -35,6 +35,24 @@ SKIP_TAGS = {"script", "style", "noscript", "svg", "template", "iframe", "head"}
 BLOCK_TAGS = {"p", "div", "section", "article", "li", "ul", "ol", "br", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "td",
               "th", "header", "footer", "nav", "main", "aside", "blockquote", "figcaption", "dd", "dt", "table"}
 INDEX_COLS = ["domain", "url", "status", "chars", "read_on", "source"]
+
+
+PUBLISHED = [r'<meta[^>]+(?:property|name|itemprop)=["\']?(?:article:published_time|datePublished|date|pubdate)["\'\s][^>]*content=["\']?(\d{4}-\d\d-\d\d)',
+             r'<meta[^>]+content=["\']?(\d{4}-\d\d-\d\d)[^>]*(?:property|name|itemprop)=["\']?(?:article:published_time|datePublished|date|pubdate)["\'\s/>]',
+             r'"datePublished"\s*:\s*"(\d{4}-\d\d-\d\d)']
+
+
+def published(body):
+    """The date the page itself gives for its publication, or '' when it gives none or several. Never the date of the read."""
+    body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
+    for rx in PUBLISHED:
+        found = set(re.findall(rx, body, re.I))
+        if found:
+            try:
+                return dt.date.fromisoformat(found.pop()).isoformat() if len(found) == 1 else ""
+            except ValueError:
+                return ""
+    return ""
 
 
 class Text(HTMLParser):
@@ -83,8 +101,10 @@ class Text(HTMLParser):
 
 
 def slug(url):
-    p = urllib.parse.urlparse(url).path.strip("/")
-    return re.sub(r"[^a-z0-9]+", "-", p.lower()).strip("-")[:80] or "home"
+    """A file name for the page. Pages that differ only in their query (/news?id=2) get their own file."""
+    u = urllib.parse.urlparse(url)
+    name = re.sub(r"[^a-z0-9]+", "-", u.path.lower()).strip("-")[:80] or "home"
+    return f"{name}-{hashlib.md5(u.query.encode()).hexdigest()[:8]}" if u.query else name
 
 
 def root_domain(s):
@@ -130,11 +150,11 @@ class Reader:
             time.sleep(self.delay - gap)
         self.last[host] = time.time()
 
-    def save(self, domain, url, text, title="", source="script"):
+    def save(self, domain, url, text, title="", source="script", published=""):
         d = self.out / domain
         d.mkdir(parents=True, exist_ok=True)
         path = d / f"{slug(url)}.txt"
-        head = f"URL: {url}\nREAD: {self.today}\nSOURCE: {source}\n" + (f"TITLE: {title.strip()}\n" if title.strip() else "")
+        head = f"URL: {url}\nREAD: {self.today}\nSOURCE: {source}\n" + (f"PUBLISHED: {published}\n" if published else "") + (f"TITLE: {title.strip()}\n" if title.strip() else "")
         path.write_text(head + "\n" + text + "\n", encoding="utf-8")
         self.log(domain, url, "ok", len(text), source)
         return path
@@ -173,7 +193,7 @@ class Reader:
         if len(text) < 200:
             self.log(domain, url, "thin_page_try_browser", len(text))
             return None
-        self.save(domain, final, text, p.title)
+        self.save(domain, final, text, p.title, published=published(body))
         return p
 
 
@@ -206,6 +226,7 @@ def main():
     src.add_argument("--domains", help="a CSV with a domain column (or a text file, one per line)")
     src.add_argument("--import-text", help="a text file saved from a browser tool; needs --url")
     ap.add_argument("--url", help="with --import-text: the page the text came from")
+    ap.add_argument("--published", default="", help="with --import-text: the date the page shows for itself, YYYY-MM-DD")
     ap.add_argument("--out", default="pages")
     ap.add_argument("--preset", choices=PRESETS, default="account")
     ap.add_argument("--paths", help="comma separated paths instead of the preset, e.g. /,/careers")
@@ -216,13 +237,15 @@ def main():
     ap.add_argument("--timeout", type=float, default=20)
     ap.add_argument("--refresh", action="store_true", help="read pages again even if saved")
     a = ap.parse_args()
+    if a.published and not re.fullmatch(r"\d{4}-\d\d-\d\d", a.published):
+        ap.error("--published takes a date like 2026-06-04")
     rd = Reader(a.out, max(a.delay, 1.0), a.timeout, a.refresh)
 
     if a.import_text:
         if not a.url:
             ap.error("--import-text needs --url")
         text = Path(a.import_text).read_text(encoding="utf-8")
-        p = rd.save(root_domain(a.url), a.url, text.strip(), source="browser")
+        p = rd.save(root_domain(a.url), a.url, text.strip(), source="browser", published=a.published)
         print(f"saved {p}")
         return
 

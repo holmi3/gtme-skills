@@ -26,7 +26,7 @@ The craft
 - [ ] Rows, open rows, menus, hover card, CSV box, method section and footer are all designed, not only the first screen.
 - [ ] Plain words. No "ICP" (you were not told theirs), no names of people, no em dashes, and never "not a customer": say the status is unknown.
 
-`page/build.py` and `page/tests.js` check what a script can. The rest is for your eyes and a fresh reviewer's.
+`page/build.py`, `page/tests.js` and `page/finish.js` check what a script can. The rest is for your eyes and a fresh reviewer's.
 
 ## Steps
 
@@ -43,19 +43,21 @@ The craft
    - `finding`: the headline finding
 3. **Get the data.** `page/from_sample.py` for a ranked sample, `page/from_tam.py` for a full scored list. Both write `data.json`; don't edit it by hand.
 4. **Write the words.** `words.json` holds every sentence. Counts are written `{n:tag=leader}` and filled from the data, so the headline can't drift from the list. The words come from the company's market: their name for an account, their reason to call.
-5. **Design the page.** `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Fetch open fonts with `page/get_fonts.py`.
+5. **Design the page.** Use the strongest model you have for this step: in our test the smaller ones did not reach the bar. Keep a finished example open next to you (`sample/example/`, `demos/`) to see how complete every part has to be, then draw your own. `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Fetch open fonts with `page/get_fonts.py`.
 6. **Build and test.**
    ```
    python3 page/build.py <folder> --out <folder>/page.html
    node page/tests.js <folder>/page.html
+   node page/finish.js <folder>/page.html
    node page/shots.js <folder>/page.html <folder>/shots --beside <folder>/study/desktop-1.png
    ```
+   `tests.js` checks that the page works and tells the truth about its data. `finish.js` finds what still looks like a draft: a small picture, cut-off names, half-empty cards, numbers off their rail.
 7. **Look at it.** Open the screenshots at 1440, 1280, 768 and 390 px, then the open row, the hover card and the moved weights. Write down what a picky designer would say, fix it, look again. Expect three rounds.
-8. **Get a fresh review.** Someone who did not build it gets three things side by side: this page, the company's homepage and your best earlier page. They check the facts, then answer two questions:
+8. **Get a fresh review.** Someone who did not build it gets three things side by side: this page, the company's homepage and your best earlier page. They answer two questions:
    - Is it as good as the best one?
    - Does it look like this company, and not like the earlier page?
 
-   Either "no" sends it back.
+   Either "no" sends it back. A second reviewer checks only the facts: every line on the page against the saved source pages, listing each claim the source does not make.
 
 ## Finding the big picture
 
