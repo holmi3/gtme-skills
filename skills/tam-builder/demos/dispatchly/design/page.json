@@ -3,7 +3,7 @@
  "parts": {
   "fit": {"label": "Right kind of shop", "short": "Shop"},
   "prize": {"label": "Size of the sale", "short": "Size"},
-  "awareness": {"label": "Dispatch today", "short": "Dispatch"},
+  "awareness": {"label": "Dispatch tool", "short": "Tool"},
   "timing": {"label": "Reason to call now", "short": "Timing"}
  },
  "tiers": {
@@ -23,7 +23,7 @@
  "facets": [
   {"key": "crew", "label": "Crew", "column": "technicians", "steps": [[150, "150 or more"], [75, "75 to 149"], [25, "25 to 74"], [8, "8 to 24"], [0, "Under 8"]], "unknown": "Not found"},
   {"key": "trade", "label": "Trade", "column": "trade", "names": {"hvac": "Heating and cooling", "plumbing": "Plumbing", "electrical": "Electrical", "multi_trade": "Multi-trade", "roofing": "Roofing"}},
-  {"key": "dispatch", "label": "Dispatch today", "column": "dispatch_tool", "names": {"whiteboard_phone": "Whiteboard, paper or phone", "legacy_desktop": "Older desktop tool", "none_found": "No tool named"}, "unknown": "Not recorded"}
+  {"key": "dispatch", "label": "Dispatch tool", "column": "dispatch_tool", "names": {"whiteboard_phone": "Whiteboard, paper or phone", "legacy_desktop": "Older desktop tool", "none_found": "No tool named"}, "unknown": "Not recorded"}
  ],
  "group": "trade", "sub": "{trade}, {hq_state}", "fact": {"column": "technicians", "label": "technicians"}
 }

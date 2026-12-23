@@ -164,6 +164,6 @@ footer{padding-top:44px}footer .wrap{display:flex;align-items:center;justify-con
  .detail{margin-left:-20px;padding:34px 20px 26px}.quote blockquote{font-size:25px}.more ul{grid-template-columns:minmax(0,1fr)}.quote figcaption{flex-wrap:wrap}.parts{grid-template-columns:1fr 1fr;gap:22px 18px}.part header{min-height:0}.year .m:nth-of-type(even){display:none}
  dialog.csv{padding:30px 20px 22px}.sheet{margin-top:24px;clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px)}.sheet h2{font-size:42px}.cols{grid-template-columns:minmax(0,1fr)}.method summary{font-size:18px}
  footer .wrap{flex-direction:column;align-items:flex-start}}
-@media(max-width:659px){.read{display:block;margin:14px 0 0;color:var(--dim);font-size:13.500px;line-height:1.4}[data-tam=points]{margin-top:26px}}
+@media(max-width:659px){.read{display:block;margin:14px 0 0;color:var(--dim);font-size:13.500px;line-height:1.4}[data-tam=points]{margin-top:26px}.pt{flex-direction:column;gap:3px;padding:8px 0 0 11px}.pt .t{font-size:14px;line-height:1.1}.pt b{font-size:21px}}
 @media(max-width:380px){.by{white-space:normal}.title svg{display:none}h1{font-size:39px}}
 @media (max-width:480px){[data-tam=clear][hidden]{display:inline-block!important;visibility:hidden}}

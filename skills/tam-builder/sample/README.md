@@ -4,8 +4,8 @@ A small, checked account list for one seller, as one page you can open from disk
 
 | File | What it does |
 |---|---|
-| `check_rows.py` | holds every row against its saved source page: quote, company name, date, size, and whether the seller already names the company. `--check` runs its own test |
-| `rank_sample.py` | scores (size ladder and event ladder from `rules.json`), orders and checks every row; failed rows move to `excluded` with the reason |
+| `check_rows.py` | holds every row against its saved source page: quote, company name, date, size, the fact behind every other scoring point, and whether the seller already names the company. `--check` runs its own test |
+| `rank_sample.py` | scores on the points in `rules.json` (size, the dated event, and two or three more picked for that seller's sales leader), orders and checks every row; failed rows move to `excluded` with the reason |
 | `fetch_icons.py` | saves each company's public site icon into `icons.json` |
 | `make_sample.py` | runs every step in order, from rows to screenshots, and stops at the first problem |
 | [`../page/`](../page/README.md) | the page: working parts, build, tests and screenshots. Each seller gets its own design |

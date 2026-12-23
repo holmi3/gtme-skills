@@ -80,7 +80,7 @@ run(HERE.parent / "rank_sample.py", "--rules", "rules.json", "--accounts", "acco
 rules, ranked, cust = read("rules.json"), read("accounts.json"), read("customers.json")
 rows, out = ranked["accounts"], ranked["excluded"]
 
-# ---- customer-fit check: named customers and a few firms that should not fit, scored blind on the size half ----
+# ---- customer-fit check: named customers and a few firms that should not fit, scored blind on the size points ----
 def size_points(n):
     return next(points for floor, points in rules["employee_points"] if n >= floor)
 
@@ -96,6 +96,9 @@ def table(head, body):
 
 steps = list(zip(rules["employee_points"], rules["location_points"]))
 size_table = table(["Employees", "or locations", "Points"], [[f"{a:,}+" if a else f"Under {steps[-2][0][0]:,}", f"{b:,}+" if b else f"Under {steps[-2][1][0]:,}", p] for (a, p), (b, _) in steps])
+point = {p["key"]: p for p in rules["points"]}
+value_table = lambda key: table([e(point[key]["label"]), "Points"], [[e(v["label"]), v["points"]] for v in point[key]["values"].values()] + [["Not found", 0]])
+asks = "".join(f"<li><b>{e(p['label'])}, {p['max']} points.</b> {e(p['asks'])} {e(p['because'])}</li>" for p in rules["points"])
 event_table = table(["Best dated event", "Points"], [[e(v["label"].replace(", 2026", "")), v["points"]] for v in rules["event_points"].values()])
 stopped = [x for x in out if x.get("cat") in ("failed check", "duplicate")]
 names = lambda cat: [x["n"] for x in out if x.get("cat") == cat]
@@ -108,19 +111,19 @@ reasons = "".join(f"<li><b>{e(x['n'])}</b>: {next(v for k, v in WHY.items() if x
 
 words = {
     "headline": "<span><b>{n:tag=cc_replace}</b> are changing phone systems.</span> <span><b>{n:tag=ai_cx}</b> put AI on the line.</span>",
-    "lede": "{n:all} companies with many sites and a dated reason to talk to Cordlark, ranked by that reason and by size. Each cord is one account, plugged in as high as its score.",
+    "lede": "{n:all} companies with many sites and a dated reason to talk to Cordlark, ranked on the four points its head of sales would ask about. Each cord is one account, plugged in as high as its score.",
     "byline": "Built by Aaron Holmblad. Not affiliated with Cordlark.",
     "foot": "<b>Built by Aaron Holmblad. Not affiliated with Cordlark.</b> Cordlark is invented, and so is every company, quote and number on this page. It shows what a ranked sample looks like. Read on Dec 1, 2026.",
     "method": f"""
 <details open><summary>How an account is scored</summary><div class="two">
-<div><p>Half the score is size, half is the best dated event of the past year. High fit starts at {rules['tiers']['high']} and Medium fit at {rules['tiers']['medium']}. Both can be moved at the top of the page.</p><p>A company that counts sites and not staff is scored on its locations. With no public size there is no score, and the account sits in its own group.</p><p>{switch} accounts are marked Switch play: a rival names them as a customer on a public page. They come last in their tier. {unit_note}</p></div>
-<div class="tables">{size_table}{event_table}</div></div></details>
+<div><p>Four points make up the 100. They were picked as the questions Cordlark’s {e(rules['picked_for'].lower())} would ask, and the weights are an assumption: drag them at the top of the page.</p><ul>{asks}</ul><p>High fit starts at {rules['tiers']['high']} and Medium fit at {rules['tiers']['medium']}. Both can be moved at the top of the page.</p><p>A company that counts sites and not staff is scored on its locations. With no public size there is no score, and the account sits in its own group.</p><p>{switch} accounts are marked Switch play: a rival names them as a customer on a public page. They come last in their tier. {unit_note}</p><p>The event, the phones and the calls each need their own quote, and the size needs a public link. When nothing public was found on the phones or the calls, that point earns 0 and the row says so.</p></div>
+<div class="tables">{size_table}{event_table}{value_table("phones")}{value_table("calls")}</div></div></details>
 <details><summary>Who Cordlark sells to</summary><div class="two">
-<div><p>Cordlark publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. Using size as half the score is an assumption.</p>
-<p>To test the size half, {len(cust['customers'])} customers named on the homepage were scored blind next to {len(cust['nonfits'])} small firms that should not fit. The middle score was <b>{fit['customers']} of 50</b> for customers, <b>{fit['sample']}</b> for this sample and <b>{fit['nonfits']}</b> for the small firms. {join(small) + ' are' if len(small) > 1 else small[0] + ' is'} a miss: a customer the size rule would score low. So smaller firms do buy.</p></div>
+<div><p>Cordlark publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. The four points and their weights are an assumption too.</p>
+<p>To test the size points, {len(cust['customers'])} customers named on the homepage were scored blind next to {len(cust['nonfits'])} small firms that should not fit. The middle score was <b>{fit['customers']} of {point['size']['max']}</b> for customers, <b>{fit['sample']}</b> for this sample and <b>{fit['nonfits']}</b> for the small firms. {join(small) + ' are' if len(small) > 1 else small[0] + ' is'} a miss: a customer the size rule would score low. So smaller firms do buy.</p></div>
 <div class="said"><blockquote>One phone and contact center platform for companies with many sites.</blockquote><blockquote>Most customers come to us in the middle of a change: an old system reaching its end, a merger, or a run of new sites to open.</blockquote><p>Both from the Cordlark homepage</p></div></div></details>
 <details><summary>What is covered and what is missing</summary><div class="two">
-<div><p>{{n:all}} companies, each with one quote, its link and its date. {{n:held=nosize}} of them have no public size. The newest event is from November 2026 and the oldest from December 2025.</p></div>
+<div><p>{{n:all}} companies, each with a quote for its event, its link and its date. {sum(1 for a in rows if len(a.get("facts") or {}) == 2)} have a quote for both their phones and their calls. {{n:held=nosize}} of them have no public size. The newest event is from November 2026 and the oldest from December 2025.</p></div>
 <div><p>Not here: names or contact details of people, companies outside the US, and whether an account already uses Cordlark. That status is unknown for every row.</p></div></div></details>
 <details><summary>Who was left out on purpose</summary><div class="two">
 <div><p>The {len(names('customer'))} customers Cordlark names: {e(join(names('customer')))}. Its reseller {e(join(names('partner') + names('rival')).replace(', ', ', and its rivals ', 1))}.</p></div>

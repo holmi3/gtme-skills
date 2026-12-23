@@ -39,7 +39,7 @@ Start from the stage 0 context layer (`context/icp.md`, `positioning.md`, `perso
 - size tiers (primary, confirm-floor, above-ceiling, under-floor) and territory
 - anti-ICP and suppression: the company itself, customers (by motion), partners, competitors and builders, under the size floor, regions out of scope
 - closed lists for every column an agent will fill (industry, work mode, tool in use)
-- the four score parts and their maxima (default fit 40, prize 25, awareness 15, timing 20) and the band cut-offs, set from the team's weekly capacity
+- the score parts and their maxima, four or five, picked for the leader who will use the list (how: "Picking the points" in `references/ranked-sample.md`; a starting point is fit 40, prize 25, awareness 15, timing 20), and the band cut-offs, set from the team's weekly capacity
 
 Write `scoring_model.md` (spec in words) and `model.json` (the same thing as data, format in `references/model-format.md`). **Stop for approval.**
 

@@ -22,8 +22,8 @@
   },
   {
    "key": "awareness",
-   "label": "Dispatch today",
-   "short": "Dispatch",
+   "label": "Dispatch tool",
+   "short": "Tool",
    "max": 15,
    "unknown": "No dispatch tool check"
   },
@@ -120,7 +120,7 @@
   },
   {
    "key": "dispatch",
-   "label": "Dispatch today",
+   "label": "Dispatch tool",
    "values": [
     "No tool named",
     "Not recorded",
