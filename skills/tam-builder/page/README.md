@@ -38,9 +38,10 @@ Python 3.8+ (standard library) and Node with Playwright.
 ## Classes the engine writes
 - Tiers `.tier > .n .t .r`, legend `.chip > .dot .t .n`; pressed ones have `aria-pressed="true"`. `--c` is always that item's color.
 - Score graph `.bins > .bin > .block(.off)`, `.rail > .seg, .cut`. Give `.bins` a height, `.rail` and `.seg` a height, `.cut` a size and a position on the rail.
-- Points bar `.pt(.thin) > .t b`, `.grip`. Give the bar a height; `.thin` is a part too narrow for its label.
+- Points bar `.pt(.thin) > .t b`, `.grip`. Give the bar a height; `.thin` is a part too narrow for its label. `.slim` is one too narrow for its number, so the number sits above the bar: give `.pt.slim b` a color that reads there.
 - Filters `.pop(.on) > .open, .menu > label`.
 - List `.group > .head > .dot .t small .chev`, then `.item(.on) > .row > .rank .icon .who(.name .badge .sub) .reason(.tag .line) .fact .score(b .bar .track) .plus`. `.row` is a grid and has no columns until you set them.
+- A held group (no score) with `matters` in `data.json` uses that text as the heading over its next step, and shows no time line.
 - Open row `.detail > .quote, .explain > .matters .parts(.part) .when(.year > .axis .fade .mark .m) .note .more`.
 - Hover card `.tip > .top(.name .n) p dl`, CSV `dialog.csv`, buttons `.btn(.quiet)`, `.next`, `.empty`.
 

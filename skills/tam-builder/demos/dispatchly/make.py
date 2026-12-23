@@ -35,13 +35,18 @@ def domain(name):
     return d.replace("-co.example", ".example")
 
 
+def save(path, text):
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
 def inline_street():
     """The site and the page are drawn by the same code: design/street.js goes into the site, and ahead of page.js in look.js."""
     street, site = (D / "street.js").read_text(encoding="utf-8"), HERE / "site" / "index.html"
     html = site.read_text(encoding="utf-8")
     head, tail = html.split("/*STREET*/\n")[0], html.split("/*END STREET*/")[1]
-    site.write_text(f"{head}/*STREET*/\n{street}/*END STREET*/{tail}", encoding="utf-8", newline="\n")
-    (D / "look.js").write_text("/* Written by make.py from street.js and page.js. */\n" + street + (D / "page.js").read_text(encoding="utf-8"), encoding="utf-8", newline="\n")
+    save(site, f"{head}/*STREET*/\n{street}/*END STREET*/{tail}")
+    save(D / "look.js", "/* Written by make.py from street.js and page.js. */\n" + street + (D / "page.js").read_text(encoding="utf-8"))
 
 
 rows, ev = [], []

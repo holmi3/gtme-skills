@@ -141,7 +141,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
-| `sample/` | the ranked sample: `rank_sample.py` (score, order, checks) and `example/` (Callbright, an invented seller with its website, design and page) |
+| `sample/` | the ranked sample: `rank_sample.py` (score, order, checks) and `example/` (Cordlark, an invented seller with its website, design and page) |
 | `example/` | the whole flow on invented data |
 | `demos/` | `dispatchly/` and `tracewell/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
 

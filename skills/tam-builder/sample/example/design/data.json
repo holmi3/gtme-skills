@@ -1,9 +1,9 @@
 {
- "seller": "Callbright",
+ "seller": "Cordlark",
  "as_of": "2026-12-01",
  "decimals": 0,
  "scale_min": 0,
- "csv_name": "callbright_ranked_sample.csv",
+ "csv_name": "cordlark_ranked_sample.csv",
  "parts": [
   {
    "key": "size",
@@ -13,7 +13,7 @@
   },
   {
    "key": "event",
-   "label": "2026 event",
+   "label": "Dated event",
    "short": "Event",
    "max": 50
   }
@@ -39,7 +39,8 @@
   {
    "key": "nosize",
    "label": "Size not found",
-   "note": "no score"
+   "note": "no score",
+   "matters": "What to do next"
   }
  ],
  "tags": [
@@ -115,7 +116,7 @@
    "tag": "cc_replace",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%230E6B4F%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23C9F2D0%22%3E%3Cpath d=%22M9 31C9 17 17 9 31 9c0 14-8 22-22 22z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Retiring eleven hospital switchboards for one cloud platform",
-   "why_seller": "Eleven systems going into one is the job Callbright does. The move runs to autumn 2027, so later hospitals may still be open to a second supplier.",
+   "why_seller": "Eleven systems going into one is the job Cordlark does. The move runs to autumn 2027, so later hospitals may still be open to a second supplier.",
    "fact": "52,000",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -145,7 +146,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -200,7 +202,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -218,9 +221,9 @@
    "event": "AI customer service rollout"
   },
   {
-   "id": "northwind-clinics.example",
-   "name": "Northwind Clinics",
-   "domain": "northwind-clinics.example",
+   "id": "tansybrook.example",
+   "name": "Tansybrook Clinics",
+   "domain": "tansybrook.example",
    "sub": "Clinics",
    "tag": "cc_replace",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%230A5C8C%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Cpath d=%22M7 16h14V8l13 12-13 12v-8H7z%22/%3E%3C/g%3E%3C/svg%3E",
@@ -242,7 +245,7 @@
     "size": [
      {
       "text": "24,000 employees",
-      "url": "https://www.northwind-clinics.example/about",
+      "url": "https://www.tansybrook.example/about",
       "note": "as of Dec 31, 2025"
      }
     ],
@@ -255,32 +258,33 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "Phone system change",
      "quote": "Our patient access center will move to a new phone platform, starting with the eastern clinics this summer.",
-     "url": "https://news.northwind-clinics.example/2026/patient-access",
-     "publisher": "Northwind Clinics newsroom",
+     "url": "https://news.tansybrook.example/2026/patient-access",
+     "publisher": "Tansybrook Clinics newsroom",
      "date": "2026-03-04",
      "date_note": ""
     }
    ],
-   "size_url": "https://www.northwind-clinics.example/about",
+   "size_url": "https://www.tansybrook.example/about",
    "size_asof": "Dec 31, 2025",
    "event": "Replacing its contact center or phone system"
   },
   {
-   "id": "coldharborstorage.example",
-   "name": "Coldharbor Self Storage",
-   "domain": "coldharborstorage.example",
+   "id": "lockmerestorage.example",
+   "name": "Lockmere Self Storage",
+   "domain": "lockmerestorage.example",
    "sub": "Self storage",
    "tag": "ai_cx",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%230057B8%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFE14D%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M14 11a9 9 0 0 1 8.700 7H35v7h-4v5h-6v-5h-2.300A9 9 0 1 1 14 11zm0 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "A voice agent rents units when nobody is at the desk",
-   "why_seller": "Empty desks at 1,480 sites is the reason Callbright exists. Ask what happens to a call the voice agent cannot finish.",
+   "why_seller": "Most of its 1,480 sites have nobody at the desk on Sundays. Ask what happens to a call the voice agent cannot finish.",
    "fact": "1,480",
    "fact_label": "locations",
    "fact_missing": "Size not found",
@@ -297,7 +301,7 @@
     "size": [
      {
       "text": "1,480 locations",
-      "url": "https://coldharborstorage.example/investors/portfolio",
+      "url": "https://lockmerestorage.example/investors/portfolio",
       "note": "as of Sep 30, 2026"
      }
     ],
@@ -310,20 +314,21 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "AI customer service",
      "quote": "Most of our sites have nobody at the desk on Sundays, so a voice agent now rents the unit for you.",
-     "url": "https://frontdeskweekly.example/coldharbor-sunday",
+     "url": "https://frontdeskweekly.example/lockmere-sunday",
      "publisher": "Front Desk Weekly",
      "date": "2026-09-30",
      "date_note": ""
     }
    ],
-   "size_url": "https://coldharborstorage.example/investors/portfolio",
+   "size_url": "https://lockmerestorage.example/investors/portfolio",
    "size_asof": "Sep 30, 2026",
    "event": "AI customer service rollout"
   },
@@ -365,7 +370,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -420,7 +426,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -438,9 +445,9 @@
    "event": "Merger or acquisition joining service teams"
   },
   {
-   "id": "dovetailhardware.example",
-   "name": "Dovetail Hardware",
-   "domain": "dovetailhardware.example",
+   "id": "brasshingehardware.example",
+   "name": "Brasshinge Hardware",
+   "domain": "brasshingehardware.example",
    "sub": "Hardware stores",
    "tag": "new_leader",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23D62828%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Cpath d=%22M8 8h8v8H8zM24 8h8v8h-8zM16 16h8v8h-8zM8 24h8v8H8zM24 24h8v8h-8z%22/%3E%3C/g%3E%3C/svg%3E",
@@ -462,7 +469,7 @@
     "size": [
      {
       "text": "2,150 locations",
-      "url": "https://dovetailhardware.example/investors/store-count",
+      "url": "https://brasshingehardware.example/investors/store-count",
       "note": "as of Sep 2026"
      }
     ],
@@ -475,20 +482,21 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "New CX leader",
-     "quote": "Dovetail named its first chief experience officer, who will own stores, service desks and the call center.",
-     "url": "https://dovetailhardware.example/newsroom/experience-officer",
-     "publisher": "Dovetail newsroom",
+     "quote": "Brasshinge named its first chief experience officer, who will own stores, service desks and the call center.",
+     "url": "https://brasshingehardware.example/newsroom/experience-officer",
+     "publisher": "Brasshinge newsroom",
      "date": "2026-03-11",
      "date_note": ""
     }
    ],
-   "size_url": "https://dovetailhardware.example/investors/store-count",
+   "size_url": "https://brasshingehardware.example/investors/store-count",
    "size_asof": "Sep 2026",
    "event": "New customer experience leader"
   },
@@ -530,7 +538,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -585,7 +594,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -609,8 +619,8 @@
    "sub": "Clinics",
    "tag": "ai_cx",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23DFF1FB%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%231277B5%22%3E%3Cpath d=%22M6 14c7-6 12 6 19 0 4-3 6-3 9-1v6c-3-2-5-2-9 1-7 6-12-6-19 0zM6 26c7-6 12 6 19 0 4-3 6-3 9-1v6c-3-2-5-2-9 1-7 6-12-6-19 0z%22/%3E%3C/g%3E%3C/svg%3E",
-   "why": "An AI assistant now books appointments at 118 practices",
-   "why_seller": "The assistant answers, but someone still takes the calls it hands over. That handover is where Callbright Assist fits.",
+   "why": "An AI assistant now confirms and moves appointments at 118 practices",
+   "why_seller": "The assistant answers, but someone still takes the calls it hands over. That handover is where Cordlark Assist fits.",
    "fact": "11,400",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -640,7 +650,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -665,7 +676,7 @@
    "tag": "expansion",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%231B5E3B%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23EAF7D6%22%3E%3Cpath d=%22M20 7 34 20h-4v12H10V20H6z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Opened 60 branches in the first half of the year",
-   "why_seller": "At one branch every three days, phones have to be set up before the van arrives. This is the rollout story told back to us.",
+   "why_seller": "At one branch every three days, phones have to be set up before the van arrives. This is the rollout Cordlark describes on its homepage.",
    "fact": "1,250",
    "fact_label": "locations",
    "fact_missing": "Size not found",
@@ -695,7 +706,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -711,116 +723,6 @@
    "size_url": "https://pinegable.example/newsroom/sixty-branches",
    "size_asof": "Jul 2026",
    "event": "New sites or a new service center"
-  },
-  {
-   "id": "copperlinemutual.example",
-   "name": "Copperline Mutual",
-   "domain": "copperlinemutual.example",
-   "sub": "Insurance",
-   "tag": "cc_replace",
-   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23B4552D%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFE9DC%22%3E%3Cpath d=%22M8 22h6v10H8zM17 15h6v17h-6zM26 8h6v24h-6z%22/%3E%3C/g%3E%3C/svg%3E",
-   "why": "Choosing a new phone system before support ends in March",
-   "why_seller": "There is a hard date: support ends in March 2027. Three months is enough to try one office first.",
-   "fact": "9,100",
-   "fact_label": "employees",
-   "fact_missing": "Size not found",
-   "facets": {
-    "size": "1,000 to 9,999",
-    "group": "Banking and insurance"
-   },
-   "group": "Banking and insurance",
-   "parts": {
-    "size": 32,
-    "event": 50
-   },
-   "receipt": {
-    "size": [
-     {
-      "text": "9,100 employees",
-      "url": "https://copperlinemutual.example/about-us",
-      "note": "date not stated"
-     }
-    ],
-    "event": [
-     {
-      "text": "Replacing its contact center or phone system",
-      "note": "checked Dec 1, 2026"
-     }
-    ]
-   },
-   "held": null,
-   "badge": "",
-   "last": false,
-   "note": "",
-   "note_url": "",
-   "evidence": [
-    {
-     "label": "Phone system change",
-     "quote": "The telephone system our agents rely on leaves support in March, and we have begun selecting its successor.",
-     "url": "https://copperlinemutual.example/agents/bulletin-july",
-     "publisher": "Copperline agent bulletin",
-     "date": "2026-07-23",
-     "date_note": ""
-    }
-   ],
-   "size_url": "https://copperlinemutual.example/about-us",
-   "size_asof": "not stated",
-   "event": "Replacing its contact center or phone system"
-  },
-  {
-   "id": "kettleandloom.example",
-   "name": "Kettle & Loom",
-   "domain": "kettleandloom.example",
-   "sub": "Home goods",
-   "tag": "merger",
-   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%237A2E3A%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F7C8B5%22%3E%3Cpath d=%22M8 8h11v11H8zM21 21h11v11H21z%22/%3E%3Ccircle cx=%2226.500%22 cy=%2213.500%22 r=%225.500%22/%3E%3Ccircle cx=%2213.500%22 cy=%2226.500%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E",
-   "why": "Merged with a rival chain, moving care to Louisville",
-   "why_seller": "Both brands keep their stores but share one care team. That team needs a queue that knows which brand is calling.",
-   "fact": "14,700",
-   "fact_label": "employees",
-   "fact_missing": "Size not found",
-   "facets": {
-    "size": "10,000+",
-    "group": "Retail and auto"
-   },
-   "group": "Retail and auto",
-   "parts": {
-    "size": 38,
-    "event": 44
-   },
-   "receipt": {
-    "size": [
-     {
-      "text": "14,700 employees",
-      "url": "https://kettleandloom.example/investors/annual-report",
-      "note": "as of Jan 31, 2026"
-     }
-    ],
-    "event": [
-     {
-      "text": "Merger or acquisition joining service teams",
-      "note": "checked Dec 1, 2026"
-     }
-    ]
-   },
-   "held": null,
-   "badge": "",
-   "last": false,
-   "note": "",
-   "note_url": "",
-   "evidence": [
-    {
-     "label": "Merger",
-     "quote": "The combined company will keep both store brands and share one customer care organization in Louisville.",
-     "url": "https://kettleandloom.example/investors/combination",
-     "publisher": "Kettle & Loom investor page",
-     "date": "2026-05-07",
-     "date_note": ""
-    }
-   ],
-   "size_url": "https://kettleandloom.example/investors/annual-report",
-   "size_asof": "Jan 31, 2026",
-   "event": "Merger or acquisition joining service teams"
   },
   {
    "id": "larkmoorbank.example",
@@ -860,7 +762,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -876,6 +779,62 @@
    "size_url": "https://larkmoorbank.example/about/at-a-glance",
    "size_asof": "Mar 2026",
    "event": "Merger or acquisition joining service teams"
+  },
+  {
+   "id": "pewtergatemutual.example",
+   "name": "Pewtergate Mutual",
+   "domain": "pewtergatemutual.example",
+   "sub": "Insurance",
+   "tag": "cc_replace",
+   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23B4552D%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFE9DC%22%3E%3Cpath d=%22M8 22h6v10H8zM17 15h6v17h-6zM26 8h6v24h-6z%22/%3E%3C/g%3E%3C/svg%3E",
+   "why": "Choosing a new phone system before support ends in March",
+   "why_seller": "There is a hard date: support ends in March 2027. Three months is enough to try one office first.",
+   "fact": "9,100",
+   "fact_label": "employees",
+   "fact_missing": "Size not found",
+   "facets": {
+    "size": "1,000 to 9,999",
+    "group": "Banking and insurance"
+   },
+   "group": "Banking and insurance",
+   "parts": {
+    "size": 32,
+    "event": 50
+   },
+   "receipt": {
+    "size": [
+     {
+      "text": "9,100 employees",
+      "url": "https://pewtergatemutual.example/about-us",
+      "note": "date not stated"
+     }
+    ],
+    "event": [
+     {
+      "text": "Replacing its contact center or phone system",
+      "note": "checked Dec 1, 2026"
+     }
+    ]
+   },
+   "held": null,
+   "badge": "",
+   "order": 0,
+   "order_note": "",
+   "note": "",
+   "note_url": "",
+   "evidence": [
+    {
+     "label": "Phone system change",
+     "quote": "The telephone system our agents rely on leaves support in March, and we have begun selecting its successor.",
+     "url": "https://pewtergatemutual.example/agents/bulletin-july",
+     "publisher": "Pewtergate agent bulletin",
+     "date": "2026-07-23",
+     "date_note": ""
+    }
+   ],
+   "size_url": "https://pewtergatemutual.example/about-us",
+   "size_asof": "not stated",
+   "event": "Replacing its contact center or phone system"
   },
   {
    "id": "tarrowlogistics.example",
@@ -915,7 +874,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -970,7 +930,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -988,6 +949,118 @@
    "event": "Replacing its contact center or phone system"
   },
   {
+   "id": "trivetandloom.example",
+   "name": "Trivet & Loom",
+   "domain": "trivetandloom.example",
+   "sub": "Home goods",
+   "tag": "merger",
+   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%237A2E3A%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F7C8B5%22%3E%3Cpath d=%22M8 8h11v11H8zM21 21h11v11H21z%22/%3E%3Ccircle cx=%2226.500%22 cy=%2213.500%22 r=%225.500%22/%3E%3Ccircle cx=%2213.500%22 cy=%2226.500%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E",
+   "why": "Merged with a rival chain, moving care to Louisville",
+   "why_seller": "Both brands keep their stores but share one care team. That team needs a queue that knows which brand is calling.",
+   "fact": "14,700",
+   "fact_label": "employees",
+   "fact_missing": "Size not found",
+   "facets": {
+    "size": "10,000+",
+    "group": "Retail and auto"
+   },
+   "group": "Retail and auto",
+   "parts": {
+    "size": 38,
+    "event": 44
+   },
+   "receipt": {
+    "size": [
+     {
+      "text": "14,700 employees",
+      "url": "https://trivetandloom.example/investors/annual-report",
+      "note": "as of Jan 31, 2026"
+     }
+    ],
+    "event": [
+     {
+      "text": "Merger or acquisition joining service teams",
+      "note": "checked Dec 1, 2026"
+     }
+    ]
+   },
+   "held": null,
+   "badge": "",
+   "order": 0,
+   "order_note": "",
+   "note": "",
+   "note_url": "",
+   "evidence": [
+    {
+     "label": "Merger",
+     "quote": "The combined company will keep both store brands and share one customer care organization in Louisville.",
+     "url": "https://trivetandloom.example/investors/combination",
+     "publisher": "Trivet & Loom investor page",
+     "date": "2026-05-07",
+     "date_note": ""
+    }
+   ],
+   "size_url": "https://trivetandloom.example/investors/annual-report",
+   "size_asof": "Jan 31, 2026",
+   "event": "Merger or acquisition joining service teams"
+  },
+  {
+   "id": "dapplemere.example",
+   "name": "Dapplemere Financial",
+   "domain": "dapplemere.example",
+   "sub": "Consumer lending",
+   "tag": "new_leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%235B1E6B%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F3C9FF%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M20 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z%22/%3E%3C/g%3E%3C/svg%3E",
+   "why": "A new chief customer officer is joining three call teams",
+   "why_seller": "Three teams becoming one is a phone question early on. The officer is most of a year in, so ask what was kept.",
+   "fact": "22,800",
+   "fact_label": "employees",
+   "fact_missing": "Size not found",
+   "facets": {
+    "size": "10,000+",
+    "group": "Banking and insurance"
+   },
+   "group": "Banking and insurance",
+   "parts": {
+    "size": 44,
+    "event": 36
+   },
+   "receipt": {
+    "size": [
+     {
+      "text": "22,800 employees",
+      "url": "https://dapplemere.example/investors/10-k-2025",
+      "note": "as of Dec 31, 2025"
+     }
+    ],
+    "event": [
+     {
+      "text": "New customer experience leader",
+      "note": "checked Dec 1, 2026"
+     }
+    ]
+   },
+   "held": null,
+   "badge": "",
+   "order": 0,
+   "order_note": "",
+   "note": "",
+   "note_url": "",
+   "evidence": [
+    {
+     "label": "New CX leader",
+     "quote": "A new chief customer officer will bring lending, servicing and collections calls under one team.",
+     "url": "https://dapplemere.example/news/customer-office",
+     "publisher": "Dapplemere newsroom",
+     "date": "2026-01-27",
+     "date_note": ""
+    }
+   ],
+   "size_url": "https://dapplemere.example/investors/10-k-2025",
+   "size_asof": "Dec 31, 2025",
+   "event": "New customer experience leader"
+  },
+  {
    "id": "longtablekitchens.example",
    "name": "Longtable Kitchens",
    "domain": "longtablekitchens.example",
@@ -995,7 +1068,7 @@
    "tag": "new_leader",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23F4E9DA%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23B23A1E%22%3E%3Cpath d=%22M10 6h3v8h2V6h3v8h2V6h3v11c0 3-2 4-4 5v13h-5V22c-2-1-4-2-4-5z%22/%3E%3Cpath d=%22M27 6h5v29h-5z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "A new chief guest officer will review how calls are taken",
-   "why_seller": "The review is named in the announcement and it is a month old. This is the best week of the year to write.",
+   "why_seller": "The review is named in the announcement and it is a month old. Write now, while the review is open.",
    "fact": "26,000",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -1025,7 +1098,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1040,61 +1114,6 @@
    ],
    "size_url": "https://longtablekitchens.example/investors/proxy",
    "size_asof": "Dec 28, 2025",
-   "event": "New customer experience leader"
-  },
-  {
-   "id": "wrenfield.example",
-   "name": "Wrenfield Financial",
-   "domain": "wrenfield.example",
-   "sub": "Consumer lending",
-   "tag": "new_leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%235B1E6B%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F3C9FF%22%3E%3Cpath fill-rule=%22evenodd%22 d=%22M20 7a13 13 0 1 0 0 26 13 13 0 0 0 0-26zm0 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z%22/%3E%3C/g%3E%3C/svg%3E",
-   "why": "A new chief customer officer is joining three call teams",
-   "why_seller": "Three teams becoming one is a phone question early on. The officer is most of a year in, so ask what was kept.",
-   "fact": "22,800",
-   "fact_label": "employees",
-   "fact_missing": "Size not found",
-   "facets": {
-    "size": "10,000+",
-    "group": "Banking and insurance"
-   },
-   "group": "Banking and insurance",
-   "parts": {
-    "size": 44,
-    "event": 36
-   },
-   "receipt": {
-    "size": [
-     {
-      "text": "22,800 employees",
-      "url": "https://wrenfield.example/investors/10-k-2025",
-      "note": "as of Dec 31, 2025"
-     }
-    ],
-    "event": [
-     {
-      "text": "New customer experience leader",
-      "note": "checked Dec 1, 2026"
-     }
-    ]
-   },
-   "held": null,
-   "badge": "",
-   "last": false,
-   "note": "",
-   "note_url": "",
-   "evidence": [
-    {
-     "label": "New CX leader",
-     "quote": "A new chief customer officer will bring lending, servicing and collections calls under one team.",
-     "url": "https://wrenfield.example/news/customer-office",
-     "publisher": "Wrenfield newsroom",
-     "date": "2026-01-27",
-     "date_note": ""
-    }
-   ],
-   "size_url": "https://wrenfield.example/investors/10-k-2025",
-   "size_asof": "Dec 31, 2025",
    "event": "New customer experience leader"
   },
   {
@@ -1135,7 +1154,8 @@
    },
    "held": null,
    "badge": "Switch play",
-   "last": true,
+   "order": 2,
+   "order_note": "Switch plays come last",
    "note": "Tollhouse Voice names this company as a customer.",
    "note_url": "https://www.tollhousevoice.example/customers/kestrel-bay",
    "evidence": [
@@ -1190,7 +1210,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1245,7 +1266,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1270,7 +1292,7 @@
    "tag": "cc_replace",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23CDEFF7%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%230C5C75%22%3E%3Cg transform=%22rotate%280 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%2845 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%2890 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%28135 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%28180 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%28225 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%28270 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cg transform=%22rotate%28315 20 20%29%22%3E%3Cpath d=%22M17 5h6v8h-6z%22/%3E%3C/g%3E%3Cpath fill-rule=%22evenodd%22 d=%22M20 10a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Its new call system was set to go live in mid November",
-   "why_seller": "The switch should be days old. Give it a few weeks, then ask how the shops are getting on with it.",
+   "why_seller": "The switch should be about two weeks old. Give it a few more, then ask how the shops are getting on with it.",
    "fact": "2,700",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -1300,7 +1322,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1355,7 +1378,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1410,7 +1434,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1428,9 +1453,9 @@
    "event": "Replacing its contact center or phone system"
   },
   {
-   "id": "harrowparcel.example",
-   "name": "Harrow Parcel",
-   "domain": "harrowparcel.example",
+   "id": "satchelbyparcel.example",
+   "name": "Satchelby Parcel",
+   "domain": "satchelbyparcel.example",
    "sub": "Parcel delivery",
    "tag": "new_leader",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%236A3D1D%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFD9A0%22%3E%3Cpath d=%22M8 8h8v8H8zM24 8h8v8h-8zM16 16h8v8h-8zM8 24h8v8H8zM24 24h8v8h-8z%22/%3E%3C/g%3E%3C/svg%3E",
@@ -1452,7 +1477,7 @@
     "size": [
      {
       "text": "15,200 employees",
-      "url": "https://harrowparcel.example/about/numbers",
+      "url": "https://satchelbyparcel.example/about/numbers",
       "note": "as of Sep 2026"
      }
     ],
@@ -1465,20 +1490,21 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "New CX leader",
      "quote": "The new director of customer contact joins from a hospital group and starts with the missed delivery line.",
-     "url": "https://depotdaily.example/harrow-customer-contact",
+     "url": "https://depotdaily.example/satchelby-customer-contact",
      "publisher": "Depot Daily",
      "date": "2026-09-22",
      "date_note": ""
     }
    ],
-   "size_url": "https://harrowparcel.example/about/numbers",
+   "size_url": "https://satchelbyparcel.example/about/numbers",
    "size_asof": "Sep 2026",
    "event": "New customer experience leader"
   },
@@ -1520,7 +1546,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1575,7 +1602,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1630,7 +1658,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1685,7 +1714,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1740,7 +1770,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1765,7 +1796,7 @@
    "tag": "merger",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23D7E8B0%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%2338541B%22%3E%3Cpath d=%22M20 6 32 13v14l-12 7-12-7V13z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Bought seven regional firms and is keeping their numbers",
-   "why_seller": "Keeping every local number while sharing one queue is a standard Callbright setup. Lead with that sentence.",
+   "why_seller": "Keeping every local number while sharing one queue is a standard Cordlark setup. Lead with that sentence.",
    "fact": "4,900",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -1795,7 +1826,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1850,7 +1882,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1905,7 +1938,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -1960,7 +1994,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2015,7 +2050,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2070,7 +2106,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2125,7 +2162,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2150,7 +2188,7 @@
    "tag": "ai_cx",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%232C7A3F%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F4F7D9%22%3E%3Cpath d=%22M8 8h11v11H8zM21 21h11v11H21z%22/%3E%3Ccircle cx=%2226.500%22 cy=%2213.500%22 r=%225.500%22/%3E%3Ccircle cx=%2213.500%22 cy=%2226.500%22 r=%225.500%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Its pharmacy unit put refill calls on an AI line",
-   "why_seller": "The pharmacy unit runs its own phone line and its own budget. Start there, and leave the hospitals for later.",
+   "why_seller": "The pharmacy unit runs its own phone line. Start there, and leave the hospitals for later.",
    "fact": "2,600",
    "fact_label": "employees",
    "fact_missing": "Size not found",
@@ -2179,8 +2217,9 @@
     ]
    },
    "held": null,
-   "badge": "",
-   "last": false,
+   "badge": "One unit",
+   "order": 1,
+   "order_note": "Events at one unit come after",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2235,7 +2274,8 @@
    },
    "held": null,
    "badge": "Switch play",
-   "last": true,
+   "order": 2,
+   "order_note": "Switch plays come last",
    "note": "Pantry Hill Telecom names this company as a customer.",
    "note_url": "https://www.pantryhilltelecom.example/stories/ironbridge",
    "evidence": [
@@ -2290,7 +2330,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2345,7 +2386,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2400,7 +2442,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2418,9 +2461,9 @@
    "event": "New sites or a new service center"
   },
   {
-   "id": "larkspurfinch.example",
-   "name": "Larkspur & Finch",
-   "domain": "larkspurfinch.example",
+   "id": "sorrelthimble.example",
+   "name": "Sorrel & Thimble",
+   "domain": "sorrelthimble.example",
    "sub": "Home goods",
    "tag": "other_2026",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%233D348B%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23E0D7FF%22%3E%3Cg transform=%22rotate%280 20 20%29%22%3E%3Cellipse cx=%2220%22 cy=%2212%22 rx=%224.6%22 ry=%227%22/%3E%3C/g%3E%3Cg transform=%22rotate%2872 20 20%29%22%3E%3Cellipse cx=%2220%22 cy=%2212%22 rx=%224.6%22 ry=%227%22/%3E%3C/g%3E%3Cg transform=%22rotate%28144 20 20%29%22%3E%3Cellipse cx=%2220%22 cy=%2212%22 rx=%224.6%22 ry=%227%22/%3E%3C/g%3E%3Cg transform=%22rotate%28216 20 20%29%22%3E%3Cellipse cx=%2220%22 cy=%2212%22 rx=%224.6%22 ry=%227%22/%3E%3C/g%3E%3Cg transform=%22rotate%28288 20 20%29%22%3E%3Cellipse cx=%2220%22 cy=%2212%22 rx=%224.6%22 ry=%227%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E",
@@ -2442,7 +2485,7 @@
     "size": [
      {
       "text": "8,800 employees",
-      "url": "https://larkspurfinch.example/company-facts",
+      "url": "https://sorrelthimble.example/company-facts",
       "note": "as of Jan 2026"
      }
     ],
@@ -2455,20 +2498,21 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "Other 2026 event",
      "quote": "Our first Texas distribution center is open and shipping to 140 stores overnight.",
-     "url": "https://larkspurfinch.example/news/texas",
-     "publisher": "Larkspur & Finch news page",
+     "url": "https://sorrelthimble.example/news/texas",
+     "publisher": "Sorrel & Thimble news page",
      "date": "2026-10-12",
      "date_note": ""
     }
    ],
-   "size_url": "https://larkspurfinch.example/company-facts",
+   "size_url": "https://sorrelthimble.example/company-facts",
    "size_asof": "Jan 2026",
    "event": "Other dated event"
   },
@@ -2510,7 +2554,8 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2528,31 +2573,31 @@
    "event": "Best event is from 2025"
   },
   {
-   "id": "slateandgutter.example",
-   "name": "Slate & Gutter",
-   "domain": "slateandgutter.example",
+   "id": "eavesmoor.example",
+   "name": "Eavesmoor Roofing",
+   "domain": "eavesmoor.example",
    "sub": "Home services",
    "tag": "y2025",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%2356616B%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23FFFFFF%22%3E%3Cpath d=%22M4 31 15 11l6 10 4-6 11 16z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Added four crews and an office line in 2025",
    "why_seller": "They bought a phone line a year ago and are small. Leave this one until something newer turns up.",
-   "fact": "1,900",
+   "fact": "190",
    "fact_label": "employees",
    "fact_missing": "Size not found",
    "facets": {
-    "size": "1,000 to 9,999",
+    "size": "Under 1,000",
     "group": "Home and property"
    },
    "group": "Home and property",
    "parts": {
-    "size": 20,
+    "size": 14,
     "event": 12
    },
    "receipt": {
     "size": [
      {
-      "text": "1,900 employees",
-      "url": "https://slateandgutter.example/team",
+      "text": "190 employees",
+      "url": "https://eavesmoor.example/team",
       "note": "date not stated"
      }
     ],
@@ -2565,20 +2610,21 @@
    },
    "held": null,
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
     {
      "label": "2025 event",
      "quote": "We closed the year with four new crews and a proper office line at last.",
-     "url": "https://slateandgutter.example/blog/2025",
-     "publisher": "Slate & Gutter blog",
+     "url": "https://eavesmoor.example/blog/2025",
+     "publisher": "Eavesmoor Roofing blog",
      "date": "2025-12-17",
      "date_note": ""
     }
    ],
-   "size_url": "https://slateandgutter.example/team",
+   "size_url": "https://eavesmoor.example/team",
    "size_asof": "not stated",
    "event": "Best event is from 2025"
   },
@@ -2590,7 +2636,7 @@
    "tag": "new_leader",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23101F33%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%238AD1C2%22%3E%3Cpath d=%22M8 22h6v10H8zM17 15h6v17h-6zM26 8h6v24h-6z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Hired its first head of resident experience",
-   "why_seller": "Repairs and renewals both start with a call. Size is not public, so ask how many buildings answer their own phone.",
+   "why_seller": "Ask how many buildings answer their own phone. That gives a size, and repairs and renewals both start with a call.",
    "fact": "",
    "fact_label": "",
    "fact_missing": "Size not found",
@@ -2618,7 +2664,8 @@
    },
    "held": "nosize",
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2643,7 +2690,7 @@
    "tag": "expansion",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%234B2E1E%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%23F7D7A8%22%3E%3Cellipse cx=%2220%22 cy=%2226%22 rx=%228%22 ry=%226.500%22/%3E%3Ccircle cx=%2210%22 cy=%2217%22 r=%223.600%22/%3E%3Ccircle cx=%2216.500%22 cy=%2211%22 r=%223.600%22/%3E%3Ccircle cx=%2223.500%22 cy=%2211%22 r=%223.600%22/%3E%3Ccircle cx=%2230%22 cy=%2217%22 r=%223.600%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Added 25 animal hospitals since January",
-   "why_seller": "Hospitals that keep their own name often keep their own phones too. One platform behind many names is worth showing.",
+   "why_seller": "Ask how many of the 25 kept their own phones along with their name. Then show one platform behind many names.",
    "fact": "",
    "fact_label": "",
    "fact_missing": "Size not found",
@@ -2671,7 +2718,8 @@
    },
    "held": "nosize",
    "badge": "",
-   "last": false,
+   "order": 0,
+   "order_note": "",
    "note": "",
    "note_url": "",
    "evidence": [
@@ -2689,14 +2737,14 @@
    "event": "New sites or a new service center"
   },
   {
-   "id": "saltmarsh-hotels.example",
-   "name": "Saltmarsh Hotels",
-   "domain": "saltmarsh-hotels.example",
+   "id": "eelgrass-hotels.example",
+   "name": "Eelgrass Hotels",
+   "domain": "eelgrass-hotels.example",
    "sub": "Hotels",
    "tag": "cc_replace",
    "icon": "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 40 40%22%3E%3Cpath fill=%22%23C8DAD3%22 d=%22M0 0h40v40H0z%22/%3E%3Cg fill=%22%231F4D45%22%3E%3Cpath d=%22M26 7a14 14 0 1 0 7 21A12 12 0 0 1 26 7z%22/%3E%3C/g%3E%3C/svg%3E",
    "why": "Bringing reservations into one cloud contact center",
-   "why_seller": "The project is live and a rival is already named. No size is public, so find the number of hotels before you call.",
+   "why_seller": "Find the number of hotels before you call, because no size is public. A rival already names it as a customer.",
    "fact": "",
    "fact_label": "",
    "fact_missing": "Size not found",
@@ -2724,14 +2772,15 @@
    },
    "held": "nosize",
    "badge": "Switch play",
-   "last": true,
+   "order": 2,
+   "order_note": "Switch plays come last",
    "note": "Tollhouse Voice names this company as a customer.",
-   "note_url": "https://www.tollhousevoice.example/customers/saltmarsh",
+   "note_url": "https://www.tollhousevoice.example/customers/eelgrass",
    "evidence": [
     {
      "label": "Phone system change",
      "quote": "Reservations for the whole collection will soon be handled by a single cloud contact center.",
-     "url": "https://frontdeskweekly.example/saltmarsh-reservations",
+     "url": "https://frontdeskweekly.example/eelgrass-reservations",
      "publisher": "Front Desk Weekly",
      "date": "2026-05-05",
      "date_note": ""

@@ -67,10 +67,10 @@ T.tier = (t, n) => { const c = TAM.state.cut, i = D.tiers.indexOf(t); return `<s
 const row = T.row; T.row = a => a.held ? row(a).replace(`>${esc(TAM.tagOf(a.tag).label)}<`, `>${esc(a.held === 'out' ? a.note : 'Not scored yet')}<`) : row(a);
 T.icon = a => `<span class="icon"><img src="${esc(a.icon)}" alt=""></span>`;
 const box = (name, title, body) => body ? `<section class="cell ${name}"><header>${title}</header>${body}</section>` : '';
-T.detail = a => { const e = a.evidence[0], y = e && T.when(e);
+T.detail = a => { const e = a.evidence[0], y = e && T.when(e, a);
   return `<div class="spine" aria-hidden="true"><span>Work order ${no(a.rank)}</span></div><div class="form">` +
     `<section class="cell said"><header>In their own words</header>${T.quote(e, a)}</section>` +
-    `<section class="cell matters"><header>Why it matters to ${esc(D.seller)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with the ${esc(a.owner)}.</b> <small>${esc(a.owner_basis[0].toUpperCase() + a.owner_basis.slice(1))}.</small></p>` : ''}${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}</section>` +
+    `<section class="cell matters"><header>${esc(TAM.tierOf(a.held)?.matters || `Why it matters to ${D.seller}`)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with the ${esc(a.owner)}.</b> <small>${esc(a.owner_basis[0].toUpperCase() + a.owner_basis.slice(1))}.</small></p>` : ''}${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}</section>` +
     (a.held ? '' : `<div class="parts">${D.parts.map(p => T.part(p, a)).join('')}</div>`) + (y ? `<div class="cell dated${a.evidence.length < 2 ? ' only' : ''}">${y}</div>` : '') + (a.evidence.length > 1 ? `<div class="cell also">${T.more(a)}</div>` : '') + '</div>'; };
 
 /* ---- the key: five small lots, drawn by the same hand ---- */

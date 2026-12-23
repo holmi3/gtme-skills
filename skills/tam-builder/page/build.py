@@ -8,7 +8,7 @@ was decided from it), words.json (every sentence on the page), look.css, screen.
 each is in README.md. The build stops, and says why, when a page would miss the bar: an unfinished design note, a number in
 the headline that was typed instead of counted, a row with no quote or link, a missing control, or an outside request.
 """
-import argparse, base64, json, re, sys
+import argparse, base64, html, json, re, sys
 from pathlib import Path
 
 KIT = Path(__file__).resolve().parent
@@ -19,7 +19,10 @@ MOUNTS = ["tiers", "tags", "picture", "cuts", "points", "reset-cuts", "reset-poi
 FILES = ["data.json", "design.json", "words.json", "look.css", "screen.html", "look.js"]
 BANNED = [(r"\u2014", "an em dash"), (r"\bICP\b", '"ICP" (you were not told theirs; say "inferred profile")'),
           (r"\bnot (?:yet )?a customer\b", '"not a customer" (say the status is unknown)'),
-          (r"\b(?:TODO|TBD|FIXME|lorem ipsum)\b", "a working note")]
+          (r"\b(?:TODO|TBD|FIXME)\b|(?i:\blorem ipsum\b)", "a working note")]
+OUTSIDE = re.compile(r"""(?:url\(\s*["']?|@import\s+["']?|src(?:set)?\s*=\s*["']?|href\s*=\s*["']?|fetch\(\s*["'`])(?:https?:)?//""")
+plain = lambda s: html.unescape(re.sub(r"<[^>]*>", "", str(s)))                  # what a reader sees
+no_links = lambda s: re.sub(r"<a\b[^>]*>", "", s)                                # a link to a source is fine; a load is not
 COUNT = re.compile(r"\{n:([^{}]*)\}")
 
 
@@ -60,9 +63,9 @@ def check(d, design, words, screen, css, js):
             bad.append(f'screen.html never shows data-word="{k}"')
     if not COUNT.search(words.get("headline", "")):
         bad.append("the headline carries no counted number; write it as {n:...}")
-    if re.search(r"\d", re.sub(r"\b(?:19|20)\d\d\b", "", COUNT.sub("", re.sub(r"<[^>]*>", "", words.get("headline", ""))))):
+    if re.search(r"\d", re.sub(r"\b(?:19|20)\d\d\b", "", plain(COUNT.sub("", words.get("headline", ""))))):
         bad.append("the headline has a typed number; write it as {n:...} so it is counted from the data")
-    if f"not affiliated with {d['seller']}".lower() not in words.get("byline", "").lower():
+    if f"not affiliated with {d['seller']}".lower() not in plain(words.get("byline", "")).lower():
         bad.append(f'the byline must say who built it and "Not affiliated with {d["seller"]}"')
     if sum(p["max"] for p in d["parts"]) != 100:
         bad.append("the part maximums must add up to 100")
@@ -82,17 +85,21 @@ def check(d, design, words, screen, css, js):
             bad.append(f"{who}: needs why (one plain line) and why_seller")
         if not a["evidence"] and not d.get("quotes_optional"):
             bad.append(f"{who}: no quote and source link")
+        if a.get("icon") and not a["icon"].startswith("data:"):
+            bad.append(f"{who}: its icon loads from outside; use a data: image")
         for e in a["evidence"]:
-            if not e.get("quote") or not re.match(r"https?://", e.get("url") or "") or not (e.get("date") or e.get("date_note")):
+            if not (e.get("quote") or "").strip() or not re.match(r"https?://", e.get("url") or "") or not (e.get("date") or e.get("date_note")):
                 bad.append(f"{who}: evidence needs a quote, a link and a date")
     text = {f"words.json {k}": v for k, v in words.items()}
     text.update({f"{a['name']} {k}": a.get(k) or "" for a in d["accounts"] for k in ("why", "why_seller", "note", "sub", "owner_basis")})
+    text.update({f"the label {x['label']!r}": f"{x['label']} {x.get('means', '')}" for x in d["tags"] + d["tiers"] + d.get("held", []) + d["parts"] + d["facets"]})
+    text["screen.html"] = re.sub(r"<!--.*?-->", "", screen, flags=re.S)
     for where, t in text.items():
         for rx, what in BANNED:
-            if re.search(rx, str(t), re.I if "customer" in rx else 0):
+            if re.search(rx, plain(t), re.I if "customer" in rx else 0):
                 bad.append(f"{where} has {what}")
-    for name, src in (("look.css", css), ("screen.html", re.sub(r'<a\b[^>]*>', '', screen)), ("look.js", js)):
-        if re.search(r"""(?:url\(\s*["']?|@import\s+["']?|src\s*=\s*["']?|href\s*=\s*["']?|fetch\(\s*["'`])(?:https?:)?//""", src):
+    for name, src in [("look.css", css), ("screen.html", no_links(screen)), ("look.js", no_links(js))] + [(f"words.json {k}", no_links(v)) for k, v in words.items()]:
+        if OUTSIDE.search(src):
             bad.append(f"{name} loads something from outside; the page must open from disk on its own")
     return bad
 
@@ -126,11 +133,12 @@ def main():
     css = re.sub(r"url\(\s*[\"']?(art/[\w./-]+\.(\w+))[\"']?\s*\)", lambda m: f"url(data:image/{kinds[m[2].lower()]};base64,{base64.b64encode((a.folder / m[1]).read_bytes()).decode()})", css)
     data["words"] = words
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    html = (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
+    page = (f'<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width,initial-scale=1">\n'
             f'<title>{design.get("title") or "Accounts for " + data["seller"]}</title>\n<style>\n{faces}{(KIT / "base.css").read_text(encoding="utf-8")}\n{css}\n</style>\n</head>\n<body>\n{screen}\n'
             f'<script type="application/json" id="tam-data">{blob}</script>\n<script>\n{(KIT / "engine.js").read_text(encoding="utf-8")}\n{js}\nTAM.start();\n</script>\n</body>\n</html>\n')
-    a.out.write_text(html, encoding="utf-8", newline="\n")
-    print(f"{a.out}: {len(data['accounts'])} accounts, {len(html.encode()) // 1024} KB. Headline: {re.sub(r'<[^>]*>', ' ', words['headline'])}")
+    with open(a.out, "w", encoding="utf-8", newline="\n") as f:
+        f.write(page)
+    print(f"{a.out}: {len(data['accounts'])} accounts, {len(page.encode()) // 1024} KB. Headline: {re.sub(r'<[^>]*>', ' ', words['headline'])}")
 
 
 if __name__ == "__main__":

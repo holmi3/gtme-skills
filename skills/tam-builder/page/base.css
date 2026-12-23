@@ -11,6 +11,8 @@ button{background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
 .tip{position:fixed;z-index:60;pointer-events:none;max-width:calc(100vw - 16px)}
 [data-tam=points]{position:relative;touch-action:none}
 .pt{position:absolute;top:0;bottom:0;overflow:hidden;white-space:nowrap}
+/* too narrow for its number between two handles: the number sits above the bar */
+.pt.slim{overflow:visible}.pt.slim .t{display:none}.pt.slim b{position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);line-height:1}
 .grip,.cut{position:absolute;transform:translateX(-50%);touch-action:none;cursor:ew-resize}
 .bins{display:flex;align-items:flex-end}
 .bin{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;min-width:0}

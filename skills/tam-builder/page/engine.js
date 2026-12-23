@@ -32,7 +32,7 @@ function score() {
     a.total = round(t);
     a.tier = (CUTS.find(c => a.total >= S.cut[c.key]) || RATED[RATED.length - 1]).key;
   }
-  const g = a => GROUPS.findIndex(t => t.key === a.tier) * 2 + (a.last ? 1 : 0);
+  const g = a => GROUPS.findIndex(t => t.key === a.tier) * 10 + (a.order || 0);
   L = [...A].sort((x, y) => g(x) - g(y) || (y.total ?? -1) - (x.total ?? -1) || x.base - y.base);
   L.forEach((a, i) => a.rank = i + 1);
 }
@@ -71,11 +71,12 @@ const T = {
     : `<figure class="quote bare"><p data-testid="quote">${esc(D.words.no_quote || 'No quotable line was found on its public pages.')}</p></figure>`,
   part: (p, a) => { const unknown = a.parts[p.key] == null; return `<section class="part" data-part="${p.key}" style="--c:var(--part-${p.key})"><header><span>${esc(p.label)}</span>${unknown && a.held ? '<b>?</b>' : `<b data-testid="part-${p.key}">${a.now[p.key]}<small> of ${S.share[p.key]}</small></b>`}</header>` +
     `<span class="track"><i style="width:${(a.parts[p.key] ?? 0) / p.max * 100}%"></i></span>${(a.receipt?.[p.key] || []).map(r => `<p>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}${r.note ? ` <small>${esc(r.note)}</small>` : ''}</p>`).join('')}${unknown && !a.held ? `<p><small>${esc(p.unknown || 'Not known yet')}</small></p>` : ''}${a.held && !unknown ? '<p><small>For reference. It has no total.</small></p>' : ''}</section>`; },
-  when: e => { if (!e?.date) return ''; const y = yearLine(e.date); return `<section class="when"><header><span>Why now</span><small>${esc(e.date_note || day(e.date))}, ${e.date_note ? 'date of the page' : age(e.date)}</small></header>` +
+  when: (e, a) => { if (!e?.date || TIER[a.held]?.matters) return ''; /* a row with no score has no "now" */ const y = yearLine(e.date); return `<section class="when"><header><span>Why now</span><small>${esc(e.date_note || day(e.date))}, ${e.date_note ? 'date of the page' : age(e.date)}</small></header>` +
     `<div class="year" aria-hidden="true"><span class="axis"></span><span class="fade" style="left:${y.at}%;width:${y.now - y.at}%"></span><i class="mark${y.older ? ' older' : ''}" style="left:${y.at}%"></i>${y.months.map((m, i) => `<span class="m" style="left:${(i + .5) / 12 * 100}%">${m}</span>`).join('')}</div></section>`; },
   more: a => a.evidence.length < 2 ? '' : `<section class="more"><header>${plural(a.evidence.length - 1, 'more signal', 'more signals')}</header><ul>${a.evidence.slice(1).map(e => `<li><b>${esc(e.label)}</b> “${esc(e.quote)}” <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.publisher)}</a> <small>${esc(e.date_note || day(e.date))}</small></li>`).join('')}</ul></section>`,
-  detail: a => `${T.quote(a.evidence[0], a)}<div class="explain"><section class="matters"><header>Why it matters to ${esc(D.seller)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with</b> ${esc(a.owner)}${a.owner_basis ? ` <small>${esc(a.owner_basis)}</small>` : ''}</p>` : ''}</section>` +
-    `<div class="parts">${D.parts.map(p => T.part(p, a)).join('')}</div>${T.when(a.evidence[0])}${a.note ? `<section class="note">${esc(a.note)}${a.note_url ? ` <a href="${esc(a.note_url)}" target="_blank" rel="noopener">See the page</a>` : ''}</section>` : ''}${T.more(a)}</div>`,
+  matters: a => `<section class="matters"><header>${esc(TIER[a.held]?.matters || `Why it matters to ${D.seller}`)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with</b> ${esc(a.owner)}${a.owner_basis ? ` <small>${esc(a.owner_basis)}</small>` : ''}</p>` : ''}</section>`,
+  detail: a => `${T.quote(a.evidence[0], a)}<div class="explain">${T.matters(a)}` +
+    `<div class="parts">${D.parts.map(p => T.part(p, a)).join('')}</div>${T.when(a.evidence[0], a)}${a.note ? `<section class="note">${esc(a.note)}${a.note_url ? ` <a href="${esc(a.note_url)}" target="_blank" rel="noopener">See the page</a>` : ''}</section>` : ''}${T.more(a)}</div>`,
   tip: a => `<div class="top"><b class="name">${esc(a.name)}</b><span class="n">${a.total ?? ''}</span></div><p>${esc(a.why)}</p>${a.total === null ? `<small>${esc(TIER[a.held].label)}, so no score</small>` : `<dl>${D.parts.map(p => `<div style="--c:var(--part-${p.key})"><dt>${esc(p.short || p.label)}</dt><dd>${a.now[p.key]}</dd></div>`).join('')}</dl>`}`,
 };
 
@@ -86,9 +87,11 @@ function tiers() { const el = mount('tiers'); if (!el) return;
 function tags() { const el = mount('tags'); if (!el) return;
   el.innerHTML = D.tags.map(t => `<button class="chip" data-testid="tag" data-tag="${t.key}" style="--c:var(--tag-${t.key})" aria-pressed="${S.tag.has(t.key)}">${T.tag(t, A.filter(a => a.tag === t.key && match(a, 'tag')).length)}</button>`).join('');
   $$('.chip', el).forEach(b => b.onclick = () => { flip(S.tag, b.dataset.tag); render(); $(`.chip[data-tag="${b.dataset.tag}"]`, el).focus({preventScroll: true}); }); }
+let queued = 0; /* a drag redraws once per frame, however many moves arrive */
+const soon = () => { queued = queued || requestAnimationFrame(render); };
 function slider(h, box, get, set) { /* pointer and arrow keys for one draggable handle; set() gets a value from 0 to 100 across the box */
   h.onpointerdown = e => { e.preventDefault(); h.focus({preventScroll: true}); h.setPointerCapture(e.pointerId); const at = h.getBoundingClientRect(), off = e.clientX - at.left - at.width / 2;
-    h.onpointermove = m => { const r = box.getBoundingClientRect(); set((m.clientX - off - r.left) / r.width * 100); }; h.onpointerup = h.onpointercancel = () => h.onpointermove = null; };
+    h.onpointermove = m => { const r = box.getBoundingClientRect(); set((m.clientX - off - r.left) / r.width * 100); }; h.onpointerup = h.onpointercancel = () => { h.onpointermove = null; if (queued) render(); }; };
   h.onkeydown = e => { const d = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -5, PageUp: 5}[e.key]; if (d) { e.preventDefault(); set(get() + d, d); } }; }
 const pct = v => (v - SCALE) / (100 - SCALE) * 100;
 function cuts() { const el = mount('cuts'); if (!el) return;
@@ -97,9 +100,9 @@ function cuts() { const el = mount('cuts'); if (!el) return;
     CUTS.forEach((t, i) => { const h = $(`.cut[data-tier="${t.key}"]`, el);
       slider(h, rail, () => pct(S.cut[t.key]), (v, step) => { const gap = Math.ceil((h.offsetWidth + 4) / rail.clientWidth * (100 - SCALE));
         const want = step ? S.cut[t.key] + step : Math.round(SCALE + v / 100 * (100 - SCALE)), hi = i ? S.cut[CUTS[i - 1].key] - gap : 100, lo = i < CUTS.length - 1 ? S.cut[CUTS[i + 1].key] + gap : SCALE + 1;
-        S.cut[t.key] = Math.max(Math.min(lo, S.cut[t.key]), Math.min(Math.max(hi, S.cut[t.key]), want)); render(); }); }); }
+        S.cut[t.key] = Math.max(Math.min(lo, S.cut[t.key]), Math.min(Math.max(hi, S.cut[t.key]), want)); step ? render() : soon(); }); }); }
   const size = 2, n = Math.ceil((100 - SCALE) / size), bins = Array.from({length: n}, () => []);
-  for (const a of L) if (a.total !== null && a.total >= SCALE) bins[Math.min(n - 1, Math.floor((a.total - SCALE) / size))].push(a);
+  for (const a of L) if (a.total !== null) bins[Math.max(0, Math.min(n - 1, Math.floor((a.total - SCALE) / size)))].push(a);
   const top = Math.max(1, ...bins.map(b => b.length)), many = A.length > 160;
   $('.bins', el).innerHTML = bins.map(b => { const on = b.filter(a => match(a)).length;
     return `<span class="bin">${many ? RATED.map(t => { const k = b.filter(a => a.tier === t.key && match(a)).length; return k ? `<i class="block" style="--c:var(--tier-${t.key});height:${k / top * 100}%"></i>` : ''; }).reverse().join('') + (b.length - on ? `<i class="block off" style="height:${(b.length - on) / top * 100}%"></i>` : '')
@@ -110,9 +113,9 @@ function points() { const el = mount('points'); if (!el) return;
   if (!el.firstChild) { el.innerHTML = D.parts.map(p => `<span class="pt" data-part="${p.key}" style="--c:var(--part-${p.key})"><span class="t"></span><b></b></span>`).join('') + D.parts.slice(1).map((p, i) => `<button class="grip" role="slider" data-testid="grip" data-i="${i}" aria-label="Points for ${esc(D.parts[i].label)}, taken from ${esc(p.label)}" aria-valuemin="${MIN_SHARE}"></button>`).join('');
     $$('.grip', el).forEach((h, i) => { const a = D.parts[i].key, b = D.parts[i + 1].key, before = () => D.parts.slice(0, i).reduce((s, p) => s + S.share[p.key], 0);
       slider(h, el, () => before() + S.share[a], (v, step) => { const both = S.share[a] + S.share[b], w = step ? S.share[a] + step : Math.round(v - before());
-        S.share[a] = Math.max(MIN_SHARE, Math.min(both - MIN_SHARE, w)); S.share[b] = both - S.share[a]; render(); }); }); }
+        S.share[a] = Math.max(MIN_SHARE, Math.min(both - MIN_SHARE, w)); S.share[b] = both - S.share[a]; step ? render() : soon(); }); }); }
   let x = 0; D.parts.forEach((p, i) => { const e = $(`.pt[data-part="${p.key}"]`, el), w = S.share[p.key]; e.style.left = x + '%'; e.style.width = w + '%'; $('b', e).textContent = w; x += w;
-    const t = $('.t', e); t.textContent = p.label; e.classList.remove('thin'); if (e.scrollWidth > e.clientWidth + 1) t.textContent = p.short || p.label; if (e.scrollWidth > e.clientWidth + 1) e.classList.add('thin');
+    const t = $('.t', e); t.textContent = p.label; e.classList.remove('thin'); if (e.scrollWidth > e.clientWidth + 1) t.textContent = p.short || p.label; if (e.scrollWidth > e.clientWidth + 1) e.classList.add('thin'); e.classList.toggle('slim', w / 100 * el.clientWidth < 44);
     const h = $(`.grip[data-i="${i}"]`, el); if (h) { h.style.left = x + '%'; h.setAttribute('aria-valuenow', w); h.setAttribute('aria-valuemax', w + S.share[D.parts[i + 1].key] - MIN_SHARE); } }); }
 function filters() { const el = mount('filters'); if (!el) return;
   if (!el.firstChild) { el.innerHTML = D.facets.map(f => `<div class="pop" data-facet="${f.key}"><button class="open" data-testid="facet" aria-expanded="false"></button><div class="menu"></div></div>`).join('');
@@ -124,19 +127,20 @@ function filters() { const el = mount('filters'); if (!el) return;
 const closePops = () => $$('.pop.on').forEach(p => { p.classList.remove('on'); $('.open', p).setAttribute('aria-expanded', false); });
 
 /* ---- the list ---- */
-function rows() { const el = mount('rows'), all = shown(), s = all.slice(0, S.limit); let h = '';
-  for (const t of GROUPS) { const g = all.filter(a => a.tier === t.key); if (!g.length) continue; const shut = S.shut.has(t.key), vis = s.filter(a => a.tier === t.key); if (!vis.length) continue;
-    h += `<section class="group" data-tier="${t.key}" style="--c:var(--tier-${t.key})"><button class="head" data-testid="group" aria-expanded="${!shut}"><i class="dot"></i><span class="t">${esc(t.label)}</span><small>${plural(g.length, 'account', 'accounts')}${t.means ? `. ${esc(t.means)}` : ''}</small><span class="chev" aria-hidden="true"></span></button>`;
+function rows() { const el = mount('rows'), all = shown(), open = all.filter(a => !S.shut.has(a.tier)), s = open.slice(0, S.limit); let h = '';
+  for (const t of GROUPS) { const g = all.filter(a => a.tier === t.key); if (!g.length) continue; const shut = S.shut.has(t.key), vis = s.filter(a => a.tier === t.key); if (!shut && !vis.length) continue;
+    const late = [...new Set(g.filter(a => a.order).map(a => a.order_note))].filter(Boolean).join(', ');
+    h += `<section class="group" data-tier="${t.key}" style="--c:var(--tier-${t.key})"><button class="head" data-testid="group" aria-expanded="${!shut}"><i class="dot"></i><span class="t">${esc(t.label)}</span><small>${plural(g.length, 'account', 'accounts')}${t.means ? `. ${esc(t.means)}` : ''}${late ? `. ${esc(late)}` : ''}</small><span class="chev" aria-hidden="true"></span></button>`;
     if (!shut) h += vis.map(a => { const o = S.open === a.id; return `<article class="item${o ? ' on' : ''}" data-id="${esc(a.id)}" style="--c:var(--tag-${a.tag || 'none'})"><button class="row" data-testid="row" data-id="${esc(a.id)}" data-tier="${a.tier}" aria-expanded="${o}">${T.row(a)}</button>${o ? `<div class="detail" data-testid="detail">${T.detail(a)}</div>` : ''}</article>`; }).join('');
     h += '</section>'; }
-  if (all.length > s.length) h += `<button class="next" data-testid="next">Show ${Math.min(PAGE, all.length - s.length)} more of ${all.length.toLocaleString('en-US')}</button>`;
+  if (open.length > s.length) h += `<button class="next" data-testid="next">Show ${Math.min(PAGE, open.length - s.length)} more of ${open.length.toLocaleString('en-US')}</button>`;
   el.innerHTML = h || `<p class="empty" data-testid="empty">No account matches. Clear a filter to see more.</p>`;
   $$('.row', el).forEach(r => r.onclick = () => { S.open = S.open === r.dataset.id ? null : r.dataset.id; const y = r.getBoundingClientRect().top; rows(); const n = rowOf(r.dataset.id); scrollBy({top: n.getBoundingClientRect().top - y, behavior: 'instant'}); n.focus({preventScroll: true}); });
   $$('.head', el).forEach(b => b.onclick = () => { const k = b.parentElement.dataset.tier; flip(S.shut, k); rows(); $(`.group[data-tier="${k}"] .head`, el).focus({preventScroll: true}); });
   const more = $('.next', el); if (more) more.onclick = () => { const at = s.length; S.limit += PAGE; rows(); $$('.row', el)[at]?.focus({preventScroll: true}); };
   mounts('count').forEach(e => e.textContent = all.length.toLocaleString('en-US')); }
 const rowOf = id => $(`.row[data-id="${CSS.escape(id)}"]`);
-function openAccount(a) { S.open = a.id; S.shut.delete(a.tier); const i = shown().indexOf(a); if (i >= S.limit) S.limit = Math.ceil((i + 1) / PAGE) * PAGE; hover(null); rows();
+function openAccount(a) { S.open = a.id; S.shut.delete(a.tier); const i = shown().filter(x => !S.shut.has(x.tier)).indexOf(a); if (i >= S.limit) S.limit = Math.ceil((i + 1) / PAGE) * PAGE; hover(null); rows();
   const bar = $('[data-sticky]')?.offsetHeight || 0; scrollTo({top: rowOf(a.id).getBoundingClientRect().top + scrollY - bar - 12, behavior: CALM ? 'instant' : 'smooth'}); rowOf(a.id).focus({preventScroll: true}); }
 
 /* ---- CSV: the rows the page shows, in the order it shows them ---- */
@@ -169,13 +173,13 @@ function wirePicture() { const box = mount('picture'); if (!box || !V.pic) retur
   if (CALM) return; const t0 = performance.now(), ms = V.pic.ms || 1200, loop = n => { V.t = Math.min(1, Math.max(0, (n - t0) / ms)); if (V.seen || V.t < 1) paint(n); if (V.t < 1 || V.pic.live) requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
 
 /* ---- start ---- */
-function render() { S.limit = PAGE; score(); tiers(); tags(); cuts(); points(); filters(); rows(); paint();
+function render() { cancelAnimationFrame(queued); queued = 0; S.limit = PAGE; score(); tiers(); tags(); cuts(); points(); filters(); rows(); paint();
   mounts('clear').forEach(b => b.hidden = !filtering()); mounts('reset-cuts').forEach(b => b.hidden = CUTS.every(t => S.cut[t.key] === START.cut[t.key])); mounts('reset-points').forEach(b => b.hidden = D.parts.every(p => S.share[p.key] === START.share[p.key])); }
 const clear = () => { S.tier.clear(); S.tag.clear(); S.q = ''; for (const f of D.facets) S.facet[f.key].clear(); mounts('search').forEach(i => i.value = ''); };
 window.TAM = {data: D, state: S, templates: T, esc, css, day, age, csv, match, open: openAccount, ordered: () => L, tagOf: k => TAG[k], tierOf: k => TIER[k], picture: p => V.pic = p, view: V,
   start() { for (const e of $$('[data-word]')) e.innerHTML = D.words[e.dataset.word] ?? '';
     mounts('search').forEach(i => i.oninput = () => { S.q = i.value.trim().toLowerCase(); render(); }); mounts('clear').forEach(b => b.onclick = () => { clear(); render(); mount('search')?.focus({preventScroll: true}); });
-    mounts('reset-cuts').forEach(b => b.onclick = () => { S.cut = {...START.cut}; render(); }); mounts('reset-points').forEach(b => b.onclick = () => { S.share = {...START.share}; render(); });
+    mounts('reset-cuts').forEach(b => b.onclick = () => { S.cut = {...START.cut}; render(); $('.cut', mount('cuts')).focus({preventScroll: true}); }); mounts('reset-points').forEach(b => b.onclick = () => { S.share = {...START.share}; render(); $('.grip', mount('points')).focus({preventScroll: true}); });
     addEventListener('click', e => { if (!e.target.closest('.pop') && document.contains(e.target)) closePops(); }); addEventListener('keydown', e => { if (e.key !== 'Escape') return; const p = $('.pop.on .open'); closePops(); p?.focus(); });
     wireCsv(); score(); let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { hover(null); fit(); points(); cuts(); }, 80); });
     return document.fonts.ready.then(() => Promise.all([...document.fonts].map(f => f.load().catch(() => 0)))).then(() => { render(); wirePicture(); fit(); render(); document.documentElement.dataset.ready = '1'; }); }};

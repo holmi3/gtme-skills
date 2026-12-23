@@ -63,7 +63,7 @@ const STREET = (() => {
   function frame(c, b, lw) { const {x, y, w, h, u} = b, col = b.line ? '#9FC3D8' : '#5C7A92', n = Math.max(2, Math.round(h / (13 * u))), m = Math.max(2, Math.round(w / (15 * u)));
     for (let i = 0; i <= n; i++) line(c, [[x, y - h * i / n], [x + w, y - h * i / n]], col, lw * .9); for (let j = 0; j <= m; j++) line(c, [[x + w * j / m, y], [x + w * j / m, y - h - (j % 2 ? 0 : 4 * u)]], col, lw * .9);
     for (let i = 0; i < n; i++) { const j = i % m; line(c, [[x + w * j / m, y - h * i / n], [x + w * (j + 1) / m, y - h * (i + 1) / n]], col, lw * .6); } }
-  function lot(c, b, lw) { const {x, y, w, u} = b, col = b.line ? '#9FC3D8' : '#7C95A9'; for (let xx = x; xx < x + w - 2 * u; xx += 4.4 * u) poly(c, [[xx, y], [xx, y - 8 * u], [xx + 1.8 * u, y - 10 * u], [xx + 3.6 * u, y - 8 * u], [xx + 3.6 * u, y]], P.white, col, lw * .7); line(c, [[x, y - 4 * u], [x + w, y - 4 * u]], col, lw * .8); }
+  function lot(c, b, lw) { const {x, y, w, u} = b, col = b.line ? '#9FC3D8' : '#3C5872'; for (let xx = x; xx < x + w - 2 * u; xx += 4.4 * u) poly(c, [[xx, y], [xx, y - 8 * u], [xx + 1.8 * u, y - 10 * u], [xx + 3.6 * u, y - 8 * u], [xx + 3.6 * u, y]], P.white, col, lw * .85); line(c, [[x, y - 4 * u], [x + w, y - 4 * u]], col, lw); }
 
   function van(c, x, y, u, o = {}) { /* x is the middle of the van, y the road under its wheels, dir 1 drives right */
     const lw = 1.3 * Math.sqrt(u), body = o.body || P.white, stripe = o.stripe || P.tomato; c.save(); c.translate(x, y); c.scale((o.dir || 1) * u, u); const L = lw / u;
@@ -150,10 +150,10 @@ T.tier = (t, n) => { const c = TAM.state.cut, i = D.tiers.indexOf(t); return `<s
 const row = T.row; T.row = a => a.held ? row(a).replace(`>${esc(TAM.tagOf(a.tag).label)}<`, `>${esc(a.held === 'out' ? a.note : 'Not scored yet')}<`) : row(a);
 T.icon = a => `<span class="icon"><img src="${esc(a.icon)}" alt=""></span>`;
 const box = (name, title, body) => body ? `<section class="cell ${name}"><header>${title}</header>${body}</section>` : '';
-T.detail = a => { const e = a.evidence[0], y = e && T.when(e);
+T.detail = a => { const e = a.evidence[0], y = e && T.when(e, a);
   return `<div class="spine" aria-hidden="true"><span>Work order ${no(a.rank)}</span></div><div class="form">` +
     `<section class="cell said"><header>In their own words</header>${T.quote(e, a)}</section>` +
-    `<section class="cell matters"><header>Why it matters to ${esc(D.seller)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with the ${esc(a.owner)}.</b> <small>${esc(a.owner_basis[0].toUpperCase() + a.owner_basis.slice(1))}.</small></p>` : ''}${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}</section>` +
+    `<section class="cell matters"><header>${esc(TAM.tierOf(a.held)?.matters || `Why it matters to ${D.seller}`)}</header><p>${esc(a.why_seller)}</p>${a.owner ? `<p class="owner"><b>Start with the ${esc(a.owner)}.</b> <small>${esc(a.owner_basis[0].toUpperCase() + a.owner_basis.slice(1))}.</small></p>` : ''}${a.note ? `<p class="note">${esc(a.note)}</p>` : ''}</section>` +
     (a.held ? '' : `<div class="parts">${D.parts.map(p => T.part(p, a)).join('')}</div>`) + (y ? `<div class="cell dated${a.evidence.length < 2 ? ' only' : ''}">${y}</div>` : '') + (a.evidence.length > 1 ? `<div class="cell also">${T.more(a)}</div>` : '') + '</div>'; };
 
 /* ---- the key: five small lots, drawn by the same hand ---- */

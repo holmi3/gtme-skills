@@ -37,7 +37,7 @@ Three invented companies, each with its own invented website (left) and the acco
 
 <table>
 <tr>
-<td><img src="docs/images/callbright.png" alt="Callbright's invented homepage beside its account page, where the accounts are cords on a telephone switchboard"><br><b>Callbright</b>: cloud phones and contact centers. The picture is a switchboard, and each account is a cord. <a href="sample/example/">Files</a></td>
+<td><img src="docs/images/cordlark.png" alt="Cordlark's invented homepage beside its account page, where the accounts are cords on a telephone switchboard"><br><b>Cordlark</b>: cloud phones and contact centers. The picture is a switchboard, and each account is a cord. <a href="sample/example/">Files</a></td>
 </tr>
 <tr>
 <td><img src="docs/images/dispatchly.png" alt="Dispatchly's invented homepage beside its account page, where the accounts are buildings in a small town"><br><b>Dispatchly</b>: scheduling for home-services contractors like heating, plumbing and electrical shops. The picture is a town, and each account is a building. <a href="demos/dispatchly/">Files</a></td>
@@ -177,7 +177,7 @@ The score has four parts, 100 points by default: **fit** (is this the kind of co
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
 | [`demos/`](demos/) | Dispatchly, Tracewell and Binwright, shown above |
-| [`sample/`](sample/) | the short ranked sample, with Callbright as the example |
+| [`sample/`](sample/) | the short ranked sample, with Cordlark as the example |
 | [`themes/`](themes/) | the built-in canvas look, for working pages that are not for a client |
 
 Everything it needs is in this folder; copy it on its own.

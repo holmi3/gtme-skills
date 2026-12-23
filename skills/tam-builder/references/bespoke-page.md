@@ -70,7 +70,7 @@ If the same picture would work for a company in another market, keep looking.
 
 | Seller (invented) | What it sells | The picture | One account |
 |---|---|---|---|
-| [Callbright](../sample/example/) | cloud phones and contact centers | a telephone switchboard | a cord, plugged in higher for a higher score |
+| [Cordlark](../sample/example/) | cloud phones and contact centers | a telephone switchboard | a cord, plugged in higher for a higher score |
 | [Dispatchly](../demos/dispatchly/) | scheduling for home-services crews | a small town | a building on its trade's street, taller for a higher score |
 | [Tracewell](../demos/tracewell/) | pipeline monitoring for data teams | a circuit board | a copper trace that ends in a pad |
 
@@ -92,4 +92,5 @@ The backdrop, the picture, the palette, the fonts, the shape of buttons and rows
 - Never lift a paid font, an image or an illustration from their site. Pick the closest open font and draw everything yourself.
 - No logo, unless the company asks for one and provides it.
 - Say who built it and that it is not affiliated. It should feel like theirs and never pass as theirs.
+- It suits up to a few hundred accounts. With 1,800, dragging a divider lags, so use the working page (`scripts/render_page.py`) for a list that long.
 - It is for that company. Share it with them in private, and use an invented seller for anything public.

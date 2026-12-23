@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The ranked sample demo: Callbright, an invented cloud phone and contact center company for businesses with many sites.
+"""The ranked sample demo: Cordlark, an invented cloud phone and contact center company for businesses with many sites.
 Every company, domain (.example), quote and number is made up.
 
     python3 make_example.py && node ../../page/tests.js ranked.html
@@ -15,7 +15,9 @@ from urllib.parse import quote
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent.parent / "page"
 read = lambda name: json.loads((HERE / name).read_text(encoding="utf-8"))
-write = lambda name, x: (HERE / name).write_text(json.dumps(x, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+def write(name, x):
+    with open(HERE / name, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(x, ensure_ascii=False, indent=1) + "\n")
 run = lambda *args: subprocess.run([sys.executable, *map(str, args)], check=True, cwd=HERE)
 
 # ---- icons: one small flat mark per account ----
@@ -53,21 +55,21 @@ SHAPES = {
     "gear": spin(8, '<path d="M17 5h6v8h-6z"/>') + '<path fill-rule="evenodd" d="M20 10a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 6a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/>',
 }
 MARKS = {  # domain: (shape, field, mark)
-    "aldermoor.example": ("leaf", "#0E6B4F", "#C9F2D0"), "northwind-clinics.example": ("arrow", "#0A5C8C", W), "pellriver.example": ("river", "#DFF1FB", "#1277B5"),
+    "aldermoor.example": ("leaf", "#0E6B4F", "#C9F2D0"), "tansybrook.example": ("arrow", "#0A5C8C", W), "pellriver.example": ("river", "#DFF1FB", "#1277B5"),
     "kestrelbay.example": ("cross", "#B3262E", W), "hollineyecare.example": ("eye", "#1D1B3A", "#F6C945"), "osterleyliving.example": ("half", "#F3D9C6", "#8A3B1C"),
     "oakline-health.example": ("tile", "#2C7A3F", "#F4F7D9"), "fenwaterpt.example": ("steps", "#0F8C8C", W), "quarrylane-vet.example": ("paw", "#4B2E1E", "#F7D7A8"),
     "larchstreetdental.example": ("tooth", "#BFE6F2", "#0B4F6C"), "halden-insurance.example": ("hex", "#14213D", "#FCA311"), "larkmoorbank.example": ("wave", "#25408F", "#F2F5FF"),
-    "copperlinemutual.example": ("bars", "#B4552D", "#FFE9DC"), "wrenfield.example": ("ring", "#5B1E6B", "#F3C9FF"), "firsttamarack.example": ("star", "#1E4D2B", "#F5D547"),
+    "pewtergatemutual.example": ("bars", "#B4552D", "#FFE9DC"), "dapplemere.example": ("ring", "#5B1E6B", "#F3C9FF"), "firsttamarack.example": ("star", "#1E4D2B", "#F5D547"),
     "penhallowlife.example": ("petal", "#FBE3EC", "#C2185B"), "oldferrysavings.example": ("flag", "#0B3C49", "#F4D8B0"), "dunmeretitle.example": ("key", "#E9E4D4", "#3A3A3A"),
-    "ternharborcu.example": ("peak", "#127C9C", "#E7FAFF"), "hobnailoutfitters.example": ("burst", "#2B2B2B", "#F08A24"), "dovetailhardware.example": ("check", "#D62828", W),
-    "gantrytire.example": ("ring", "#FFD400", "#141414"), "kettleandloom.example": ("tile", "#7A2E3A", "#F7C8B5"), "stallworth.example": ("half", "#2F4B3C", "#E8D9A8"),
+    "ternharborcu.example": ("peak", "#127C9C", "#E7FAFF"), "hobnailoutfitters.example": ("burst", "#2B2B2B", "#F08A24"), "brasshingehardware.example": ("check", "#D62828", W),
+    "gantrytire.example": ("ring", "#FFD400", "#141414"), "trivetandloom.example": ("tile", "#7A2E3A", "#F7C8B5"), "stallworth.example": ("half", "#2F4B3C", "#E8D9A8"),
     "cartwheelglass.example": ("gear", "#CDEFF7", "#0C5C75"), "sandgateauto.example": ("arrow", "#E4572E", "#FFF3E6"), "roostandpaddock.example": ("house", "#A62B1F", "#FCE8C8"),
-    "larkspurfinch.example": ("petal", "#3D348B", "#E0D7FF"), "coldharborstorage.example": ("key", "#0057B8", "#FFE14D"), "pinegable.example": ("house", "#1B5E3B", "#EAF7D6"),
+    "sorrelthimble.example": ("petal", "#3D348B", "#E0D7FF"), "lockmerestorage.example": ("key", "#0057B8", "#FFE14D"), "pinegable.example": ("house", "#1B5E3B", "#EAF7D6"),
     "thistledownliving.example": ("burst", "#E7DAF3", "#6B2FA0"), "bellwickair.example": ("moon", "#EF3E36", "#FFE8D6"), "marlpitpest.example": ("hex", "#D7E8B0", "#38541B"),
-    "fennwick.example": ("bars", "#101F33", "#8AD1C2"), "slateandgutter.example": ("peak", "#56616B", W), "palisaderow.example": ("star", "#0B2A4A", "#E8C27A"),
+    "fennwick.example": ("bars", "#101F33", "#8AD1C2"), "eavesmoor.example": ("peak", "#56616B", W), "palisaderow.example": ("star", "#0B2A4A", "#E8C27A"),
     "biscuitstreet.example": ("half", "#FFB81C", "#8B1E12"), "longtablekitchens.example": ("fork", "#F4E9DA", "#B23A1E"), "tallgrassresorts.example": ("leaf", "#E3C16F", "#3F4A1A"),
-    "marigoldclubs.example": ("petal", "#F28C00", "#FFF6DB"), "pierninecruises.example": ("river", "#00485E", "#A5E6EF"), "saltmarsh-hotels.example": ("moon", "#C8DAD3", "#1F4D45"),
-    "tarrowlogistics.example": ("arrow", "#1A1A1A", "#FF5A36"), "harrowparcel.example": ("check", "#6A3D1D", "#FFD9A0"), "ironbridgewaste.example": ("gear", "#2E6F40", "#E9F5DB"),
+    "marigoldclubs.example": ("petal", "#F28C00", "#FFF6DB"), "pierninecruises.example": ("river", "#00485E", "#A5E6EF"), "eelgrass-hotels.example": ("moon", "#C8DAD3", "#1F4D45"),
+    "tarrowlogistics.example": ("arrow", "#1A1A1A", "#FF5A36"), "satchelbyparcel.example": ("check", "#6A3D1D", "#FFD9A0"), "ironbridgewaste.example": ("gear", "#2E6F40", "#E9F5DB"),
     "ashgrove-utilities.example": ("bolt", "#FFE066", "#2B2D42"), "blackthornwater.example": ("drop", "#0B4EA2", "#CFE8FF"), "crosswindshuttle.example": ("dots", "#D9F0E4", "#0C6B58"),
 }
 write("icons.json", {d: "data:image/svg+xml," + quote(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><path fill="{bg}" d="M0 0h40v40H0z"/><g fill="{fg}">{SHAPES[s]}</g></svg>', safe="/:=' ")
@@ -99,27 +101,29 @@ stopped = [x for x in out if x.get("cat") in ("failed check", "duplicate")]
 names = lambda cat: [x["n"] for x in out if x.get("cat") == cat]
 join = lambda xs: ", ".join(xs[:-1]) + " and " + xs[-1]
 switch = sum(1 for a in rows if a.get("lane") == "switch")
+units = sum(1 for a in rows if a.get("unit"))
+unit_note = f"{units} {'is' if units == 1 else 'are'} marked One unit: the event and the size belong to one unit of a larger company." if units else ""
 WHY = {"no openable": "no page to open for its event", "size has no public link": "its size had no public page", "event belongs to a unit": "the event was one unit’s, the size its parent’s", "same domain": "the same company, found twice"}
 reasons = "".join(f"<li><b>{e(x['n'])}</b>: {next(v for k, v in WHY.items() if x['reason'].startswith(k))}</li>" for x in stopped)
 
 words = {
     "headline": "<span><b>{n:tag=cc_replace}</b> are changing phone systems.</span> <span><b>{n:tag=ai_cx}</b> put AI on the line.</span>",
-    "lede": "{n:all} companies with many sites and a dated reason to talk to Callbright, ranked by that reason and by size. Each cord is one account, plugged in as high as its score.",
-    "byline": "Built by Aaron Holmblad. Not affiliated with Callbright.",
-    "foot": "<b>Built by Aaron Holmblad. Not affiliated with Callbright.</b> Callbright is invented, and so is every company, quote and number on this page. It shows what a ranked sample looks like. Read on Dec 1, 2026.",
+    "lede": "{n:all} companies with many sites and a dated reason to talk to Cordlark, ranked by that reason and by size. Each cord is one account, plugged in as high as its score.",
+    "byline": "Built by Aaron Holmblad. Not affiliated with Cordlark.",
+    "foot": "<b>Built by Aaron Holmblad. Not affiliated with Cordlark.</b> Cordlark is invented, and so is every company, quote and number on this page. It shows what a ranked sample looks like. Read on Dec 1, 2026.",
     "method": f"""
 <details open><summary>How an account is scored</summary><div class="two">
-<div><p>Half the score is size, half is the best dated event of the past year. High fit starts at {rules['tiers']['high']} and Medium fit at {rules['tiers']['medium']}. Both can be moved at the top of the page.</p><p>A company that counts sites and not staff is scored on its locations. With no public size there is no score, and the account sits in its own group.</p><p>{switch} accounts are marked Switch play: a rival names them as a customer on a public page. They come last in their tier.</p></div>
+<div><p>Half the score is size, half is the best dated event of the past year. High fit starts at {rules['tiers']['high']} and Medium fit at {rules['tiers']['medium']}. Both can be moved at the top of the page.</p><p>A company that counts sites and not staff is scored on its locations. With no public size there is no score, and the account sits in its own group.</p><p>{switch} accounts are marked Switch play: a rival names them as a customer on a public page. They come last in their tier. {unit_note}</p></div>
 <div class="tables">{size_table}{event_table}</div></div></details>
-<details><summary>Who Callbright sells to</summary><div class="two">
-<div><p>Callbright publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. Using size as half the score is an assumption.</p>
+<details><summary>Who Cordlark sells to</summary><div class="two">
+<div><p>Cordlark publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. Using size as half the score is an assumption.</p>
 <p>To test the size half, {len(cust['customers'])} customers named on the homepage were scored blind next to {len(cust['nonfits'])} small firms that should not fit. The middle score was <b>{fit['customers']} of 50</b> for customers, <b>{fit['sample']}</b> for this sample and <b>{fit['nonfits']}</b> for the small firms. {join(small) + ' are' if len(small) > 1 else small[0] + ' is'} a miss: a customer the size rule would score low. So smaller firms do buy.</p></div>
-<div class="said"><blockquote>One phone and contact center platform for companies with many sites.</blockquote><blockquote>Most customers come to us in the middle of a change: an old system reaching its end, a merger, or a run of new sites to open.</blockquote><p>Both from the Callbright homepage</p></div></div></details>
+<div class="said"><blockquote>One phone and contact center platform for companies with many sites.</blockquote><blockquote>Most customers come to us in the middle of a change: an old system reaching its end, a merger, or a run of new sites to open.</blockquote><p>Both from the Cordlark homepage</p></div></div></details>
 <details><summary>What is covered and what is missing</summary><div class="two">
 <div><p>{{n:all}} companies, each with one quote, its link and its date. {{n:held=nosize}} of them have no public size. The newest event is from November 2026 and the oldest from December 2025.</p></div>
-<div><p>Not here: names or contact details of people, companies outside the US, and whether an account already uses Callbright. That status is unknown for every row.</p></div></div></details>
+<div><p>Not here: names or contact details of people, companies outside the US, and whether an account already uses Cordlark. That status is unknown for every row.</p></div></div></details>
 <details><summary>Who was left out on purpose</summary><div class="two">
-<div><p>The {len(names('customer'))} customers Callbright names: {e(join(names('customer')))}. Its reseller {e(join(names('partner') + names('rival')).replace(', ', ', and its rivals ', 1))}.</p></div>
+<div><p>The {len(names('customer'))} customers Cordlark names: {e(join(names('customer')))}. Its reseller {e(join(names('partner') + names('rival')).replace(', ', ', and its rivals ', 1))}.</p></div>
 <div><p>{len(stopped)} rows that failed a check:</p><ul>{reasons}</ul></div></div></details>""",
 }
 write("design/words.json", words)

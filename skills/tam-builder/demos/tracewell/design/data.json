@@ -60,6 +60,7 @@
    "key": "research",
    "label": "Look closer",
    "note": "no score yet",
+   "matters": "What to do next",
    "means": "Too little is public to give a fair score."
   },
   {
@@ -67,6 +68,7 @@
    "label": "Ruled out",
    "note": "with a reason",
    "shut": true,
+   "matters": "What to do next",
    "means": "Kept here with the reason."
   }
  ],
@@ -143,9 +145,9 @@
    "domain": "quillmark.example",
    "sub": "software, Raleigh",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M27 4C14 4 7 11 7 23c12 1 19-6 20-19z' fill='%233d3bd9'/%3E%3Cpath d='M4 28 19 13' fill='none' stroke='%231d1a6b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Customers got two weeks of wrong usage reports in September",
-   "why_seller": "Its invoices are built from the same tables that broke. Ask how the team found out, then show how a short load would have been named the same morning.",
+   "why_seller": "Ask how the team found out, then show how a short load would have been named the same morning.",
    "fact": "650",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -256,7 +258,7 @@
    "domain": "lumenledger.example",
    "sub": "financial technology, Chicago",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2310294d'/%3E%3Cpath d='M6 16a10 10 0 0 1 20 0z' fill='%23ffd23f'/%3E%3Cpath d='M5 20.500h22M5 25.500h14' fill='none' stroke='%23ffffff' stroke-width='2.6'/%3E%3C/svg%3E",
    "why": "Restated two months of merchant balances after a broken job",
    "why_seller": "A payments ledger with a public restatement is the strongest opening on this list. Lead with the finance pipelines and the audit trail of every run.",
    "fact": "820",
@@ -369,7 +371,7 @@
    "domain": "orbitcart.example",
    "sub": "online marketplace, Seattle",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232f1b69'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff8ad1'/%3E%3Cellipse cx='16' cy='16' rx='13' ry='4.6' fill='none' stroke='%23ffffff' stroke-width='2' transform='rotate(-28 16 16)'/%3E%3Ccircle cx='26.5' cy='9' r='2.4' fill='%23ffe066'/%3E%3C/svg%3E",
    "why": "Sellers were paid on old prices for a day in August",
    "why_seller": "It already pays for a scheduler, and the scheduler said the run was fine. That is the exact case to show: green job, wrong prices.",
    "fact": "1,400",
@@ -417,7 +419,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      },
      {
@@ -470,7 +472,7 @@
    "domain": "stackharbor.example",
    "sub": "software, Denver",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 30 10.500 16 18 2 10.500z' fill='%235fe0c5'/%3E%3Cpath d='M2.500 16 16 23l13.500-7M2.500 21.500 16 28.500l13.500-7' fill='none' stroke='%232fa892' stroke-width='3'/%3E%3C/svg%3E",
    "why": "New head of data starts with a review of every pipeline",
    "why_seller": "A leader who has asked for a full inventory needs a map of what runs where. Offer the map first and monitoring second.",
    "fact": "710",
@@ -518,7 +520,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -575,7 +577,7 @@
    "domain": "remitwell.example",
    "sub": "financial technology, Toronto",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f5fe0'/%3E%3Cpath d='M5 11.500h19M18.500 5.500l6 6-6 6' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M27 21.500H9M14 16.500l-5.500 5 5.500 5' fill='none' stroke='%238ff0c0' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Told a regulator that a data feed was late eleven times",
    "why_seller": "Late regulatory files have a named owner and a fine attached. Tie the first conversation to deadline alerts on that one feed.",
    "fact": "540",
@@ -676,8 +678,8 @@
    "domain": "hollowell.example",
    "sub": "software, Boston",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
-   "why": "Hired its first head of data after a wrong board report",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23121212'/%3E%3Cpath d='M6.500 6.500h6v6.500h7V6.500h6v19h-6V19h-7v6.500h-6z' fill='none' stroke='%23c8f542' stroke-width='2.2'/%3E%3C/svg%3E",
+   "why": "Hired its first head of data after revenue figures were corrected",
    "why_seller": "The board already saw the cost of a bad number. The new leader needs an early win, and a one-week install is one.",
    "fact": "380",
    "fact_label": "pipelines",
@@ -777,7 +779,7 @@
    "domain": "twelvefoldpay.example",
    "sub": "financial technology, Atlanta",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M22.5 16.0L29.5 16.0' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21.6 19.2L27.7 22.8' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.2 21.6L22.8 27.7' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.0 22.5L16.0 29.5' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.8 21.6L9.3 27.7' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.4 19.2L4.3 22.8' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M9.5 16.0L2.5 16.0' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M10.4 12.8L4.3 9.3' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M12.7 10.4L9.2 4.3' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.0 9.5L16.0 2.5' fill='none' stroke='%23ffffff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M19.2 10.4L22.8 4.3' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21.6 12.7L27.7 9.2' fill='none' stroke='%23ff9a3d' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Eight data openings, with alert fatigue named in the job post",
    "why_seller": "The team is large and says it already gets too many alerts. Show one alert per broken step instead of one per failed table.",
    "fact": "2,100",
@@ -825,7 +827,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -878,8 +880,8 @@
    "domain": "parcelpine.example",
    "sub": "online marketplace, Minneapolis",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Delivery dates were wrong for a week after a feed changed",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231d6b45'/%3E%3Cpath d='M16 3l7 9h-3.500l5.500 7h-4l5 6H6l5-6H7l5.500-7H9z' fill='%23ffffff'/%3E%3Crect x='14' y='25' width='4' height='4.5' fill='%23d9a066'/%3E%3C/svg%3E",
+   "why": "Delivery dates were wrong for six days after a feed changed",
    "why_seller": "A carrier renamed a column and nobody knew for six days. Column-change alerts are the feature to demo.",
    "fact": "310",
    "fact_label": "pipelines",
@@ -979,7 +981,7 @@
    "domain": "ashlarcredit.example",
    "sub": "financial technology, Dallas",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f3e3d3'/%3E%3Crect x='3' y='4' width='12' height='6.5' fill='%23a4442a'/%3E%3Crect x='17' y='4' width='12' height='6.5' fill='%23c96a4a'/%3E%3Crect x='3' y='12.7' width='5' height='6.5' fill='%23c96a4a'/%3E%3Crect x='10' y='12.7' width='12' height='6.5' fill='%23a4442a'/%3E%3Crect x='24' y='12.7' width='5' height='6.5' fill='%23a4442a'/%3E%3Crect x='3' y='21.4' width='12' height='6.5' fill='%23c96a4a'/%3E%3Crect x='17' y='21.4' width='12' height='6.5' fill='%23a4442a'/%3E%3C/svg%3E",
    "why": "New head of data is rebuilding credit reporting this year",
    "why_seller": "Credit files go to outside bureaus, so a short load is a legal problem. The rebuild is the moment to add checks at each step.",
    "fact": "960",
@@ -1079,8 +1081,8 @@
    "domain": "shiftlark.example",
    "sub": "software, Austin",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
-   "why": "Raised $38 million to sell payroll data it still loads by cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffcf33'/%3E%3Cpath d='M5 12l6-1c1-4 6-5 9-2 1 5 4 9 8 12l-8 1-2 5-2-4C9 22 8 17 9 14z' fill='%231c2b59'/%3E%3Ccircle cx='13.5' cy='11.5' r='1.1' fill='%23ffcf33'/%3E%3C/svg%3E",
+   "why": "Hiring four data engineers for the first product built on its own data",
    "why_seller": "It is about to charge for the output of homemade jobs. Position Tracewell as what makes that data safe to sell.",
    "fact": "260",
    "fact_label": "pipelines",
@@ -1180,7 +1182,7 @@
    "domain": "carewick.example",
    "sub": "health technology, Boston",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff1e6'/%3E%3Cpath d='M16 2c1 7 9 10 9 18a9 9 0 0 1-18 0c0-5 3-7 5-10 1 2 2 3 3 3 2-3 1-7 1-11z' fill='%23ff6a3d'/%3E%3Cpath d='M16 28a5 5 0 0 1-5-5c0-4 4-5 5-8 1 3 5 4 5 8a5 5 0 0 1-5 5z' fill='%23ffc857'/%3E%3C/svg%3E",
    "why": "Hospitals received incomplete patient lists for three days",
    "why_seller": "Hospitals acted on short lists, so the cost is clinical as well as commercial. Open with row-count checks before a file leaves the building.",
    "fact": "590",
@@ -1228,7 +1230,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      },
      {
@@ -1281,8 +1283,8 @@
    "domain": "garnetstreet.example",
    "sub": "financial technology, New York",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "New head of data came from a firm that ran on monitoring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M9 5h14l6 8-13 15L3 13z' fill='%238e1230'/%3E%3Cpath d='M11 13h10l-5 15zM9 5l2 8 5-8 5 8 2-8z' fill='%23d63a5c'/%3E%3C/svg%3E",
+   "why": "New head of data spent six years on reliability at a brokerage",
    "why_seller": "Someone who has had this kind of tool before will not need the category explained. Ask what they miss from their last team.",
    "fact": "420",
    "fact_label": "pipelines",
@@ -1386,7 +1388,7 @@
    "domain": "tidewatermarkets.example",
    "sub": "online marketplace, Portland",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230077b6'/%3E%3Cpath d='M-1 9c4-5 8-5 11 0s7 5 11 0 8-5 12 0' fill='none' stroke='%23caf0f8' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M-1 16.5c4-5 8-5 11 0s7 5 11 0 8-5 12 0' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M-1 24c4-5 8-5 11 0s7 5 11 0 8-5 12 0' fill='none' stroke='%2390e0ef' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Rebuilding seller reports, with five data openings",
    "why_seller": "Seller reports are customer-facing, so errors turn into support tickets. Offer to watch the reporting pipelines through the rebuild.",
    "fact": "505",
@@ -1434,7 +1436,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -1482,14 +1484,14 @@
    "group": "Marketplaces"
   },
   {
-   "id": "fennimoresoftware.example",
-   "name": "Fennimore Software",
-   "domain": "fennimoresoftware.example",
+   "id": "quenbrooksoftware.example",
+   "name": "Quenbrook Software",
+   "domain": "quenbrooksoftware.example",
    "sub": "software, Madison",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
-   "why": "Hiring seven data engineers to replace contractors",
-   "why_seller": "Contractors leave and take the map with them. A tool that draws which step feeds which report covers the handover.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23efe9ff'/%3E%3Ccircle cx='15' cy='15' r='8' fill='none' stroke='%236a35c9' stroke-width='5'/%3E%3Cpath d='M17 19c3 0 3 6 9 6' fill='none' stroke='%2325b7d3' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "New head of data takes over work an outside firm does today",
+   "why_seller": "The outside firm leaves in December and takes the map with it. A tool that draws which step feeds which report covers the handover.",
    "fact": "610",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -1553,16 +1555,16 @@
     {
      "label": "New head of data",
      "quote": "The new data office will be led by a head of data hired from the insurance industry.",
-     "url": "https://fennimoresoftware.example/newsroom/data-office",
-     "publisher": "fennimoresoftware.example",
+     "url": "https://quenbrooksoftware.example/newsroom/data-office",
+     "publisher": "quenbrooksoftware.example",
      "date": "2026-06-18",
      "date_note": ""
     },
     {
      "label": "Open data roles",
      "quote": "Seven full-time data engineers wanted, taking over work now done by an outside firm whose contract ends in December.",
-     "url": "https://fennimoresoftware.example/about/careers",
-     "publisher": "fennimoresoftware.example",
+     "url": "https://quenbrooksoftware.example/about/careers",
+     "publisher": "quenbrooksoftware.example",
      "date": "2026-07-15",
      "date_note": ""
     }
@@ -1575,9 +1577,9 @@
    "domain": "auriclehealth.example",
    "sub": "health technology, Philadelphia",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='11' fill='%235b4bdb'/%3E%3Cpath d='M10 13a7 7 0 1 1 13 4c-2 3-5 4-5 7a4 4 0 0 1-7 2' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 14a3 3 0 1 1 4 3.500' fill='none' stroke='%23b9ffdd' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "New head of data inherits hearing-test feeds run by cron",
-   "why_seller": "The person is new and the setup is old, which is when tools get chosen. Offer a free inventory of the clinic feeds.",
+   "why_seller": "The person is new and the setup is old, which is when tools get chosen. Offer to map the clinic feeds first.",
    "fact": "350",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -1671,12 +1673,12 @@
    "group": "Health"
   },
   {
-   "id": "copperhithe.example",
-   "name": "Copperhithe",
-   "domain": "copperhithe.example",
+   "id": "penhithe.example",
+   "name": "Penhithe",
+   "domain": "penhithe.example",
    "sub": "financial technology, London",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f4a3c'/%3E%3Cpath d='M16 28 8 14l4-9h8l4 9z' fill='%23e8c15a'/%3E%3Cpath d='M16 28V16' fill='none' stroke='%230f4a3c' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='14.5' r='2.4' fill='%230f4a3c'/%3E%3C/svg%3E",
    "why": "Quoted wrong exchange rates to business customers in July",
    "why_seller": "The rates job ran on time with yesterday's file. Freshness checks answer this one directly.",
    "fact": "280",
@@ -1724,7 +1726,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      },
      {
@@ -1747,16 +1749,16 @@
     {
      "label": "Public data incident write-up",
      "quote": "From 07:00 to 11:40 we showed exchange rates from the day before. 86 transfers were affected and all have been corrected.",
-     "url": "https://copperhithe.example/status/fx-rates",
-     "publisher": "copperhithe.example",
+     "url": "https://penhithe.example/status/fx-rates",
+     "publisher": "penhithe.example",
      "date": "2026-07-09",
      "date_note": ""
     },
     {
      "label": "Open data roles",
      "quote": "Four roles in market data, starting with the rates pipeline.",
-     "url": "https://copperhithe.example/careers/data",
-     "publisher": "copperhithe.example",
+     "url": "https://penhithe.example/careers/data",
+     "publisher": "penhithe.example",
      "date": "2026-08-18",
      "date_note": ""
     }
@@ -1769,8 +1771,8 @@
    "domain": "rotaplan.example",
    "sub": "software, Leeds",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Three data openings that each mention manual reruns",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 16V3c6 0 9 4 9 8z' fill='%23ff7a59' transform='rotate(0 16 16)'/%3E%3Cpath d='M16 16V3c6 0 9 4 9 8z' fill='%23ffd166' transform='rotate(90 16 16)'/%3E%3Cpath d='M16 16V3c6 0 9 4 9 8z' fill='%23ff7a59' transform='rotate(180 16 16)'/%3E%3Cpath d='M16 16V3c6 0 9 4 9 8z' fill='%23ffd166' transform='rotate(270 16 16)'/%3E%3C/svg%3E",
+   "why": "Three data openings, and a job post about manual reruns",
    "why_seller": "Someone reruns jobs by hand every morning. Put a number on those hours in the first call.",
    "fact": "330",
    "fact_label": "pipelines",
@@ -1858,7 +1860,7 @@
    "domain": "secondloft.example",
    "sub": "online marketplace, Brooklyn",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2c6a0'/%3E%3Cpath d='M8 6h16a2 2 0 0 1 2 2v7H6V8a2 2 0 0 1 2-2z' fill='%237a2e1d'/%3E%3Cpath d='M3 14h5v5h16v-5h5v10H3z' fill='%23a8432b'/%3E%3Cpath d='M7 24v4M25 24v4' fill='none' stroke='%233d160d' stroke-width='2.6'/%3E%3C/svg%3E",
    "why": "Published a full account of the day its search went stale",
    "why_seller": "Its engineers write openly about failures and will read technical detail. Send the datasheet and skip the slides.",
    "fact": "190",
@@ -1963,9 +1965,9 @@
    "domain": "kitefin.example",
    "sub": "financial technology, Raleigh",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
-   "why": "Raised a Series B and is staffing its first data team",
-   "why_seller": "New money and a new team mean tools get picked in one go. Be in the first shortlist, before habits form.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23bfe6ff'/%3E%3Cpath d='M19 3l8 9-13 8-3-11z' fill='%23f0433a'/%3E%3Cpath d='M19 3l-5 17-3-11z' fill='%23a81f2c'/%3E%3Cpath d='M14 20c-5 1-1 5-5 5-3 0-2 3-5 4' fill='none' stroke='%23a81f2c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "Raised a Series B and is adding three data engineers",
+   "why_seller": "New money and new states mean new feeds. Get on the shortlist before they go live.",
    "fact": "240",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -2011,7 +2013,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2033,7 +2035,7 @@
    "evidence": [
     {
      "label": "Open data roles",
-     "quote": "Come and be one of the first three hires on our own data team. Until now, engineering has shared the work.",
+     "quote": "Three data engineers to join a team of 18 as we open in new states.",
      "url": "https://kitefin.example/careers/data",
      "publisher": "kitefin.example",
      "date": "2026-10-26",
@@ -2056,8 +2058,8 @@
    "domain": "ferrouslabs.example",
    "sub": "software, Pittsburgh",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
-   "why": "Five data openings after a new metals pricing product",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232c3138'/%3E%3Crect x='2.5' y='2.5' width='27' height='27' fill='%23e8692c'/%3E%3Cpath d='M8 24V9.500h8M8 16.500h6.500' fill='none' stroke='%232c3138' stroke-width='3.2'/%3E%3Cpath d='M18 19.500h7.200a3.800 3.800 0 1 0-1.400 3.400' fill='none' stroke='%232c3138' stroke-width='2.4'/%3E%3C/svg%3E",
+   "why": "Five data openings for its metals pricing feeds",
    "why_seller": "Pricing data is the product here, and buyers notice errors. Lead with alerts that name the supplier file at fault.",
    "fact": "380",
    "fact_label": "pipelines",
@@ -2104,7 +2106,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2145,9 +2147,9 @@
    "domain": "pennywharf.example",
    "sub": "financial technology, Bristol",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23113b4a'/%3E%3Ccircle cx='16' cy='11.5' r='8' fill='%23d9824a'/%3E%3Ccircle cx='16' cy='11.5' r='5' fill='none' stroke='%23f7c79b' stroke-width='1.6'/%3E%3Cpath d='M3 24c3-3 5-3 8 0s5 3 8 0 6-3 10 0' fill='none' stroke='%2386d3e6' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Told savers their interest was miscounted by a rounding job",
-   "why_seller": "Savers were repaid within a week, so the team moves fast. Ask what would have caught it on day one.",
+   "why_seller": "It ran for 18 days before the fix. Ask what would have caught it on day one.",
    "fact": "140",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -2238,8 +2240,8 @@
    "domain": "brambleworks.example",
    "sub": "software, Asheville",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
-   "why": "Wants someone to own 160 jobs that nobody owns today",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='15' r='4.2' fill='%23b36bff'/%3E%3Ccircle cx='16' cy='13.5' r='4.2' fill='%238d3fe0'/%3E%3Ccircle cx='22' cy='15' r='4.2' fill='%23b36bff'/%3E%3Ccircle cx='13' cy='20.5' r='4.2' fill='%238d3fe0'/%3E%3Ccircle cx='19' cy='20.5' r='4.2' fill='%23b36bff'/%3E%3Ccircle cx='16' cy='26' r='4.2' fill='%238d3fe0'/%3E%3Cpath d='M16 10c-6 1-8-2-8-5 4-1 7 1 8 5 1-4 4-6 8-5 0 3-2 6-8 5z' fill='%236fd36a'/%3E%3C/svg%3E",
+   "why": "Three openings to take charge of 160 jobs that nobody owns",
    "why_seller": "No owner means no alert route. Start with the ownership map and let monitoring follow from it.",
    "fact": "160",
    "fact_label": "pipelines",
@@ -2327,7 +2329,7 @@
    "domain": "mapleforge.example",
    "sub": "software, Montreal",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff4ee'/%3E%3Cpath d='M16 3l3 6 4-2-1 7 6-2-2 5 3 2-8 5v2l-4-1v5h-2v-5l-4 1v-2l-8-5 3-2-2-5 6 2-1-7 4 2z' fill='%23d3222a'/%3E%3C/svg%3E",
    "why": "New head of data has a mandate to cut warehouse spend",
    "why_seller": "Unused pipelines cost money every night. Show which ones feed nothing, then talk about the ones that matter.",
    "fact": "520",
@@ -2407,7 +2409,7 @@
    "domain": "grainbourse.example",
    "sub": "online marketplace, Kansas City",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234b3411'/%3E%3Cpath d='M16 29V8' fill='none' stroke='%23f2c94c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cellipse cx='11' cy='11' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(-38 11 11)'/%3E%3Cellipse cx='21' cy='11' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(38 21 11)'/%3E%3Cellipse cx='11' cy='17' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(-38 11 17)'/%3E%3Cellipse cx='21' cy='17' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(38 21 17)'/%3E%3Cellipse cx='11' cy='23' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(-38 11 23)'/%3E%3Cellipse cx='21' cy='23' rx='2.5' ry='4.4' fill='%23f2c94c' transform='rotate(38 21 23)'/%3E%3Cellipse cx='16' cy='5.5' rx='2.3' ry='3.8' fill='%23f2c94c' transform='rotate(0 16 5.5)'/%3E%3C/svg%3E",
    "why": "Closed new funding to add live grain prices by county",
    "why_seller": "Prices by county multiply the number of feeds that can go quiet. Offer freshness limits per feed from the start.",
    "fact": "210",
@@ -2455,7 +2457,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2500,7 +2502,7 @@
    "domain": "gantrypoint.example",
    "sub": "software, Houston",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc400'/%3E%3Cpath d='M4 9h24M8 9v19M24 9v19' fill='none' stroke='%23171717' stroke-width='3'/%3E%3Cpath d='M16 9v7' fill='none' stroke='%23171717' stroke-width='2'/%3E%3Cpath d='M16 16.500a3.500 3.500 0 1 1-3.500 3.500' fill='none' stroke='%23171717' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Safety dashboards showed last week's crane checks in April",
    "why_seller": "Stale safety data puts people at risk, and buyers will ask about it. Freshness alerts on that dashboard are a small first project.",
    "fact": "140",
@@ -2593,7 +2595,7 @@
    "domain": "claimsmere.example",
    "sub": "health technology, Hartford",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2l12 4v9c0 8-5 12-12 15C9 27 4 23 4 15V6z' fill='%238fb8ff'/%3E%3Cpath d='M16 2l12 4v9c0 8-5 12-12 15z' fill='%233f6fe0'/%3E%3C/svg%3E",
    "why": "New head of data after two years without one",
    "why_seller": "Two years without an owner leaves plenty unwatched. Suggest the claims feeds first, where a delay has a dollar value.",
    "fact": "480",
@@ -2641,7 +2643,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2678,9 +2680,9 @@
    "domain": "tenterhook.example",
    "sub": "software, Manchester",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
-   "why": "A webinar slide shows 180 jobs in a single crontab",
-   "why_seller": "The team is small and the whole schedule sits on one machine. The one-line wrapper is the easiest place to begin.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='11' fill='%230c7c7c'/%3E%3Cpath d='M18 5v14a6 6 0 1 1-12 0l4 1M18 5h7' fill='none' stroke='%23ffe9c7' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "Raised $9 million while 180 jobs still run from one crontab",
+   "why_seller": "The team is small and the whole schedule sits in one file. The one-line wrapper is the easiest place to begin.",
    "fact": "180",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -2771,7 +2773,7 @@
    "domain": "oxbowcommerce.example",
    "sub": "online marketplace, Nashville",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='11' fill='%23e6f4ea'/%3E%3Cpath d='M2 9h11c10 0 12 3 12 8s-3 8-8 8-8-3-8-6 2-4 5-4' fill='none' stroke='%2313795b' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Four openings to move off an old in-house warehouse",
    "why_seller": "A migration runs two systems side by side, and counts must match. Offer to compare both sides every night.",
    "fact": "450",
@@ -2815,7 +2817,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2856,7 +2858,7 @@
    "domain": "pulsegrove.example",
    "sub": "health technology, San Diego",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b2b26'/%3E%3Cpath d='M2 17h7l3-9 5 17 4-12 2 4h7' fill='none' stroke='%233dffa2' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Hiring data engineers for a second wearable device line",
    "why_seller": "A second device doubles the incoming streams before the team doubles. Coverage without extra hands is the pitch.",
    "fact": "200",
@@ -2904,7 +2906,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -2945,7 +2947,7 @@
    "domain": "quorumly.example",
    "sub": "software, Ottawa",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16.0' cy='4.5' r='3.4' fill='%23ffffff'/%3E%3Ccircle cx='24.1' cy='7.9' r='3.4' fill='%23ffffff'/%3E%3Ccircle cx='27.5' cy='16.0' r='3.4' fill='%23ffffff'/%3E%3Ccircle cx='24.1' cy='24.1' r='3.4' fill='%23ffffff'/%3E%3Ccircle cx='16.0' cy='27.5' r='3.4' fill='%23ffffff'/%3E%3Ccircle cx='7.9' cy='24.1' r='3.4' fill='%236f8cff'/%3E%3Ccircle cx='4.5' cy='16.0' r='3.4' fill='%236f8cff'/%3E%3Ccircle cx='7.9' cy='7.9' r='3.4' fill='%236f8cff'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%236f8cff'/%3E%3C/svg%3E",
    "why": "Vote totals in one client report were short last December",
    "why_seller": "It serves boards and unions, where a wrong count is front-page news. A record of every run is the thing to show.",
    "fact": "120",
@@ -3038,7 +3040,7 @@
    "domain": "floatbridge.example",
    "sub": "financial technology, Charlotte",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M2 21h28' fill='none' stroke='%2316324f' stroke-width='3'/%3E%3Cpath d='M4 21a12 13 0 0 1 24 0' fill='none' stroke='%23f05a28' stroke-width='3'/%3E%3Cpath d='M10 21v-9M16 21V8M22 21v-9' fill='none' stroke='%23f05a28' stroke-width='1.8'/%3E%3Cpath d='M2 26.500h28' fill='none' stroke='%239cc6e8' stroke-width='2.4'/%3E%3C/svg%3E",
    "why": "A large team with 1,900 pipelines and no event yet",
    "why_seller": "Size alone puts it here. Hold the call until a hire, an incident or a launch gives you something to open with.",
    "fact": "1,900",
@@ -3114,7 +3116,7 @@
    "domain": "larkrise.example",
    "sub": "media, Los Angeles",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ff7f3f'/%3E%3Cpath d='M5.5 25V20' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M10.7 25V14' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M16 25V7' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M21.3 25V14' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3Cpath d='M26.5 25V20' fill='none' stroke='%23ffffff' stroke-width='3'/%3E%3C/svg%3E",
    "why": "Underpaid podcast hosts after download counts fell short",
    "why_seller": "Hosts are paid from download counts, so a missing hour is missing pay. Show row checks on the counting job.",
    "fact": "430",
@@ -3162,7 +3164,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      },
      {
@@ -3207,7 +3209,7 @@
    "domain": "clauseworth.example",
    "sub": "software, Washington",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231f3d36'/%3E%3Cpath d='M15 6h10v3h-2v17h-3V9h-2.500v17h-3v-9.200A5.500 5.500 0 0 1 15 6z' fill='%23f3e6c4'/%3E%3C/svg%3E",
    "why": "New head of data is joining a contract search company",
    "why_seller": "Search results depend on a nightly index that nobody watches. Ask the new leader how they would know if it were half built.",
    "fact": "150",
@@ -3255,7 +3257,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -3292,7 +3294,7 @@
    "domain": "duesmark.example",
    "sub": "financial technology, Columbus",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M7 2h18v28l-9-7-9 7z' fill='%233ddc97'/%3E%3Cpath d='M11.500 12l3.500 3.500L21 9' fill='none' stroke='%230b3b2a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Raised $17 million to collect dues for 900 associations",
    "why_seller": "Each association sends its own member file in its own shape. Column-change alerts fit from day one.",
    "fact": "160",
@@ -3340,7 +3342,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -3377,7 +3379,7 @@
    "domain": "cargonest.example",
    "sub": "online marketplace, Rotterdam",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='17' width='13' height='11' fill='%23ff9f1c'/%3E%3Crect x='17' y='17' width='13' height='11' fill='%232ec4b6'/%3E%3Crect x='9.5' y='4' width='13' height='11' fill='%23ffffff'/%3E%3Cpath d='M13.500 5v9M18.500 5v9M6 18v9M11 18v9M21 18v9M26 18v9' fill='none' stroke='%232b1533' stroke-width='1.2'/%3E%3C/svg%3E",
    "why": "Freight quotes come from port data loaded by shell script",
    "why_seller": "A missed port file gives a wrong quote with nobody told. A wrapper on those scripts is a week of work at most.",
    "fact": "145",
@@ -3458,8 +3460,8 @@
    "domain": "barrowgate.example",
    "sub": "online marketplace, Glasgow",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
-   "why": "Auction totals went out twice in one January newsletter",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23274c2b'/%3E%3Cpath d='M5 6v21M27 6v21M5 10h22M5 17h22M5 24h22M5 24 27 10' fill='none' stroke='%23f6f1d5' stroke-width='2.4'/%3E%3C/svg%3E",
+   "why": "Published auction totals in January that had been counted twice",
    "why_seller": "A duplicate load is quiet until a customer adds it up. Show the double-run check and keep it light.",
    "fact": "90",
    "fact_label": "pipelines",
@@ -3551,7 +3553,7 @@
    "domain": "lindentrials.example",
    "sub": "health technology, Durham",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23eaf6d9'/%3E%3Cpath d='M16 27C6 20 5 13 8 9c3-3 7-2 8 2 1-4 5-5 8-2 3 4 2 11-8 18z' fill='%234f9a2f'/%3E%3Cpath d='M16 28V13M16 20l4-4M16 22l-4-4' fill='none' stroke='%23eaf6d9' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Three openings to clean up trial site data",
    "why_seller": "Trial data is audited line by line. Lead with the run history that an auditor could read.",
    "fact": "260",
@@ -3634,12 +3636,12 @@
    "group": "Health"
   },
   {
-   "id": "corvidsystems.example",
-   "name": "Corvid Systems",
-   "domain": "corvidsystems.example",
+   "id": "gullwicksystems.example",
+   "name": "Gullwick Systems",
+   "domain": "gullwicksystems.example",
    "sub": "software, Halifax",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23dff1f8'/%3E%3Cpath d='M4 14c5-4 9-2 12 5 3-7 7-9 12-5' fill='none' stroke='%230b4a6f' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M13.500 18.500h5L16 24z' fill='%23ff9d2e'/%3E%3C/svg%3E",
    "why": "Wants data engineers who can carry an on-call phone",
    "why_seller": "People are about to be woken at night by data jobs. Fewer, clearer alerts will matter to them more than to their boss.",
    "fact": "280",
@@ -3683,7 +3685,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -3702,8 +3704,8 @@
     {
      "label": "Open data roles",
      "quote": "Three roles, one shared on-call phone, and an honest estimate of two calls a week.",
-     "url": "https://corvidsystems.example/careers/data-on-call",
-     "publisher": "corvidsystems.example",
+     "url": "https://gullwicksystems.example/careers/data-on-call",
+     "publisher": "gullwicksystems.example",
      "date": "2026-11-14",
      "date_note": ""
     }
@@ -3716,7 +3718,7 @@
    "domain": "rentledge.example",
    "sub": "online marketplace, Phoenix",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ff6f61'/%3E%3Ccircle cx='11.5' cy='12' r='5' fill='none' stroke='%23ffffff' stroke-width='3.4'/%3E%3Cpath d='M15 15.500 25 25M21 21l3-3' fill='none' stroke='%23ffffff' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "New head of data must make rent estimates trustworthy",
    "why_seller": "Rent estimates are public, and landlords argue with them. Offer to watch the inputs behind the estimate.",
    "fact": "220",
@@ -3796,7 +3798,7 @@
    "domain": "cobblestack.example",
    "sub": "software, Salt Lake City",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2331403a'/%3E%3Cellipse cx='16' cy='24.5' rx='11' ry='4.2' fill='%23a9b7a4' transform='rotate(0 16 24.5)'/%3E%3Cellipse cx='16.5' cy='16.5' rx='8' ry='3.8' fill='%23d9dfc9' transform='rotate(0 16.5 16.5)'/%3E%3Cellipse cx='15.5' cy='9' rx='5' ry='3.4' fill='%23ffffff' transform='rotate(0 15.5 9)'/%3E%3C/svg%3E",
    "why": "Engineering post describes a homemade job runner in detail",
    "why_seller": "The team is proud of its runner, so praise it. Tracewell sits beside it and does not replace it.",
    "fact": "155",
@@ -3872,7 +3874,7 @@
    "domain": "halfcrown.example",
    "sub": "financial technology, Birmingham",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232a1a4a'/%3E%3Cpath d='M4 25V9l6 6 6-9v19z' fill='%23ffcc4d'/%3E%3Cpath d='M16 7l6 8 5-5v14H16' fill='none' stroke='%23ffcc4d' stroke-width='2'/%3E%3C/svg%3E",
    "why": "Took new funding to open a card for sole traders",
    "why_seller": "Card data brings daily settlement files, which must balance. Come in as the card goes live.",
    "fact": "140",
@@ -3920,7 +3922,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -3957,7 +3959,7 @@
    "domain": "ticketfen.example",
    "sub": "software, Cambridge",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M3 9h26v4.500a2.700 2.700 0 0 0 0 5.400V23H3v-4.100a2.700 2.700 0 0 0 0-5.400z' fill='%23e5306d' transform='rotate(-18 16 16)'/%3E%3Cpath d='M18 9.500l3 9.500' fill='none' stroke='%23ffffff' stroke-width='1.8' stroke-dasharray='2.200 2.200'/%3E%3C/svg%3E",
    "why": "Three data roles listed after moving to usage pricing",
    "why_seller": "Usage pricing turns every missed event into lost revenue. Put a figure on one bad day before the call.",
    "fact": "130",
@@ -4005,7 +4007,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -4038,7 +4040,7 @@
    "domain": "trowelwise.example",
    "sub": "software, Sacramento",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d9572b'/%3E%3Cpath d='M4 28 7 11.500 20.500 25z' fill='%23fff3e4'/%3E%3Cpath d='M13 19l4.500-4.500V11l3-.5' fill='none' stroke='%23fff3e4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M21 11l5.500-5.500' fill='none' stroke='%235b1f0c' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "New head of data came over from the finance team",
    "why_seller": "A leader with a finance background will care about numbers that tie out. Talk about totals and leave the tooling for later.",
    "fact": "175",
@@ -4118,7 +4120,7 @@
    "domain": "tansyhealth.example",
    "sub": "health technology, Minneapolis",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='25.0' cy='16.0' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='20.5' cy='23.8' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='11.5' cy='23.8' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='7.0' cy='16.0' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='11.5' cy='8.2' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='20.5' cy='8.2' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffc800'/%3E%3C/svg%3E",
    "why": "Lab results are loaded by scheduled scripts from 30 labs",
    "why_seller": "Thirty labs means thirty file formats that can change without notice. Start with the five largest.",
    "fact": "165",
@@ -4199,7 +4201,7 @@
    "domain": "juniperrail.example",
    "sub": "online marketplace, Omaha",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2320303c'/%3E%3Cpath d='M12 3 6 29M20 3l6 26' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3Cpath d='M11 8h10M9.500 14h13M8 20.500h16M6.500 27h19' fill='none' stroke='%23f59e42' stroke-width='2.6'/%3E%3C/svg%3E",
    "why": "Hiring to track rail cars it sells space on",
    "why_seller": "Car locations go stale within hours. Agree a freshness limit per railroad and alert on that alone.",
    "fact": "120",
@@ -4247,7 +4249,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -4280,8 +4282,8 @@
    "domain": "sandgrove.example",
    "sub": "software, Tucson",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Help page tells users the nightly job may run late",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f7dfb5'/%3E%3Cpath d='M16 28V6' fill='none' stroke='%232b7a4b' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16 20h-7v-6M16 17h7v-7' fill='none' stroke='%232b7a4b' stroke-width='3.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "Help page warns that its nightly cron job may finish late",
    "why_seller": "Customers are told to expect late numbers, so somebody has given up on fixing it. That page is your opening line.",
    "fact": "110",
    "fact_label": "pipelines",
@@ -4356,9 +4358,9 @@
    "domain": "yardarmsoftware.example",
    "sub": "software, Norfolk",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M17 3v20h11C27 14 23 7 17 3z' fill='%23ffffff'/%3E%3Cpath d='M14 8v15H5c1-6 4-11 9-15z' fill='%23ff6b57'/%3E%3Cpath d='M4 28h24' fill='none' stroke='%237fd0ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Raised growth money for its ship repair planner",
-   "why_seller": "The pipelines are few and heavy. Offer a small plan for the ones that feed repair dates.",
+   "why_seller": "The pipelines are few and heavy. Start with the ones that feed repair dates.",
    "fact": "95",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -4404,7 +4406,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -4441,8 +4443,8 @@
    "domain": "thimbleshop.example",
    "sub": "online marketplace, Richmond",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
-   "why": "Craft sellers get sales figures from a job run by hand",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23ff9ec7'/%3E%3Ccircle cx='16' cy='16' r='10.5' fill='none' stroke='%23c23b78' stroke-width='1.6'/%3E%3Ccircle cx='12.5' cy='12.5' r='2' fill='%237a1846'/%3E%3Ccircle cx='12.5' cy='19.5' r='2' fill='%237a1846'/%3E%3Ccircle cx='19.5' cy='12.5' r='2' fill='%237a1846'/%3E%3Ccircle cx='19.5' cy='19.5' r='2' fill='%237a1846'/%3E%3C/svg%3E",
+   "why": "Craft sellers get sales figures from a cron job started by hand",
    "why_seller": "Running it by hand is a sign of a job people do not trust. Ask what goes wrong when they let it run alone.",
    "fact": "90",
    "fact_label": "pipelines",
@@ -4522,7 +4524,7 @@
    "domain": "vaultmere.example",
    "sub": "financial technology, Zurich",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9d1d9'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%2326313d' stroke-width='3'/%3E%3Cpath d='M16 6v20M6 16h20M9 9l14 14M23 9 9 23' fill='none' stroke='%2326313d' stroke-width='1.8'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%2326313d'/%3E%3C/svg%3E",
    "why": "Very large team, but nothing public says it needs help",
    "why_seller": "At 95 data staff it may have built its own monitoring. Find that out from an engineer before spending time here.",
    "fact": "3,200",
@@ -4598,7 +4600,7 @@
    "domain": "osierworks.example",
    "sub": "software, Dublin",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236e4a22'/%3E%3Crect x='3' y='4' width='8' height='4' fill='%23e9c98a' rx='1.5'/%3E%3Crect x='20' y='4' width='8' height='4' fill='%23e9c98a' rx='1.5'/%3E%3Crect x='11.5' y='14' width='8' height='4' fill='%23e9c98a' rx='1.5'/%3E%3Crect x='3' y='24' width='8' height='4' fill='%23e9c98a' rx='1.5'/%3E%3Crect x='20' y='24' width='8' height='4' fill='%23e9c98a' rx='1.5'/%3E%3Crect x='13.5' y='3.5' width='4' height='8' fill='%23c6964c' rx='1.5'/%3E%3Crect x='5' y='12' width='4' height='8' fill='%23c6964c' rx='1.5'/%3E%3Crect x='22' y='12' width='4' height='8' fill='%23c6964c' rx='1.5'/%3E%3Crect x='13.5' y='20.5' width='4' height='8' fill='%23c6964c' rx='1.5'/%3E%3C/svg%3E",
    "why": "New head of data, though the pipeline count is small",
    "why_seller": "With 85 pipelines the need may still be a year away. A short intro now keeps the door open.",
    "fact": "85",
@@ -4646,7 +4648,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -4683,7 +4685,7 @@
    "domain": "nightdesknews.example",
    "sub": "media, Washington",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230e1330'/%3E%3Cpath d='M20 4a12 12 0 1 0 8 18A11 11 0 0 1 20 4z' fill='%23ffffff'/%3E%3Cpath d='M25 7l1.200 3 3 1.200-3 1.200L25 15.500l-1.200-3.100-3-1.200 3-1.200z' fill='%23ff4f64'/%3E%3C/svg%3E",
    "why": "Corrected an election map fed by a delayed county file",
    "why_seller": "Newsrooms fear a public correction most of all. Keep the talk to live events and the feeds behind them.",
    "fact": "240",
@@ -4776,7 +4778,7 @@
    "domain": "harrowgateapps.example",
    "sub": "software, York",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2317171f'/%3E%3Crect x='5.5' y='5.5' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='5.5' y='13' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='5.5' y='20.5' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='13' y='5.5' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='13' y='13' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='13' y='20.5' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='20.5' y='5.5' width='6' height='6' fill='%23ff5fa2' rx='1.5'/%3E%3Crect x='20.5' y='13' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3Crect x='20.5' y='20.5' width='6' height='6' fill='%235b5b75' rx='1.5'/%3E%3C/svg%3E",
    "why": "Three data openings on a team of six",
    "why_seller": "The team is under your usual size today and growing by half. Check back when the first two hires have started.",
    "fact": "160",
@@ -4857,7 +4859,7 @@
    "domain": "mendhamlabs.example",
    "sub": "health technology, Princeton",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23dfe9ff'/%3E%3Cpath d='M13 4h6v8l7 13a2 2 0 0 1-2 3H8a2 2 0 0 1-2-3l7-13z' fill='%23ffffff'/%3E%3Cpath d='M10 18h12l4 7.500a2 2 0 0 1-2 2.500H8a2 2 0 0 1-2-2.500z' fill='%232f55d4'/%3E%3Cpath d='M11 4h10' fill='none' stroke='%2314235c' stroke-width='2.6'/%3E%3Cpath d='M13 5v7L6.500 25a2 2 0 0 0 1.500 3h16a2 2 0 0 0 1.500-3L19 12V5' fill='none' stroke='%2314235c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Large lab group still on its own servers, no event found",
    "why_seller": "Without a cloud warehouse the fit is partial. Watch for a migration notice before calling.",
    "fact": "390",
@@ -4929,7 +4931,7 @@
    "domain": "hobbinet.example",
    "sub": "online marketplace, Cardiff",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23b3261e'/%3E%3Crect x='7' y='6' width='18' height='15' fill='%23fbe9c9' rx='3'/%3E%3Crect x='10' y='9' width='5' height='5' fill='%23b3261e'/%3E%3Crect x='17' y='9' width='5' height='5' fill='%23b3261e'/%3E%3Ccircle cx='16' cy='17.5' r='1.8' fill='%23b3261e'/%3E%3Cpath d='M5 22h22l-3 5H8z' fill='%23241f1c'/%3E%3C/svg%3E",
    "why": "Model train marketplace that runs every job from cron",
    "why_seller": "A pleasant fit in all but size. Send the datasheet and let them come to you.",
    "fact": "75",
@@ -5010,7 +5012,7 @@
    "domain": "plumbob.example",
    "sub": "software, Tulsa",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff27a'/%3E%3Cpath d='M16 0v11' fill='none' stroke='%2322242a' stroke-width='2'/%3E%3Cpath d='M10.500 11h11v5L16 29l-5.500-13z' fill='%2322242a'/%3E%3C/svg%3E",
    "why": "Raised seed money for site survey software",
    "why_seller": "It is too early for monitoring with 60 pipelines. Keep it on the list for the next round.",
    "fact": "60",
@@ -5058,7 +5060,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -5091,9 +5093,9 @@
    "domain": "sundogsports.example",
    "sub": "media, Denver",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%232b2d42'/%3E%3Ccircle cx='16' cy='16' r='5.5' fill='%23ffd60a'/%3E%3Cpath d='M7 7.500a12.500 12.500 0 0 0 0 17M25 7.500a12.500 12.500 0 0 1 0 17' fill='none' stroke='%23ff9e00' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Hiring three people to run live score feeds",
-   "why_seller": "Scores are fast and mistakes are public, yet media budgets are thin. Offer a plan for match days only.",
+   "why_seller": "Scores are fast and mistakes are public, yet media budgets are thin. Start with the live feeds and leave the rest.",
    "fact": "180",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -5139,7 +5141,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -5172,7 +5174,7 @@
    "domain": "binderyone.example",
    "sub": "software, Milwaukee",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M15 8C11 5 6 5 2 6v19c4-1 9-1 13 2zM17 8c4-3 9-3 13-2v19c-4-1-9-1-13 2z' fill='%23f5efe2'/%3E%3Cpath d='M23 3h4v12l-2-2-2 2z' fill='%23ff4d4d'/%3E%3C/svg%3E",
    "why": "New head of data at a small print planning company",
    "why_seller": "The hire is recent and the setup is small. One friendly message is enough for now.",
    "fact": "70",
@@ -5252,9 +5254,9 @@
    "domain": "stallfinder.example",
    "sub": "online marketplace, Lisbon",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 4h6v9a3 3 0 0 1-6 0z' fill='%23ff5a4f'/%3E%3Cpath d='M7 4h6v9a3 3 0 0 1-6 0z' fill='%23ffffff'/%3E%3Cpath d='M13 4h6v9a3 3 0 0 1-6 0z' fill='%23ff5a4f'/%3E%3Cpath d='M19 4h6v9a3 3 0 0 1-6 0z' fill='%23ffffff'/%3E%3Cpath d='M25 4h6v9a3 3 0 0 1-6 0z' fill='%23ff5a4f'/%3E%3Cpath d='M5 18v10h22V18' fill='none' stroke='%23ffd9a0' stroke-width='3'/%3E%3C/svg%3E",
    "why": "Food stall marketplace with fresh funding",
-   "why_seller": "Funding came before the data team did. Wait for the first data engineer to be hired.",
+   "why_seller": "Six data people and 65 pipelines is early. Check back when the listings go live.",
    "fact": "65",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -5300,7 +5302,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -5333,7 +5335,7 @@
    "domain": "latchford.example",
    "sub": "software, Reading",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4e7ea'/%3E%3Cpath d='M9 5v20h15' fill='none' stroke='%2330455c' stroke-width='6'/%3E%3Ccircle cx='22' cy='11' r='3.6' fill='%23e2a100'/%3E%3C/svg%3E",
    "why": "No event found, and its reports run in an old server room",
    "why_seller": "Nothing suggests a change is coming. Leave it until a job post or a hire appears.",
    "fact": "100",
@@ -5400,9 +5402,9 @@
    "domain": "quarterlight.example",
    "sub": "media, Bath",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b4d5c'/%3E%3Cpath d='M15 4v11H4A11 11 0 0 1 15 4z' fill='%23ffe9a3'/%3E%3Cpath d='M17 4a11 11 0 0 1 11 11H17zM4 17h11v11A11 11 0 0 1 4 17zM17 17h11a11 11 0 0 1-11 11z' fill='%234b8696'/%3E%3C/svg%3E",
    "why": "Film archive that updates rights data by script",
-   "why_seller": "Rights errors are costly, but four people run everything. Point them to the free plan.",
+   "why_seller": "Rights errors are costly, but four people run everything. Point them to the cron wrapper, which is free up to 100 jobs.",
    "fact": "55",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -5481,7 +5483,7 @@
    "domain": "vitalcote.example",
    "sub": "health technology, Tampa",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cg transform='rotate(-40 16 16)'%3E%3Cpath d='M16 10h7a6 6 0 0 1 0 12h-7z' fill='%2300a6a6'/%3E%3Cpath d='M16 10H9a6 6 0 0 0 0 12h7z' fill='%23ff7f50'/%3E%3C/g%3E%3C/svg%3E",
    "why": "No event found, small data team for its size",
    "why_seller": "The team is just under the size that buys. A new head of data would change the picture.",
    "fact": "80",
@@ -5529,7 +5531,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -5562,7 +5564,7 @@
    "domain": "restwellsleep.example",
    "sub": "health technology, Eugene",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2324305e'/%3E%3Cpath d='M5 14c5 7 17 7 22 0M10 19l-2 4M16 20.500V25M22 19l2 4' fill='none' stroke='%23f8e9a1' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Sleep clinic chain raised money for new sites",
    "why_seller": "New clinics bring new feeds next year. Set a reminder for the summer.",
    "fact": "70",
@@ -5638,7 +5640,7 @@
    "domain": "marqueeandvine.example",
    "sub": "media, Nashville",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M16 4 29 14H3z' fill='%237a1fa2'/%3E%3Cpath d='M16 4l4 10h-8z' fill='%23f48fb1'/%3E%3Cpath d='M4 14h5v13H4zM23 14h5v13h-5z' fill='%237a1fa2'/%3E%3Cpath d='M9 14h14v13h-3c0-6-2-8-4-9-2 1-4 3-4 9H9z' fill='%23f48fb1'/%3E%3C/svg%3E",
    "why": "No event found at this ticket and venue publisher",
    "why_seller": "Fit is thin outside of ticket sales. Only call if a ticketing contact comes to you.",
    "fact": "70",
@@ -5714,9 +5716,9 @@
    "domain": "reelandrod.example",
    "sub": "online marketplace, Duluth",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f2f7f9'/%3E%3Cpath d='M4 16c5-8 14-8 19-2l6-5v14l-6-5c-5 6-14 6-19-2z' fill='%232a7f9e'/%3E%3Ccircle cx='10' cy='15' r='1.7' fill='%23f2f7f9'/%3E%3Cpath d='M15 11.500c2 3 2 6 0 9' fill='none' stroke='%23f2f7f9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Tackle marketplace whose stock counts sync by cron",
-   "why_seller": "Friendly, small and a year or two early. The free plan covers what it has.",
+   "why_seller": "Friendly, small and a year or two early. The free wrapper covers all 50 of its jobs.",
    "fact": "50",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -5790,7 +5792,7 @@
    "domain": "broadsheetnine.example",
    "sub": "media, Leeds",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Crect x='0' y='0' width='32' height='4' fill='%23111111'/%3E%3Ccircle cx='16' cy='14' r='5' fill='none' stroke='%23111111' stroke-width='4.4'/%3E%3Cpath d='M21 13c1 8-3 13-9.500 13.500' fill='none' stroke='%23111111' stroke-width='4.4'/%3E%3C/svg%3E",
    "why": "Regional newspaper group, no event found",
    "why_seller": "The size is there and the need is hard to see. Reader revenue data is the only likely way in.",
    "fact": "130",
@@ -5862,7 +5864,7 @@
    "domain": "pebblepoint.example",
    "sub": "software, Boise",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c7 0 11 5 11 11 0 7-7 11-11 17C12 24 5 20 5 13 5 7 9 2 16 2z' fill='%239fd4b1'/%3E%3Ccircle cx='16' cy='12.5' r='4.3' fill='%23234a35'/%3E%3C/svg%3E",
    "why": "No event found, and only three people work on data",
    "why_seller": "Nothing here suggests a need. Leave it for the yearly refresh.",
    "fact": "60",
@@ -5929,7 +5931,7 @@
    "domain": "bellwater.example",
    "sub": "health technology, Milwaukee",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2300b4d8'/%3E%3Cpath d='M16 3c5 7 9 11 9 16a9 9 0 0 1-18 0c0-5 4-9 9-16z' fill='%23ffffff'/%3E%3Cpath d='M12 20a4 4 0 0 0 4 4' fill='none' stroke='%2300b4d8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Wants three engineers to connect 40 dialysis centers",
    "why_seller": "Treatment data comes from machines in 40 places, and any one can stop sending. Offer an alert for silence as well as for errors.",
    "fact": "210",
@@ -6005,9 +6007,9 @@
    "domain": "tallyhoe.example",
    "sub": "financial technology, Lexington",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fbf6e9'/%3E%3Cpath d='M7 7v18M13 7v18M19 7v18M25 7v18' fill='none' stroke='%232e5e2e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M3 22 29 10' fill='none' stroke='%23c33c2e' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Horse syndicate accounts that settle by a weekly script",
-   "why_seller": "Five people cannot run another tool today. Share the cron wrapper, which is free, and check in next year.",
+   "why_seller": "Five people cannot run another tool today. Share the cron wrapper, which is free at this size, and check in next year.",
    "fact": "80",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6081,12 +6083,12 @@
    "group": "Finance"
   },
   {
-   "id": "coldharbourfreightbank.example",
-   "name": "Coldharbour Freight Bank",
-   "domain": "coldharbourfreightbank.example",
+   "id": "stowmerefreightbank.example",
+   "name": "Stowmere Freight Bank",
+   "domain": "stowmerefreightbank.example",
    "sub": "financial technology, Hull",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230a5a8a'/%3E%3Cpath d='M4 19h24l-4 8H8z' fill='%23ffffff'/%3E%3Crect x='8' y='12' width='5' height='5.5' fill='%23ffb52e'/%3E%3Crect x='14' y='12' width='5' height='5.5' fill='%23ff6f4d'/%3E%3Crect x='14' y='5.5' width='5' height='5.5' fill='%23ffb52e'/%3E%3Crect x='20' y='12' width='4' height='5.5' fill='%238fe0c0'/%3E%3C/svg%3E",
    "why": "Raised funding to lend against cargo while it is at sea",
    "why_seller": "Loans are priced from ship positions, so an old position is a bad loan. Freshness is the whole conversation.",
    "fact": "130",
@@ -6134,7 +6136,7 @@
     ],
     "awareness": [
      {
-      "text": "managed orchestrator, no monitoring",
+      "text": "managed scheduler",
       "note": "7 points"
      }
     ],
@@ -6156,8 +6158,8 @@
    "evidence": [
     {
      "label": "Funding in the last 12 months",
-     "quote": "Coldharbour has secured £25 million to lend against cargo that has not yet reached port.",
-     "url": "https://lendingpost.example/coldharbour",
+     "quote": "Stowmere has secured £25 million to lend against cargo that has not yet reached port.",
+     "url": "https://lendingpost.example/stowmere",
      "publisher": "lendingpost.example",
      "date": "2026-11-19",
      "date_note": ""
@@ -6171,9 +6173,9 @@
    "domain": "underpostinsurance.example",
    "sub": "financial technology, Des Moines",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffe3ea'/%3E%3Cpath d='M3 16a13 12 0 0 1 26 0c-2-2-5-2-6.500 0-2-2-4.500-2-6.500 0-2-2-4.500-2-6.500 0C8 14 5 14 3 16z' fill='%23c2185b'/%3E%3Cpath d='M16 16v8.500a2.700 2.700 0 0 1-5.400 0' fill='none' stroke='%235a0b2b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Announced a data incident, but the notice has been taken down",
-   "why_seller": "The news report is promising and the detail is gone. Ask for the notice before you score it.",
+   "why_seller": "Ask for the original notice, and find out what runs its data loads. It can be scored once both are in.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6239,9 +6241,9 @@
    "domain": "coinbury.example",
    "sub": "financial technology, Miami",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
-   "why": "Four data openings, but team size and stack are hidden",
-   "why_seller": "The roles look right. One call with a recruiter would show how big the team is.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233a2a12'/%3E%3Cellipse cx='16' cy='22' rx='8.5' ry='3.4' fill='%23c98a1b' transform='rotate(0 16 22)'/%3E%3Cellipse cx='16' cy='19.5' rx='8.5' ry='3.4' fill='%23ffd76a' transform='rotate(0 16 19.5)'/%3E%3Cellipse cx='16' cy='16' rx='8.5' ry='3.4' fill='%23c98a1b' transform='rotate(0 16 16)'/%3E%3Cellipse cx='16' cy='13.5' rx='8.5' ry='3.4' fill='%23ffd76a' transform='rotate(0 16 13.5)'/%3E%3Cellipse cx='16' cy='10.5' rx='8.5' ry='3.4' fill='%23c98a1b' transform='rotate(0 16 10.5)'/%3E%3Cellipse cx='16' cy='8.5' rx='8.5' ry='3.4' fill='%23ffe9a8' transform='rotate(0 16 8.5)'/%3E%3C/svg%3E",
+   "why": "Four data openings, but the size of the team is hidden",
+   "why_seller": "Call the recruiter and ask how many people and pipelines the team has. Those two numbers should be enough for a score.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6303,9 +6305,9 @@
    "domain": "gavelstone.example",
    "sub": "online marketplace, Edinburgh",
    "tag": "leader",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23efe6da'/%3E%3Crect x='6' y='8' width='15' height='8' fill='%236b3b1e' rx='1.5' transform='rotate(-35 13 12)'/%3E%3Cpath d='M16 14l10 9' fill='none' stroke='%236b3b1e' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Crect x='4' y='25' width='16' height='3.5' fill='%23c08a57'/%3E%3C/svg%3E",
    "why": "New head of data named, with little else on its site",
-   "why_seller": "The hire is a real reason to call. Read the job ads next month to learn what they run.",
+   "why_seller": "Read its job ads next month to learn what the team runs. The new hire is already a fair reason to call.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6366,9 +6368,9 @@
    "domain": "ovalis.example",
    "sub": "health technology, Basel",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='13.5' ry='8.5' fill='none' stroke='%23ffb3a7' stroke-width='3' transform='rotate(-30 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='7' ry='4' fill='%23ff6b6b' transform='rotate(-30 16 16)'/%3E%3C/svg%3E",
    "why": "Five data openings in German that still need reading",
-   "why_seller": "Only the job titles have been read so far. A German reader could score this one in ten minutes.",
+   "why_seller": "Have a German reader go through the five job ads. That takes about ten minutes and may be enough for a score.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6425,9 +6427,9 @@
    "domain": "marlowdesk.example",
    "sub": "software, Melbourne",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 5h26v18H16l-7 6v-6H3z' fill='%234fc3ff'/%3E%3Cpath d='M10 13c2 5 10 5 12 0' fill='none' stroke='%230a2f4a' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "Raised funding, but its engineering pages need a login",
-   "why_seller": "Funding and team size fit. What they run on is behind a login, so ask on the first call.",
+   "why_seller": "Ask on a first call what its pipelines run on. The funding and the team of 16 already fit.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6497,9 +6499,9 @@
    "domain": "nettlefinance.example",
    "sub": "financial technology, Leicester",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23d8f26b'/%3E%3Cpath d='M8.500 26V6.500l15 19V6' fill='none' stroke='%231f3a12' stroke-width='5'/%3E%3C/svg%3E",
    "why": "Site was being rebuilt on the day it was read",
-   "why_seller": "Come back when the new site is up. The old one named 90 pipelines and little else.",
+   "why_seller": "Read the site again once the rebuild is done. So far it has given a pipeline count and little else.",
    "fact": "90",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6556,9 +6558,9 @@
    "domain": "pinfold.example",
    "sub": "software, Christchurch",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "One old talk mentions cron, and nothing since then",
-   "why_seller": "The talk may be out of date. Confirm that the jobs still run that way before you use it.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%237dbb5a'/%3E%3Ccircle cx='11' cy='14' r='5' fill='%23ffffff'/%3E%3Ccircle cx='17' cy='11.5' r='5' fill='%23ffffff'/%3E%3Ccircle cx='22' cy='15' r='5' fill='%23ffffff'/%3E%3Ccircle cx='19' cy='19' r='5' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='19' r='5' fill='%23ffffff'/%3E%3Cellipse cx='8' cy='16' rx='3.2' ry='4.2' fill='%2322262b' transform='rotate(20 8 16)'/%3E%3Cpath d='M14 23v5M20 23v5' fill='none' stroke='%2322262b' stroke-width='2.4'/%3E%3C/svg%3E",
+   "why": "One talk last December mentions cron, and nothing since",
+   "why_seller": "Check that the jobs still run on cron before you mention it. The talk is a year old.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6624,9 +6626,9 @@
    "domain": "dosegate.example",
    "sub": "health technology, Lyon",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
-   "why": "Two data roles, on a careers page that shows only titles",
-   "why_seller": "Pharmacy data is a good match in theory. Get the job text before deciding.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M12 4h8v8h8v8h-8v8h-8v-8H4v-8h8z' fill='%2312a150'/%3E%3Cpath d='M16 10v12M10 16h12' fill='none' stroke='%23ffffff' stroke-width='2.4'/%3E%3C/svg%3E",
+   "why": "Two data roles listed, too few to count as an event",
+   "why_seller": "Get the text of both job posts. They should say how big the team is and what it runs on.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6687,9 +6689,9 @@
    "domain": "crateful.example",
    "sub": "online marketplace, Oakland",
    "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%234a1029'/%3E%3Cpath d='M9 4h14c1 8-1 13-7 13S8 12 9 4z' fill='%23ffd7de'/%3E%3Cpath d='M9 9h14.200c-.5 5-2.700 8-7.200 8s-6.700-3-7-8z' fill='%23e0315a'/%3E%3Cpath d='M16 17v9M10.500 27h11' fill='none' stroke='%23ffd7de' stroke-width='2.4'/%3E%3C/svg%3E",
    "why": "Apologized for wrong wine prices without saying what went wrong",
-   "why_seller": "The apology is real and the cause is missing. Find its engineering page before you score it.",
+   "why_seller": "Look for an engineering post that explains the wrong prices. Score it once the cause is known.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6755,9 +6757,9 @@
    "domain": "driftwoodmedia.example",
    "sub": "media, Savannah",
    "tag": "none",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e8dcc6'/%3E%3Cpath d='M12 8.500 24 16l-12 7.500z' fill='%2354402a'/%3E%3Cpath d='M7 10v12' fill='none' stroke='%2354402a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
    "why": "No engineering page and no job posts were found",
-   "why_seller": "There is too little to go on. Skip it unless someone there gets in touch.",
+   "why_seller": "Leave it alone unless someone there gets in touch. There is too little to go on.",
    "fact": "",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6809,9 +6811,9 @@
    "domain": "sablecrest.example",
    "sub": "financial technology, Frankfurt",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Named as a customer on the Tracewell site",
-   "why_seller": "Already a customer, so it is out of the ranking. Pass anything new here to the account manager.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23eceff3'/%3E%3Cpath d='M2 26 12 8l6 10 4-6 8 14z' fill='%2315181d'/%3E%3Cpath d='M12 8l3.500 6-2 1.500L12 14l-2 2-1.500-1.700z' fill='%23eceff3'/%3E%3C/svg%3E",
+   "why": "A customer named on the Tracewell site, hiring six data engineers",
+   "why_seller": "Keep it off the call list. Pass anything new here to the account manager.",
    "fact": "1,100",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6849,9 +6851,9 @@
    "domain": "glasslineanalytics.example",
    "sub": "software, San Jose",
    "tag": "hiring",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
-   "why": "Sells its own data quality alerts to the same buyers",
-   "why_seller": "This is a competitor. Track its hiring and pricing pages, and keep it out of any campaign.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230d3b66'/%3E%3Cpath d='M7 21l6-7 5 4 7-9' fill='none' stroke='%237ef0ff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='21' r='2.4' fill='%23ffffff'/%3E%3Ccircle cx='13' cy='14' r='2.4' fill='%23ffffff'/%3E%3Ccircle cx='18' cy='18' r='2.4' fill='%23ffffff'/%3E%3Ccircle cx='25' cy='9' r='2.4' fill='%23ffffff'/%3E%3C/svg%3E",
+   "why": "A competitor in data quality alerts, hiring for five data roles",
+   "why_seller": "Keep it out of every campaign. Read its job and pricing pages now and then instead.",
    "fact": "300",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6888,10 +6890,10 @@
    "name": "Wrenfield",
    "domain": "wrenfield.example",
    "sub": "software, Albany",
-   "tag": "incident",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Its status page thanks Tracewell for an early warning",
-   "why_seller": "Already a customer. The status note could make a good public story if they agree to one.",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%235a3b8c'/%3E%3Cpath d='M4 8l6 16 6-13 6 13 6-16' fill='none' stroke='%23ffd9f2' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Already a customer, and its status page credits a Tracewell alert",
+   "why_seller": "Keep it off the call list. Have the account manager ask if the April story can be told in public.",
    "fact": "200",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6913,7 +6915,7 @@
    "owner_basis": "",
    "evidence": [
     {
-     "label": "Public data incident write-up",
+     "label": "Why it is left out",
      "quote": "Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.",
      "url": "https://wrenfield.example/status/april-17",
      "publisher": "wrenfield.example",
@@ -6929,9 +6931,9 @@
    "domain": "checksumhouse.example",
    "sub": "software, Tallinn",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
-   "why": "Open-source data checks with a paid hosted version",
-   "why_seller": "A competitor at the small end. Worth reading its release notes, and not worth a call.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4f4f4'/%3E%3Cpath d='M24 11V7H8.500l8 9-8 9H24v-4' fill='none' stroke='%23111111' stroke-width='3.4'/%3E%3C/svg%3E",
+   "why": "A competitor that raised €5 million for open-source data checks",
+   "why_seller": "Do not call. Read its release notes now and then to see what it adds.",
    "fact": "120",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -6969,9 +6971,9 @@
    "domain": "saltmarshmedia.example",
    "sub": "media, Norwich",
    "tag": "cron",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
-   "why": "A 38-person studio, under the size limit",
-   "why_seller": "Fewer than 50 staff, so the rules leave it out. It would come back in by itself if it grew.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfe3cf'/%3E%3Cpath d='M9 30V13M16 30V9M23 30V15' fill='none' stroke='%233c5a3c' stroke-width='1.8'/%3E%3Crect x='6.8' y='7' width='4.4' height='9' fill='%237a4a24' rx='2.2'/%3E%3Crect x='13.8' y='3' width='4.4' height='9' fill='%237a4a24' rx='2.2'/%3E%3Crect x='20.8' y='9' width='4.4' height='9' fill='%237a4a24' rx='2.2'/%3E%3Cpath d='M16 28c1-5 3-7 5-8M9 28c-1-4-2-5-4-6' fill='none' stroke='%233c5a3c' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "Runs its nightly numbers from cron, but has only 38 staff",
+   "why_seller": "Nothing for now. It joins the ranking by itself if it reaches 50 staff.",
    "fact": "40",
    "fact_label": "pipelines",
    "fact_missing": "Not found",
@@ -7009,9 +7011,9 @@
    "domain": "scriptwell.example",
    "sub": "health technology, Galway",
    "tag": "funding",
-   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
-   "why": "Pharmacy startup with 44 staff, just under the limit",
-   "why_seller": "It misses the 50-person rule by six. Check the headcount again in spring.",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23f6d6ff'/%3E%3Cpath d='M5 14h22c0 6-3 9-6 10l1 4H10l1-4c-3-1-6-4-6-10z' fill='%237b2d8b'/%3E%3Cpath d='M17 13 24 4' fill='none' stroke='%237b2d8b' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E",
+   "why": "Raised €3 million, but has only 44 staff",
+   "why_seller": "Check the headcount again in spring. It needs six more people to qualify.",
    "fact": "85",
    "fact_label": "pipelines",
    "fact_missing": "Not found",

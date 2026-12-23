@@ -11,25 +11,25 @@
    "publisher": "Aldermoor Health newsroom",
    "checked": "Dec 1, 2026",
    "why": "Retiring eleven hospital switchboards for one cloud platform",
-   "why_seller": "Eleven systems going into one is the job Callbright does. The move runs to autumn 2027, so later hospitals may still be open to a second supplier.",
+   "why_seller": "Eleven systems going into one is the job Cordlark does. The move runs to autumn 2027, so later hospitals may still be open to a second supplier.",
    "employees": 52000,
    "size_url": "https://aldermoor.example/about/facts",
    "size_asof": "Jun 30, 2026"
   },
   {
-   "n": "Northwind Clinics",
-   "domain": "northwind-clinics.example",
+   "n": "Tansybrook Clinics",
+   "domain": "tansybrook.example",
    "vertical": "Clinics",
    "sig": "cc_replace",
    "pub_date": "2026-03-04",
    "tim_q": "Our patient access center will move to a new phone platform, starting with the eastern clinics this summer.",
-   "tim_url": "https://news.northwind-clinics.example/2026/patient-access",
-   "publisher": "Northwind Clinics newsroom",
+   "tim_url": "https://news.tansybrook.example/2026/patient-access",
+   "publisher": "Tansybrook Clinics newsroom",
    "checked": "Dec 1, 2026",
    "why": "Moving its patient access center to a new phone platform",
    "why_seller": "The eastern clinics went first. Ask how the summer went and who holds the plan for the western half.",
    "employees": 24000,
-   "size_url": "https://www.northwind-clinics.example/about",
+   "size_url": "https://www.tansybrook.example/about",
    "size_asof": "Dec 31, 2025"
   },
   {
@@ -42,8 +42,8 @@
    "tim_url": "https://pellriver.example/news/appointments-by-phone",
    "publisher": "Pell River news page",
    "checked": "Dec 1, 2026",
-   "why": "An AI assistant now books appointments at 118 practices",
-   "why_seller": "The assistant answers, but someone still takes the calls it hands over. That handover is where Callbright Assist fits.",
+   "why": "An AI assistant now confirms and moves appointments at 118 practices",
+   "why_seller": "The assistant answers, but someone still takes the calls it hands over. That handover is where Cordlark Assist fits.",
    "employees": 11400,
    "size_url": "https://pellriver.example/careers/who-we-are",
    "size_asof": "Aug 2026"
@@ -110,7 +110,7 @@
    "publisher": "Oakline Health news page",
    "checked": "Dec 1, 2026",
    "why": "Its pharmacy unit put refill calls on an AI line",
-   "why_seller": "The pharmacy unit runs its own phone line and its own budget. Start there, and leave the hospitals for later.",
+   "why_seller": "The pharmacy unit runs its own phone line. Start there, and leave the hospitals for later.",
    "employees": 2600,
    "size_url": "https://oakline-health.example/pharmacy/about",
    "size_asof": "Mar 2026",
@@ -144,7 +144,7 @@
    "publisher": "Quarry Lane Vet journal",
    "checked": "Dec 1, 2026",
    "why": "Added 25 animal hospitals since January",
-   "why_seller": "Hospitals that keep their own name often keep their own phones too. One platform behind many names is worth showing.",
+   "why_seller": "Ask how many of the 25 kept their own phones along with their name. Then show one platform behind many names.",
    "size_note": "Private company. No public employee or location count was found."
   },
   {
@@ -196,35 +196,35 @@
    "size_asof": "Mar 2026"
   },
   {
-   "n": "Copperline Mutual",
-   "domain": "copperlinemutual.example",
+   "n": "Pewtergate Mutual",
+   "domain": "pewtergatemutual.example",
    "vertical": "Insurance",
    "sig": "cc_replace",
    "pub_date": "2026-07-23",
    "tim_q": "The telephone system our agents rely on leaves support in March, and we have begun selecting its successor.",
-   "tim_url": "https://copperlinemutual.example/agents/bulletin-july",
-   "publisher": "Copperline agent bulletin",
+   "tim_url": "https://pewtergatemutual.example/agents/bulletin-july",
+   "publisher": "Pewtergate agent bulletin",
    "checked": "Dec 1, 2026",
    "why": "Choosing a new phone system before support ends in March",
    "why_seller": "There is a hard date: support ends in March 2027. Three months is enough to try one office first.",
    "employees": 9100,
-   "size_url": "https://copperlinemutual.example/about-us",
+   "size_url": "https://pewtergatemutual.example/about-us",
    "size_asof": "not stated"
   },
   {
-   "n": "Wrenfield Financial",
-   "domain": "wrenfield.example",
+   "n": "Dapplemere Financial",
+   "domain": "dapplemere.example",
    "vertical": "Consumer lending",
    "sig": "new_leader",
    "pub_date": "2026-01-27",
    "tim_q": "A new chief customer officer will bring lending, servicing and collections calls under one team.",
-   "tim_url": "https://wrenfield.example/news/customer-office",
-   "publisher": "Wrenfield newsroom",
+   "tim_url": "https://dapplemere.example/news/customer-office",
+   "publisher": "Dapplemere newsroom",
    "checked": "Dec 1, 2026",
    "why": "A new chief customer officer is joining three call teams",
    "why_seller": "Three teams becoming one is a phone question early on. The officer is most of a year in, so ask what was kept.",
    "employees": 22800,
-   "size_url": "https://wrenfield.example/investors/10-k-2025",
+   "size_url": "https://dapplemere.example/investors/10-k-2025",
    "size_asof": "Dec 31, 2025"
   },
   {
@@ -324,19 +324,19 @@
    "size_asof": "Aug 2026"
   },
   {
-   "n": "Dovetail Hardware",
-   "domain": "dovetailhardware.example",
+   "n": "Brasshinge Hardware",
+   "domain": "brasshingehardware.example",
    "vertical": "Hardware stores",
    "sig": "new_leader",
    "pub_date": "2026-03-11",
-   "tim_q": "Dovetail named its first chief experience officer, who will own stores, service desks and the call center.",
-   "tim_url": "https://dovetailhardware.example/newsroom/experience-officer",
-   "publisher": "Dovetail newsroom",
+   "tim_q": "Brasshinge named its first chief experience officer, who will own stores, service desks and the call center.",
+   "tim_url": "https://brasshingehardware.example/newsroom/experience-officer",
+   "publisher": "Brasshinge newsroom",
    "checked": "Dec 1, 2026",
    "why": "Named its first chief experience officer over stores and calls",
    "why_seller": "One person now owns the service desks and the call center. With 2,150 stores, a price per site is the first thing to bring.",
    "locations": 2150,
-   "size_url": "https://dovetailhardware.example/investors/store-count",
+   "size_url": "https://brasshingehardware.example/investors/store-count",
    "size_asof": "Sep 2026"
   },
   {
@@ -356,19 +356,19 @@
    "size_asof": "Jun 2026"
   },
   {
-   "n": "Kettle & Loom",
-   "domain": "kettleandloom.example",
+   "n": "Trivet & Loom",
+   "domain": "trivetandloom.example",
    "vertical": "Home goods",
    "sig": "merger",
    "pub_date": "2026-05-07",
    "tim_q": "The combined company will keep both store brands and share one customer care organization in Louisville.",
-   "tim_url": "https://kettleandloom.example/investors/combination",
-   "publisher": "Kettle & Loom investor page",
+   "tim_url": "https://trivetandloom.example/investors/combination",
+   "publisher": "Trivet & Loom investor page",
    "checked": "Dec 1, 2026",
    "why": "Merged with a rival chain, moving care to Louisville",
    "why_seller": "Both brands keep their stores but share one care team. That team needs a queue that knows which brand is calling.",
    "employees": 14700,
-   "size_url": "https://kettleandloom.example/investors/annual-report",
+   "size_url": "https://trivetandloom.example/investors/annual-report",
    "size_asof": "Jan 31, 2026"
   },
   {
@@ -398,7 +398,7 @@
    "publisher": "Cartwheel service notice",
    "checked": "Dec 1, 2026",
    "why": "Its new call system was set to go live in mid November",
-   "why_seller": "The switch should be days old. Give it a few weeks, then ask how the shops are getting on with it.",
+   "why_seller": "The switch should be about two weeks old. Give it a few more, then ask how the shops are getting on with it.",
    "employees": 2700,
    "size_url": "https://cartwheelglass.example/jobs",
    "size_asof": "Sep 2026"
@@ -436,35 +436,35 @@
    "size_asof": "Jul 2026"
   },
   {
-   "n": "Larkspur & Finch",
-   "domain": "larkspurfinch.example",
+   "n": "Sorrel & Thimble",
+   "domain": "sorrelthimble.example",
    "vertical": "Home goods",
    "sig": "other_2026",
    "pub_date": "2026-10-12",
    "tim_q": "Our first Texas distribution center is open and shipping to 140 stores overnight.",
-   "tim_url": "https://larkspurfinch.example/news/texas",
-   "publisher": "Larkspur & Finch news page",
+   "tim_url": "https://sorrelthimble.example/news/texas",
+   "publisher": "Sorrel & Thimble news page",
    "checked": "Dec 1, 2026",
    "why": "Opened its first distribution center in Texas",
    "why_seller": "A real move, but a warehouse is only loosely about phones. Keep it on the list and look for a better reason.",
    "employees": 8800,
-   "size_url": "https://larkspurfinch.example/company-facts",
+   "size_url": "https://sorrelthimble.example/company-facts",
    "size_asof": "Jan 2026"
   },
   {
-   "n": "Coldharbor Self Storage",
-   "domain": "coldharborstorage.example",
+   "n": "Lockmere Self Storage",
+   "domain": "lockmerestorage.example",
    "vertical": "Self storage",
    "sig": "ai_cx",
    "pub_date": "2026-09-30",
    "tim_q": "Most of our sites have nobody at the desk on Sundays, so a voice agent now rents the unit for you.",
-   "tim_url": "https://frontdeskweekly.example/coldharbor-sunday",
+   "tim_url": "https://frontdeskweekly.example/lockmere-sunday",
    "publisher": "Front Desk Weekly",
    "checked": "Dec 1, 2026",
    "why": "A voice agent rents units when nobody is at the desk",
-   "why_seller": "Empty desks at 1,480 sites is the reason Callbright exists. Ask what happens to a call the voice agent cannot finish.",
+   "why_seller": "Most of its 1,480 sites have nobody at the desk on Sundays. Ask what happens to a call the voice agent cannot finish.",
    "locations": 1480,
-   "size_url": "https://coldharborstorage.example/investors/portfolio",
+   "size_url": "https://lockmerestorage.example/investors/portfolio",
    "size_asof": "Sep 30, 2026"
   },
   {
@@ -478,7 +478,7 @@
    "publisher": "Pinegable newsroom",
    "checked": "Dec 1, 2026",
    "why": "Opened 60 branches in the first half of the year",
-   "why_seller": "At one branch every three days, phones have to be set up before the van arrives. This is the rollout story told back to us.",
+   "why_seller": "At one branch every three days, phones have to be set up before the van arrives. This is the rollout Cordlark describes on its homepage.",
    "locations": 1250,
    "size_url": "https://pinegable.example/newsroom/sixty-branches",
    "size_asof": "Jul 2026"
@@ -526,7 +526,7 @@
    "publisher": "Marlpit news page",
    "checked": "Dec 1, 2026",
    "why": "Bought seven regional firms and is keeping their numbers",
-   "why_seller": "Keeping every local number while sharing one queue is a standard Callbright setup. Lead with that sentence.",
+   "why_seller": "Keeping every local number while sharing one queue is a standard Cordlark setup. Lead with that sentence.",
    "employees": 4900,
    "size_url": "https://marlpitpest.example/about",
    "size_asof": "May 2026"
@@ -542,23 +542,23 @@
    "publisher": "Fennwick insights page",
    "checked": "Dec 1, 2026",
    "why": "Hired its first head of resident experience",
-   "why_seller": "Repairs and renewals both start with a call. Size is not public, so ask how many buildings answer their own phone.",
+   "why_seller": "Ask how many buildings answer their own phone. That gives a size, and repairs and renewals both start with a call.",
    "size_note": "Private company. No public employee or location count was found."
   },
   {
-   "n": "Slate & Gutter",
-   "domain": "slateandgutter.example",
+   "n": "Eavesmoor Roofing",
+   "domain": "eavesmoor.example",
    "vertical": "Home services",
    "sig": "y2025",
    "pub_date": "2025-12-17",
    "tim_q": "We closed the year with four new crews and a proper office line at last.",
-   "tim_url": "https://slateandgutter.example/blog/2025",
-   "publisher": "Slate & Gutter blog",
+   "tim_url": "https://eavesmoor.example/blog/2025",
+   "publisher": "Eavesmoor Roofing blog",
    "checked": "Dec 1, 2026",
    "why": "Added four crews and an office line in 2025",
    "why_seller": "They bought a phone line a year ago and are small. Leave this one until something newer turns up.",
-   "employees": 1900,
-   "size_url": "https://slateandgutter.example/team",
+   "employees": 190,
+   "size_url": "https://eavesmoor.example/team",
    "size_asof": "not stated"
   },
   {
@@ -604,7 +604,7 @@
    "publisher": "Longtable newsroom",
    "checked": "Dec 1, 2026",
    "why": "A new chief guest officer will review how calls are taken",
-   "why_seller": "The review is named in the announcement and it is a month old. This is the best week of the year to write.",
+   "why_seller": "The review is named in the announcement and it is a month old. Write now, while the review is open.",
    "employees": 26000,
    "size_url": "https://longtablekitchens.example/investors/proxy",
    "size_asof": "Dec 28, 2025"
@@ -658,20 +658,20 @@
    "size_asof": "Dec 31, 2025"
   },
   {
-   "n": "Saltmarsh Hotels",
-   "domain": "saltmarsh-hotels.example",
+   "n": "Eelgrass Hotels",
+   "domain": "eelgrass-hotels.example",
    "vertical": "Hotels",
    "sig": "cc_replace",
    "pub_date": "2026-05-05",
    "tim_q": "Reservations for the whole collection will soon be handled by a single cloud contact center.",
-   "tim_url": "https://frontdeskweekly.example/saltmarsh-reservations",
+   "tim_url": "https://frontdeskweekly.example/eelgrass-reservations",
    "publisher": "Front Desk Weekly",
    "checked": "Dec 1, 2026",
    "why": "Bringing reservations into one cloud contact center",
-   "why_seller": "The project is live and a rival is already named. No size is public, so find the number of hotels before you call.",
+   "why_seller": "Find the number of hotels before you call, because no size is public. A rival already names it as a customer.",
    "lane": "switch",
    "rival": "Tollhouse Voice",
-   "rival_url": "https://www.tollhousevoice.example/customers/saltmarsh",
+   "rival_url": "https://www.tollhousevoice.example/customers/eelgrass",
    "size_note": "Private company. No public employee or location count was found."
   },
   {
@@ -691,19 +691,19 @@
    "size_asof": "Jun 2026"
   },
   {
-   "n": "Harrow Parcel",
-   "domain": "harrowparcel.example",
+   "n": "Satchelby Parcel",
+   "domain": "satchelbyparcel.example",
    "vertical": "Parcel delivery",
    "sig": "new_leader",
    "pub_date": "2026-09-22",
    "tim_q": "The new director of customer contact joins from a hospital group and starts with the missed delivery line.",
-   "tim_url": "https://depotdaily.example/harrow-customer-contact",
+   "tim_url": "https://depotdaily.example/satchelby-customer-contact",
    "publisher": "Depot Daily",
    "checked": "Dec 1, 2026",
    "why": "A new customer contact director starts on missed deliveries",
    "why_seller": "The first project is named. Bring one idea about the missed delivery line and leave the rest for later.",
    "employees": 15200,
-   "size_url": "https://harrowparcel.example/about/numbers",
+   "size_url": "https://satchelbyparcel.example/about/numbers",
    "size_asof": "Sep 2026"
   },
   {
@@ -816,25 +816,25 @@
    "unit": "Summit Stores"
   },
   {
-   "n": "Northwind Clinics",
-   "domain": "Northwind-Clinics.example",
+   "n": "Tansybrook Clinics",
+   "domain": "Tansybrook.example",
    "vertical": "Clinics",
    "sig": "cc_replace",
    "pub_date": "2026-03-04",
    "tim_q": "Our patient access center will move to a new phone platform, starting with the eastern clinics this summer.",
-   "tim_url": "https://news.northwind-clinics.example/2026/patient-access",
-   "publisher": "Northwind Clinics newsroom",
+   "tim_url": "https://news.tansybrook.example/2026/patient-access",
+   "publisher": "Tansybrook Clinics newsroom",
    "checked": "Dec 1, 2026",
    "why": "Moving its patient access center to a new phone platform",
    "why_seller": "The same company, found twice.",
    "employees": 24000,
-   "size_url": "https://www.northwind-clinics.example/about",
+   "size_url": "https://www.tansybrook.example/about",
    "size_asof": "Dec 31, 2025"
   }
  ],
  "excluded": [
   {
-   "n": "Callbright",
+   "n": "Cordlark",
    "cat": "seller",
    "reason": "the seller itself"
   },
@@ -849,7 +849,7 @@
    "reason": "named as a customer on the seller's site"
   },
   {
-   "n": "Corvid Freight",
+   "n": "Haulbrook Freight",
    "cat": "customer",
    "reason": "named as a customer on the seller's site"
   },
@@ -869,7 +869,7 @@
    "reason": "named as a customer on the seller's site"
   },
   {
-   "n": "Cordway Telecom",
+   "n": "Sedgecote Telecom",
    "cat": "partner",
    "reason": "reseller named on the seller's site"
   },

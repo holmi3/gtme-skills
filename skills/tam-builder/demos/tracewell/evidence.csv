@@ -40,20 +40,20 @@ garnetstreet.example,funding_12m,yes,"Wealth platform Garnet Street raised $45 m
 tidewatermarkets.example,open_data_roles,5,"Join one of five new roles rebuilding the reports our 40,000 sellers check before breakfast.",https://tidewatermarkets.example/careers/data-and-analytics,2026-12-01,high,2026-10-22
 tidewatermarkets.example,funding_12m,yes,Tidewater Markets secured $52 million to expand from fishing gear into boats and engines.,https://retailwire-weekly.example/tidewater-round,2026-12-01,medium,2026-06-25
 tidewatermarkets.example,orchestration,managed_orchestrator,"Scheduling: a managed orchestrator. Monitoring: Slack, mostly.",https://tidewatermarkets.example/engineering/stack,2026-12-01,high,
-fennimoresoftware.example,open_data_roles,7,"Seven full-time data engineers wanted, taking over work now done by an outside firm whose contract ends in December.",https://fennimoresoftware.example/about/careers,2026-12-01,high,2026-07-15
-fennimoresoftware.example,new_data_leader,yes,The new data office will be led by a head of data hired from the insurance industry.,https://fennimoresoftware.example/newsroom/data-office,2026-12-01,high,2026-06-18
+quenbrooksoftware.example,open_data_roles,7,"Seven full-time data engineers wanted, taking over work now done by an outside firm whose contract ends in December.",https://quenbrooksoftware.example/about/careers,2026-12-01,high,2026-07-15
+quenbrooksoftware.example,new_data_leader,yes,The new data office will be led by a head of data hired from the insurance industry.,https://quenbrooksoftware.example/newsroom/data-office,2026-12-01,high,2026-06-18
 auriclehealth.example,new_data_leader,yes,Auricle's first head of data joins from a hospital group and will bring 140 clinic feeds under one roof.,https://auriclehealth.example/news/data-leadership,2026-12-01,high,2026-09-28
 auriclehealth.example,open_data_roles,3,"Three data roles: clinic integrations, warehouse, and quality.",https://auriclehealth.example/join-us,2026-12-01,high,2026-10-20
 auriclehealth.example,orchestration,homegrown_cron,"Clinic files arrive by secure transfer and are loaded by cron at 1, 2 and 3 in the morning.",https://auriclehealth.example/join-us/clinic-integrations,2026-12-01,high,2026-10-20
-copperhithe.example,public_incident,yes,From 07:00 to 11:40 we showed exchange rates from the day before. 86 transfers were affected and all have been corrected.,https://copperhithe.example/status/fx-rates,2026-12-01,high,2026-07-09
-copperhithe.example,open_data_roles,4,"Four roles in market data, starting with the rates pipeline.",https://copperhithe.example/careers/data,2026-12-01,high,2026-08-18
+penhithe.example,public_incident,yes,From 07:00 to 11:40 we showed exchange rates from the day before. 86 transfers were affected and all have been corrected.,https://penhithe.example/status/fx-rates,2026-12-01,high,2026-07-09
+penhithe.example,open_data_roles,4,"Four roles in market data, starting with the rates pipeline.",https://penhithe.example/careers/data,2026-12-01,high,2026-08-18
 rotaplan.example,open_data_roles,3,Mornings currently start with checking which of last night's loads need a manual rerun. We want that to stop.,https://rotaplan.example/jobs/data-engineer,2026-12-01,high,2026-11-20
 rotaplan.example,orchestration,homegrown_cron,Our jobs are started by cron on a server called Gerald.,https://rotaplan.example/jobs/data-engineer,2026-12-01,high,2026-11-20
 secondloft.example,public_incident,yes,Search kept showing sold furniture for fourteen hours because one job waited on a file that was never going to come.,https://secondloft.example/blog/the-day-search-stood-still,2026-12-01,high,2026-02-12
 secondloft.example,new_data_leader,yes,We finally have a head of data. The rest of us have been promised fewer 6 a.m. messages.,https://secondloft.example/blog/hello-from-data,2026-12-01,high,2026-05-27
 secondloft.example,orchestration,homegrown_cron,The listings index is rebuilt by a cron job that nobody had opened since 2022.,https://secondloft.example/blog/the-day-search-stood-still,2026-12-01,high,2026-02-12
 kitefin.example,funding_12m,yes,Kitefin raised a $31 million Series B to extend its invoice financing to three more states.,https://lendingpost.example/kitefin-series-b,2026-12-01,medium,2026-10-07
-kitefin.example,open_data_roles,3,"Come and be one of the first three hires on our own data team. Until now, engineering has shared the work.",https://kitefin.example/careers/data,2026-12-01,high,2026-10-26
+kitefin.example,open_data_roles,3,Three data engineers to join a team of 18 as we open in new states.,https://kitefin.example/careers/data,2026-12-01,high,2026-10-26
 ferrouslabs.example,open_data_roles,5,We need five engineers to keep daily scrap and alloy prices flowing from 70 suppliers.,https://ferrouslabs.example/careers/pricing-data,2026-12-01,high,2026-08-05
 ferrouslabs.example,orchestration,managed_orchestrator,"Pipelines run on a managed orchestrator with retries. Data checks are written by hand, where they exist.",https://ferrouslabs.example/docs/architecture,2026-12-01,high,
 pennywharf.example,public_incident,yes,A change to our nightly interest job rounded pennies down for 18 days. Every account has now been put right.,https://pennywharf.example/updates/interest-correction,2026-12-01,high,2026-03-19
@@ -84,7 +84,7 @@ barrowgate.example,public_incident,yes,"Last week's sale totals were counted twi
 barrowgate.example,orchestration,homegrown_cron,Results are gathered by a cron job each evening at seven.,https://barrowgate.example/about/how-it-works,2026-12-01,high,
 lindentrials.example,open_data_roles,3,We are looking for three data engineers who will not be offended by a site that still sends us faxes.,https://lindentrials.example/careers/clinical-data,2026-12-01,high,2026-06-29
 lindentrials.example,funding_12m,yes,Linden Trials took $40 million from two health funds to run studies outside large hospitals.,https://trialsreport.example/linden-funding,2026-12-01,medium,2026-03-11
-corvidsystems.example,open_data_roles,3,"Three roles, one shared on-call phone, and an honest estimate of two calls a week.",https://corvidsystems.example/careers/data-on-call,2026-12-01,high,2026-11-14
+gullwicksystems.example,open_data_roles,3,"Three roles, one shared on-call phone, and an honest estimate of two calls a week.",https://gullwicksystems.example/careers/data-on-call,2026-12-01,high,2026-11-14
 rentledge.example,new_data_leader,yes,Rentledge has hired a head of data to answer critics who say its rent estimates swing too much from week to week.,https://propertypages.example/rentledge-data-head,2026-12-01,medium,2026-05-12
 cobblestack.example,orchestration,homegrown_cron,"We wrote our own scheduler in 900 lines. It starts jobs from cron and remembers what it did, which is most of what you need.",https://cobblestack.example/blog/our-tiny-scheduler,2026-12-01,high,2026-06-04
 halfcrown.example,funding_12m,yes,Halfcrown has raised £14 million to launch a spending card for sole traders before next spring.,https://halfcrown.example/press/sole-trader-card,2026-12-01,high,2026-08-20
@@ -116,7 +116,7 @@ broadsheetnine.example,employees,5200,"Nine titles, 5,200 staff, and presses in 
 pebblepoint.example,data_team,3,"Our analysts, all three of them, sit next to support so that questions reach them quickly.",https://pebblepoint.example/about,2026-12-01,high,
 bellwater.example,open_data_roles,3,"Three data engineers to join up treatment records from forty centers, no two of which bought the same machines.",https://bellwater.example/careers/device-data,2026-12-01,high,2026-07-08
 tallyhoe.example,orchestration,homegrown_cron,"Owners are paid on Fridays, once the weekly settlement script has run and one of us has looked it over.",https://tallyhoe.example/help/settlement,2026-12-01,high,2026-08-03
-coldharbourfreightbank.example,funding_12m,yes,Coldharbour has secured £25 million to lend against cargo that has not yet reached port.,https://lendingpost.example/coldharbour,2026-12-01,medium,2026-11-19
+stowmerefreightbank.example,funding_12m,yes,Stowmere has secured £25 million to lend against cargo that has not yet reached port.,https://lendingpost.example/stowmere,2026-12-01,medium,2026-11-19
 underpostinsurance.example,public_incident,yes,Underpost Insurance mailed renewal letters with last year's premiums and blamed a data load that did not complete.,https://insurancecourier.example/underpost-letters,2026-12-01,medium,2026-07-31
 coinbury.example,open_data_roles,4,Data Engineer (4). Location: Miami. Details shared at interview.,https://coinbury.example/careers,2026-12-01,high,2026-10-13
 gavelstone.example,new_data_leader,yes,Gavelstone's appointment of a head of data ends a search that began in January.,https://auctionreview.example/gavelstone,2026-12-01,medium,2026-10-30
@@ -129,7 +129,7 @@ crateful.example,public_incident,yes,"Full cases were listed at the price of one
 driftwoodmedia.example,employees,340,"We are 340 people making programs about boats, marshes and the occasional murder.",https://driftwoodmedia.example/about,2026-12-01,high,
 sablecrest.example,open_data_roles,6,Six data engineers to finish moving us off scheduled scripts. Monitoring is already in place.,https://sablecrest.example/careers/data,2026-12-01,high,2026-10-05
 glasslineanalytics.example,open_data_roles,5,Help us tell data teams about bad data before their users do. Five roles open.,https://glasslineanalytics.example/careers,2026-12-01,high,2026-08-26
-wrenfield.example,public_incident,yes,Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.,https://wrenfield.example/status/april-17,2026-12-01,high,2026-04-17
+wrenfield.example,exclusion_reason,existing_customer,Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.,https://wrenfield.example/status/april-17,2026-12-01,high,2026-04-17
 checksumhouse.example,funding_12m,yes,"Hosted Checksum is out of beta, and a €5 million round will keep the open version free.",https://checksumhouse.example/blog/hosted-is-here,2026-12-01,high,2026-03-26
 saltmarshmedia.example,orchestration,homegrown_cron,Subscriber numbers are pulled each night by cron and printed for the kitchen wall.,https://saltmarshmedia.example/studio/tools,2026-12-01,high,
 scriptwell.example,funding_12m,yes,Scriptwell raised €3 million to pilot repeat prescriptions with sixty Irish pharmacies.,https://clinicbusiness.example/scriptwell-pilot,2026-12-01,medium,2026-09-17

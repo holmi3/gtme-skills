@@ -145,7 +145,7 @@
      },
      "names": {
       "homegrown_cron": "homegrown cron jobs",
-      "managed_orchestrator": "managed orchestrator, no monitoring"
+      "managed_orchestrator": "managed scheduler"
      }
     },
     {
@@ -301,12 +301,13 @@
    "new_data_leader": "new head of data",
    "funding_12m": "funding in the last 12 months",
    "public_incident": "public data incident write-up",
-   "cloud_warehouse": "cloud warehouse"
+   "cloud_warehouse": "cloud warehouse",
+   "exclusion_reason": "why it is left out"
   },
   "value_labels": {
    "orchestration": {
     "homegrown_cron": "homegrown cron jobs",
-    "managed_orchestrator": "a managed orchestrator with no monitoring",
+    "managed_orchestrator": "a managed scheduler",
     "none_found": "nothing named on its pages"
    },
    "industry": {

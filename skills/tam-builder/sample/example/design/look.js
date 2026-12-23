@@ -76,6 +76,9 @@ TAM.picture({
   },
 });
 
+/* the two badges are told apart by color */
+const row = TAM.templates.row; TAM.templates.row = a => a.badge === 'One unit' ? row(a).replace('class="badge"', 'class="badge unit"') : row(a);
+
 /* the tier tiles name their own field on the board */
 TAM.templates.tier = (t, n) => { const i = D.tiers.indexOf(t), c = TAM.state.cut, k = D.tiers.map(x => x.key);
   const say = i < 0 ? 'no score' : i === 0 ? `${c[k[0]]} and up` : i === k.length - 1 ? `under ${c[k[i - 1]]}` : `${c[k[i]]} to ${c[k[i - 1]] - 1}`;

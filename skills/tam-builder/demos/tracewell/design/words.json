@@ -1,6 +1,7 @@
 {
  "headline": "<b>{n:tag=incident}</b> had to explain bad data in public. <span>{n:tag=leader} more have a new head of data.</span>",
- "lede": "These {n:all} companies run data teams. They are ranked by how well they match Tracewell and by what changed in the past twelve months. Open one to see the line that put it here.",
+ "lede": "These {n:all} companies run data teams. They are ranked by how well they match Tracewell and by what changed in the past twelve months. Open one to see why it is here.",
+ "picture_note": "Longer scores higher. A diamond marks an incident.",
  "byline": "Built by Aaron Holmblad. Not affiliated with Tracewell.",
  "cuts_title": "Where each group starts",
  "cuts_help": "Drag a number",

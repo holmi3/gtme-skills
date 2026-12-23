@@ -5,7 +5,7 @@
 
 Quillmark | Raleigh | saas | 900 | 36 | 650 | yes | cron | 7 | yes
 why: Customers got two weeks of wrong usage reports in September
-seller: Its invoices are built from the same tables that broke. Ask how the team found out, then show how a short load would have been named the same morning.
+seller: Ask how the team found out, then show how a short load would have been named the same morning.
 public_incident 2026-09-22 /status/usage-reports-september :: Between September 4 and 18, usage reports undercounted active seats for 212 customers after a nightly job finished early.
 new_data_leader 2026-10-06 /news/head-of-data :: Quillmark has created the role of head of data, reporting to the chief product officer, and filled it this week.
 open_data_roles 2026-11-03 /careers/data-platform :: We have seven openings on the data platform team, and the first job is retiring our crontab.
@@ -41,7 +41,7 @@ open_data_roles 2026-09-16 /jobs/data :: Five positions in data engineering are 
 orchestration 2026-09-16 /jobs/senior-data-engineer :: Comfort with a large, elderly crontab is a plus. Patience with it is a requirement.
 
 Hollowell | Boston | saas | 640 | 27 | 380 | yes | cron | 6 | yes
-why: Hired its first head of data after a wrong board report
+why: Hired its first head of data after revenue figures were corrected
 seller: The board already saw the cost of a bad number. The new leader needs an early win, and a one-week install is one.
 new_data_leader 2026-07-20 softwareledger.example/hollowell-data-chief :: Hollowell named its first head of data on Monday, a role the board asked for after revenue figures were corrected in spring.
 open_data_roles 2026-10-02 /careers/open-roles :: Data team: 6 open roles. If you like finding out why Tuesday's numbers differ from Wednesday's, read on.
@@ -55,7 +55,7 @@ funding_12m 2026-01-29 paymentsgazette.example/twelvefold-debt-facility :: Twelv
 orchestration - /engineering/platform-tour :: Everything is scheduled by a managed orchestrator that we chose in 2024 and would choose again.
 
 Parcelpine | Minneapolis | marketplace | 520 | 21 | 310 | yes | cron | 3 | yes
-why: Delivery dates were wrong for a week after a feed changed
+why: Delivery dates were wrong for six days after a feed changed
 seller: A carrier renamed a column and nobody knew for six days. Column-change alerts are the feature to demo.
 public_incident 2026-10-29 /help/delivery-dates-october :: A carrier renamed one field in its daily file. Our importer filled the gap with zeros, and delivery dates were wrong for six days.
 open_data_roles 2026-11-09 /team/jobs :: Three openings for people who enjoy other companies' file formats.
@@ -69,7 +69,7 @@ open_data_roles 2026-08-24 /careers/search :: Showing 6 results for "data engine
 funding_12m 2026-04-21 lendingpost.example/ashlar-credit-notes :: Ashlar sold $210 million in notes and said part of the proceeds would go to data systems.
 
 Shiftlark | Austin | saas | 430 | 19 | 260 | yes | cron | 4 | yes
-why: Raised $38 million to sell payroll data it still loads by cron
+why: Hiring four data engineers for the first product built on its own data
 seller: It is about to charge for the output of homemade jobs. Position Tracewell as what makes that data safe to sell.
 funding_12m 2026-09-09 /blog/series-b :: We raised $38 million. Most of it goes into Shiftlark Insights, the first product we have built entirely on our own data.
 open_data_roles 2026-09-24 /careers :: Hiring four data engineers for Insights, plus someone to tell us when it is wrong.
@@ -83,7 +83,7 @@ open_data_roles 2026-09-01 /jobs/engineering :: Three data engineering roles ope
 orchestration 2026-06-02 /trust/what-we-changed :: Our scheduler reported success throughout, because the job did succeed. It simply had less to send.
 
 Garnet Street | New York | fintech | 340 | 24 | 420 | yes | cron | 2@2026-09-12 | yes
-why: New head of data came from a firm that ran on monitoring
+why: New head of data spent six years on reliability at a brokerage
 seller: Someone who has had this kind of tool before will not need the category explained. Ask what they miss from their last team.
 new_data_leader 2026-08-11 /journal/welcome :: Our incoming head of data spent six years building data reliability at a brokerage and has been asked to do the same here.
 orchestration 2026-09-12 /careers/data-engineer :: The current scheduler is cron plus a spreadsheet of who owns what. We know.
@@ -96,27 +96,27 @@ open_data_roles 2026-10-22 /careers/data-and-analytics :: Join one of five new r
 funding_12m 2026-06-25 retailwire-weekly.example/tidewater-round :: Tidewater Markets secured $52 million to expand from fishing gear into boats and engines.
 orchestration - /engineering/stack :: Scheduling: a managed orchestrator. Monitoring: Slack, mostly.
 
-Fennimore Software | Madison | saas | 1900 | 38 | 610 | yes | none | 7 | yes
-why: Hiring seven data engineers to replace contractors
-seller: Contractors leave and take the map with them. A tool that draws which step feeds which report covers the handover.
+Quenbrook Software | Madison | saas | 1900 | 38 | 610 | yes | none | 7 | yes
+why: New head of data takes over work an outside firm does today
+seller: The outside firm leaves in December and takes the map with it. A tool that draws which step feeds which report covers the handover.
 open_data_roles 2026-07-15 /about/careers :: Seven full-time data engineers wanted, taking over work now done by an outside firm whose contract ends in December.
 new_data_leader 2026-06-18 /newsroom/data-office :: The new data office will be led by a head of data hired from the insurance industry.
 
 Auricle Health | Philadelphia | health_tech | 720 | 26 | 350 | yes | cron | 3 | yes
 why: New head of data inherits hearing-test feeds run by cron
-seller: The person is new and the setup is old, which is when tools get chosen. Offer a free inventory of the clinic feeds.
+seller: The person is new and the setup is old, which is when tools get chosen. Offer to map the clinic feeds first.
 new_data_leader 2026-09-28 /news/data-leadership :: Auricle's first head of data joins from a hospital group and will bring 140 clinic feeds under one roof.
 open_data_roles 2026-10-20 /join-us :: Three data roles: clinic integrations, warehouse, and quality.
 orchestration 2026-10-20 /join-us/clinic-integrations :: Clinic files arrive by secure transfer and are loaded by cron at 1, 2 and 3 in the morning.
 
-Copperhithe | London | fintech | 410 | 22 | 280 | yes | managed | 4 | yes
+Penhithe | London | fintech | 410 | 22 | 280 | yes | managed | 4 | yes
 why: Quoted wrong exchange rates to business customers in July
 seller: The rates job ran on time with yesterday's file. Freshness checks answer this one directly.
 public_incident 2026-07-09 /status/fx-rates :: From 07:00 to 11:40 we showed exchange rates from the day before. 86 transfers were affected and all have been corrected.
 open_data_roles 2026-08-18 /careers/data :: Four roles in market data, starting with the rates pipeline.
 
 Rotaplan | Leeds | saas | 380 | 23 | 330 | yes | cron | 3 | yes
-why: Three data openings that each mention manual reruns
+why: Three data openings, and a job post about manual reruns
 seller: Someone reruns jobs by hand every morning. Put a number on those hours in the first call.
 open_data_roles 2026-11-20 /jobs/data-engineer :: Mornings currently start with checking which of last night's loads need a manual rerun. We want that to stop.
 orchestration 2026-11-20 /jobs/data-engineer :: Our jobs are started by cron on a server called Gerald.
@@ -129,25 +129,25 @@ new_data_leader 2026-05-27 /blog/hello-from-data :: We finally have a head of da
 orchestration 2026-02-12 /blog/the-day-search-stood-still :: The listings index is rebuilt by a cron job that nobody had opened since 2022.
 
 Kitefin | Raleigh | fintech | 560 | 18 | 240 | yes | managed | 3 | yes
-why: Raised a Series B and is staffing its first data team
-seller: New money and a new team mean tools get picked in one go. Be in the first shortlist, before habits form.
+why: Raised a Series B and is adding three data engineers
+seller: New money and new states mean new feeds. Get on the shortlist before they go live.
 funding_12m 2026-10-07 lendingpost.example/kitefin-series-b :: Kitefin raised a $31 million Series B to extend its invoice financing to three more states.
-open_data_roles 2026-10-26 /careers/data :: Come and be one of the first three hires on our own data team. Until now, engineering has shared the work.
+open_data_roles 2026-10-26 /careers/data :: Three data engineers to join a team of 18 as we open in new states.
 
 Ferrous Labs | Pittsburgh | saas | 650 | 24 | 380 | yes | managed | 5 | yes
-why: Five data openings after a new metals pricing product
+why: Five data openings for its metals pricing feeds
 seller: Pricing data is the product here, and buyers notice errors. Lead with alerts that name the supplier file at fault.
 open_data_roles 2026-08-05 /careers/pricing-data :: We need five engineers to keep daily scrap and alloy prices flowing from 70 suppliers.
 orchestration - /docs/architecture :: Pipelines run on a managed orchestrator with retries. Data checks are written by hand, where they exist.
 
 Pennywharf | Bristol | fintech | 270 | 12 | 140 | yes | cron | 1@2026-10-30 | yes
 why: Told savers their interest was miscounted by a rounding job
-seller: Savers were repaid within a week, so the team moves fast. Ask what would have caught it on day one.
+seller: It ran for 18 days before the fix. Ask what would have caught it on day one.
 public_incident 2026-03-19 /updates/interest-correction :: A change to our nightly interest job rounded pennies down for 18 days. Every account has now been put right.
 orchestration - /careers/platform-engineer :: You will look after our scheduled jobs (cron, for now).
 
 Brambleworks | Asheville | saas | 310 | 11 | 160 | yes | cron | 3 | yes
-why: Wants someone to own 160 jobs that nobody owns today
+why: Three openings to take charge of 160 jobs that nobody owns
 seller: No owner means no alert route. Start with the ownership map and let monitoring follow from it.
 open_data_roles 2026-09-05 /work-with-us :: We have three openings and one honest problem: 160 scheduled jobs and no list of who owns them.
 orchestration 2026-09-05 /work-with-us/data-ops :: Cron, bash, and a wiki page last edited in 2023.
@@ -175,8 +175,8 @@ seller: Two years without an owner leaves plenty unwatched. Suggest the claims f
 new_data_leader 2026-11-02 benefitsdaily.example/claimsmere-hires :: After a two-year gap, claims processor Claimsmere has filled its head of data post.
 
 Tenterhook | Manchester | saas | 200 | 7 | 180 | yes | cron | 2@2026-09-19 | yes
-why: A webinar slide shows 180 jobs in a single crontab
-seller: The team is small and the whole schedule sits on one machine. The one-line wrapper is the easiest place to begin.
+why: Raised $9 million while 180 jobs still run from one crontab
+seller: The team is small and the whole schedule sits in one file. The one-line wrapper is the easiest place to begin.
 orchestration 2026-05-14 /webinars/may-roadmap :: Slide 9: "All 180 of our jobs live in one crontab. Yes, we back it up."
 funding_12m 2026-01-15 softwareledger.example/tenterhook-seed-extension :: Tenterhook added $9 million to its seed round to finish its fabric planning tool.
 
@@ -225,7 +225,7 @@ seller: A missed port file gives a wrong quote with nobody told. A wrapper on th
 orchestration 2026-08-09 /careers/integrations :: Port schedules are fetched by shell scripts on a timer. You should be at ease reading other people's bash.
 
 Barrowgate | Glasgow | marketplace | 130 | 8 | 90 | yes | cron | 1@2026-10-17 | yes
-why: Auction totals went out twice in one January newsletter
+why: Published auction totals in January that had been counted twice
 seller: A duplicate load is quiet until a customer adds it up. Show the double-run check and keep it light.
 public_incident 2026-01-27 /news/correction :: Last week's sale totals were counted twice. The hammer price for the walnut bureau was also, sadly, not £48,000.
 orchestration - /about/how-it-works :: Results are gathered by a cron job each evening at seven.
@@ -236,7 +236,7 @@ seller: Trial data is audited line by line. Lead with the run history that an au
 open_data_roles 2026-06-29 /careers/clinical-data :: We are looking for three data engineers who will not be offended by a site that still sends us faxes.
 funding_12m 2026-03-11 trialsreport.example/linden-funding :: Linden Trials took $40 million from two health funds to run studies outside large hospitals.
 
-Corvid Systems | Halifax | saas | 410 | 15 | 280 | no | managed | 3 | yes
+Gullwick Systems | Halifax | saas | 410 | 15 | 280 | no | managed | 3 | yes
 why: Wants data engineers who can carry an on-call phone
 seller: People are about to be woken at night by data jobs. Fewer, clearer alerts will matter to them more than to their boss.
 open_data_roles 2026-11-14 /careers/data-on-call :: Three roles, one shared on-call phone, and an honest estimate of two calls a week.
@@ -277,17 +277,17 @@ seller: Car locations go stale within hours. Agree a freshness limit per railroa
 open_data_roles 2026-10-09 /jobs/car-location :: Three data jobs, each about the same thing: knowing where 11,000 rail cars are right now.
 
 Sandgrove | Tucson | saas | 260 | 7 | 110 | yes | cron | 0 | yes
-why: Help page tells users the nightly job may run late
+why: Help page warns that its nightly cron job may finish late
 seller: Customers are told to expect late numbers, so somebody has given up on fixing it. That page is your opening line.
 orchestration - /help/why-is-my-data-old :: Reports refresh when our nightly cron job completes. This is usually by 8 a.m. but can be noon on busy days.
 
 Yardarm Software | Norfolk | saas | 890 | 16 | 95 | yes | managed | 1@2026-06-22 | yes
 why: Raised growth money for its ship repair planner
-seller: The pipelines are few and heavy. Offer a small plan for the ones that feed repair dates.
+seller: The pipelines are few and heavy. Start with the ones that feed repair dates.
 funding_12m 2026-05-28 harbortradepress.example/yardarm-growth :: Yardarm raised $27 million from a shipping investor to sell its repair planner to European yards.
 
 Thimbleshop | Richmond | marketplace | 160 | 5 | 90 | yes | cron | 2@2026-09-27 | yes
-why: Craft sellers get sales figures from a job run by hand
+why: Craft sellers get sales figures from a cron job started by hand
 seller: Running it by hand is a sign of a job people do not trust. Ask what goes wrong when they let it run alone.
 orchestration 2026-09-27 /sellers/faq :: Sales figures update after we start the cron job, which someone does once coffee has been made.
 
@@ -329,7 +329,7 @@ funding_12m 2026-04-02 softwareledger.example/plumbob-seed :: Survey startup Plu
 
 Sundog Sports | Denver | media | 450 | 12 | 180 | yes | managed | 3 | yes
 why: Hiring three people to run live score feeds
-seller: Scores are fast and mistakes are public, yet media budgets are thin. Offer a plan for match days only.
+seller: Scores are fast and mistakes are public, yet media budgets are thin. Start with the live feeds and leave the rest.
 open_data_roles 2026-08-22 /careers/live-data :: Three live data jobs. Weekends required, for reasons that will be obvious to anyone who follows sport.
 
 Bindery One | Milwaukee | saas | 120 | 6 | 70 | yes | none | 1@2026-06-26 | yes
@@ -339,7 +339,7 @@ new_data_leader 2026-06-09 printtrade.example/bindery-one-data :: Bindery One, w
 
 Stallfinder | Lisbon | marketplace | 130 | 6 | 65 | yes | managed | 0 | yes
 why: Food stall marketplace with fresh funding
-seller: Funding came before the data team did. Wait for the first data engineer to be hired.
+seller: Six data people and 65 pipelines is early. Check back when the listings go live.
 funding_12m 2026-10-21 /noticias/funding-en :: We raised €8 million to list every market stall in Portugal and Spain, and to know which ones have run out of pastries.
 
 Latchford | Reading | saas | 740 | 13 | 100 | no | none | 0 | yes
@@ -349,7 +349,7 @@ data_team - /company/teams :: Data and reporting: thirteen people looking after 
 
 Quarterlight | Bath | media | 90 | 4 | 55 | yes | cron | 1@2026-09-02 | yes
 why: Film archive that updates rights data by script
-seller: Rights errors are costly, but four people run everything. Point them to the free plan.
+seller: Rights errors are costly, but four people run everything. Point them to the cron wrapper, which is free up to 100 jobs.
 orchestration 2026-09-02 /vacancies/archive-systems :: Rights and royalties are refreshed weekly by a script on a timer. Please do not turn off the computer it lives on.
 
 Vitalcote | Tampa | health_tech | 390 | 7 | 80 | yes | managed | 1@2026-07-09 | yes
@@ -369,7 +369,7 @@ data_team - /about/people :: Eight of us work on audience data, and all eight ca
 
 Reelandrod | Duluth | marketplace | 85 | 4 | 50 | yes | cron | 0 | yes
 why: Tackle marketplace whose stock counts sync by cron
-seller: Friendly, small and a year or two early. The free plan covers what it has.
+seller: Friendly, small and a year or two early. The free wrapper covers all 50 of its jobs.
 orchestration 2026-04-19 /shop-owners/stock-sync :: Stock counts sync by cron every fifteen minutes. If yours look wrong, wait for quarter past.
 
 Broadsheet Nine | Leeds | media | 5200 | 22 | 130 | no | none | 2@2026-07-19 | yes
@@ -389,90 +389,90 @@ open_data_roles 2026-07-08 /careers/device-data :: Three data engineers to join 
 
 Tallyhoe | Lexington | fintech | 95 | 5 | 80 | yes | cron | 1@2026-08-03 | yes
 why: Horse syndicate accounts that settle by a weekly script
-seller: Five people cannot run another tool today. Share the cron wrapper, which is free, and check in next year.
+seller: Five people cannot run another tool today. Share the cron wrapper, which is free at this size, and check in next year.
 orchestration 2026-08-03 /help/settlement :: Owners are paid on Fridays, once the weekly settlement script has run and one of us has looked it over.
 
-Coldharbour Freight Bank | Hull | fintech | 260 | 9 | 130 | yes | managed | 2@2026-10-12 | yes
+Stowmere Freight Bank | Hull | fintech | 260 | 9 | 130 | yes | managed | 2@2026-10-12 | yes
 why: Raised funding to lend against cargo while it is at sea
 seller: Loans are priced from ship positions, so an old position is a bad loan. Freshness is the whole conversation.
-funding_12m 2026-11-19 lendingpost.example/coldharbour :: Coldharbour has secured £25 million to lend against cargo that has not yet reached port.
+funding_12m 2026-11-19 lendingpost.example/stowmere :: Stowmere has secured £25 million to lend against cargo that has not yet reached port.
 
 Underpost Insurance | Des Moines | fintech | 610 | 30 | - | - | - | - | no
 why: Announced a data incident, but the notice has been taken down
-seller: The news report is promising and the detail is gone. Ask for the notice before you score it.
+seller: Ask for the original notice, and find out what runs its data loads. It can be scored once both are in.
 public_incident 2026-07-31 insurancecourier.example/underpost-letters :: Underpost Insurance mailed renewal letters with last year's premiums and blamed a data load that did not complete.
 
 Coinbury | Miami | fintech | 480 | - | - | - | cron | 4 | no
-why: Four data openings, but team size and stack are hidden
-seller: The roles look right. One call with a recruiter would show how big the team is.
+why: Four data openings, but the size of the team is hidden
+seller: Call the recruiter and ask how many people and pipelines the team has. Those two numbers should be enough for a score.
 open_data_roles 2026-10-13 /careers :: Data Engineer (4). Location: Miami. Details shared at interview.
 
 Gavelstone | Edinburgh | marketplace | 330 | - | - | yes | - | - | no
 why: New head of data named, with little else on its site
-seller: The hire is a real reason to call. Read the job ads next month to learn what they run.
+seller: Read its job ads next month to learn what the team runs. The new hire is already a fair reason to call.
 new_data_leader 2026-10-30 auctionreview.example/gavelstone :: Gavelstone's appointment of a head of data ends a search that began in January.
 
 Ovalis | Basel | health_tech | 950 | - | - | - | - | 5 | no
 why: Five data openings in German that still need reading
-seller: Only the job titles have been read so far. A German reader could score this one in ten minutes.
+seller: Have a German reader go through the five job ads. That takes about ten minutes and may be enough for a score.
 open_data_roles 2026-09-21 /karriere :: Five open positions: Data Engineer (m/w/d), Basel, starting as soon as possible.
 
 Marlowdesk | Melbourne | saas | 420 | 16 | - | yes | - | - | no
 why: Raised funding, but its engineering pages need a login
-seller: Funding and team size fit. What they run on is behind a login, so ask on the first call.
+seller: Ask on a first call what its pipelines run on. The funding and the team of 16 already fit.
 funding_12m 2026-06-03 softwareledger.example/marlowdesk-raises :: Help desk maker Marlowdesk raised A$33 million and said it would double its product team.
 
 Nettle Finance | Leicester | fintech | 150 | - | 90 | - | - | - | no
 why: Site was being rebuilt on the day it was read
-seller: Come back when the new site is up. The old one named 90 pipelines and little else.
+seller: Read the site again once the rebuild is done. So far it has given a pipeline count and little else.
 pipelines - /old/engineering :: Our 90 pipelines move four million records on a normal night.
 
 Pinfold | Christchurch | saas | 200 | 8 | - | - | cron | - | no
-why: One old talk mentions cron, and nothing since then
-seller: The talk may be out of date. Confirm that the jobs still run that way before you use it.
+why: One talk last December mentions cron, and nothing since
+seller: Check that the jobs still run on cron before you mention it. The talk is a year old.
 orchestration 2025-12-04 /talks/farm-data :: Sheep are weighed at the gate. The numbers reach us by cron, usually before the sheep reach the paddock.
 
 Dosegate | Lyon | health_tech | 310 | - | - | yes | - | 2 | no
-why: Two data roles, on a careers page that shows only titles
-seller: Pharmacy data is a good match in theory. Get the job text before deciding.
+why: Two data roles listed, too few to count as an event
+seller: Get the text of both job posts. They should say how big the team is and what it runs on.
 open_data_roles 2026-08-12 /en/careers :: Current vacancies: Data Engineer, Senior Data Engineer, Pharmacist.
 
 Crateful | Oakland | marketplace | 270 | 11 | - | - | - | - | no
 why: Apologized for wrong wine prices without saying what went wrong
-seller: The apology is real and the cause is missing. Find its engineering page before you score it.
+seller: Look for an engineering post that explains the wrong prices. Score it once the cause is known.
 public_incident 2026-09-15 /notes/weekend-prices :: Full cases were listed at the price of one bottle this weekend. We are sorry, and still finding out why.
 
 Driftwood Media | Savannah | media | 340 | - | - | - | - | - | no
 why: No engineering page and no job posts were found
-seller: There is too little to go on. Skip it unless someone there gets in touch.
+seller: Leave it alone unless someone there gets in touch. There is too little to go on.
 employees - /about :: We are 340 people making programs about boats, marshes and the occasional murder.
 
 Sablecrest | Frankfurt | fintech | 1600 | 58 | 1100 | yes | cron | 6 | yes | existing_customer
-why: Named as a customer on the Tracewell site
-seller: Already a customer, so it is out of the ranking. Pass anything new here to the account manager.
+why: A customer named on the Tracewell site, hiring six data engineers
+seller: Keep it off the call list. Pass anything new here to the account manager.
 open_data_roles 2026-10-05 /careers/data :: Six data engineers to finish moving us off scheduled scripts. Monitoring is already in place.
 
 Glassline Analytics | San Jose | saas | 400 | 45 | 300 | yes | managed | 5 | yes | competitor
-why: Sells its own data quality alerts to the same buyers
-seller: This is a competitor. Track its hiring and pricing pages, and keep it out of any campaign.
+why: A competitor in data quality alerts, hiring for five data roles
+seller: Keep it out of every campaign. Read its job and pricing pages now and then instead.
 open_data_roles 2026-08-26 /careers :: Help us tell data teams about bad data before their users do. Five roles open.
 
 Wrenfield | Albany | saas | 250 | 10 | 200 | yes | managed | 1@2026-06-30 | yes | existing_customer
-why: Its status page thanks Tracewell for an early warning
-seller: Already a customer. The status note could make a good public story if they agree to one.
-public_incident 2026-04-17 /status/april-17 :: Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.
+why: Already a customer, and its status page credits a Tracewell alert
+seller: Keep it off the call list. Have the account manager ask if the April story can be told in public.
+exclusion_reason 2026-04-17 /status/april-17 :: Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.
 
 Checksum House | Tallinn | saas | 95 | 20 | 120 | yes | none | 2@2026-10-24 | yes | competitor
-why: Open-source data checks with a paid hosted version
-seller: A competitor at the small end. Worth reading its release notes, and not worth a call.
+why: A competitor that raised €5 million for open-source data checks
+seller: Do not call. Read its release notes now and then to see what it adds.
 funding_12m 2026-03-26 /blog/hosted-is-here :: Hosted Checksum is out of beta, and a €5 million round will keep the open version free.
 
 Saltmarsh Media | Norwich | media | 38 | 3 | 40 | yes | cron | 0 | yes
-why: A 38-person studio, under the size limit
-seller: Fewer than 50 staff, so the rules leave it out. It would come back in by itself if it grew.
+why: Runs its nightly numbers from cron, but has only 38 staff
+seller: Nothing for now. It joins the ranking by itself if it reaches 50 staff.
 orchestration - /studio/tools :: Subscriber numbers are pulled each night by cron and printed for the kitchen wall.
 
 Scriptwell | Galway | health_tech | 44 | 6 | 85 | yes | managed | 1@2026-09-29 | yes
-why: Pharmacy startup with 44 staff, just under the limit
-seller: It misses the 50-person rule by six. Check the headcount again in spring.
+why: Raised €3 million, but has only 44 staff
+seller: Check the headcount again in spring. It needs six more people to qualify.
 funding_12m 2026-09-17 clinicbusiness.example/scriptwell-pilot :: Scriptwell raised €3 million to pilot repeat prescriptions with sixty Irish pharmacies.

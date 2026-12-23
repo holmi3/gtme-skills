@@ -23,29 +23,37 @@ if lost:
     sys.exit(f"page.json groups has no home for: {', '.join(lost)}")
 unit = lambda x: ("employees", x["employees"]) if x.get("employees") else ("locations", x["locations"]) if x.get("locations") else (None, None)
 
-out = []
+out, problems = [], []
+month = lambda s: re.match(r"\d{4}-(0[1-9]|1[0-2])(-\d\d)?$", s or "")               # a year alone can't be placed on the time line
 for x in d["accounts"]:
     what, n = unit(x)
-    group, year_first = group_of.get(x["vertical"], x["vertical"]), re.match(r"\d{4}(-\d\d){0,2}$", x["pub_date"])
+    group, dated, held = group_of.get(x["vertical"], x["vertical"]), month(x["pub_date"]), x.get("score") is None
+    switch, one_unit = x.get("lane") == "switch", bool(x.get("unit"))
+    if dated and x["pub_date"] > pg["as_of"][:len(x["pub_date"])]:
+        problems.append(f"{x['n']}: its event is dated {x['pub_date']}, after the data was read ({pg['as_of']})")
     asof = x.get("size_asof") or ""
     size = [{"text": x.get("size_show") or f"{n:,} {what}", "url": x["size_url"], "note": ("date " + asof) if asof.startswith("not stated") else f"as of {asof}"}] if n else \
            [{"text": x.get("size_note") or "No public size was found, so this account has no score."}]
     out.append({"id": x["domain"], "name": x["n"], "domain": x["domain"], "sub": x["vertical"], "tag": x["sig"], "icon": icons.get(x["domain"], ""),
                 "why": x["why"], "why_seller": x["why_seller"], "fact": f"{n:,}" if n else "", "fact_label": what or "", "fact_missing": "Size not found",
-                "facets": {"size": x["band"], "group": group}, "group": group, "parts": {"size": x["fit"] if n else None, "event": x["tim"]},
+                "facets": {"size": x["band"], "group": group}, "group": group, "parts": {"size": None if held else x["fit"], "event": x["tim"]},
                 "receipt": {"size": size, "event": [{"text": re.sub(r", \d{4}$", "", x["sig_label"]), "note": f"checked {x['checked']}" if x.get("checked") else ""}]},
-                "held": None if n else "nosize", "badge": "Switch play" if x.get("lane") == "switch" else "", "last": x.get("lane") == "switch" and pg.get("rival_last", True),
+                "held": "nosize" if held else None, "badge": "Switch play" if switch else "One unit" if one_unit else "",
+                # the order rank_sample.py uses inside a tier: whole companies, then events at one unit, then switch plays
+                "order": (2 if switch and pg.get("rival_last", True) else 0) + one_unit, "order_note": "Switch plays come last" if switch and pg.get("rival_last", True) else "Events at one unit come after" if one_unit else "",
                 "note": f"{x['rival']} names this company as a customer." if x.get("rival") else "", "note_url": x.get("rival_url", ""),
                 "evidence": [{"label": x["sig_short"], "quote": x["tim_q"], "url": x["tim_url"], "publisher": x.get("publisher") or urlparse(x["tim_url"]).hostname,
-                              "date": x["pub_date"] if year_first else "", "date_note": x.get("date_show") if x.get("date_show") or not year_first else ""}],
+                              "date": x["pub_date"] if dated else "", "date_note": x.get("date_show") or ("" if dated else x["pub_date"])}],
                 "size_url": x.get("size_url", ""), "size_asof": asof, "event": re.sub(r", \d{4}$", "", x["sig_label"])})
+if problems:
+    sys.exit("Not written:\n- " + "\n- ".join(problems))
 used = {x["tag"] for x in out}
 bands = [b[1] for b in rules["employee_bands"] + rules.get("location_bands", [])] + ["Size not found"]
 groups = list(pg.get("groups") or dict.fromkeys(x["group"] for x in out))
 data = {"seller": pg["seller"], "as_of": pg["as_of"], "decimals": 0, "scale_min": pg.get("scale_min", 0), "csv_name": pg["csv_name"],
-        "parts": [{"key": "size", "label": "Company size", "short": "Size", "max": 50}, {"key": "event", "label": f"{rules['event_year']} event", "short": "Event", "max": 50}],
+        "parts": [{"key": "size", "label": "Company size", "short": "Size", "max": 50}, {"key": "event", "label": "Dated event", "short": "Event", "max": 50}],
         "tiers": [{"key": "high", "label": "High fit", "min": rules["tiers"]["high"]}, {"key": "medium", "label": "Medium fit", "min": rules["tiers"]["medium"]}, {"key": "low", "label": "Low fit", "min": 0}],
-        "held": [{"key": "nosize", "label": "Size not found", "note": "no score"}],
+        "held": [{"key": "nosize", "label": "Size not found", "note": "no score", "matters": "What to do next"}],
         "tags": [{"key": k, "label": v["short"]} for k, v in rules["event_points"].items() if k in used],
         "facets": [{"key": "size", "label": "Size", "values": [b for b in bands if any(x["facets"]["size"] == b for x in out)]}, {"key": "group", "label": pg.get("group_label", "Industry"), "values": groups}],
         "groups": groups, "accounts": out,
