@@ -42,8 +42,8 @@ def real_date(s):
 
 
 def norm(s):
-    s = unicodedata.normalize("NFKC", s or "").lower()
-    s = s.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-",
+    s = unicodedata.normalize("NFKC", re.sub("[\u00ad\u200b-\u200d\u2060\ufeff]", "", s or "")).lower()   # soft hyphens and zero-width marks
+    s = s.translate(str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"', "–": "-", "—": "-", "\u2010": "-", "\u2011": "-",
                                    " ": " "}))
     return re.sub(r"\s+", " ", s).strip(" .\"'")
 

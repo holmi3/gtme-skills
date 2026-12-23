@@ -9,6 +9,7 @@ The engine holds the working parts: scoring, cut-offs, the points bar, filters, 
 | `from_sample.py`, `from_tam.py` | turn a ranked sample or a full scored list into `data.json` |
 | `build.py` | joins the engine with one company folder into a single file; stops when the page would miss the bar |
 | `tests.js` | checks the built page against its data at five widths |
+| `finish.js` | finds what still looks like a draft: a small or low picture, cut-off names, half-empty cards, tier numbers off their rail |
 | `shots.js` | screenshots for the design check, with a side-by-side sheet |
 | `engine.js`, `base.css` | the working parts, and the few structural styles they need |
 
@@ -17,6 +18,7 @@ node page/study_site.js https://<company> <folder>/study
 python3 page/get_fonts.py <folder> "Work Sans" 400 600
 python3 page/build.py <folder> --out <folder>/page.html
 node page/tests.js <folder>/page.html
+node page/finish.js <folder>/page.html
 node page/shots.js <folder>/page.html <folder>/shots --beside <folder>/study/desktop-1.png
 ```
 Python 3.8+ (standard library) and Node with Playwright.

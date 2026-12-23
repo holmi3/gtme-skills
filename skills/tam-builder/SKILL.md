@@ -96,8 +96,8 @@ Follow `references/bespoke-page.md` and use the kit in `page/`. The kit holds th
 2. Write the five notes in `design.json` before any code: palette, type, signature detail, the big picture and why it fits this client, and the headline finding.
 3. `python page/from_tam.py --model model.json --file accounts.csv --evidence evidence.csv --page <folder>/page.json --out <folder>/data.json`
 4. Design it: `words.json`, `screen.html`, `look.css`, `look.js` (`page/README.md` is the contract).
-5. `python page/build.py <folder> --out <folder>/page.html`, then `node page/tests.js` until it passes, then `node page/shots.js` and look at every size.
-6. A reviewer who did not build it sees the page, the client's site and your best earlier page side by side. Is it as good as the best one? Does it look like this client and not like the earlier page? Either "no" goes back.
+5. `python page/build.py <folder> --out <folder>/page.html`, then `node page/tests.js` and `node page/finish.js` until both pass, then `node page/shots.js` and look at every size.
+6. A reviewer who did not build it sees the page, the client's site and your best earlier page side by side. Is it as good as the best one? Does it look like this client and not like the earlier page? Either "no" goes back. A second reviewer reads every `why_line` and `why_seller` against `evidence.csv` and lists each claim the quotes don't make.
 
 Never reuse an earlier page's look or picture in new colors. `demos/dispatchly/`, `demos/tracewick/` and `sample/example/` each hold an invented client's website next to the page made from it.
 
@@ -129,7 +129,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `scripts/check_briefs.py` | holds every brief to its pack; `--apply` writes briefs onto the list |
 | `scripts/render_page.py` | the working page, with `--theme` for the client's look, an "All signals" section per account built from `--evidence`, a what-if weights panel, `--chart target|bands|both`, a scoring graph from `--graph` and a score history from `--runs` |
 | `scripts/log_run.py` | appends one run (label, time, band counts, plain note) to the score history `runs.jsonl` |
-| `page/` | the kit for the page you show: `study_site.js` (look at a live site), `from_tam.py` and `from_sample.py` (data in), `build.py`, `tests.js`, `shots.js`, `get_fonts.py`, and `engine.js` (the working parts). Contract in `page/README.md` |
+| `page/` | the kit for the page you show: `study_site.js` (look at a live site), `from_tam.py` and `from_sample.py` (data in), `build.py`, `tests.js`, `finish.js` (what still looks like a draft), `shots.js`, `get_fonts.py`, and `engine.js` (the working parts). Contract in `page/README.md` |
 | `themes/canvas.json` | a built-in look for working pages that are not for a client |
 | `references/context-from-website.md` | stage 0: the context layer and theme from the client's website |
 | `references/page-extraction-prompt.md` | the prompt that turns saved pages into checked facts |
@@ -141,7 +141,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
-| `sample/` | the ranked sample: `rank_sample.py` (score, order, checks) and `example/` (Cordlark, an invented seller with its website, design and page) |
+| `sample/` | the ranked sample: `check_rows.py` (rows against their saved pages), `rank_sample.py` (score, order, checks), `fetch_icons.py`, `make_sample.py` (all steps in one command) and `example/` (Cordlark, an invented seller with its website, design and page) |
 | `example/` | the whole flow on invented data |
 | `demos/` | `dispatchly/` and `tracewick/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
 

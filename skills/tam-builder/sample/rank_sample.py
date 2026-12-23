@@ -183,6 +183,9 @@ def main():
     print(f'{len(public)} ranked', counts, f'{len(excluded)} excluded')
     for w in flat(kept, rules):
         print('  warning: ' + w)
+    off = [x['n'] for x in excluded if "nothing to do with the seller's offer" in x.get('reason', '')]
+    if len(off) * 5 > len(kept) + len(off):
+        print(f'  warning: {len(off)} rows are out as off-topic. Read them again: new sites, a merger or a new technology chief can be a reason to call ({", ".join(off)})')
     for x in excluded:
         if x.get('cat') in ('failed check', 'duplicate'):
             print(f'  excluded {x["n"]}: {x["reason"]}')
