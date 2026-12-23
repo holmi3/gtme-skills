@@ -29,7 +29,7 @@ Python 3.8+ (standard library) and Node with Playwright.
 |---|---|
 | `data.json` | written by `from_sample.py` or `from_tam.py`; never edited by hand |
 | `design.json` | `site`, `studied_on`, `built_by`, `title`, `fonts` (`family`, `weight`, `style`, `file` in `fonts/`), and `note`: one line each for `palette`, `type`, `signature`, `picture`, `finding` |
-| `words.json` | every sentence on the page, HTML allowed. Needs `headline`, `byline`, `method`. Counts are written `{n:all}`, `{n:tag=leader,merger}`, `{n:held=nosize}`, `{n:facet.size=10,000+}` and filled from the data; `;` joins conditions |
+| `words.json` | every sentence on the page, HTML allowed. Needs `headline`, `byline`, `method`. Counts are written `{n:all}`, `{n:tag=leader,merger}`, `{n:held=nosize}`, `{n:facet.size=10,000+}` and filled from the data; `;` joins conditions. With a customer test in the data, `{test:share}`, `{test:others_from}`, `{test:left_out}` and `{test:table}` have to appear; `build.py` asks for more when something was left out or changed, and lists every key |
 | `look.css` | the whole look, including `--tag-<key>`, `--tier-<key>` and `--part-<key>` colors on `:root`. `url(art/x.jpg)` is embedded |
 | `screen.html` | the page's own layout, with the mounts below |
 | `look.js` | the big picture, and any row, open row, chip or hover card template this design changes |

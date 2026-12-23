@@ -24,6 +24,7 @@
    "max": 25,
    "asks": "What are we replacing, and how badly does it need replacing?",
    "because": "The pitch is one system in place of many, so a company already on one cloud system is a hard sale.",
+   "changes_once_bought": true,
    "unknown": "Nothing public on its phones",
    "values": {
     "old": {

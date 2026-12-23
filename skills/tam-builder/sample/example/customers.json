@@ -1,43 +1,287 @@
 {
- "note": "Invented. Companies the seller names as customers (held out of the sample) and small firms that should not fit, with public sizes.",
+ "note": "Invented. The companies Cordlark names as customers on its homepage, and ten it does not name.",
  "customers": [
   {
    "n": "Elmstead Health",
-   "employees": 31000
+   "domain": "elmsteadhealth.example",
+   "vertical": "Hospitals",
+   "employees": 31000,
+   "size_url": "https://elmsteadhealth.example/about",
+   "size_q": "31,000 people work at Elmstead Health",
+   "size_asof": "Mar 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "The patient access center takes calls for all 214 clinics.",
+     "url": "https://elmsteadhealth.example/careers/patient-access",
+     "publisher": "Elmstead Health careers page",
+     "date": "2026-08"
+    }
+   }
   },
   {
    "n": "Wexford Mutual",
-   "employees": 14200
+   "domain": "wexfordmutual.example",
+   "vertical": "Insurance",
+   "employees": 14200,
+   "size_url": "https://wexfordmutual.example/investors/annual-report",
+   "size_q": "14,200 employees",
+   "size_asof": "Feb 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "Our three claims call centers never close.",
+     "url": "https://wexfordmutual.example/claims/contact",
+     "publisher": "Wexford Mutual claims page",
+     "date": "not stated"
+    }
+   }
   },
   {
    "n": "Granite Peak Bank",
-   "employees": 6100
+   "domain": "granitepeakbank.example",
+   "vertical": "Banking",
+   "employees": 6100,
+   "size_url": "https://granitepeakbank.example/about",
+   "size_q": "a team of 6,100",
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Most customers still call their branch to open an account.",
+     "url": "https://granitepeakbank.example/news/opening-an-account",
+     "publisher": "Granite Peak Bank newsroom",
+     "date": "2026-01"
+    }
+   }
   },
   {
    "n": "Tallow Home Services",
-   "employees": 2300
+   "domain": "tallowhome.example",
+   "vertical": "Home services",
+   "employees": 2300,
+   "size_url": "https://tallowhome.example/careers",
+   "size_q": "2,300 technicians and office staff",
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "hiring",
+     "q": "Now hiring 25 booking agents to answer the phones.",
+     "url": "https://tallowhome.example/careers/booking-agent",
+     "publisher": "Tallow Home Services careers page",
+     "date": "2026-10"
+    }
+   }
   },
   {
    "n": "Haulbrook Freight",
-   "employees": 11800
+   "domain": "haulbrookfreight.example",
+   "vertical": "Freight",
+   "employees": 11800,
+   "size_url": "https://haulbrookfreight.example/company",
+   "size_q": "Haulbrook employs 11,800 people",
+   "size_asof": "Jun 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "One dispatch floor answers drivers from all 88 depots.",
+     "url": "https://haulbrookfreight.example/drivers/dispatch",
+     "publisher": "Haulbrook Freight driver page",
+     "date": "2026-05"
+    }
+   }
   },
   {
    "n": "Bramble Pharmacy",
-   "employees": 850
+   "domain": "bramblepharmacy.example",
+   "vertical": "Pharmacy",
+   "employees": 850,
+   "size_url": "https://bramblepharmacy.example/about",
+   "size_q": "850 colleagues",
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Most repeat orders still come in by phone.",
+     "url": "https://bramblepharmacy.example/blog/repeat-orders",
+     "publisher": "Bramble Pharmacy blog",
+     "date": "2026-04"
+    }
+   }
   }
  ],
- "nonfits": [
+ "others_from": "every 30th name on a made-up list of 300 companies in the same industries",
+ "others": [
   {
-   "n": "Two Oaks Studio",
-   "employees": 12
+   "n": "Wrenfield Hospitals",
+   "domain": "wrenfieldhospitals.example",
+   "vertical": "Hospitals",
+   "employees": 27000,
+   "size_url": "https://wrenfieldhospitals.example/about",
+   "size_q": "27,000 staff",
+   "size_asof": "Jun 2026",
+   "facts": {
+    "calls": {
+     "value": "center",
+     "q": "Our scheduling call center books for nine hospitals.",
+     "url": "https://wrenfieldhospitals.example/careers/scheduling",
+     "publisher": "Wrenfield Hospitals careers page",
+     "date": "2026-07"
+    }
+   }
   },
   {
-   "n": "Pellucid Labs",
-   "employees": 45
+   "n": "Quennell Clinics",
+   "domain": "quennellclinics.example",
+   "vertical": "Clinics",
+   "employees": 3600,
+   "size_url": "https://quennellclinics.example/about-us",
+   "size_q": "3,600 people",
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Please phone the clinic to book. We do not book online yet.",
+     "url": "https://quennellclinics.example/appointments",
+     "publisher": "Quennell Clinics appointments page",
+     "date": "not stated"
+    }
+   }
   },
   {
-   "n": "Mossbank Cafe",
-   "employees": 30
+   "n": "Osmund Savings Bank",
+   "domain": "osmundsavings.example",
+   "vertical": "Banking",
+   "employees": 1500,
+   "size_url": "https://osmundsavings.example/annual-report",
+   "size_q": "1,500 employees",
+   "size_asof": "Dec 31, 2025"
+  },
+  {
+   "n": "Tamsin Mutual",
+   "domain": "tamsinmutual.example",
+   "vertical": "Insurance",
+   "employees": 8200,
+   "size_url": "https://tamsinmutual.example/investors/facts",
+   "size_q": "8,200 employees",
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "calls": {
+     "value": "web",
+     "q": "File your claim in the app. It is the only way to file one.",
+     "url": "https://tamsinmutual.example/claims",
+     "publisher": "Tamsin Mutual claims page",
+     "date": "not stated"
+    }
+   }
+  },
+  {
+   "n": "Fallowdray Freight",
+   "domain": "fallowdray.example",
+   "vertical": "Freight",
+   "employees": 5200,
+   "size_url": "https://fallowdray.example/company",
+   "size_q": "5,200 people in 40 depots",
+   "size_asof": "Apr 2026",
+   "facts": {
+    "calls": {
+     "value": "web",
+     "q": "Bookings are online only since January. Please do not call the depots.",
+     "url": "https://fallowdray.example/book",
+     "publisher": "Fallowdray Freight booking page",
+     "date": "not stated"
+    }
+   }
+  },
+  {
+   "n": "Pipwick Plumbing",
+   "domain": "pipwick.example",
+   "vertical": "Home services",
+   "employees": 900,
+   "size_url": "https://pipwick.example/careers",
+   "size_q": "900 plumbers and office staff",
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "hiring",
+     "q": "We need six people to answer customer calls.",
+     "url": "https://pipwick.example/careers/call-taker",
+     "publisher": "Pipwick Plumbing careers page",
+     "date": "2026-09"
+    }
+   }
+  },
+  {
+   "n": "Vetchling Pharmacy",
+   "domain": "vetchlingpharmacy.example",
+   "vertical": "Pharmacy",
+   "employees": 4100,
+   "size_url": "https://vetchlingpharmacy.example/about",
+   "size_q": "4,100 employees",
+   "size_asof": "Jan 2026",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Most people phone us for a refill, so the line is open until nine.",
+     "url": "https://vetchlingpharmacy.example/refills",
+     "publisher": "Vetchling Pharmacy refills page",
+     "date": "not stated"
+    }
+   }
+  },
+  {
+   "n": "Culverkey Outfitters",
+   "domain": "culverkey.example",
+   "vertical": "Apparel",
+   "employees": 16500,
+   "size_url": "https://culverkey.example/investors/annual-report",
+   "size_q": "16,500 associates",
+   "size_asof": "Jan 2026",
+   "facts": {
+    "calls": {
+     "value": "web",
+     "q": "Chat with us online. Our stores do not take calls.",
+     "url": "https://culverkey.example/help",
+     "publisher": "Culverkey Outfitters help page",
+     "date": "not stated"
+    }
+   }
+  },
+  {
+   "n": "Ostlerby Hotels",
+   "domain": "ostlerbyhotels.example",
+   "vertical": "Hotels",
+   "employees": 7300,
+   "size_url": "https://ostlerbyhotels.example/about",
+   "size_q": "7,300 team members",
+   "size_asof": "not stated",
+   "facts": {
+    "calls": {
+     "value": "phone",
+     "q": "Half of our guests book by calling the hotel.",
+     "url": "https://ostlerbyhotels.example/press/booking-direct",
+     "publisher": "Ostlerby Hotels press page",
+     "date": "2026-02"
+    }
+   }
+  },
+  {
+   "n": "Sallowfield Credit Union",
+   "domain": "sallowfieldcu.example",
+   "vertical": "Banking",
+   "employees": 1200,
+   "size_url": "https://sallowfieldcu.example/about",
+   "size_q": "1,200 employees",
+   "size_asof": "Dec 31, 2025",
+   "facts": {
+    "calls": {
+     "value": "hiring",
+     "q": "Member phone representatives wanted, evenings and weekends.",
+     "url": "https://sallowfieldcu.example/jobs",
+     "publisher": "Sallowfield Credit Union careers page",
+     "date": "2026-11"
+    }
+   }
   }
  ]
 }

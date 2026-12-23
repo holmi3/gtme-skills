@@ -3877,5 +3877,167 @@
    "note",
    "note"
   ]
- ]
+ ],
+ "test": {
+  "points": "66f0eb501468",
+  "companies": "d8f67f73e42b",
+  "share": 77,
+  "customers": 6,
+  "others": 10,
+  "unscored": 0,
+  "unscored_others": 0,
+  "others_from": "every 30th name on a made-up list of 300 companies in the same industries",
+  "left_out": "Reason to call now and Phones today",
+  "earlier": [],
+  "size_share": 63,
+  "middle_customer": 76,
+  "middle_other": 52,
+  "middle_account": 71,
+  "rows": [
+   {
+    "n": "Elmstead Health",
+    "customer": true,
+    "parts": {
+     "size": 22,
+     "calls": 20
+    },
+    "score": 93
+   },
+   {
+    "n": "Wrenfield Hospitals",
+    "customer": false,
+    "parts": {
+     "size": 22,
+     "calls": 20
+    },
+    "score": 93
+   },
+   {
+    "n": "Haulbrook Freight",
+    "customer": true,
+    "parts": {
+     "size": 19,
+     "calls": 20
+    },
+    "score": 87
+   },
+   {
+    "n": "Wexford Mutual",
+    "customer": true,
+    "parts": {
+     "size": 19,
+     "calls": 20
+    },
+    "score": 87
+   },
+   {
+    "n": "Tallow Home Services",
+    "customer": true,
+    "parts": {
+     "size": 13,
+     "calls": 16
+    },
+    "score": 64
+   },
+   {
+    "n": "Granite Peak Bank",
+    "customer": true,
+    "parts": {
+     "size": 16,
+     "calls": 12
+    },
+    "score": 62
+   },
+   {
+    "n": "Ostlerby Hotels",
+    "customer": false,
+    "parts": {
+     "size": 16,
+     "calls": 12
+    },
+    "score": 62
+   },
+   {
+    "n": "Sallowfield Credit Union",
+    "customer": false,
+    "parts": {
+     "size": 10,
+     "calls": 16
+    },
+    "score": 58
+   },
+   {
+    "n": "Quennell Clinics",
+    "customer": false,
+    "parts": {
+     "size": 13,
+     "calls": 12
+    },
+    "score": 56
+   },
+   {
+    "n": "Vetchling Pharmacy",
+    "customer": false,
+    "parts": {
+     "size": 13,
+     "calls": 12
+    },
+    "score": 56
+   },
+   {
+    "n": "Culverkey Outfitters",
+    "customer": false,
+    "parts": {
+     "size": 19,
+     "calls": 3
+    },
+    "score": 49
+   },
+   {
+    "n": "Pipwick Plumbing",
+    "customer": false,
+    "parts": {
+     "size": 6,
+     "calls": 16
+    },
+    "score": 49
+   },
+   {
+    "n": "Fallowdray Freight",
+    "customer": false,
+    "parts": {
+     "size": 16,
+     "calls": 3
+    },
+    "score": 42
+   },
+   {
+    "n": "Tamsin Mutual",
+    "customer": false,
+    "parts": {
+     "size": 16,
+     "calls": 3
+    },
+    "score": 42
+   },
+   {
+    "n": "Bramble Pharmacy",
+    "customer": true,
+    "parts": {
+     "size": 6,
+     "calls": 12
+    },
+    "score": 40
+   },
+   {
+    "n": "Osmund Savings Bank",
+    "customer": false,
+    "parts": {
+     "size": 10,
+     "calls": null
+    },
+    "score": 22
+   }
+  ]
+ }
 }

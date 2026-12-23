@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """from_sample.py: turn a ranked sample (rank_sample.py output) into the page's data.json. Standard library only.
 
-    python3 from_sample.py --accounts accounts.json --rules rules.json --page page.json --out data.json
+    python3 from_sample.py --accounts accounts.json --rules rules.json --page page.json --out data.json [--test customer_test.json]
 
 page.json: {"seller", "csv_name", "as_of", "groups": {"Health care": ["Clinics", "Hospitals"], ...}, "group_label": "Industry",
             "rival_last": true}. "groups" folds the detailed verticals into the few groups the picture and the filter use;
 leave it out to use the verticals as they are. "rival_last": false keeps switch plays in score order.
+--test adds the result of ../sample/customer_test.py. Its rows stay out of the list, the picture and the CSV; words.json shows them with {test:table}.
 """
 import argparse, json, re, sys
 from pathlib import Path
@@ -14,6 +15,7 @@ from urllib.parse import urlparse
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 for x in ("accounts", "rules", "page", "out"):
     ap.add_argument("--" + x, required=True, type=Path)
+ap.add_argument("--test", type=Path)
 a = ap.parse_args()
 d, rules, pg = (json.loads(p.read_text(encoding="utf-8")) for p in (a.accounts, a.rules, a.page))
 icons = json.loads(p.read_text(encoding="utf-8")) if (p := a.page.parent / "icons.json").exists() else {}
@@ -65,5 +67,7 @@ data = {"seller": pg["seller"], "as_of": pg["as_of"], "decimals": 0, "scale_min"
         "groups": groups, "accounts": out,
         "csv": [["rank", "rank"], ["company", "name"], ["domain", "domain"], ["score", "total"], ["fit_tier", "tier"], *([f"{p['key']}_points", f"part.{p['key']}"] for p in rules["points"]), ["size", "fact"], ["size_unit", "fact_label"],
                 ["size_url", "size_url"], ["size_as_of", "size_asof"], ["event", "why"], ["event_type", "event"], ["quote", "ev.quote"], ["source", "ev.publisher"], ["source_url", "ev.url"], ["source_date", "ev.date"], *([f"{p['key']}_{k}"] * 2 for p in EXTRA for k in ("finding", "quote", "url")), ["note", "note"]]}
+if a.test:
+    data["test"] = json.loads(a.test.read_text(encoding="utf-8"))
 a.out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"{a.out}: {len(out)} accounts, {sum(1 for x in out if x['held'])} with no public size")

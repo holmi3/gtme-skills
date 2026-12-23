@@ -18,12 +18,13 @@ NOTE = {"palette": "their colors, read from the live page", "type": "their fonts
 MOUNTS = ["tiers", "tags", "picture", "cuts", "points", "reset-cuts", "reset-points", "filters", "search", "clear", "count", "rows", "csv"]
 FILES = ["data.json", "design.json", "words.json", "look.css", "screen.html", "look.js"]
 BANNED = [(r"\u2014", "an em dash"), (r"\bICP\b", '"ICP" (you were not told theirs; say "inferred profile")'),
-          (r"\bnot (?:yet )?a customer\b", '"not a customer" (say the status is unknown)'),
+          (r"\bnot (?:yet )?(?:a customer|customers)\b", '"not a customer" (say the status is unknown)'),
           (r"\b(?:TODO|TBD|FIXME)\b|(?i:\blorem ipsum\b)", "a working note")]
 OUTSIDE = re.compile(r"""(?:url\(\s*["']?|@import\s+["']?|src(?:set)?\s*=\s*["']?|href\s*=\s*["']?|fetch\(\s*["'`])(?:https?:)?//""")
 plain = lambda s: html.unescape(re.sub(r"<[^>]*>", "", str(s)))                  # what a reader sees
 no_links = lambda s: re.sub(r"<a\b[^>]*>", "", s)                                # a link to a source is fine; a load is not
 COUNT = re.compile(r"\{n:([^{}]*)\}")
+TEST = re.compile(r"\{test:([^{}]*)\}")
 
 
 def counted(expr, accounts):
@@ -42,6 +43,27 @@ def counted(expr, accounts):
             raise ValueError(f"{{n:{expr}}} counts nothing; check the key")
         hits = found
     return len(hits)
+
+
+def tested(key, d):
+    """{test:share}, {test:middle_customer} and the rest of customer_test.json; {test:table} lists the scored rows, {test:earlier} the results before the points changed."""
+    t = d.get("test")
+    if not t:
+        raise ValueError(f"{{test:{key}}}: there is no customer test in data.json (from_sample.py --test)")
+    if key == "none" and t["share"] is None:
+        return f"There is no customer test: only {t['customers']} customers and {t['others']} companies like them could be scored, too few to say anything."
+    if t["share"] is None and key != "earlier" or key == "none":
+        raise ValueError(f"{{test:{key}}}: " + ("too few companies were scored, so the page can only say {test:none}" if t["share"] is None else "there is a result; show it"))
+    if key == "table":
+        extra = [p for p in d["parts"] if p["key"] in t["rows"][0]["parts"]]
+        cells = lambda tag, xs: "<tr>" + "".join(f"<{tag}>{x}</{tag}>" for x in xs) + "</tr>"
+        rows = [cells("td", [f"<b>{html.escape(r['n'])}</b> <small>customer</small>" if r["customer"] else html.escape(r["n"]), *("not found" if r["parts"][p["key"]] is None else r["parts"][p["key"]] for p in extra), f"<b>{r['score']}</b>"]) for r in t["rows"]]
+        return f'<table class="buyers"><thead>{cells("th", ["Company", *(html.escape(p["short"]) for p in extra), "Score"])}</thead><tbody>{"".join(rows)}</tbody></table>'
+    if key == "earlier":
+        return " and ".join(f"{s}%" for s in t["earlier"])
+    if not isinstance(t.get(key), (int, str)):
+        raise ValueError(f"{{test:{key}}}: use table, earlier, share, size_share, customers, others, middle_customer, middle_other, middle_account, others_from, left_out, unscored or unscored_others")
+    return html.escape(str(t[key]))
 
 
 def check(d, design, words, screen, css, js):
@@ -73,6 +95,12 @@ def check(d, design, words, screen, css, js):
         for k in keys:
             if not re.search(rf"--{kind}-{re.escape(k)}\s*:", css):
                 bad.append(f"look.css never sets --{kind}-{k}")
+    if d.get("test"):
+        t, used = d["test"], set(TEST.findall(" ".join(words.values())))
+        for k in (["none"] if t["share"] is None else ["share", "table", "others_from", "left_out"]) + [k for k in ("earlier", "unscored", "unscored_others") if t[k] and (k == "earlier" or t["share"] is not None)]:
+            if k not in used:
+                bad.append(f"words.json never shows {{test:{k}}}: " + {"earlier": "the points or the companies changed after a customer test, and the page has to say what it gave before", "unscored": "some of the seller's customers were not scored",
+                           "unscored_others": "some of the other companies had no public size", "none": "the page has to say there was no customer test"}.get(k, "the customer test is not told in full"))
     if "TAM.picture(" not in js:
         bad.append("look.js never calls TAM.picture(...)")
     seen = set()
@@ -93,6 +121,7 @@ def check(d, design, words, screen, css, js):
     text = {f"words.json {k}": v for k, v in words.items()}
     text.update({f"{a['name']} {k}": a.get(k) or "" for a in d["accounts"] for k in ("why", "why_seller", "note", "sub", "owner_basis")})
     text.update({f"the label {x['label']!r}": f"{x['label']} {x.get('means', '')}" for x in d["tags"] + d["tiers"] + d.get("held", []) + d["parts"] + d["facets"]})
+    text["customers.json others_from"] = (d.get("test") or {}).get("others_from", "")
     text["screen.html"] = re.sub(r"<!--.*?-->", "", screen, flags=re.S)
     for where, t in text.items():
         for rx, what in BANNED:
@@ -116,6 +145,7 @@ def main():
     for k, v in words.items():
         try:
             words[k] = COUNT.sub(lambda m: f"{counted(m.group(1), data['accounts']):,}", v)
+            words[k] = TEST.sub(lambda m: tested(m.group(1).strip(), data), words[k])
         except ValueError as err:
             bad.append(f"words.json {k}: {err}")
     faces = ""

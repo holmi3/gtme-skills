@@ -6,14 +6,16 @@ Every company, domain (.example), quote and number is made up.
 
 rank_sample.py scores and checks accounts_in.json, page/from_sample.py turns the result into design/data.json, and
 page/build.py joins it with the look in design/. This file adds what is worked out from the data: the icons, the two point
-tables and the customer-fit check in the method section. Standard library only; the same input gives the same page.
+tables and the customer test in the method section. Standard library only; the same input gives the same page.
 """
-import html, json, math, statistics, subprocess, sys
+import html, json, math, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent.parent / "page"
+sys.path.insert(0, str(HERE.parent))
+from customer_test import score  # noqa: E402
 read = lambda name: json.loads((HERE / name).read_text(encoding="utf-8"))
 def write(name, x):
     with open(HERE / name, "w", encoding="utf-8", newline="\n") as f:
@@ -80,14 +82,10 @@ run(HERE.parent / "rank_sample.py", "--rules", "rules.json", "--accounts", "acco
 rules, ranked, cust = read("rules.json"), read("accounts.json"), read("customers.json")
 rows, out = ranked["accounts"], ranked["excluded"]
 
-# ---- customer-fit check: named customers and a few firms that should not fit, scored blind on the size points ----
-def size_points(n):
-    return next(points for floor, points in rules["employee_points"] if n >= floor)
-
-med = lambda xs: f"{statistics.median(xs):g}"
-fit = {k: med([size_points(c["employees"]) for c in cust[k]]) for k in ("customers", "nonfits")}
-fit["sample"] = med([a["fit"] for a in rows if a.get("employees")])
-small = [c["n"] for c in cust["customers"] if size_points(c["employees"]) <= rules["employee_points"][-2][1]]  # the two smallest steps count as a miss
+# ---- customer test: the companies Cordlark names as buyers against ten it does not name ----
+result, said = score(cust, read("accounts_in.json"), rules)       # make_sample.py also holds these rows to their saved pages first
+print("\n".join(said))
+write("customer_test.json", result)
 
 # ---- words ----
 e = html.escape
@@ -119,9 +117,14 @@ words = {
 <div><p>Four points make up the 100. They were picked as the questions Cordlark’s {e(rules['picked_for'].lower())} would ask, and the weights are an assumption: drag them at the top of the page.</p><ul>{asks}</ul><p>High fit starts at {rules['tiers']['high']} and Medium fit at {rules['tiers']['medium']}. Both can be moved at the top of the page.</p><p>A company that counts sites and not staff is scored on its locations. With no public size there is no score, and the account sits in its own group.</p><p>{switch} accounts are marked Switch play: a rival names them as a customer on a public page. They come last in their tier. {unit_note}</p><p>The event, the phones and the calls each need their own quote, and the size needs a public link. When nothing public was found on the phones or the calls, that point earns 0 and the row says so.</p></div>
 <div class="tables">{size_table}{event_table}{value_table("phones")}{value_table("calls")}</div></div></details>
 <details><summary>Who Cordlark sells to</summary><div class="two">
-<div><p>Cordlark publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. The four points and their weights are an assumption too.</p>
-<p>To test the size points, {len(cust['customers'])} customers named on the homepage were scored blind next to {len(cust['nonfits'])} small firms that should not fit. The middle score was <b>{fit['customers']} of {point['size']['max']}</b> for customers, <b>{fit['sample']}</b> for this sample and <b>{fit['nonfits']}</b> for the small firms. {join(small) + ' are' if len(small) > 1 else small[0] + ' is'} a miss: a customer the size rule would score low. So smaller firms do buy.</p></div>
+<div><p>Cordlark publishes no target list, so this profile is inferred from its homepage. Companies with many sites come first, at a moment when the phones are already in question. The four points and their weights are an assumption too.</p></div>
 <div class="said"><blockquote>One phone and contact center platform for companies with many sites.</blockquote><blockquote>Most customers come to us in the middle of a change: an old system reaching its end, a merger, or a run of new sites to open.</blockquote><p>Both from the Cordlark homepage</p></div></div></details>
+<details><summary>Do Cordlark’s own customers score high?</summary><div class="two">
+<div><p>Mostly. Set side by side, a customer outscores a company Cordlark does not name <b>{{test:share}}% of the time</b>. Ties count half. A coin flip would give 50%, and size alone gives {{test:size_share}}%.</p>
+<p>The {{test:customers}} customers are the ones named on Cordlark’s homepage. The {{test:others}} others are {{test:others_from}}. Whether any of those already uses Cordlark is unknown.</p>
+<p>Two points are left out, because buying Cordlark changes them: {{test:left_out}}. So this tests size and calls only, stretched to 100. With {{test:customers}} customers it is a rough check, and companies on a homepage tend to be big ones.</p>
+<p>The clearest miss is Bramble Pharmacy: 850 people, a low score, and still a customer. So smaller firms do buy.</p></div>
+{{test:table}}</div></details>
 <details><summary>What is covered and what is missing</summary><div class="two">
 <div><p>{{n:all}} companies, each with a quote for its event, its link and its date. {sum(1 for a in rows if len(a.get("facts") or {}) == 2)} have a quote for both their phones and their calls. {{n:held=nosize}} of them have no public size. The newest event is from November 2026 and the oldest from December 2025.</p></div>
 <div><p>Not here: names or contact details of people, companies outside the US, and whether an account already uses Cordlark. That status is unknown for every row.</p></div></div></details>
@@ -130,5 +133,5 @@ words = {
 <div><p>{len(stopped)} rows that failed a check:</p><ul>{reasons}</ul></div></div></details>""",
 }
 write("design/words.json", words)
-run(KIT / "from_sample.py", "--accounts", "accounts.json", "--rules", "rules.json", "--page", "page.json", "--out", "design/data.json")
+run(KIT / "from_sample.py", "--accounts", "accounts.json", "--rules", "rules.json", "--page", "page.json", "--test", "customer_test.json", "--out", "design/data.json")
 run(KIT / "build.py", "design", "--out", "ranked.html")

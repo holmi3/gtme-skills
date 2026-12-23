@@ -6,6 +6,7 @@ A small, checked account list for one seller, as one page you can open from disk
 |---|---|
 | `check_rows.py` | holds every row against its saved source page: quote, company name, date, size, the fact behind every other scoring point, and whether the seller already names the company. `--check` runs its own test |
 | `rank_sample.py` | scores on the points in `rules.json` (size, the dated event, and two or three more picked for that seller's sales leader), orders and checks every row; failed rows move to `excluded` with the reason |
+| `customer_test.py` | scores the companies the seller names as customers next to others from the same industries, and says how often a customer comes out higher. `--check` runs its own test |
 | `fetch_icons.py` | saves each company's public site icon into `icons.json` |
 | `make_sample.py` | runs every step in order, from rows to screenshots, and stops at the first problem |
 | [`../page/`](../page/README.md) | the page: working parts, build, tests and screenshots. Each seller gets its own design |
@@ -19,7 +20,7 @@ node ../page/tests.js example/ranked.html
 Python 3.8+ (standard library) and Node with Playwright. `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
 
 ## Make one for a real seller
-Keep the data format of `rules.json` and `accounts_in.json`, and take every quote, URL, size and date from public pages. Save those pages, check the rows and build:
+Keep the data format of `rules.json`, `accounts_in.json` and `customers.json`, and take every quote, URL, size and date from public pages. Save those pages, check the rows and build:
 ```
 python3 ../scripts/fetch_pages.py --domain <their domain> --preset client --out <folder>/pages          # the seller's own site
 python3 ../scripts/fetch_pages.py --domain <news site> --paths /news/<article> --out <folder>/pages     # each source page
