@@ -1,4 +1,4 @@
-/* Tracewell: an aubergine circuit board. Copper runs, gold pads, white part labels, one red fault. Paper is for datasheets. */
+/* Tracewick: an aubergine circuit board. Copper runs, gold pads, white part labels, one red fault. Paper is for datasheets. */
 :root{--board:#2b1533;--pour:#351c3f;--deep:#1c0c23;--line:#5a3a62;--mask:#6a3f62;--copper:#dd8f5f;--gold:#f0b879;--silk:#f4eff6;--dim:#c3b3ca;--fault:#ff5130;--paper:#f1edf4;--ink:#2b1533;--ink2:#63506b;--rule:#cfc3d5;
  --tag-incident:#ff5130;--tag-leader:#ffe14d;--tag-hiring:#82b4ff;--tag-funding:#74db8b;--tag-cron:#ff9fd6;--tag-none:#b9a7c2;
  --tier-hot:#f0b879;--tier-warm:#dd8f5f;--tier-cold:#a87a9c;--tier-research:#c3b3ca;--tier-out:#93799d;
@@ -59,7 +59,7 @@ h1 b{font-weight:400;color:var(--fault)}h1 span{display:block}
 .rail{height:40px;margin-top:5px}.seg{top:0;height:4px;background:var(--c)}
 .cut{top:0;width:44px;height:34px;text-align:center;font:500 16px/34px 'Sometype Mono';background:var(--silk);color:var(--ink);clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
 .cut:hover{background:var(--gold)}.cut:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
-[data-tam=points]{height:58px;margin:14px 0 6px}
+[data-tam=points]{height:58px;margin:26px 0 6px}
 .pt{background:var(--c);color:var(--ink);display:flex;align-items:baseline;gap:8px;padding:15px 10px 0 18px;border-right:2px solid var(--board);line-height:1.2}
 .pt .t{font-size:15px}.pt b{font:400 26px/1 'Stack Sans Notch';letter-spacing:-.03em}
 .pt.thin{padding-left:15px;padding-right:0}.pt.thin .t{display:none}.pt.thin b{font-size:20px}.pt.slim b{bottom:calc(100% + 8px);font-size:15px;letter-spacing:0;color:var(--silk)}

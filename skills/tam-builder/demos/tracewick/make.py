@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""make.py: build the Tracewell demo from companies.txt. Standard library only, same output every run.
+"""make.py: build the Tracewick demo from companies.txt. Standard library only, same output every run.
 
     python3 make.py
 
-Tracewell and every company, domain, quote and number in companies.txt are invented. This writes accounts.csv and
+Tracewick and every company, domain, quote and number in companies.txt are invented. This writes accounts.csv and
 evidence.csv, scores them with the skill's own score.py, names a likely owner from the model's rules, then builds the page:
 companies.txt -> accounts.csv, evidence.csv -> score.py -> from_tam.py (design/data.json) -> build.py (ranked.html)
 """

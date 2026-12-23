@@ -1,4 +1,4 @@
-/* Tracewell's board. One chip, one trace per account, grouped by industry. A trace runs higher the higher its score,
+/* Tracewick's board. One chip, one trace per account, grouped by industry. A trace runs higher the higher its score,
    its pad takes the color of the reason to call, and a company that published a data incident has a broken trace. */
 (() => {
 const T = TAM, D = T.data, C = {board: '#2b1533', hatch: '#412449', line: '#5a3a62', copper: '#dd8f5f', warm: '#ab6a63', cold: '#704666', off: '#472a51', gold: '#f0b879', silk: '#f4eff6', dim: '#c3b3ca', chip: '#1c0c23', fault: '#ff5130'};
@@ -55,7 +55,7 @@ function board(c, cut) { const {w, h} = G, hot = level(cut.hot), warm = level(cu
   }
 function chip(c, k) { const {x, y, w, h} = G.chip; c.fillStyle = C.gold; for (const t of traces) { if (!t.side) c.fillRect(t.x - 2, y - 10, 4, 12); else c.fillRect(t.side < 0 ? x - 10 : x + w - 2, t.bus - G.bus * .32, 12, G.bus * .64); }
   box(c, x, y, w, h, 14); c.fillStyle = C.chip; c.fill(); c.strokeStyle = C.silk; c.lineWidth = 1.4; c.stroke(); c.beginPath(); c.arc(x + 19, y + 21, 3.4, 0, 7); c.fillStyle = C.silk; c.fill();
-  const m = y + h / 2, big = h > 112; c.letterSpacing = '-0.6px'; text(c, 'Tracewell', x + w / 2, m - (big ? 18 : 17), C.silk, `400 ${big ? 29 : 25}px ${HEAD}`, 'center'); c.letterSpacing = '0px';
+  const m = y + h / 2, big = h > 112; c.letterSpacing = '-0.6px'; text(c, 'Tracewick', x + w / 2, m - (big ? 18 : 17), C.silk, `400 ${big ? 29 : 25}px ${HEAD}`, 'center'); c.letterSpacing = '0px';
   c.font = `400 14px ${BODY}`; const say = ['One trace is one company.', 'Higher pad, higher score.', 'A diamond marks an incident.'], size = Math.min(14, 14 * (w - 20) / Math.max(...say.map(s => c.measureText(s).width)));
   say.forEach((s, i) => text(c, s, x + w / 2, m + (big ? 11 : 7) + i * (big ? 20 : 18), C.dim, `400 ${size}px ${BODY}`, 'center')); }
 function names(c, match) { /* the best account of each industry is named on the board */ for (const g of G.groups) { const a = [...g.list].filter(a => a.total !== null && match(a)).sort((x, y) => y.total - x.total)[0]; if (!a) continue; const t = byId.get(a.id), [x, y] = end(t), ly = 40, r = Math.min(5.6, G.pitch * .47) + 2; c.font = `400 14px ${BODY}`; const wd = c.measureText(a.name).width;
@@ -79,7 +79,7 @@ function draw(c, s) { if (!G) return; let still = true;
 /* the opened account: the quote and its date on the left, what it means and the points on the right, other lines below */
 T.templates.detail = a => { const p = T.templates, q = a.evidence[0]; return `<div class="said">${p.quote(q, a)}${p.when(q, a)}</div><div class="explain">${p.matters(a)}` +
   `${a.held ? `<section class="note">${T.esc(a.note)}</section>` : `<div class="parts">${D.parts.map(x => p.part(x, a)).join('')}</div>`}</div>${p.more(a)}`; };
-TAM.picture({label: 'Circuit board. Each trace is one company, wired from a Tracewell chip to its own pad and grouped by industry. Higher traces have higher scores. The pad color shows the reason to call, and a red diamond marks the break in the trace of a company that published a data incident.', ms: 1500, live: true, layout, draw,
+TAM.picture({label: 'Circuit board. Each trace is one company, wired from a Tracewick chip to its own pad and grouped by industry. Higher traces have higher scores. The pad color shows the reason to call, and a red diamond marks the break in the trace of a company that published a data incident.', ms: 1500, live: true, layout, draw,
   at(a) { const t = byId.get(a.id); if (t.v === undefined) t.v = want(a); const [x, y] = end(t); return {x, y}; },
   hit(x, y) { if (!G) return null; let best = null, d = 1e9; if (G.flat) { for (const t of traces) { const k = Math.abs(t.row - y); if (k < d) { d = k; best = t; } } return best && d <= G.pitch * .7 && x <= end(best)[0] + 16 ? best.a : null; }
     const k = G.chip; if (y > k.y) { for (const t of traces) if (t.side && Math.abs(t.bus - y) < G.bus / 2 + .3 && (t.side < 0 ? x > t.x && x < k.x : x < t.x && x > k.x + k.w)) return t.a; }

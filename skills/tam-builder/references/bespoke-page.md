@@ -72,7 +72,7 @@ If the same picture would work for a company in another market, keep looking.
 |---|---|---|---|
 | [Cordlark](../sample/example/) | cloud phones and contact centers | a telephone switchboard | a cord, plugged in higher for a higher score |
 | [Dispatchly](../demos/dispatchly/) | scheduling for home-services crews | a small town | a building on its trade's street, taller for a higher score |
-| [Tracewell](../demos/tracewell/) | pipeline monitoring for data teams | a circuit board | a copper trace that ends in a pad |
+| [Tracewick](../demos/tracewick/) | pipeline monitoring for data teams | a circuit board | a copper trace that ends in a pad |
 
 These three are taken. Using one again for another company is a fail, even with new colors.
 

@@ -129,7 +129,7 @@ crateful.example,public_incident,yes,"Full cases were listed at the price of one
 driftwoodmedia.example,employees,340,"We are 340 people making programs about boats, marshes and the occasional murder.",https://driftwoodmedia.example/about,2026-12-01,high,
 sablecrest.example,open_data_roles,6,Six data engineers to finish moving us off scheduled scripts. Monitoring is already in place.,https://sablecrest.example/careers/data,2026-12-01,high,2026-10-05
 glasslineanalytics.example,open_data_roles,5,Help us tell data teams about bad data before their users do. Five roles open.,https://glasslineanalytics.example/careers,2026-12-01,high,2026-08-26
-wrenfield.example,exclusion_reason,existing_customer,Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.,https://wrenfield.example/status/april-17,2026-12-01,high,2026-04-17
+wrenfield.example,exclusion_reason,existing_customer,Import delays were spotted by our Tracewick monitor at 05:52 and fixed before opening hours.,https://wrenfield.example/status/april-17,2026-12-01,high,2026-04-17
 checksumhouse.example,funding_12m,yes,"Hosted Checksum is out of beta, and a €5 million round will keep the open version free.",https://checksumhouse.example/blog/hosted-is-here,2026-12-01,high,2026-03-26
 saltmarshmedia.example,orchestration,homegrown_cron,Subscriber numbers are pulled each night by cron and printed for the kitchen wall.,https://saltmarshmedia.example/studio/tools,2026-12-01,high,
 scriptwell.example,funding_12m,yes,Scriptwell raised €3 million to pilot repeat prescriptions with sixty Irish pharmacies.,https://clinicbusiness.example/scriptwell-pilot,2026-12-01,medium,2026-09-17

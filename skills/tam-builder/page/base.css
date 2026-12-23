@@ -4,6 +4,7 @@ body{margin:0;overflow-x:hidden}
 button,input{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;text-align:inherit;cursor:pointer}
 [hidden]{display:none!important}
+[data-tam^=reset-][hidden]{display:inline-block!important;visibility:hidden} /* keeps its place, so the page doesn't jump when it appears */
 .row{display:grid;width:100%}
 .row .name,.row .sub,.row .line,.row .fact b,.row .fact small{display:block}
 [data-tam=picture]{position:relative}

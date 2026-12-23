@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tracewell: find the broken step before the dashboard does</title>
-<meta name="description" content="Tracewell watches every step of every data pipeline and names the one that broke.">
+<title>Tracewick: find the broken step before the dashboard does</title>
+<meta name="description" content="Tracewick watches every step of every data pipeline and names the one that broke.">
 <meta name="theme-color" content="#2b1533">
 <style>
 @font-face{font-family:'Stack Sans Notch';font-weight:400;src:url(../design/fonts/stack-sans-notch-latin-400-normal.woff2) format('woff2')}
@@ -114,7 +114,7 @@ footer{position:relative;padding:0}
 </head>
 <body>
 <div class="wrap"><header>
- <a class="logo" href="#top"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M1 20h8l5-5" fill="none" stroke="#dd8f5f" stroke-width="3"/><path d="M18.5 10.500l4-4H26" fill="none" stroke="#ff5130" stroke-width="3"/><circle cx="29" cy="6.500" r="3.400" fill="none" stroke="#f0b879" stroke-width="2.600"/></svg>Tracewell</a>
+ <a class="logo" href="#top"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M1 20h8l5-5" fill="none" stroke="#dd8f5f" stroke-width="3"/><path d="M18.5 10.500l4-4H26" fill="none" stroke="#ff5130" stroke-width="3"/><circle cx="29" cy="6.500" r="3.400" fill="none" stroke="#f0b879" stroke-width="2.600"/></svg>Tracewick</a>
  <nav aria-label="Main"><a href="#morning">How it works</a><a href="#datasheet">Datasheet</a><a href="#fit">Who it is for</a></nav>
  <a class="btn" href="#start">Trace a pipeline</a>
 </header></div>
@@ -123,7 +123,7 @@ footer{position:relative;padding:0}
  <svg id="board" role="img" aria-label="A circuit board. Twenty two pipelines run as copper traces through load, clean and join to a dashboard connector. One trace is broken after clean, and it is marked."></svg>
  <div class="wrap"><div class="pitch">
   <h1>The dashboard is the last to know.</h1>
-  <p>Tracewell watches every step of every data pipeline. When one breaks, you get the name of the step, the time, and who changed it.</p>
+  <p>Tracewick watches every step of every data pipeline. When one breaks, you get the name of the step, the time, and who changed it.</p>
   <div class="acts"><a class="btn" href="#start">Trace a pipeline</a><a class="text" href="#datasheet">Read the datasheet</a></div>
  </div></div>
 </section>
@@ -132,7 +132,7 @@ footer{position:relative;padding:0}
  <h2>Two mornings with the same broken pipeline</h2>
  <p class="lede">If your scheduler says green and your numbers are wrong, that is the gap we sit in. A job can finish on time and still load half the rows.</p>
  <div class="run">
-  <div class="who">With Tracewell</div>
+  <div class="who">With Tracewick</div>
   <div class="stop"><b>05:50</b><span>The orders load starts, same as every day.</span></div>
   <div class="stop broke"><b>06:14</b><span>Step 3 writes 41,000 rows. It should be near 96,000.</span></div>
   <div class="stop"><b>06:15</b><span>The on-call engineer gets the step, the drop and the commit behind it.</span></div>
@@ -151,7 +151,7 @@ footer{position:relative;padding:0}
 <section id="datasheet"><div class="wrap">
  <div class="side">
   <h2>Datasheet</h2>
-  <p>What Tracewell reads, what it leaves alone, and the limits we test to. If your setup falls outside this table, tell us before you buy.</p>
+  <p>What Tracewick reads, what it leaves alone, and the limits we test to. If your setup falls outside this table, tell us before you buy.</p>
   <svg class="pkg" viewBox="0 0 400 300" aria-hidden="true" id="pkg"></svg>
  </div>
  <div>
@@ -177,7 +177,7 @@ footer{position:relative;padding:0}
 </div></section>
 </main>
 <footer id="start"><div class="end wrap"><h2>Pick your worst pipeline. We will trace it with you in half an hour.</h2><a class="btn" href="#start">Trace a pipeline</a></div>
-<div class="wrap legal"><span>Tracewell is an invented company, made for a portfolio demo by Aaron Holmblad.</span><span class="mono">REV C, 2026</span></div>
+<div class="wrap legal"><span>Tracewick is an invented company, made for a portfolio demo by Aaron Holmblad.</span><span class="mono">REV C, 2026</span></div>
 <div class="fingers" aria-hidden="true"></div></footer>
 <script>
 (() => {
@@ -218,7 +218,7 @@ function wide(W, H) { const n = 22, p = Math.min(9, W / 150), half = (n - 1) * p
   s += `<path d="${lx > fx ? `M${fx + 8} ${fy + 8}L${lx} ${fy + 56}V${ly}` : `M${fx} ${fy + 12}V${ly}`}" fill="none" stroke="${C.silk}" stroke-width="2"/><rect x="${fx - 11}" y="${fy - 11}" width="22" height="22" transform="rotate(45 ${fx} ${fy})" fill="none" stroke="${C.fault}" stroke-width="3.5"/>`;
   s += `<g transform="translate(${lx - 1} ${ly})"><path d="M14 0H${bw}V116H0V14Z" fill="${C.silk}"/><text x="22" y="36" font-family="Stack Sans Notch" font-size="24" letter-spacing="-.4" fill="#2b1533">Broke here</text><text x="22" y="64" font-family="Sometype Mono" font-weight="500" font-size="15" fill="#2b1533">orders_daily, step 3 of 5</text><text x="22" y="90" font-family="Sometype Mono" font-weight="500" font-size="15" fill="#c02a0d">06:14, 57% of rows missing</text></g>`;
   /* small parts, only where a board would have them: next to the chips */
-  s += (room ? cap(jx + 30, y1 - half - 74, 'C4') + cap(jx + 76, y1 - half - 74, 'C5') : '') + hole(W - 44, H - 44) + say(W - 76, H - 39, 'Tracewell REV C', C.dim, 'end') ;
+  s += (room ? cap(jx + 30, y1 - half - 74, 'C4') + cap(jx + 76, y1 - half - 74, 'C5') : '') + hole(W - 44, H - 44) + say(W - 76, H - 39, 'Tracewick REV C', C.dim, 'end') ;
   if (room && y1 + half + 130 < H - 120) s += cap(jx + 140, y1 + half + 26, 'R7', 1);
   s += `<circle class="pulse" r="5" fill="${C.silk}"><animateMotion dur="3.6s" repeatCount="indefinite" calcMode="linear"><mpath href="#flow"/></animateMotion></circle>`;
   return s; }
@@ -237,7 +237,7 @@ function draw() { const W = svg.clientWidth, H = svg.clientHeight; svg.setAttrib
 draw(); addEventListener('resize', draw);
 /* the package drawing in the datasheet */
 { let s = ''; const k = '#2b1533'; for (let i = 0; i < 12; i++) for (const y of [46, 224]) s += `<rect x="${52 + i * 18}" y="${y}" width="8" height="26" fill="none" stroke="${k}" stroke-width="1.5"/>`;
-  s += `<path d="M58 72H270V224H42V88Z" fill="none" stroke="${k}" stroke-width="2"/><circle cx="64" cy="96" r="5" fill="none" stroke="${k}" stroke-width="1.500"/><text x="156" y="148" text-anchor="middle" font-family="Stack Sans Notch" font-size="27" letter-spacing="-.6" fill="${k}">Tracewell</text><text x="156" y="174" text-anchor="middle" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#63506b">24 leads, top view</text>`;
+  s += `<path d="M58 72H270V224H42V88Z" fill="none" stroke="${k}" stroke-width="2"/><circle cx="64" cy="96" r="5" fill="none" stroke="${k}" stroke-width="1.500"/><text x="156" y="148" text-anchor="middle" font-family="Stack Sans Notch" font-size="27" letter-spacing="-.6" fill="${k}">Tracewick</text><text x="156" y="174" text-anchor="middle" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#63506b">24 leads, top view</text>`;
   s += `<path d="M42 20V40M270 20V40M42 28H270M300 72H322M300 224H322M312 72V224" stroke="#c02a0d" stroke-width="1.3"/><path d="M42 28l8-3v6zM270 28l-8-3v6zM312 72l-3 8h6zM312 224l-3-8h6z" fill="#c02a0d"/><rect x="118" y="17" width="76" height="22" fill="#f1edf4"/><text x="156" y="33" text-anchor="middle" font-family="Sometype Mono" font-weight="500" font-size="14" fill="${k}">1 week</text><text x="324" y="146" font-family="Sometype Mono" font-weight="500" font-size="14" fill="${k}">2 people</text><text x="324" y="164" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#63506b">to fit</text>`;
   document.getElementById('pkg').innerHTML = s; }
 })();

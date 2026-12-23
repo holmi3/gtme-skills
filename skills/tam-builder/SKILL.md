@@ -99,7 +99,7 @@ Follow `references/bespoke-page.md` and use the kit in `page/`. The kit holds th
 5. `python page/build.py <folder> --out <folder>/page.html`, then `node page/tests.js` until it passes, then `node page/shots.js` and look at every size.
 6. A reviewer who did not build it sees the page, the client's site and your best earlier page side by side. Is it as good as the best one? Does it look like this client and not like the earlier page? Either "no" goes back.
 
-Never reuse an earlier page's look or picture in new colors. `demos/dispatchly/`, `demos/tracewell/` and `sample/example/` each hold an invented client's website next to the page made from it.
+Never reuse an earlier page's look or picture in new colors. `demos/dispatchly/`, `demos/tracewick/` and `sample/example/` each hold an invented client's website next to the page made from it.
 
 Both pages are for that client. Do not publish one that imitates a company to anyone else, and leave the logo out unless the client provides it.
 
@@ -143,7 +143,7 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
 | `sample/` | the ranked sample: `rank_sample.py` (score, order, checks) and `example/` (Cordlark, an invented seller with its website, design and page) |
 | `example/` | the whole flow on invented data |
-| `demos/` | `dispatchly/` and `tracewell/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
+| `demos/` | `dispatchly/` and `tracewick/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
 
 ## Credits
 The TAM method (breadth list first, formula scoring, readable bands for sales, hand check before any accuracy number) was learned in Jared Waxman's GTM Engineer School.

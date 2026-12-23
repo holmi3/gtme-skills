@@ -7,7 +7,7 @@
   "timing": {"label": "Reason to call now", "short": "Timing"}
  },
  "tiers": {
-  "hot": {"label": "Call this week", "means": "Right size, a known gap in dispatch, and usually something new this year"},
+  "hot": {"label": "Call this week", "means": "Right size, and usually a known gap in dispatch or something new this year"},
   "warm": {"label": "Call this month", "means": "A good fit with one piece missing"},
   "cold": {"label": "Check in spring", "means": "Small, quiet or both"},
   "research": {"label": "Needs a closer read", "note": "no score yet", "means": "Their public pages did not say enough to score"},

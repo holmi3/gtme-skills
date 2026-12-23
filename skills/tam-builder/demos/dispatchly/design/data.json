@@ -40,7 +40,7 @@
    "key": "hot",
    "min": 70,
    "label": "Call this week",
-   "means": "Right size, a known gap in dispatch, and usually something new this year"
+   "means": "Right size, and usually a known gap in dispatch or something new this year"
   },
   {
    "key": "warm",
@@ -2366,7 +2366,7 @@
    "sub": "plumbing, Vermont",
    "tag": "hiring",
    "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%2335524a'/%3E%3Cpath d='M24 8l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z' fill='%23f2e6b8'/%3E%3C/svg%3E",
-   "why": "Hiring three plumbers ahead of a second winter in Burlington",
+   "why": "Hiring three plumbers in Burlington before winter",
    "why_seller": "A second branch is where one board stops working. Nothing public names their tool, so ask before pitching.",
    "fact": "38",
    "fact_label": "technicians",
@@ -4096,7 +4096,7 @@
    "tag": "hiring",
    "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='22' fill='%23b02a30'/%3E%3Cpath d='M38 10C20 9 10 17 10 28c0 5 3 9 7 10 13 1 21-10 21-28z' fill='%23ffe5dc'/%3E%3Cpath d='M12 38c5-9 11-15 18-19' stroke='%23b02a30' stroke-width='3' fill='none'/%3E%3C/svg%3E",
    "why": "Four open jobs, with crews still reporting in by phone",
-   "why_seller": "Two branches and three trades is plenty for a phone to drop. Ask what happens when the dispatcher is out sick.",
+   "why_seller": "Two branches and several trades is plenty for a phone to drop. Ask what happens when the dispatcher is out sick.",
    "fact": "68",
    "fact_label": "technicians",
    "fact_missing": "Not found",

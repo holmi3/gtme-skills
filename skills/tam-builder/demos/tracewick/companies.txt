@@ -1,6 +1,6 @@
-# Invented companies for the Tracewell demo. Nothing in this file is real.
+# Invented companies for the Tracewick demo. Nothing in this file is real.
 # name | city | industry | staff | data team | pipelines | cloud warehouse | orchestration | open data roles (@last post when there is no line for it) | pages read | left out because
-# why: one plain line.  seller: what it means for Tracewell.  Then one line per piece of evidence: field, date, source, quote.
+# why: one plain line.  seller: what it means for Tracewick.  Then one line per piece of evidence: field, date, source, quote.
 # A date of "-" means the page carries none. A flag such as new_data_leader is "yes" only when a line below backs it.
 
 Quillmark | Raleigh | saas | 900 | 36 | 650 | yes | cron | 7 | yes
@@ -70,7 +70,7 @@ funding_12m 2026-04-21 lendingpost.example/ashlar-credit-notes :: Ashlar sold $2
 
 Shiftlark | Austin | saas | 430 | 19 | 260 | yes | cron | 4 | yes
 why: Hiring four data engineers for the first product built on its own data
-seller: It is about to charge for the output of homemade jobs. Position Tracewell as what makes that data safe to sell.
+seller: It is about to charge for the output of homemade jobs. Position Tracewick as what makes that data safe to sell.
 funding_12m 2026-09-09 /blog/series-b :: We raised $38 million. Most of it goes into Shiftlark Insights, the first product we have built entirely on our own data.
 open_data_roles 2026-09-24 /careers :: Hiring four data engineers for Insights, plus someone to tell us when it is wrong.
 orchestration 2026-09-24 /careers/data-engineer-insights :: Expect Python, SQL and roughly 260 cron entries, which you are welcome to replace.
@@ -248,7 +248,7 @@ new_data_leader 2026-05-12 propertypages.example/rentledge-data-head :: Rentledg
 
 Cobblestack | Salt Lake City | saas | 120 | 8 | 155 | yes | cron | 0 | yes
 why: Engineering post describes a homemade job runner in detail
-seller: The team is proud of its runner, so praise it. Tracewell sits beside it and does not replace it.
+seller: The team is proud of its runner, so praise it. Tracewick sits beside it and does not replace it.
 orchestration 2026-06-04 /blog/our-tiny-scheduler :: We wrote our own scheduler in 900 lines. It starts jobs from cron and remembers what it did, which is most of what you need.
 
 Halfcrown | Birmingham | fintech | 140 | 5 | 140 | yes | managed | 2@2026-06-24 | yes
@@ -278,7 +278,7 @@ open_data_roles 2026-10-09 /jobs/car-location :: Three data jobs, each about the
 
 Sandgrove | Tucson | saas | 260 | 7 | 110 | yes | cron | 0 | yes
 why: Help page warns that its nightly cron job may finish late
-seller: Customers are told to expect late numbers, so somebody has given up on fixing it. That page is your opening line.
+seller: Customers are told to expect late numbers. That page is your opening line.
 orchestration - /help/why-is-my-data-old :: Reports refresh when our nightly cron job completes. This is usually by 8 a.m. but can be noon on busy days.
 
 Yardarm Software | Norfolk | saas | 890 | 16 | 95 | yes | managed | 1@2026-06-22 | yes
@@ -394,7 +394,7 @@ orchestration 2026-08-03 /help/settlement :: Owners are paid on Fridays, once th
 
 Stowmere Freight Bank | Hull | fintech | 260 | 9 | 130 | yes | managed | 2@2026-10-12 | yes
 why: Raised funding to lend against cargo while it is at sea
-seller: Loans are priced from ship positions, so an old position is a bad loan. Freshness is the whole conversation.
+seller: Ask whether loans depend on ship positions. If they do, an old position could mean a bad loan.
 funding_12m 2026-11-19 lendingpost.example/stowmere :: Stowmere has secured £25 million to lend against cargo that has not yet reached port.
 
 Underpost Insurance | Des Moines | fintech | 610 | 30 | - | - | - | - | no
@@ -448,7 +448,7 @@ seller: Leave it alone unless someone there gets in touch. There is too little t
 employees - /about :: We are 340 people making programs about boats, marshes and the occasional murder.
 
 Sablecrest | Frankfurt | fintech | 1600 | 58 | 1100 | yes | cron | 6 | yes | existing_customer
-why: A customer named on the Tracewell site, hiring six data engineers
+why: A customer named on the Tracewick site, hiring six data engineers
 seller: Keep it off the call list. Pass anything new here to the account manager.
 open_data_roles 2026-10-05 /careers/data :: Six data engineers to finish moving us off scheduled scripts. Monitoring is already in place.
 
@@ -458,9 +458,9 @@ seller: Keep it out of every campaign. Read its job and pricing pages now and th
 open_data_roles 2026-08-26 /careers :: Help us tell data teams about bad data before their users do. Five roles open.
 
 Wrenfield | Albany | saas | 250 | 10 | 200 | yes | managed | 1@2026-06-30 | yes | existing_customer
-why: Already a customer, and its status page credits a Tracewell alert
+why: Already a customer, and its status page credits a Tracewick alert
 seller: Keep it off the call list. Have the account manager ask if the April story can be told in public.
-exclusion_reason 2026-04-17 /status/april-17 :: Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.
+exclusion_reason 2026-04-17 /status/april-17 :: Import delays were spotted by our Tracewick monitor at 05:52 and fixed before opening hours.
 
 Checksum House | Tallinn | saas | 95 | 20 | 120 | yes | none | 2@2026-10-24 | yes | competitor
 why: A competitor that raised €5 million for open-source data checks

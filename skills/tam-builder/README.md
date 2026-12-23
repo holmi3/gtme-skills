@@ -43,7 +43,7 @@ Three invented companies, each with its own invented website (left) and the acco
 <td><img src="docs/images/dispatchly.png" alt="Dispatchly's invented homepage beside its account page, where the accounts are buildings in a small town"><br><b>Dispatchly</b>: scheduling for home-services contractors like heating, plumbing and electrical shops. The picture is a town, and each account is a building. <a href="demos/dispatchly/">Files</a></td>
 </tr>
 <tr>
-<td><img src="docs/images/tracewell.png" alt="Tracewell's invented homepage beside its account page, where the accounts are traces on a circuit board"><br><b>Tracewell</b>: pipeline monitoring for data teams. The picture is a circuit board, and each account is a trace. <a href="demos/tracewell/">Files</a></td>
+<td><img src="docs/images/tracewick.png" alt="Tracewick's invented homepage beside its account page, where the accounts are traces on a circuit board"><br><b>Tracewick</b>: pipeline monitoring for data teams. The picture is a circuit board, and each account is a trace. <a href="demos/tracewick/">Files</a></td>
 </tr>
 </table>
 
@@ -176,7 +176,7 @@ The score has four parts, 100 points by default: **fit** (is this the kind of co
 | [`skills/score-tuning/`](skills/score-tuning/) | the tuning loop: change one thing, rerun, log it |
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
-| [`demos/`](demos/) | Dispatchly, Tracewell and Binwright, shown above |
+| [`demos/`](demos/) | Dispatchly, Tracewick and Binwright, shown above |
 | [`sample/`](sample/) | the short ranked sample, with Cordlark as the example |
 | [`themes/`](themes/) | the built-in canvas look, for working pages that are not for a client |
 
