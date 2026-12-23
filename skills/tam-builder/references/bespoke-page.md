@@ -39,11 +39,11 @@ The craft
    - `palette`: their colors, and which one they save for the important thing
    - `type`: their fonts and the closest open ones
    - `signature`: the one detail that makes the site theirs, and how the page uses it
-   - `picture`: what the big picture is, and why it fits this company
+   - `picture`: what the big picture is, and why it fits this company. After step 5, add which of the two versions you kept and why
    - `finding`: the headline finding
 3. **Get the data.** `page/from_sample.py` for a ranked sample, `page/from_tam.py` for a full scored list. Both write `data.json`; don't edit it by hand.
 4. **Write the words.** `words.json` holds every sentence. Counts are written `{n:tag=leader}` and filled from the data, so the headline can't drift from the list. The words come from the company's market: their name for an account, their reason to call.
-5. **Design the page.** Use the strongest model you have for this step: in our test the smaller ones did not reach the bar. Keep a finished example open next to you (`sample/example/`, `demos/`) to see how complete every part has to be, then draw your own. `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Fetch open fonts with `page/get_fonts.py`.
+5. **Design the page.** Use the strongest model you have for this step: in our test the smaller ones did not reach the bar. Keep a finished example open next to you (`sample/example/`, `demos/`) to see how complete every part has to be, then draw your own. `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Draw the picture twice, once toward a center and once outward, and keep the better one ([below](#try-it-both-ways-then-pick)). Fetch open fonts with `page/get_fonts.py`.
 6. **Build and test.**
    ```
    python3 page/build.py <folder> --out <folder>/page.html
@@ -70,6 +70,25 @@ It is the part people remember, so take it from what the company does or how its
 
 If the same picture would work for a company in another market, keep looking.
 
+### Try it both ways, then pick
+A scene still needs a rule for where the best accounts go. Draw two real versions on the real data, both in this company's world:
+- **Toward a center, like a target.** The best accounts are the hits closest to the middle, and the tiers are the rings around it. Most people read this without a legend. The middle has the least room, so with many top accounts make the inner ring wider.
+- **Outward.** Marks start from one place and the best accounts reach furthest. The top accounts get the most room, but the drawing has to make it plain that further is better.
+
+Copy the design folder, change only the picture in the second `look.js`, build both and put them side by side:
+```
+python3 page/build.py <folder> --out <folder>/page.html
+python3 page/build.py <folder>-2 --out <folder>-2/page.html
+node page/shots.js <folder>/page.html <folder>/shots --beside <folder>-2/page.html
+node page/shots.js <folder>-2/page.html <folder>-2/shots
+```
+`shots/beside.png` shows both first screens. Look at `first-390.png` in each folder too. Then choose by eye:
+- Cover the list. In five seconds, which one tells you who to call first?
+- Which one looks more like this company drew it?
+- Which one still reads on a phone?
+
+The pick is yours. If they are close, take the target: closer to the middle already means better. Another rule, such as height in Dispatchly's town, is fine when it beats both. If the second one wins, copy its `look.js` over the first. Then remove the `-2` folder, so only the version you kept is delivered.
+
 | Seller (invented) | What it sells | The picture | One account |
 |---|---|---|---|
 | [Cordlark](../sample/example/) | cloud phones and contact centers | a telephone switchboard | a cord, plugged in higher for a higher score |
@@ -88,6 +107,7 @@ The backdrop, the picture, the palette, the fonts, the shape of buttons and rows
 - A headline that describes the page ("Your top accounts") when it could state a finding.
 - A first screen with care in it and a default-looking list below.
 - Text laid over the picture. The contrast check skips it, so check it by eye.
+- A plain bullseye with dots on it. The target is a rule for placing accounts; the drawing still comes from this company's world.
 - A picture that crowds on a phone. Give it its own layout there.
 
 ## Limits

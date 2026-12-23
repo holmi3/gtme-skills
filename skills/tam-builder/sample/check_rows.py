@@ -9,10 +9,11 @@ PUBLISHED on top. Save a page it can't reach with --import-text (and --published
 A row finds its page by tim_url. --seller names the seller's own domain, whose saved pages list its customers and partners.
 
 Stops on: a quote that is not on its page word for word ("..." may join two pieces), a page that never names the company, a
-date the page doesn't carry, a size_q that is on no saved page, a company the seller names on its own pages.
-Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), size_q (the
-page's words that give the size), seller_note (why a mention on the seller's site is not about this company).
-What it can't judge: whether "why" and "why_seller" stay inside what the page says. That is the facts review's job.
+date the page doesn't carry, a size whose number is not quoted from a saved page, a company the seller names on its own pages.
+A row with a size needs size_q: the page's words that give it, with every number the row uses ("..." joins two pages' words).
+Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), seller_note
+(why a mention on the seller's site is not about this company).
+What it can't judge: whether "why" and "why_seller" stay inside what the page says, or whether size_q counts the right thing. That is the facts review's job.
 """
 import argparse, json, re, sys, tempfile, unicodedata
 from pathlib import Path
@@ -120,17 +121,49 @@ def date_problem(x, page):
     return None if dated(given, page["text"]) else f"pub_date is {given} but {page['file']} doesn't show that date; fix it, quote the page's own date in date_q, or find a dated source"
 
 
+def split(quote):
+    """The pieces of a quote joined by "..."."""
+    return [p for p in (norm(p).strip(" ,;:") for p in re.split(r"\[?(?:\u2026|\.\.\.)\]?", quote or "")) if p]
+
+
+ONES = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+SPELLED = {**{w: i for i, w in enumerate(ONES, 1)}, **{t + (f"-{o}" if i else ""): n + i for n, t in zip(range(20, 100, 10), "twenty thirty forty fifty sixty seventy eighty ninety".split()) for i, o in enumerate([""] + ONES[:9])}}
+
+
+def figures(words):
+    """Every number the words give, in figures or, up to ninety-nine, spelled out."""
+    got = {round(float(v.replace(",", "")) * {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6}.get(unit, 1)) for v, unit in re.findall(r"(\d[\d,]*(?:\.\d+)?) ?(thousand|million|k|m)?(?:st|nd|rd|th)?\b", words)}
+    longest = "|".join(sorted(SPELLED, key=len, reverse=True))
+    return got | {SPELLED[w] for w in re.findall(rf"\b({longest})\b(?!-(?:{'|'.join(ONES[:9])})\b)(?! (?:hundred|thousand|million))", words)}
+
+
 def size_problem(x, pages):
-    q, n = norm(x["size_q"]), x.get("employees") or x["locations"]
-    if not isinstance(n, int):
-        return f'the size must be a whole number, not "{n}"'
-    figures = [round(float(v.replace(",", "")) * {"thousand": 1e3, "k": 1e3, "million": 1e6, "m": 1e6}.get(unit, 1)) for v, unit in re.findall(r"(\d[\d,]*(?:\.\d+)?) ?(thousand|million|k|m)?\b", q)]
-    if n not in figures:
-        return f"size_q doesn't give the number {n:,}"
-    where = [p for p in pages.values() if says(p["text"], q)]
-    if not where:
-        return "size_q is not word for word on any saved page"
-    return None if any(about(p["cased"], x["n"]) for p in where) else f"size_q is on {where[0]['file']}, which never names it"
+    sizes = [x[k] for k in ("employees", "locations") if x.get(k)]
+    odd = next((n for n in sizes if not isinstance(n, int)), None)
+    if odd is not None:
+        return f'the size must be a whole number, not "{odd}"'
+    if x.get("size_show") and sizes[0] not in figures(norm(x["size_show"])):
+        return f'size_show "{x["size_show"]}" is not the size {sizes[0]:,}'
+    parts = split(x.get("size_q"))
+    if not parts:
+        return f"no size_q: quote the words that give the size {sizes[0]:,}, or leave the size out"
+    bare = next((q for q in parts if not re.search(r"[a-z]{3}", q)), None)
+    if bare:
+        return f'size_q "{bare}" is only a number; quote the words around it that say what it counts'
+    for n in sizes:
+        if not any(n in figures(q) for q in parts):
+            return f"size_q doesn't give the number {n:,}"
+    source = pages.get(url_key(x["size_url"])) if x.get("size_url") else None
+    if x.get("size_url") and not source:
+        return f"no saved page for its size_url {x['size_url']}"
+    who = re.sub(r"\(.*?\)", "", x["n"]) if x.get("unit") else x["n"]      # a unit's size can't come from a page about its parent only
+    for q in parts:
+        where = [p for p in pages.values() if says(p["text"], q)]
+        if not where:
+            return f'size_q is not word for word on any saved page: "{q[:90]}"'
+        if not any(named(p["cased"], names(who)) if x.get("unit") else about(p["cased"], who) for p in where):
+            return f"size_q is on {where[0]['file']}, which never names it"
+    return None if not source or any(sizes[0] in figures(q) and says(source["text"], q) for q in parts) else f"size_q is not on the page it links to, {source['file']}: that page must give the {sizes[0]:,}"
 
 
 def in_order(text, pieces):
@@ -162,12 +195,15 @@ def check(rows, pages, seller=None):
             stop.append(f'{n}: the seller names it on {hit}. Read that page: a customer, partner or rival goes to "excluded". If the words mean something else, say so in seller_note')
         if not x.get("employees") and not x.get("locations"):
             warn.append(f"{n} has no size. Try its annual report, a filing, its newsroom or careers page before you leave it unscored")
-        elif x.get("size_q"):
+        else:
             stop += [f"{n}: {m}" for m in [size_problem(x, pages)] if m]
+            sized = pages.get(url_key(x.get("size_url")))
+            if sized and about(sized["cased"], n) == "first word":
+                warn.append(f'{n}: its size page {sized["file"]} only says "{first_word(n)}"; check that it is the same company')
         if not page:
             stop.append(f"{n}: no saved page for {x.get('tim_url') or '(no tim_url)'}")
             continue
-        pieces = [p for p in (norm(p).strip(" ,;:") for p in re.split(r"\[?(?:\u2026|\.\.\.)\]?", x.get("tim_q") or "")) if p]
+        pieces = split(x.get("tim_q"))
         lost = in_order(page["text"], pieces)
         if lost or not any(len(p.split()) >= 3 for p in pieces):
             stop.append(f'{n}: not word for word on {page["file"]}: "{(lost or "(quote missing or under three words)")[:90]}"')
@@ -188,18 +224,18 @@ def self_test():
             p = Path(d) / dom / f"{slug}.txt"
             p.parent.mkdir(exist_ok=True)
             p.write_text(f"URL: {url}\nREAD: 2026-12-01\nSOURCE: script\n" + (f"PUBLISHED: {published}\n" if published else "") + f"\n{body}\n", encoding="utf-8")
-        save("fernhollow.example", "news", "https://www.fernhollow.example/news/", "Fernhollow Clinics will open nine sites \u201cby spring\u201d and is choosing one phone system for all of them.", "2026-06-04")
-        save("wire.example", "a", "https://wire.example/a", "May 12, 2026. Osterby Freight has agreed to buy a rival with 40 depots.")
+        save("fernhollow.example", "news", "https://www.fernhollow.example/news/", "Fernhollow Clinics will open nine sites \u201cby spring\u201d and is choosing one phone system for all of them. It employs 900 people.", "2026-06-04")
+        save("wire.example", "a", "https://wire.example/a", "May 12, 2026. Osterby Freight has agreed to buy a rival with 40 depots. It runs 60 of its own, fourteen of them abroad.")
         save("seller.example", "customers", "https://seller.example/customers", "Trusted by Marrowstone Hotels and others.")
         save("blog.seller.example", "wins", "https://blog.seller.example/wins", "How Peverell & Sons moved. Hit your target and block spam calls.")
         save("gazette.example", "b", "https://gazette.example/b?id=2", "A bank to watch. Larkbridge Bank picks a new chief. 04 June 2026. It has 2,900 employees and 140 depots.")
         save("gazette.example", "c", "https://gazette.example/c", "Also read: June 4, 2026. Vossloe Caf\u00e9 opens 12 sites in one go.", "2024-02-01")
-        good = {"n": "Fernhollow Clinics", "tim_url": "https://fernhollow.example/news", "tim_q": 'will open nine sites "by spring" ... one phone system for all of them', "pub_date": "2026-06-04", "employees": 900}
-        osterby = {"n": "Osterby Freight", "tim_url": "https://wire.example/a", "tim_q": "agreed to buy a rival with 40 depots", "pub_date": "2026-05", "locations": 60}
-        bank = {"n": "Larkbridge Bank", "tim_url": "http://www.gazette.example/b?id=2", "tim_q": "picks a new chief", "pub_date": "2026-06-04", "employees": 2900}
-        cafe = {"n": "Vossloe Cafe, Inc.", "tim_url": "https://gazette.example/c", "tim_q": "opens 12 sites in one go", "pub_date": "2024-02-01", "locations": 12}
+        good = {"n": "Fernhollow Clinics", "tim_url": "https://fernhollow.example/news", "tim_q": 'will open nine sites "by spring" ... one phone system for all of them', "pub_date": "2026-06-04", "employees": 900, "size_q": "employs 900 people"}
+        osterby = {"n": "Osterby Freight", "tim_url": "https://wire.example/a", "tim_q": "agreed to buy a rival with 40 depots", "pub_date": "2026-05", "locations": 60, "size_q": "It runs 60 of its own"}
+        bank = {"n": "Larkbridge Bank", "tim_url": "http://www.gazette.example/b?id=2", "tim_q": "picks a new chief", "pub_date": "2026-06-04", "employees": 2900, "size_q": "2,900 employees"}
+        cafe = {"n": "Vossloe Cafe, Inc.", "tim_url": "https://gazette.example/c", "tim_q": "opens 12 sites in one go", "pub_date": "2024-02-01", "locations": 12, "size_q": "opens 12 sites"}
         cases = [("clean rows", good, None), ("a date written in the text", osterby, None), ("a day written in the text", {**osterby, "pub_date": "2026-05-12"}, None), ("day first, with a zero", bank, None),
-                 ("a size quote with its number", {**bank, "size_q": "2,900 employees"}, None), ("accents and Inc.", cafe, None), ("a common word on the seller's site", {**good, "n": "Target (Fernhollow Clinics)"}, None),
+                 ("two sizes, both quoted", {**bank, "locations": 140, "size_q": "2,900 employees ... 140 depots", "size_url": "https://gazette.example/b?id=2"}, None), ("accents and Inc.", cafe, None), ("a common word on the seller's site", {**good, "n": "Target (Fernhollow Clinics)"}, None),
                  ("a mention explained", {**good, "n": "Marrowstone Hotels (Fernhollow Clinics)", "seller_note": "another company with this name"}, None),
                  ("changed quote", {**good, "tim_q": "will open ten sites by spring"}, "word for word"), ("two-word quote", {**good, "tim_q": "nine sites"}, "word for word"), ("part of a number", {**bank, "tim_q": "40 depots and nothing"}, "word for word"),
                  ("another company", {**good, "n": "Larkbridge Dental"}, "never names it"), ("only a common word shared", {**bank, "n": "Bank of Osterby"}, "never names it"),
@@ -209,13 +245,18 @@ def self_test():
                  ("a size quote for another number", {**bank, "employees": 90000, "size_q": "2,900 employees"}, "doesn't give the number"),
                  ("a customer of the seller", {**good, "n": "Marrowstone Hotels, Inc."}, "the seller names it"), ("a customer on the seller's blog", {**good, "n": "Peverell and Sons"}, "the seller names it")]
         save("wire.example", "d", "https://wire.example/d", "May 2, 2026. Nvidia names a chief. June 4, 2026. Nvidia will open nine sites. NVIDIA employs 1.001 million people.")
-        save("wire.example", "e", "https://wire.example/e", "Marlowe International, 06/04/2026: we will open nine hotels.")
+        save("wire.example", "e", "https://wire.example/e", "Marlowe International, 06/04/2026: we will open nine hotels and run 90.")
+        save("larkbridge.example", "about", "https://larkbridge.example/about", "Call Larkbridge Bank at Suite 900.")
         chip = {"n": "NVIDIA Corp", "tim_url": "https://wire.example/d", "tim_q": "will open nine sites", "pub_date": "2026-06-04", "date_q": "June 4, 2026", "employees": 1001000, "size_q": "1.001 million people"}
-        inn = {"n": "Marlowe Vacations", "tim_url": "https://wire.example/e", "tim_q": "we will open nine hotels", "pub_date": "2026-06-04", "date_q": "06/04/2026", "locations": 9}
+        inn = {"n": "Marlowe Vacations", "tim_url": "https://wire.example/e", "tim_q": "we will open nine hotels", "pub_date": "2026-06-04", "date_q": "06/04/2026", "locations": 90, "size_q": "run 90"}
         cases += [("other capitals, and millions", chip, None), ("a date in figures", inn, None), ("quote pieces out of order", {**chip, "tim_q": "will open nine sites ... names a chief"}, "word for word"),
+                  ("a size with no quote", {**bank, "size_q": ""}, "no size_q"), ("two sizes, one quoted", {**bank, "locations": 140}, "doesn't give the number 140"), ("a size quoted from another page than its link", {**bank, "size_url": "https://gazette.example/c"}, "not on the page it links to"),
+                  ("a size in words", {**osterby, "locations": 14, "size_q": "fourteen of them abroad"}, None), ("a size that is a bare number", {**good, "size_q": "900"}, "only a number"),
+                  ("a linked page without the number", {**bank, "size_q": "Call Larkbridge Bank ... 2,900 employees", "size_url": "https://larkbridge.example/about"}, "that page must give"),
+                  ("a unit with its parent's size", {**good, "n": "Fernhollow Pharmacy (Fernhollow Clinics)", "unit": "Fernhollow Pharmacy"}, "size_q is on"), ("a shown size that differs", {**bank, "size_show": "29,000 employees"}, "size_show"),
                   ("a size typed as text", {**chip, "employees": "1,001,000"}, "whole number"), ("one common word left of the name", {**bank, "n": "First Group"}, "never names it")]
         warned = [("several dates on the page", {**chip, "date_q": ""}, "several dates"), ("only the first word matches", inn, "same company"),
-                  ("a customer's short name", {**good, "n": "Marrowstone Resorts"}, "may be named on"), ("a customer in other letters", {**good, "n": "MARROWSTONE hotels"}, "may be named on")]
+                  ("only the first word on the size page", {**inn, "size_url": "https://wire.example/e"}, "its size page"), ("a customer's short name", {**good, "n": "Marrowstone Resorts"}, "may be named on"), ("a customer in other letters", {**good, "n": "MARROWSTONE hotels"}, "may be named on")]
         pages, bad = load(d), 0
         for what, row, want in warned:
             ok = any(want in s for s in check([row], pages, "seller.example")[1])
