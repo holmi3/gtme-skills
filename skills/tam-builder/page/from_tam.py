@@ -14,7 +14,7 @@ page.json says which columns the page shows, so nothing about one market is writ
   group      the facet key the picture groups accounts by
   sub        "{trade}, {hq_state}"   small line under the name; value labels from the model's brief section are used
   fact       {"column": "technicians", "label": "technicians"}
-The list needs two written columns, why_line (one plain line) and why_seller (why it matters to the seller).
+The list needs a written why_line (one plain line). why_seller (why it matters to the seller) falls back to the stage 5 brief.
 Research and out rows are shown without a score: "not read enough yet" and "ruled out" are not low scores.
 """
 import argparse, csv, json, re, sys
@@ -67,6 +67,7 @@ for r in rows:
         continue
     lines = [e for e in ev if e["domain"] == dom and not e["quote"].startswith("[checked]") and e["url"]]
     lines.sort(key=lambda e: (e["field"] != tag.get("field"), {"high": 0, "medium": 1}.get(e["confidence"], 2)))
+    r["why_seller"] = r.get("why_seller") or r.get("brief") or ""
     for c in ("why_line", "why_seller"):
         if blank(r.get(c)):
             problems.append(f"{who}: {c} is empty")

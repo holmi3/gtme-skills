@@ -1,0 +1,16 @@
+{
+ "site": "https://dispatchly.example (invented; the page is ../site/index.html)", "studied_on": "2026-12-01", "built_by": "Aaron Holmblad", "title": "Dispatchly: 64 contractors, ranked by who to call",
+ "fonts": [
+  {"family": "Bevan", "weight": 400, "file": "bevan-latin-400-normal.woff2"},
+  {"family": "Overpass", "weight": 400, "file": "overpass-latin-400-normal.woff2"},
+  {"family": "Overpass", "weight": 600, "file": "overpass-latin-600-normal.woff2"},
+  {"family": "Overpass", "weight": 700, "file": "overpass-latin-700-normal.woff2"}
+ ],
+ "note": {
+  "palette": "Pale daylight sky and white, navy ink for every outline and the road, and sign-enamel tomato, blue, green and butter for walls, vans and plates.",
+  "type": "Bevan, a heavy sign-painter slab, for headlines and numbers; Overpass, drawn from highway signs, for everything a person reads.",
+  "signature": "Enamel plates with a thin line just inside the edge, and work-order tickets with a colored stub and a torn perforation. The page uses them for buttons, cut-offs and rows.",
+  "picture": "Two streets of buildings, one per contractor. Height is the score, width is the crew, wall color is the reason to call, and the power lines hang at the cut-offs.",
+  "finding": "Two dozen shops still run crews off a whiteboard, and ten of those got a new operations leader or a new owner in 2026."
+ }
+}

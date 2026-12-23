@@ -26,7 +26,7 @@ const round = v => Math.round(v * 10 ** D.decimals + 1e-7) / 10 ** D.decimals;
 function score() {
   for (const a of A) {
     a.now = {}; a.total = null; a.tier = a.held;
-    if (a.held) continue;
+    if (a.held) { for (const p of D.parts) if (a.parts[p.key] != null) a.now[p.key] = round(a.parts[p.key] / p.max * S.share[p.key]); continue; }
     let t = 0;
     for (const p of D.parts) t += a.now[p.key] = round((a.parts[p.key] ?? 0) / p.max * S.share[p.key]);
     a.total = round(t);
@@ -42,7 +42,7 @@ const match = (a, skip) => (skip === 'tier' || !S.tier.size || S.tier.has(a.tier
 const shown = () => L.filter(a => match(a)), flip = (set, v) => set.has(v) ? set.delete(v) : set.add(v);
 const filtering = () => S.tier.size || S.tag.size || S.q || D.facets.some(f => S.facet[f.key].size);
 const range = t => { const i = RATED.indexOf(t); if (i < 0) return t.note || 'no score';
-  return i === 0 ? `${S.cut[t.key]} and up` : i === RATED.length - 1 ? `under ${S.cut[RATED[i - 1].key]}` : `${S.cut[t.key]} to ${S.cut[RATED[i - 1].key]}`; };
+  return i === 0 ? `${S.cut[t.key]} and up` : i === RATED.length - 1 ? `under ${S.cut[RATED[i - 1].key]}` : `${S.cut[t.key]} to ${S.cut[RATED[i - 1].key] - (D.decimals ? .1 : 1)}`; };
 
 /* ---- dates: always measured from the day the data was read, so the page never drifts ---- */
 const ymd = s => { const [y, m, d] = String(s).split('-').map(Number); return {y, m, d}; };
@@ -69,8 +69,8 @@ const T = {
     `<span class="score">${a.total === null ? `<span class="none" data-testid="score">no score</span>` : `<b data-testid="score">${a.total}</b>${T.bar(a)}`}</span>${cross}`,
   quote: (e, a) => e ? `<figure class="quote"><blockquote data-testid="quote">${esc(e.quote)}</blockquote><figcaption><span><b>${esc(e.publisher)}</b><small>${esc(e.date_note || day(e.date))}</small></span><a class="source" href="${esc(e.url)}" target="_blank" rel="noopener">Read the source</a></figcaption></figure>`
     : `<figure class="quote bare"><p data-testid="quote">${esc(D.words.no_quote || 'No quotable line was found on its public pages.')}</p></figure>`,
-  part: (p, a) => { const unknown = a.parts[p.key] == null; return `<section class="part" data-part="${p.key}" style="--c:var(--part-${p.key})"><header><span>${esc(p.label)}</span>${a.held ? '<b>?</b>' : `<b data-testid="part-${p.key}">${a.now[p.key]}<small> of ${S.share[p.key]}</small></b>`}</header>` +
-    `<span class="track"><i style="width:${(a.parts[p.key] ?? 0) / p.max * 100}%"></i></span>${(a.receipt?.[p.key] || []).map(r => `<p>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}${r.note ? ` <small>${esc(r.note)}</small>` : ''}</p>`).join('')}${unknown && !a.held ? `<p><small>${esc(p.unknown || 'Not known yet')}</small></p>` : ''}</section>`; },
+  part: (p, a) => { const unknown = a.parts[p.key] == null; return `<section class="part" data-part="${p.key}" style="--c:var(--part-${p.key})"><header><span>${esc(p.label)}</span>${unknown && a.held ? '<b>?</b>' : `<b data-testid="part-${p.key}">${a.now[p.key]}<small> of ${S.share[p.key]}</small></b>`}</header>` +
+    `<span class="track"><i style="width:${(a.parts[p.key] ?? 0) / p.max * 100}%"></i></span>${(a.receipt?.[p.key] || []).map(r => `<p>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.text)}</a>` : esc(r.text)}${r.note ? ` <small>${esc(r.note)}</small>` : ''}</p>`).join('')}${unknown && !a.held ? `<p><small>${esc(p.unknown || 'Not known yet')}</small></p>` : ''}${a.held && !unknown ? '<p><small>For reference. It has no total.</small></p>' : ''}</section>`; },
   when: e => { if (!e?.date) return ''; const y = yearLine(e.date); return `<section class="when"><header><span>Why now</span><small>${esc(e.date_note || day(e.date))}, ${e.date_note ? 'date of the page' : age(e.date)}</small></header>` +
     `<div class="year" aria-hidden="true"><span class="axis"></span><span class="fade" style="left:${y.at}%;width:${y.now - y.at}%"></span><i class="mark${y.older ? ' older' : ''}" style="left:${y.at}%"></i>${y.months.map((m, i) => `<span class="m" style="left:${(i + .5) / 12 * 100}%">${m}</span>`).join('')}</div></section>`; },
   more: a => a.evidence.length < 2 ? '' : `<section class="more"><header>${plural(a.evidence.length - 1, 'more signal', 'more signals')}</header><ul>${a.evidence.slice(1).map(e => `<li><b>${esc(e.label)}</b> “${esc(e.quote)}” <a href="${esc(e.url)}" target="_blank" rel="noopener">${esc(e.publisher)}</a> <small>${esc(e.date_note || day(e.date))}</small></li>`).join('')}</ul></section>`,
@@ -152,7 +152,7 @@ function wireCsv() { const box = document.createElement('dialog'); box.className
 /* ---- the big picture: look.js draws it, this side sizes it, times it and handles the pointer ---- */
 const V = {pic: null, el: null, hot: null, t: CALM ? 1 : 0, w: 0, h: 0, tap: null, seen: true}, tip = document.createElement('div');
 tip.className = 'tip'; tip.setAttribute('role', 'status'); tip.dataset.testid = 'tip'; tip.hidden = true;
-function paint(time = performance.now()) { if (!V.pic) return; const s = {t: V.t, time: CALM ? 0 : time, hot: V.hot, w: V.w, h: V.h, small: innerWidth <= 860, accounts: L, match: a => match(a), cut: S.cut, share: S.share, filtering: !!filtering()};
+function paint(time = performance.now()) { if (!V.pic || !V.w) return; /* nothing to draw on until fit() has measured it */ const s = {t: V.t, time: CALM ? 0 : time, hot: V.hot, w: V.w, h: V.h, small: innerWidth <= 860, accounts: L, match: a => match(a), cut: S.cut, share: S.share, filtering: !!filtering()};
   if (V.ctx) { V.ctx.setTransform(V.dpr, 0, 0, V.dpr, 0, 0); V.ctx.globalAlpha = 1; V.ctx.globalCompositeOperation = 'source-over'; V.ctx.clearRect(0, 0, V.w, V.h); V.pic.draw(V.ctx, s); } else V.pic.draw(V.el, s); }
 function fit() { if (!V.pic) return; V.w = V.el.clientWidth; V.h = V.el.clientHeight; V.dpr = Math.min(2, devicePixelRatio || 1); if (V.ctx) { V.el.width = V.w * V.dpr; V.el.height = V.h * V.dpr; }
   V.pic.layout?.({w: V.w, h: V.h, small: innerWidth <= 860, accounts: L}); paint(); }

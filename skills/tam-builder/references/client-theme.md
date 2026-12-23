@@ -1,6 +1,8 @@
-# The ranked page in the client's look
+# The working page in the client's colors
 
-The ranked page is something the client's team opens every day, so it should look like theirs: their background, text and button colors, their font, their corners. `brand_theme.py` reads that from the client's homepage and writes `theme.json`; `render_page.py --theme theme.json` uses it.
+This is about the working page from `scripts/render_page.py` (stage 6a): the page for tuning weights and working the full list. The page a client or prospect is shown gets a design of its own, in `bespoke-page.md`.
+
+The working page is open every day, so it should still feel like the client's: their background, text and button colors, their font, their corners. `brand_theme.py` reads that from the client's homepage and writes `theme.json`; `render_page.py --theme theme.json` uses it.
 
 ## Steps
 1. **Probe the homepage.** In a browser tool, open the client's homepage, wait for it to load, and run `scripts/theme_probe.js` as page JavaScript. It changes nothing; it returns one JSON object with the computed page background, text and heading colors, the main call-to-action button (its color, text color and corner radius), the fonts, any Google or Bunny font link, the `theme-color` meta tag, and the most used colors by area and by text. Save it as `homepage_probe.json`.
@@ -32,6 +34,7 @@ python scripts/render_page.py ... --theme themes/canvas.json
 `canvas.json` is a dotted board with cards like the nodes of a graph and mono labels, coral on near-black in dark mode and cobalt on warm paper in light, in Geist and Geist Mono. It opens dark. Two extra keys make it work, and any theme may use them: `"look": "canvas"` (the board and card styling) and `fonts.mono` (the label font). Its colors went through the same contrast pairs as a client theme. `demos/binwright/` is built in it.
 
 ## Limits
+- A theme sets colors, fonts and corners on a fixed layout. That is enough for a working page and not for one you show.
 - Use it for a page made for the client, about their own market. Do not publish a page that imitates a company to anyone else.
 - No logo, unless the client asks for one and provides it.
 - A page drawn on a canvas or behind a cookie wall can give odd colors; check the probe's `page_bg` and `cta` before trusting the theme.

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tracewell: find the broken step before the dashboard does</title>
+<meta name="description" content="Tracewell watches every step of every data pipeline and names the one that broke.">
+<meta name="theme-color" content="#2b1533">
+<style>
+@font-face{font-family:'Stack Sans Notch';font-weight:400;src:url(../design/fonts/stack-sans-notch-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Stack Sans Text';font-weight:400;src:url(../design/fonts/stack-sans-text-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Stack Sans Text';font-weight:600;src:url(../design/fonts/stack-sans-text-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Sometype Mono';font-weight:500;src:url(../design/fonts/sometype-mono-latin-500-normal.woff2) format('woff2')}
+:root{--board:#2b1533;--pour:#351c3f;--mask:#6a3f62;--copper:#dd8f5f;--gold:#f0b879;--silk:#f4eff6;--dim:#c3b3ca;--fault:#ff5130;--paper:#f1edf4;--ink:#2b1533;--ink2:#63506b;--rule:#cfc3d5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--board);color:var(--silk);font:17px/1.55 'Stack Sans Text',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:'Stack Sans Notch','Stack Sans Text',sans-serif;font-weight:400;margin:0;letter-spacing:-.025em;text-wrap:balance}
+.mono{font:500 14px/1.4 'Sometype Mono',monospace}
+.wrap{max-width:1376px;margin:0 auto;padding:0 32px}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+header{position:relative;z-index:5;display:flex;align-items:center;gap:36px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;font:400 25px/1 'Stack Sans Notch';letter-spacing:-.03em;text-decoration:none}
+.logo svg{display:block}
+nav{display:flex;gap:28px;margin-left:14px}
+nav a{text-decoration:none;font-size:16px;padding:8px 0;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--copper)}
+header .btn{margin-left:auto}
+/* one clipped corner: the pin 1 mark of a chip */
+.btn{--n:11px;white-space:nowrap;display:inline-flex;align-items:center;height:48px;padding:0 22px;background:var(--gold);color:var(--ink);font-weight:600;font-size:16px;text-decoration:none;clip-path:polygon(var(--n) 0,100% 0,100% 100%,0 100%,0 var(--n));transition:background .15s}
+.btn:hover{background:var(--silk)}
+.text{display:inline-flex;align-items:center;height:48px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--copper)}
+.text:hover{border-color:var(--silk)}
+
+.hero{position:relative;height:calc(100vh - 76px);min-height:700px;max-height:860px}
+.hero svg#board{position:absolute;left:0;top:-76px;width:100%;height:calc(100% + 76px);display:block}
+.pitch{position:relative;z-index:2;padding-top:44px;max-width:700px;pointer-events:none}
+.pitch>*{pointer-events:auto}
+.pitch h1{font-size:92px;line-height:.98}
+.pitch p{font-size:20px;line-height:1.5;color:var(--silk);max-width:460px;margin:26px 0 30px}
+.acts{display:flex;gap:28px;align-items:center}
+
+#morning{padding:112px 0 120px;position:relative}
+#morning h2{font-size:60px;line-height:1.04;max-width:900px}
+#morning .lede{max-width:560px;color:var(--dim);margin:22px 0 64px;font-size:18px}
+.run{position:relative;display:grid;grid-template-columns:190px repeat(5,1fr);row-gap:0}
+.run .who{font-weight:600;padding-top:6px;max-width:150px;line-height:1.3}
+.run .stop{position:relative;padding:44px 22px 40px 0}
+.run .stop::before{content:"";position:absolute;left:0;right:0;top:17px;height:3px;background:var(--copper)}
+.run .stop::after{content:"";position:absolute;left:0;top:8px;width:21px;height:21px;border-radius:50%;background:var(--board);border:6px solid var(--copper)}
+.run .stop b{display:block;font:500 15px/1.4 'Sometype Mono',monospace;color:var(--gold);margin-bottom:4px}
+.run .stop span{display:block;font-size:16px;line-height:1.45;max-width:215px}
+.run .last::before{right:auto;width:21px}
+.run .broke::before{background:repeating-linear-gradient(90deg,var(--fault) 0 10px,transparent 10px 16px)}
+.run .broke::after{border-color:var(--fault);border-radius:0;transform:rotate(45deg)}
+.run .broke b{color:#ff7a5e}
+.run .quiet::before{background:repeating-linear-gradient(90deg,var(--mask) 0 10px,transparent 10px 16px)}
+.run .quiet::after{border-color:var(--mask)}
+.run .quiet b,.run .quiet span{color:var(--dim)}
+.run .gap{grid-column:1/-1;height:26px}
+
+#datasheet{background:var(--paper);color:var(--ink);position:relative;clip-path:polygon(64px 0,100% 0,100% 100%,0 100%,0 64px)}
+#datasheet .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:88px;padding-top:104px;padding-bottom:112px}
+#datasheet h2{font-size:60px;line-height:1.02}
+#datasheet .side p{max-width:420px;margin:24px 0 0;color:var(--ink2)}
+.pkg{margin-top:46px;display:block;width:100%;max-width:400px;height:auto}
+table{width:100%;border-collapse:collapse}
+caption{text-align:left;font-weight:600;font-size:19px;padding:0 0 12px}
+table+table{margin-top:48px}
+th,td{text-align:left;vertical-align:top;padding:14px 18px 14px 0;border-top:1.5px solid var(--ink);font-weight:400}
+tr+tr th,tr+tr td{border-top:1px solid var(--rule)}
+th{width:33%;font-weight:600}
+td.mono{white-space:nowrap;width:22%;font-size:15px;padding-top:16px}
+tr:last-child th,tr:last-child td{border-bottom:1.5px solid var(--ink)}
+
+#fit{padding:120px 0 130px}
+#fit .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:80px;align-items:end}
+#fit h2{font-size:60px;line-height:1.04}
+#fit p{color:var(--dim);max-width:520px;font-size:18px}
+#fit ul{list-style:none;margin:0;padding:0}
+#fit li{position:relative;padding:20px 0 20px 56px;border-top:1px solid #5a3a62;font-size:19px;line-height:1.4}
+#fit li:last-child{border-bottom:1px solid #5a3a62}
+#fit li::before{content:"";position:absolute;left:0;top:31px;width:28px;height:3px;background:var(--copper)}
+#fit li::after{content:"";position:absolute;left:24px;top:25px;width:15px;height:15px;border-radius:50%;border:4px solid var(--gold)}
+
+footer{position:relative;padding:0}
+.end{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:64px 32px 58px;border-top:1px solid #5a3a62}
+.end h2{font-size:44px;line-height:1.08;max-width:640px}
+.legal{display:flex;justify-content:space-between;gap:32px;font-size:15px;color:var(--dim);padding-bottom:30px}
+.fingers{height:64px;background:repeating-linear-gradient(90deg,var(--gold) 0 13px,transparent 13px 20px);-webkit-mask:linear-gradient(90deg,#000 0 62%,transparent 62% 65%,#000 65%);mask:linear-gradient(90deg,#000 0 62%,transparent 62% 65%,#000 65%);margin:0 32px}
+
+@media(max-width:1180px){.pitch h1{font-size:72px}.pitch{max-width:560px}.run{grid-template-columns:150px repeat(5,1fr)}}
+@media(max-width:860px){
+ .wrap{padding:0 20px}nav{display:none}header{height:64px}header .btn{height:44px;padding:0 16px;font-size:15px}
+ .hero{height:auto;min-height:0;max-height:none;padding-bottom:460px}.hero .acts{gap:20px}.hero .btn{padding:0 18px}.hero .text{white-space:nowrap}.hero svg#board{top:-64px;height:calc(100% + 64px)}
+ .pitch{padding-top:26px}.pitch h1{font-size:54px}.pitch p{font-size:18px;margin:20px 0 24px}
+ #morning{padding:72px 0}#morning h2,#datasheet h2,#fit h2{font-size:40px}#morning .lede{margin-bottom:40px}
+ .run{display:block}.run .who{max-width:none;font-size:19px;padding-bottom:18px}
+ .run .stop{padding:0 0 26px 44px}.run .stop::before{left:9px;right:auto;top:10px;bottom:-10px;width:3px;height:auto}.run .stop::after{top:2px}
+ .run .last::before{display:none}.run .stop span{max-width:none}
+ .run .broke::before{background:repeating-linear-gradient(180deg,var(--fault) 0 10px,transparent 10px 16px)}
+ .run .quiet::before{background:repeating-linear-gradient(180deg,var(--mask) 0 10px,transparent 10px 16px)}
+ #datasheet{clip-path:polygon(32px 0,100% 0,100% 100%,0 100%,0 32px)}
+ #datasheet .wrap,#fit .wrap{grid-template-columns:minmax(0,1fr);gap:44px;padding-top:68px;padding-bottom:72px}#fit{padding:0}
+ table,tbody,tr,th,td{display:block;width:100%}tr{border-top:1px solid var(--rule);padding:12px 0}tr:first-child{border-top:1.5px solid var(--ink)}th,td,td.mono,tr+tr th,tr+tr td,tr:last-child th,tr:last-child td{border:0;padding:2px 0;width:auto}
+ caption{display:block}
+ .end{flex-direction:column;align-items:flex-start;padding:52px 20px 44px}.end h2{font-size:36px}.legal{flex-direction:column;gap:6px;padding-bottom:26px}.fingers{margin:0 20px;height:48px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap"><header>
+ <a class="logo" href="#top"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M1 20h8l5-5" fill="none" stroke="#dd8f5f" stroke-width="3"/><path d="M18.5 10.500l4-4H26" fill="none" stroke="#ff5130" stroke-width="3"/><circle cx="29" cy="6.500" r="3.400" fill="none" stroke="#f0b879" stroke-width="2.600"/></svg>Tracewell</a>
+ <nav aria-label="Main"><a href="#morning">How it works</a><a href="#datasheet">Datasheet</a><a href="#fit">Who it is for</a></nav>
+ <a class="btn" href="#start">Trace a pipeline</a>
+</header></div>
+<main id="top">
+<section class="hero">
+ <svg id="board" role="img" aria-label="A circuit board. Twenty two pipelines run as copper traces through load, clean and join to a dashboard connector. One trace is broken after clean, and it is marked."></svg>
+ <div class="wrap"><div class="pitch">
+  <h1>The dashboard is the last to know.</h1>
+  <p>Tracewell watches every step of every data pipeline. When one breaks, you get the name of the step, the time, and who changed it.</p>
+  <div class="acts"><a class="btn" href="#start">Trace a pipeline</a><a class="text" href="#datasheet">Read the datasheet</a></div>
+ </div></div>
+</section>
+
+<section id="morning"><div class="wrap">
+ <h2>Two mornings with the same broken pipeline</h2>
+ <p class="lede">If your scheduler says green and your numbers are wrong, that is the gap we sit in. A job can finish on time and still load half the rows.</p>
+ <div class="run">
+  <div class="who">With Tracewell</div>
+  <div class="stop"><b>05:50</b><span>The orders load starts, same as every day.</span></div>
+  <div class="stop broke"><b>06:14</b><span>Step 3 writes 41,000 rows. It should be near 96,000.</span></div>
+  <div class="stop"><b>06:15</b><span>The on-call engineer gets the step, the drop and the commit behind it.</span></div>
+  <div class="stop"><b>06:40</b><span>The fix is in and the step runs again.</span></div>
+  <div class="stop last"><b>08:30</b><span>Finance opens the dashboard. The numbers are right.</span></div>
+  <div class="gap"></div>
+  <div class="who">Without it</div>
+  <div class="stop quiet"><b>05:50</b><span>The orders load starts, same as every day.</span></div>
+  <div class="stop quiet"><b>06:14</b><span>Step 3 writes 41,000 rows. The scheduler shows a green tick.</span></div>
+  <div class="stop quiet"><b>08:30</b><span>Finance opens the dashboard and sends the numbers on.</span></div>
+  <div class="stop quiet"><b>11:20</b><span>A regional manager asks why sales halved overnight.</span></div>
+  <div class="stop quiet last"><b>15:45</b><span>Someone finds step 3.</span></div>
+ </div>
+</div></section>
+
+<section id="datasheet"><div class="wrap">
+ <div class="side">
+  <h2>Datasheet</h2>
+  <p>What Tracewell reads, what it leaves alone, and the limits we test to. If your setup falls outside this table, tell us before you buy.</p>
+  <svg class="pkg" viewBox="0 0 400 300" aria-hidden="true" id="pkg"></svg>
+ </div>
+ <div>
+  <table><caption>Recommended operating conditions</caption><tbody>
+   <tr><th scope="row">Data team</th><td class="mono">8 to 80</td><td>Built for data teams of 8 to 80 people that have outgrown cron.</td></tr>
+   <tr><th scope="row">Pipelines</th><td class="mono">50 to 5,000</td><td>Below 50 you can still keep the whole map in one person's head.</td></tr>
+   <tr><th scope="row">Warehouse</th><td class="mono">any cloud</td><td>We read run history, row counts and schemas from the warehouse you have.</td></tr>
+   <tr><th scope="row">Scheduler</th><td class="mono">any, or none</td><td>Homemade cron scripts work. A one-line wrapper reports each run.</td></tr>
+  </tbody></table>
+  <table><caption>Measured performance</caption><tbody>
+   <tr><th scope="row">Time to name the step</th><td class="mono">under 60 s</td><td>From the moment a run ends short, late or with a changed column.</td></tr>
+   <tr><th scope="row">First useful alert</th><td class="mono">day 2</td><td>One full day of runs is enough to learn what normal looks like.</td></tr>
+   <tr><th scope="row">Data we store</th><td class="mono">0 rows</td><td>Counts, times and column names only. Your records stay where they are.</td></tr>
+  </tbody></table>
+ </div>
+</div></section>
+
+<section id="fit"><div class="wrap">
+ <div><h2>For teams where a wrong number costs money</h2>
+ <p>Payments firms, marketplaces, software and health companies run on overnight jobs that nobody watches. We start with the pipelines that feed finance and customers.</p></div>
+ <ul><li>You had to tell a customer their report was wrong</li><li>You hired a head of data, and the first question was "what runs where?"</li><li>You are hiring data engineers mostly to keep old jobs alive</li><li>Your schedule lives in a crontab on one machine</li></ul>
+</div></section>
+</main>
+<footer id="start"><div class="end wrap"><h2>Pick your worst pipeline. We will trace it with you in half an hour.</h2><a class="btn" href="#start">Trace a pipeline</a></div>
+<div class="wrap legal"><span>Tracewell is an invented company, made for a portfolio demo by Aaron Holmblad.</span><span class="mono">REV C, 2026</span></div>
+<div class="fingers" aria-hidden="true"></div></footer>
+<script>
+(() => {
+const svg = document.getElementById('board'), C = {board: '#2b1533', pour: '#351c3f', mask: '#6a3f62', copper: '#dd8f5f', gold: '#f0b879', silk: '#f4eff6', dim: '#c3b3ca', fault: '#ff5130', chip: '#1c0c23'};
+/* a line parallel to the route at distance d, with proper mitres, so a whole bus turns together */
+function off(pts, d) { const u = pts.slice(1).map((p, i) => { const x = p[0] - pts[i][0], y = p[1] - pts[i][1], l = Math.hypot(x, y); return [x / l, y / l]; });
+  return pts.map((p, i) => { const a = u[Math.max(0, i - 1)], b = u[Math.min(u.length - 1, i)], n = [-(a[1] + b[1]), a[0] + b[0]], l = Math.hypot(...n), m = [n[0] / l, n[1] / l], k = d / (m[0] * -b[1] + m[1] * b[0]); return [p[0] + m[0] * k, p[1] + m[1] * k]; }); }
+const P = pts => 'M' + pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join('L');
+const line = (pts, c, w = 2.5, x = '') => `<path d="${P(pts)}" fill="none" stroke="${c}" stroke-width="${w}" ${x}/>`;
+const pad = (x, y, c = C.gold, r = 5) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.board}" stroke="${c}" stroke-width="${r * .55}"/>`;
+const say = (x, y, t, c = C.silk, a = 'start', s = 14, r = 0) => `<text x="${x}" y="${y}" fill="${c}" text-anchor="${a}" font-family="Sometype Mono" font-weight="500" font-size="${s}" ${r ? `transform="rotate(${r} ${x} ${y})"` : ''}>${t}</text>`;
+/* a chip sitting across the bus: legs on both sides, pin 1 corner clipped */
+function chip(x, y, w, h, n, pitch, ref, name, up) { let s = ''; const first = up ? x + w / 2 - (n - 1) * pitch / 2 : y + h / 2 - (n - 1) * pitch / 2;
+  for (let i = 0; i < n; i++) { const q = first + i * pitch; s += up ? `<rect x="${q - 2.2}" y="${y - 11}" width="4.4" height="${h + 22}" fill="${C.gold}"/>` : `<rect x="${x - 11}" y="${q - 2.2}" width="${w + 22}" height="4.4" fill="${C.gold}"/>`; }
+  s += `<path d="M${x + 14} ${y}H${x + w}V${y + h}H${x}V${y + 14}Z" fill="${C.chip}" stroke="${C.silk}" stroke-width="1.5"/><circle cx="${x + 20}" cy="${y + 22}" r="3.5" fill="${C.silk}"/>`;
+  return s + say(x + w / 2, y + h / 2 - 2, name, C.silk, 'middle', 17) + say(x + w / 2, y + h / 2 + 18, ref, C.dim, 'middle', 13); }
+const hole = (x, y) => `<circle cx="${x}" cy="${y}" r="17" fill="${C.gold}"/><circle cx="${x}" cy="${y}" r="10" fill="#160a1b"/>`;
+const cap = (x, y, ref, v) => v ? `<g><rect x="${x}" y="${y}" width="12" height="9" fill="${C.gold}"/><rect x="${x}" y="${y + 17}" width="12" height="9" fill="${C.gold}"/><path d="M${x - 4} ${y - 4}h20v34h-20z" fill="none" stroke="${C.silk}" stroke-width="1.2"/>${say(x + 22, y + 18, ref, C.dim, 'start', 13)}</g>`
+  : `<g><rect x="${x}" y="${y}" width="9" height="12" fill="${C.gold}"/><rect x="${x + 17}" y="${y}" width="9" height="12" fill="${C.gold}"/><path d="M${x - 4} ${y - 4}h34v20h-34z" fill="none" stroke="${C.silk}" stroke-width="1.2"/>${say(x + 13, y - 10, ref, C.dim, 'middle', 13)}</g>`;
+const defs = `<defs><pattern id="hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H12M0 0V12" stroke="#452850" stroke-width="2.4" fill="none"/></pattern></defs>`;
+function wide(W, H) { const n = 22, p = Math.min(9, W / 150), half = (n - 1) * p / 2, y0 = H - 40 - half - 30, y1 = Math.max(76 + 96 + half, H * .33), rise = y0 - y1, xb = Math.min(Math.max(W * .47, 640) - 30, W - 150 - rise - half), xt = xb + rise;
+  const route = [[-10, y0], [xb, y0], [xt, y1], [W - 74, y1]]; let s = defs;
+  /* copper pours, hatched the way a ground plane is */
+    const edge = off(route, half + 34), foot = edge[1][0] - (H + 5 - edge[1][1]);
+  s += `<path d="M${foot} ${H + 5}L${edge[2][0]} ${edge[2][1]}H${W + 5}V${H + 5}Z" fill="url(#hatch)" stroke="#452850" stroke-width="2.4"/>`;
+  const bad = 8;
+  const ux = xb - 210 > 380 ? 150 : 90, jx = xt + (W - 74 - xt) * .3 - 40, cut = [xb + rise * .42, y0 - rise * .42];
+  for (let i = 0; i < n; i++) { const o = off(route, (i - (n - 1) / 2) * p); if (i === bad) { const a = o[1], b = o[2], t1 = .47, t2 = .53, m1 = [a[0] + (b[0] - a[0]) * t1, a[1] + (b[1] - a[1]) * t1], m2 = [a[0] + (b[0] - a[0]) * t2, a[1] + (b[1] - a[1]) * t2];
+      s += line([o[0], a, m1], C.copper, 3.4) + line([m2, b, o[3]], C.fault, 3.4, 'stroke-dasharray="9 6"'); s += `<path id="flow" d="${P([o[0], a, m1])}" fill="none"/>`; wide.at = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2]; }
+    else s += line(o, [3, 14, 19].includes(i) ? C.copper : i % 3 ? '#8d5768' : '#b06f63', 3); }
+  s += chip(ux, y0 - half - 22, 118, half * 2 + 44, n, p, 'U1', 'load') + chip(xb - 190, y0 - half - 22, 118, half * 2 + 44, n, p, 'U2', 'clean');
+  const room = W - 74 - xt > 240; if (room) s += chip(jx, y1 - half - 22, 118, half * 2 + 44, n, p, 'U3', 'join');
+  /* the dashboard connector on the right edge */
+  for (let i = 0; i < n; i++) s += `<rect x="${W - 78}" y="${y1 + (i - (n - 1) / 2) * p - p * .32}" width="84" height="${p * .64}" fill="${i === bad ? C.fault : C.gold}"/>`;
+  s += `<path d="M${W - 92} ${y1 - half - 16}H${W + 5}M${W - 92} ${y1 + half + 16}H${W + 5}M${W - 92} ${y1 - half - 16}V${y1 + half + 16}" stroke="${C.silk}" stroke-width="1.5" fill="none"/>` + say(W - 32, y1 - half - 28, 'J1 dashboard', C.silk, 'end');
+  /* the callout is a white label stuck on the board */
+  const [fx, fy] = wide.at, lx = Math.min(fx + 56, W - 316), ly = Math.max(fy + 56, y1 + half + 70), bw = 292;
+  s += `<path d="${lx > fx ? `M${fx + 8} ${fy + 8}L${lx} ${fy + 56}V${ly}` : `M${fx} ${fy + 12}V${ly}`}" fill="none" stroke="${C.silk}" stroke-width="2"/><rect x="${fx - 11}" y="${fy - 11}" width="22" height="22" transform="rotate(45 ${fx} ${fy})" fill="none" stroke="${C.fault}" stroke-width="3.5"/>`;
+  s += `<g transform="translate(${lx - 1} ${ly})"><path d="M14 0H${bw}V116H0V14Z" fill="${C.silk}"/><text x="22" y="36" font-family="Stack Sans Notch" font-size="24" letter-spacing="-.4" fill="#2b1533">Broke here</text><text x="22" y="64" font-family="Sometype Mono" font-weight="500" font-size="15" fill="#2b1533">orders_daily, step 3 of 5</text><text x="22" y="90" font-family="Sometype Mono" font-weight="500" font-size="15" fill="#c02a0d">06:14, 57% of rows missing</text></g>`;
+  /* small parts, only where a board would have them: next to the chips */
+  s += (room ? cap(jx + 30, y1 - half - 74, 'C4') + cap(jx + 76, y1 - half - 74, 'C5') : '') + hole(W - 44, H - 44) + say(W - 76, H - 39, 'Tracewell REV C', C.dim, 'end') ;
+  if (room && y1 + half + 130 < H - 120) s += cap(jx + 140, y1 + half + 26, 'R7', 1);
+  s += `<circle class="pulse" r="5" fill="${C.silk}"><animateMotion dur="3.6s" repeatCount="indefinite" calcMode="linear"><mpath href="#flow"/></animateMotion></circle>`;
+  return s; }
+function tall(W, H) { const n = 14, p = 8, half = (n - 1) * p / 2, bad = 5, x0 = 24 + half, x1 = W - 34 - half, top = H - 410, yb = H - 236, shift = x1 - x0;
+  const route = [[x0, top + 10], [x0, yb - 0], [x1, yb + shift], [x1, H + 10]].map(q => q); const k = Math.min(shift, 120); route[2] = [x0 + k, yb + k]; route[3] = [x0 + k, H + 10]; let s = defs;
+  s += `<path d="M${x0 + half + 34} ${top + 36}H${W + 5}V${H + 5}H${x0 + k + half + 34}V${yb + k - 26}L${x0 + half + 34} ${yb - 26}Z" fill="url(#hatch)" stroke="#452850" stroke-width="2.4"/>`;
+  for (let i = 0; i < n; i++) { const o = off(route, -(i - (n - 1) / 2) * p); if (i === bad) { const a = o[1], b = o[2], m1 = [a[0] + (b[0] - a[0]) * .4, a[1] + (b[1] - a[1]) * .4], m2 = [a[0] + (b[0] - a[0]) * .54, a[1] + (b[1] - a[1]) * .54]; tall.at = [(m1[0] + m2[0]) / 2, (m1[1] + m2[1]) / 2]; s += line([o[0], a, m1], C.copper, 3.2) + line([m2, b, o[3]], C.fault, 3.2, 'stroke-dasharray="9 6"') + `<path id="flow" d="${P([o[0], a, m1])}" fill="none"/>`; } else s += line(o, i % 3 ? '#8d5768' : '#b06f63', 2.8); s += pad(o[0][0], top + 10, i === bad ? C.gold : C.gold, 3); }
+  s += chip(x0 - half - 14, top + 54, half * 2 + 28, 78, n, p, 'U2', 'clean', 1);
+  for (let i = 0; i < n; i++) s += `<rect x="${x0 + k + (i - (n - 1) / 2) * p - 2.6}" y="${H - 58}" width="5.2" height="60" fill="${i === bad ? C.fault : C.gold}"/>`;
+  s += say(x0 + k - half - 14, H - 22, 'J1', C.silk, 'end');
+  const [fx, fy] = tall.at, lx = Math.min(fx + 62, W - 220), ly = fy - 176;
+  s += `<path d="M${fx} ${fy - 14}V${fy - 30}L${lx + 30} ${fy - 60 - (lx - fx)}V${ly + 80}" fill="none" stroke="${C.silk}" stroke-width="2"/><rect x="${fx - 10}" y="${fy - 10}" width="20" height="20" transform="rotate(45 ${fx} ${fy})" fill="none" stroke="${C.fault}" stroke-width="3.2"/>`;
+  s += `<g transform="translate(${lx} ${ly})"><path d="M12 0H204V92H0V12Z" fill="${C.silk}"/><text x="16" y="30" font-family="Stack Sans Notch" font-size="21" fill="#2b1533">Broke here</text><text x="16" y="54" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#2b1533">orders_daily, step 3</text><text x="16" y="76" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#c02a0d">06:14, 57% missing</text></g>`;
+  return s + `<circle class="pulse" r="4.5" fill="${C.silk}"><animateMotion dur="3s" repeatCount="indefinite"><mpath href="#flow"/></animateMotion></circle>`; }
+function draw() { const W = svg.clientWidth, H = svg.clientHeight; svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = innerWidth > 860 ? wide(W, H) : tall(W, H); }
+draw(); addEventListener('resize', draw);
+/* the package drawing in the datasheet */
+{ let s = ''; const k = '#2b1533'; for (let i = 0; i < 12; i++) for (const y of [46, 224]) s += `<rect x="${52 + i * 18}" y="${y}" width="8" height="26" fill="none" stroke="${k}" stroke-width="1.5"/>`;
+  s += `<path d="M58 72H270V224H42V88Z" fill="none" stroke="${k}" stroke-width="2"/><circle cx="64" cy="96" r="5" fill="none" stroke="${k}" stroke-width="1.500"/><text x="156" y="148" text-anchor="middle" font-family="Stack Sans Notch" font-size="27" letter-spacing="-.6" fill="${k}">Tracewell</text><text x="156" y="174" text-anchor="middle" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#63506b">24 leads, top view</text>`;
+  s += `<path d="M42 20V40M270 20V40M42 28H270M300 72H322M300 224H322M312 72V224" stroke="#c02a0d" stroke-width="1.3"/><path d="M42 28l8-3v6zM270 28l-8-3v6zM312 72l-3 8h6zM312 224l-3-8h6z" fill="#c02a0d"/><rect x="118" y="17" width="76" height="22" fill="#f1edf4"/><text x="156" y="33" text-anchor="middle" font-family="Sometype Mono" font-weight="500" font-size="14" fill="${k}">1 week</text><text x="324" y="146" font-family="Sometype Mono" font-weight="500" font-size="14" fill="${k}">2 people</text><text x="324" y="164" font-family="Sometype Mono" font-weight="500" font-size="14" fill="#63506b">to fit</text>`;
+  document.getElementById('pkg').innerHTML = s; }
+})();
+</script>
+</body>
+</html>

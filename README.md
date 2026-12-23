@@ -8,7 +8,7 @@
 Skills I built and ran for go-to-market work, cleaned up so anyone can use them.
 
 Market Segmentation
-- [TAM builder](skills/tam-builder/) starts from a client's website and ends with a ranked account list, a short brief for each top account, and a page in the client's own colors, with weights and CSV export. Start with its [README](skills/tam-builder/).
+- [TAM builder](skills/tam-builder/) starts from a client's website and ends with a ranked account list, a short brief for each top account, and a page designed for that client from its own website, with weights and CSV export. Start with its [README](skills/tam-builder/).
   Inside it are the [scored lead model](skills/tam-builder/skills/scored-lead-model/), which does the scoring, and [score tuning](skills/tam-builder/skills/score-tuning/), which adjusts it one change at a time. The [context layer template](skills/tam-builder/context-layer-template/) is the plain file "company brain" it fills in for each client.
 
 Outreach

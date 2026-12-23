@@ -1,0 +1,19 @@
+{
+ "site": "../site/index.html (Callbright is invented, and so is its homepage)",
+ "studied_on": "2026-12-01",
+ "built_by": "Aaron Holmblad",
+ "title": "Accounts for Callbright, a ranked sample",
+ "fonts": [
+  {"family": "Dela Gothic One", "weight": 400, "style": "normal", "file": "dela-gothic-one-latin-400-normal.woff2"},
+  {"family": "Familjen Grotesk", "weight": 400, "style": "normal", "file": "familjen-grotesk-latin-400-normal.woff2"},
+  {"family": "Familjen Grotesk", "weight": 600, "style": "normal", "file": "familjen-grotesk-latin-600-normal.woff2"},
+  {"family": "Familjen Grotesk", "weight": 700, "style": "normal", "file": "familjen-grotesk-latin-700-normal.woff2"}
+ ],
+ "note": {
+  "palette": "Whole fields of flat color that meet at hard edges: blush pink, cobalt, tangerine, yellow and ink, with white and mint for cords. No shade between two fields.",
+  "type": "Dela Gothic One, wide and heavy, for everything said out loud; Familjen Grotesk for reading. Both are open fonts and both load on the homepage.",
+  "signature": "A ribbon of patch cords that runs in from the left edge as solid stripes and turns up into a board of round jacks. On this page each stripe is one kind of event and is also its filter.",
+  "picture": "The switchboard itself. Every account is a cord that leaves its event's stripe and is plugged in as high as its score; the blue fields change at the two cut-offs, and an account with no public size is left unplugged on the shelf.",
+  "finding": "The clearest reason to call a phone company is a phone project: 11 of the 48 accounts are changing phone systems, and 9 have put AI on their calls."
+ }
+}

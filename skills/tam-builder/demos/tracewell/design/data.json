@@ -1,0 +1,7129 @@
+{
+ "seller": "Tracewell",
+ "as_of": "2026-12-01",
+ "decimals": 0,
+ "scale_min": 20,
+ "csv_name": "tracewell-accounts.csv",
+ "quotes_optional": true,
+ "parts": [
+  {
+   "key": "fit",
+   "label": "Right kind of company",
+   "short": "Fit",
+   "max": 40,
+   "unknown": "No industry, size or data team"
+  },
+  {
+   "key": "prize",
+   "label": "Size of the setup",
+   "short": "Setup",
+   "max": 25,
+   "unknown": "No data team count"
+  },
+  {
+   "key": "awareness",
+   "label": "Feels the problem",
+   "short": "Pain",
+   "max": 15,
+   "unknown": "No stack check"
+  },
+  {
+   "key": "timing",
+   "label": "Moving now",
+   "short": "Timing",
+   "max": 20,
+   "unknown": "No hiring, leader or funding data"
+  }
+ ],
+ "tiers": [
+  {
+   "key": "hot",
+   "min": 68,
+   "label": "Call first",
+   "means": "Right size, a real problem, and something happening now."
+  },
+  {
+   "key": "warm",
+   "min": 52,
+   "label": "Call next",
+   "means": "A good match with one piece missing."
+  },
+  {
+   "key": "cold",
+   "min": 0,
+   "label": "Not now",
+   "means": "Small, slow, or nothing to open with yet."
+  }
+ ],
+ "held": [
+  {
+   "key": "research",
+   "label": "Look closer",
+   "note": "no score yet",
+   "means": "Too little is public to give a fair score."
+  },
+  {
+   "key": "out",
+   "label": "Ruled out",
+   "note": "with a reason",
+   "shut": true,
+   "means": "Kept here with the reason."
+  }
+ ],
+ "tags": [
+  {
+   "key": "incident",
+   "label": "Published a data incident"
+  },
+  {
+   "key": "leader",
+   "label": "New head of data"
+  },
+  {
+   "key": "hiring",
+   "label": "Hiring data engineers"
+  },
+  {
+   "key": "funding",
+   "label": "Raised funding"
+  },
+  {
+   "key": "cron",
+   "label": "Still on homemade cron"
+  },
+  {
+   "key": "none",
+   "label": "No event found"
+  }
+ ],
+ "facets": [
+  {
+   "key": "size",
+   "label": "Company size",
+   "values": [
+    "1,000 or more",
+    "300 to 999",
+    "50 to 299",
+    "Under 50"
+   ]
+  },
+  {
+   "key": "industry",
+   "label": "Industry",
+   "values": [
+    "Finance",
+    "Health",
+    "Marketplaces",
+    "Media",
+    "Software"
+   ]
+  },
+  {
+   "key": "orchestration",
+   "label": "Runs jobs with",
+   "values": [
+    "Homemade cron",
+    "Managed scheduler",
+    "Not known",
+    "Nothing named"
+   ]
+  }
+ ],
+ "groups": [
+  "Finance",
+  "Health",
+  "Marketplaces",
+  "Media",
+  "Software"
+ ],
+ "accounts": [
+  {
+   "id": "quillmark.example",
+   "name": "Quillmark",
+   "domain": "quillmark.example",
+   "sub": "software, Raleigh",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "why": "Customers got two weeks of wrong usage reports in September",
+   "why_seller": "Its invoices are built from the same tables that broke. Ask how the team found out, then show how a short load would have been named the same morning.",
+   "fact": "650",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 21.0,
+    "awareness": 15.0,
+    "timing": 15.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (900)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (36)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (36)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (650)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (7)",
+      "note": "8 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Between September 4 and 18, usage reports undercounted active seats for 212 customers after a nightly job finished early.",
+     "url": "https://quillmark.example/status/usage-reports-september",
+     "publisher": "quillmark.example",
+     "date": "2026-09-22",
+     "date_note": ""
+    },
+    {
+     "label": "New head of data",
+     "quote": "Quillmark has created the role of head of data, reporting to the chief product officer, and filled it this week.",
+     "url": "https://quillmark.example/news/head-of-data",
+     "publisher": "quillmark.example",
+     "date": "2026-10-06",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "We have seven openings on the data platform team, and the first job is retiring our crontab.",
+     "url": "https://quillmark.example/careers/data-platform",
+     "publisher": "quillmark.example",
+     "date": "2026-11-03",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "You will inherit about 650 jobs that run from cron on two machines, some of them older than the company's logo.",
+     "url": "https://quillmark.example/careers/data-platform-engineer",
+     "publisher": "quillmark.example",
+     "date": "2026-11-03",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "lumenledger.example",
+   "name": "Lumen Ledger",
+   "domain": "lumenledger.example",
+   "sub": "financial technology, Chicago",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "why": "Restated two months of merchant balances after a broken job",
+   "why_seller": "A payments ledger with a public restatement is the strongest opening on this list. Lead with the finance pipelines and the audit trail of every run.",
+   "fact": "820",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 25.0,
+    "awareness": 15.0,
+    "timing": 13.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (1200)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (48)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (48)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (820)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (6)",
+      "note": "8 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Merchant balances for April and May are being restated. A reconciliation job skipped files that arrived after 02:00.",
+     "url": "https://lumenledger.example/notices/merchant-balances",
+     "publisher": "lumenledger.example",
+     "date": "2026-06-11",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Open now in Data: three data engineers, two analytics engineers and a reliability lead.",
+     "url": "https://lumenledger.example/careers",
+     "publisher": "lumenledger.example",
+     "date": "2026-10-19",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Today our reconciliation runs on scheduled shell scripts. We would like the next person to change that.",
+     "url": "https://lumenledger.example/careers/data-reliability-lead",
+     "publisher": "lumenledger.example",
+     "date": "2026-10-19",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Lumen Ledger closed a $64 million Series C led by an existing investor, with hiring in engineering planned for the summer.",
+     "url": "https://paymentsgazette.example/lumen-ledger-series-c",
+     "publisher": "paymentsgazette.example",
+     "date": "2026-02-24",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "orbitcart.example",
+   "name": "Orbitcart",
+   "domain": "orbitcart.example",
+   "sub": "online marketplace, Seattle",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "why": "Sellers were paid on old prices for a day in August",
+   "why_seller": "It already pays for a scheduler, and the scheduler said the run was fine. That is the exact case to show: green job, wrong prices.",
+   "fact": "1,400",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 25.0,
+    "awareness": 11.0,
+    "timing": 8.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (2200)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (61)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (61)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (1400)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (9)",
+      "note": "8 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "For 22 hours our pricing table was not refreshed, and 3,100 sellers were paid using the previous day's prices.",
+     "url": "https://orbitcart.example/sellers/pricing-incident",
+     "publisher": "orbitcart.example",
+     "date": "2026-08-27",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Data engineering is our largest open team: nine seats across Seattle and remote.",
+     "url": "https://orbitcart.example/jobs",
+     "publisher": "orbitcart.example",
+     "date": "2026-11-12",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "We moved all 1,400 pipelines to a hosted scheduler last year. Knowing a job ran is easy now. Knowing it was right is still on us.",
+     "url": "https://orbitcart.example/engineering/how-we-schedule",
+     "publisher": "orbitcart.example",
+     "date": "2026-09-30",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "stackharbor.example",
+   "name": "Stackharbor",
+   "domain": "stackharbor.example",
+   "sub": "software, Denver",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "New head of data starts with a review of every pipeline",
+   "why_seller": "A leader who has asked for a full inventory needs a map of what runs where. Offer the map first and monitoring second.",
+   "fact": "710",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 25.0,
+    "awareness": 7.0,
+    "timing": 17.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (1450)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (44)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (44)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (710)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Our new head of data starts Monday. Her first ninety days go to one question: which of our 710 pipelines does anyone still use?",
+     "url": "https://stackharbor.example/blog/a-new-head-of-data",
+     "publisher": "stackharbor.example",
+     "date": "2026-10-14",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "We're adding four people to the pipelines group this quarter, two of them senior.",
+     "url": "https://stackharbor.example/careers/data",
+     "publisher": "stackharbor.example",
+     "date": "2026-10-28",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "The $90 million growth round will fund a second region and a rebuilt analytics product.",
+     "url": "https://stackharbor.example/news/growth-round",
+     "publisher": "stackharbor.example",
+     "date": "2026-05-19",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "remitwell.example",
+   "name": "Remitwell",
+   "domain": "remitwell.example",
+   "sub": "financial technology, Toronto",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Told a regulator that a data feed was late eleven times",
+   "why_seller": "Late regulatory files have a named owner and a fine attached. Tie the first conversation to deadline alerts on that one feed.",
+   "fact": "540",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 21.0,
+    "awareness": 15.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (780)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (29)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (29)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (540)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (5)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Our transaction feed to the supervisor arrived after the deadline on eleven business days in the first quarter.",
+     "url": "https://remitwell.example/disclosures/reporting-delays",
+     "publisher": "remitwell.example",
+     "date": "2026-04-08",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Five positions in data engineering are open, all of them on the regulatory reporting line.",
+     "url": "https://remitwell.example/jobs/data",
+     "publisher": "remitwell.example",
+     "date": "2026-09-16",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Comfort with a large, elderly crontab is a plus. Patience with it is a requirement.",
+     "url": "https://remitwell.example/jobs/senior-data-engineer",
+     "publisher": "remitwell.example",
+     "date": "2026-09-16",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "hollowell.example",
+   "name": "Hollowell",
+   "domain": "hollowell.example",
+   "sub": "software, Boston",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "Hired its first head of data after a wrong board report",
+   "why_seller": "The board already saw the cost of a bad number. The new leader needs an early win, and a one-week install is one.",
+   "fact": "380",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 15.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (640)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (27)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (27)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (380)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (6)",
+      "note": "8 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Hollowell named its first head of data on Monday, a role the board asked for after revenue figures were corrected in spring.",
+     "url": "https://softwareledger.example/hollowell-data-chief",
+     "publisher": "softwareledger.example",
+     "date": "2026-07-20",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Data team: 6 open roles. If you like finding out why Tuesday's numbers differ from Wednesday's, read on.",
+     "url": "https://hollowell.example/careers/open-roles",
+     "publisher": "hollowell.example",
+     "date": "2026-10-02",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Most transformations are SQL files called by cron, kept in one repository with very good comments.",
+     "url": "https://hollowell.example/careers/analytics-engineer",
+     "publisher": "hollowell.example",
+     "date": "2026-10-02",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "twelvefoldpay.example",
+   "name": "Twelvefold Pay",
+   "domain": "twelvefoldpay.example",
+   "sub": "financial technology, Atlanta",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "Eight data openings, with alert fatigue named in the job post",
+   "why_seller": "The team is large and says it already gets too many alerts. Show one alert per broken step instead of one per failed table.",
+   "fact": "2,100",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 25.0,
+    "awareness": 7.0,
+    "timing": 13.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (2600)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (72)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (72)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (2100)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (8)",
+      "note": "8 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Eight openings in data infrastructure. Current pain: 400 alerts a day, of which perhaps six matter.",
+     "url": "https://twelvefoldpay.example/careers/data-infrastructure",
+     "publisher": "twelvefoldpay.example",
+     "date": "2026-11-18",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Everything is scheduled by a managed orchestrator that we chose in 2024 and would choose again.",
+     "url": "https://twelvefoldpay.example/engineering/platform-tour",
+     "publisher": "twelvefoldpay.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Twelvefold Pay has raised $120 million in new equity alongside a renewed lending facility.",
+     "url": "https://paymentsgazette.example/twelvefold-debt-facility",
+     "publisher": "paymentsgazette.example",
+     "date": "2026-01-29",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "parcelpine.example",
+   "name": "Parcelpine",
+   "domain": "parcelpine.example",
+   "sub": "online marketplace, Minneapolis",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Delivery dates were wrong for a week after a feed changed",
+   "why_seller": "A carrier renamed a column and nobody knew for six days. Column-change alerts are the feature to demo.",
+   "fact": "310",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 17.0,
+    "awareness": 15.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (520)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (21)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (21)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (310)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "A carrier renamed one field in its daily file. Our importer filled the gap with zeros, and delivery dates were wrong for six days.",
+     "url": "https://parcelpine.example/help/delivery-dates-october",
+     "publisher": "parcelpine.example",
+     "date": "2026-10-29",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Three openings for people who enjoy other companies' file formats.",
+     "url": "https://parcelpine.example/team/jobs",
+     "publisher": "parcelpine.example",
+     "date": "2026-11-09",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "We run 310 imports from cron because it is boring, and boring has been good to us.",
+     "url": "https://parcelpine.example/blog/boring-technology",
+     "publisher": "parcelpine.example",
+     "date": "2026-03-17",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "ashlarcredit.example",
+   "name": "Ashlar Credit",
+   "domain": "ashlarcredit.example",
+   "sub": "financial technology, Dallas",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "why": "New head of data is rebuilding credit reporting this year",
+   "why_seller": "Credit files go to outside bureaus, so a short load is a legal problem. The rebuild is the moment to add checks at each step.",
+   "fact": "960",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 25.0,
+    "awareness": 0.0,
+    "timing": 20.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (1850)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (55)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (55)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (960)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (6)",
+      "note": "8 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Ashlar Credit today appointed a head of data to lead the rebuild of its bureau reporting systems.",
+     "url": "https://ashlarcredit.example/press/leadership-data",
+     "publisher": "ashlarcredit.example",
+     "date": "2026-03-30",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Showing 6 results for \"data engineer\" in Dallas and Plano.",
+     "url": "https://ashlarcredit.example/careers/search",
+     "publisher": "ashlarcredit.example",
+     "date": "2026-08-24",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Ashlar sold $210 million in notes and said part of the proceeds would go to data systems.",
+     "url": "https://lendingpost.example/ashlar-credit-notes",
+     "publisher": "lendingpost.example",
+     "date": "2026-04-21",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "shiftlark.example",
+   "name": "Shiftlark",
+   "domain": "shiftlark.example",
+   "sub": "software, Austin",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "why": "Raised $38 million to sell payroll data it still loads by cron",
+   "why_seller": "It is about to charge for the output of homemade jobs. Position Tracewell as what makes that data safe to sell.",
+   "fact": "260",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 11.0,
+    "timing": 10.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (430)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (19)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (19)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (260)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Hiring four data engineers for Insights, plus someone to tell us when it is wrong.",
+     "url": "https://shiftlark.example/careers",
+     "publisher": "shiftlark.example",
+     "date": "2026-09-24",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "We raised $38 million. Most of it goes into Shiftlark Insights, the first product we have built entirely on our own data.",
+     "url": "https://shiftlark.example/blog/series-b",
+     "publisher": "shiftlark.example",
+     "date": "2026-09-09",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Expect Python, SQL and roughly 260 cron entries, which you are welcome to replace.",
+     "url": "https://shiftlark.example/careers/data-engineer-insights",
+     "publisher": "shiftlark.example",
+     "date": "2026-09-24",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "carewick.example",
+   "name": "Carewick",
+   "domain": "carewick.example",
+   "sub": "health technology, Boston",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "why": "Hospitals received incomplete patient lists for three days",
+   "why_seller": "Hospitals acted on short lists, so the cost is clinical as well as commercial. Open with row-count checks before a file leaves the building.",
+   "fact": "590",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Health",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 25.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (1100)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (41)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (41)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (590)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Daily patient lists sent to nine hospitals were missing discharges recorded after 6 p.m. for three days.",
+     "url": "https://carewick.example/trust/incident-0506",
+     "publisher": "carewick.example",
+     "date": "2026-05-06",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Three data engineering roles open on the hospital feeds team.",
+     "url": "https://carewick.example/jobs/engineering",
+     "publisher": "carewick.example",
+     "date": "2026-09-01",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Our scheduler reported success throughout, because the job did succeed. It simply had less to send.",
+     "url": "https://carewick.example/trust/what-we-changed",
+     "publisher": "carewick.example",
+     "date": "2026-06-02",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "garnetstreet.example",
+   "name": "Garnet Street",
+   "domain": "garnetstreet.example",
+   "sub": "financial technology, New York",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "New head of data came from a firm that ran on monitoring",
+   "why_seller": "Someone who has had this kind of tool before will not need the category explained. Ask what they miss from their last team.",
+   "fact": "420",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 14.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (340)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (24)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (24)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (420)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Our incoming head of data spent six years building data reliability at a brokerage and has been asked to do the same here.",
+     "url": "https://garnetstreet.example/journal/welcome",
+     "publisher": "garnetstreet.example",
+     "date": "2026-08-11",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "The current scheduler is cron plus a spreadsheet of who owns what. We know.",
+     "url": "https://garnetstreet.example/careers/data-engineer",
+     "publisher": "garnetstreet.example",
+     "date": "2026-09-12",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Wealth platform Garnet Street raised $45 million, valuing it at twice its 2023 price.",
+     "url": "https://lendingpost.example/garnet-street-raises",
+     "publisher": "lendingpost.example",
+     "date": "2026-02-03",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "tidewatermarkets.example",
+   "name": "Tidewater Markets",
+   "domain": "tidewatermarkets.example",
+   "sub": "online marketplace, Portland",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "why": "Rebuilding seller reports, with five data openings",
+   "why_seller": "Seller reports are customer-facing, so errors turn into support tickets. Offer to watch the reporting pipelines through the rebuild.",
+   "fact": "505",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 21.0,
+    "awareness": 7.0,
+    "timing": 10.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (860)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (33)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (33)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (505)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (5)",
+      "note": "5 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Join one of five new roles rebuilding the reports our 40,000 sellers check before breakfast.",
+     "url": "https://tidewatermarkets.example/careers/data-and-analytics",
+     "publisher": "tidewatermarkets.example",
+     "date": "2026-10-22",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Scheduling: a managed orchestrator. Monitoring: Slack, mostly.",
+     "url": "https://tidewatermarkets.example/engineering/stack",
+     "publisher": "tidewatermarkets.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Tidewater Markets secured $52 million to expand from fishing gear into boats and engines.",
+     "url": "https://retailwire-weekly.example/tidewater-round",
+     "publisher": "retailwire-weekly.example",
+     "date": "2026-06-25",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "fennimoresoftware.example",
+   "name": "Fennimore Software",
+   "domain": "fennimoresoftware.example",
+   "sub": "software, Madison",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Hiring seven data engineers to replace contractors",
+   "why_seller": "Contractors leave and take the map with them. A tool that draws which step feeds which report covers the handover.",
+   "fact": "610",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 21.0,
+    "awareness": 0.0,
+    "timing": 15.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (1900)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (38)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (38)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (610)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (7)",
+      "note": "8 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "The new data office will be led by a head of data hired from the insurance industry.",
+     "url": "https://fennimoresoftware.example/newsroom/data-office",
+     "publisher": "fennimoresoftware.example",
+     "date": "2026-06-18",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Seven full-time data engineers wanted, taking over work now done by an outside firm whose contract ends in December.",
+     "url": "https://fennimoresoftware.example/about/careers",
+     "publisher": "fennimoresoftware.example",
+     "date": "2026-07-15",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "auriclehealth.example",
+   "name": "Auricle Health",
+   "domain": "auriclehealth.example",
+   "sub": "health technology, Philadelphia",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "New head of data inherits hearing-test feeds run by cron",
+   "why_seller": "The person is new and the setup is old, which is when tools get chosen. Offer a free inventory of the clinic feeds.",
+   "fact": "350",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 12.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (720)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (26)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (26)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (350)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Auricle's first head of data joins from a hospital group and will bring 140 clinic feeds under one roof.",
+     "url": "https://auriclehealth.example/news/data-leadership",
+     "publisher": "auriclehealth.example",
+     "date": "2026-09-28",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Three data roles: clinic integrations, warehouse, and quality.",
+     "url": "https://auriclehealth.example/join-us",
+     "publisher": "auriclehealth.example",
+     "date": "2026-10-20",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Clinic files arrive by secure transfer and are loaded by cron at 1, 2 and 3 in the morning.",
+     "url": "https://auriclehealth.example/join-us/clinic-integrations",
+     "publisher": "auriclehealth.example",
+     "date": "2026-10-20",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "copperhithe.example",
+   "name": "Copperhithe",
+   "domain": "copperhithe.example",
+   "sub": "financial technology, London",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Quoted wrong exchange rates to business customers in July",
+   "why_seller": "The rates job ran on time with yesterday's file. Freshness checks answer this one directly.",
+   "fact": "280",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (410)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (22)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (22)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (280)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "From 07:00 to 11:40 we showed exchange rates from the day before. 86 transfers were affected and all have been corrected.",
+     "url": "https://copperhithe.example/status/fx-rates",
+     "publisher": "copperhithe.example",
+     "date": "2026-07-09",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Four roles in market data, starting with the rates pipeline.",
+     "url": "https://copperhithe.example/careers/data",
+     "publisher": "copperhithe.example",
+     "date": "2026-08-18",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "rotaplan.example",
+   "name": "Rotaplan",
+   "domain": "rotaplan.example",
+   "sub": "software, Leeds",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Three data openings that each mention manual reruns",
+   "why_seller": "Someone reruns jobs by hand every morning. Put a number on those hours in the first call.",
+   "fact": "330",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (380)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (23)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (23)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (330)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Mornings currently start with checking which of last night's loads need a manual rerun. We want that to stop.",
+     "url": "https://rotaplan.example/jobs/data-engineer",
+     "publisher": "rotaplan.example",
+     "date": "2026-11-20",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Our jobs are started by cron on a server called Gerald.",
+     "url": "https://rotaplan.example/jobs/data-engineer",
+     "publisher": "rotaplan.example",
+     "date": "2026-11-20",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "secondloft.example",
+   "name": "Secondloft",
+   "domain": "secondloft.example",
+   "sub": "online marketplace, Brooklyn",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "why": "Published a full account of the day its search went stale",
+   "why_seller": "Its engineers write openly about failures and will read technical detail. Send the datasheet and skip the slides.",
+   "fact": "190",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 15.0,
+    "timing": 12.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (290)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (14)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (14)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (190)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Search kept showing sold furniture for fourteen hours because one job waited on a file that was never going to come.",
+     "url": "https://secondloft.example/blog/the-day-search-stood-still",
+     "publisher": "secondloft.example",
+     "date": "2026-02-12",
+     "date_note": ""
+    },
+    {
+     "label": "New head of data",
+     "quote": "We finally have a head of data. The rest of us have been promised fewer 6 a.m. messages.",
+     "url": "https://secondloft.example/blog/hello-from-data",
+     "publisher": "secondloft.example",
+     "date": "2026-05-27",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "The listings index is rebuilt by a cron job that nobody had opened since 2022.",
+     "url": "https://secondloft.example/blog/the-day-search-stood-still",
+     "publisher": "secondloft.example",
+     "date": "2026-02-12",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "kitefin.example",
+   "name": "Kitefin",
+   "domain": "kitefin.example",
+   "sub": "financial technology, Raleigh",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "why": "Raised a Series B and is staffing its first data team",
+   "why_seller": "New money and a new team mean tools get picked in one go. Be in the first shortlist, before habits form.",
+   "fact": "240",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 10.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (560)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (18)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (18)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (240)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Come and be one of the first three hires on our own data team. Until now, engineering has shared the work.",
+     "url": "https://kitefin.example/careers/data",
+     "publisher": "kitefin.example",
+     "date": "2026-10-26",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Kitefin raised a $31 million Series B to extend its invoice financing to three more states.",
+     "url": "https://lendingpost.example/kitefin-series-b",
+     "publisher": "lendingpost.example",
+     "date": "2026-10-07",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "ferrouslabs.example",
+   "name": "Ferrous Labs",
+   "domain": "ferrouslabs.example",
+   "sub": "software, Pittsburgh",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "why": "Five data openings after a new metals pricing product",
+   "why_seller": "Pricing data is the product here, and buyers notice errors. Lead with alerts that name the supplier file at fault.",
+   "fact": "380",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 17.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (650)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (24)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (24)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (380)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (5)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "We need five engineers to keep daily scrap and alloy prices flowing from 70 suppliers.",
+     "url": "https://ferrouslabs.example/careers/pricing-data",
+     "publisher": "ferrouslabs.example",
+     "date": "2026-08-05",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Pipelines run on a managed orchestrator with retries. Data checks are written by hand, where they exist.",
+     "url": "https://ferrouslabs.example/docs/architecture",
+     "publisher": "ferrouslabs.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "pennywharf.example",
+   "name": "Pennywharf",
+   "domain": "pennywharf.example",
+   "sub": "financial technology, Bristol",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Told savers their interest was miscounted by a rounding job",
+   "why_seller": "Savers were repaid within a week, so the team moves fast. Ask what would have caught it on day one.",
+   "fact": "140",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 10.0,
+    "awareness": 15.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (270)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (12)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (12)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (140)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "A change to our nightly interest job rounded pennies down for 18 days. Every account has now been put right.",
+     "url": "https://pennywharf.example/updates/interest-correction",
+     "publisher": "pennywharf.example",
+     "date": "2026-03-19",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "You will look after our scheduled jobs (cron, for now).",
+     "url": "https://pennywharf.example/careers/platform-engineer",
+     "publisher": "pennywharf.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "brambleworks.example",
+   "name": "Brambleworks",
+   "domain": "brambleworks.example",
+   "sub": "software, Asheville",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "why": "Wants someone to own 160 jobs that nobody owns today",
+   "why_seller": "No owner means no alert route. Start with the ownership map and let monitoring follow from it.",
+   "fact": "160",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (310)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (11)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (11)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (160)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "We have three openings and one honest problem: 160 scheduled jobs and no list of who owns them.",
+     "url": "https://brambleworks.example/work-with-us",
+     "publisher": "brambleworks.example",
+     "date": "2026-09-05",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Cron, bash, and a wiki page last edited in 2023.",
+     "url": "https://brambleworks.example/work-with-us/data-ops",
+     "publisher": "brambleworks.example",
+     "date": "2026-09-05",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "mapleforge.example",
+   "name": "Mapleforge",
+   "domain": "mapleforge.example",
+   "sub": "software, Montreal",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "New head of data has a mandate to cut warehouse spend",
+   "why_seller": "Unused pipelines cost money every night. Show which ones feed nothing, then talk about the ones that matter.",
+   "fact": "520",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 21.0,
+    "awareness": 0.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (1700)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (31)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (31)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (520)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Mapleforge's new head of data has been asked to take a fifth out of warehouse costs within the year.",
+     "url": "https://mapleforge.example/news/executive-appointments",
+     "publisher": "mapleforge.example",
+     "date": "2026-01-20",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "grainbourse.example",
+   "name": "Grainbourse",
+   "domain": "grainbourse.example",
+   "sub": "online marketplace, Kansas City",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Closed new funding to add live grain prices by county",
+   "why_seller": "Prices by county multiply the number of feeds that can go quiet. Offer freshness limits per feed from the start.",
+   "fact": "210",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (240)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (16)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (16)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (210)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Grainbourse has raised $22 million and will publish cash grain prices for every county in eleven states.",
+     "url": "https://farmtradejournal.example/grainbourse-funding",
+     "publisher": "farmtradejournal.example",
+     "date": "2026-07-14",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Feeds are orchestrated by a hosted service and stored in a cloud warehouse.",
+     "url": "https://grainbourse.example/about/technology",
+     "publisher": "grainbourse.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "gantrypoint.example",
+   "name": "Gantrypoint",
+   "domain": "gantrypoint.example",
+   "sub": "software, Houston",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Safety dashboards showed last week's crane checks in April",
+   "why_seller": "Stale safety data puts people at risk, and buyers will ask about it. Freshness alerts on that dashboard are a small first project.",
+   "fact": "140",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 10.0,
+    "awareness": 15.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (480)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (17)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (17)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (140)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Inspection dashboards for some sites displayed the prior week's results between April 20 and April 23.",
+     "url": "https://gantrypoint.example/support/bulletins/stale-inspections",
+     "publisher": "gantrypoint.example",
+     "date": "2026-04-30",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Nightly batches are driven by cron and a fair amount of hope.",
+     "url": "https://gantrypoint.example/careers/backend-data",
+     "publisher": "gantrypoint.example",
+     "date": "2026-08-29",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "claimsmere.example",
+   "name": "Claimsmere",
+   "domain": "claimsmere.example",
+   "sub": "health technology, Hartford",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "why": "New head of data after two years without one",
+   "why_seller": "Two years without an owner leaves plenty unwatched. Suggest the claims feeds first, where a delay has a dollar value.",
+   "fact": "480",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Health",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (1300)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (19)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (19)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (480)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "After a two-year gap, claims processor Claimsmere has filled its head of data post.",
+     "url": "https://benefitsdaily.example/claimsmere-hires",
+     "publisher": "benefitsdaily.example",
+     "date": "2026-11-02",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "tenterhook.example",
+   "name": "Tenterhook",
+   "domain": "tenterhook.example",
+   "sub": "software, Manchester",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "why": "A webinar slide shows 180 jobs in a single crontab",
+   "why_seller": "The team is small and the whole schedule sits on one machine. The one-line wrapper is the easiest place to begin.",
+   "fact": "180",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 9.0,
+    "awareness": 11.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (200)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (180)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Tenterhook added $9 million to its seed round to finish its fabric planning tool.",
+     "url": "https://softwareledger.example/tenterhook-seed-extension",
+     "publisher": "softwareledger.example",
+     "date": "2026-01-15",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Slide 9: \"All 180 of our jobs live in one crontab. Yes, we back it up.\"",
+     "url": "https://tenterhook.example/webinars/may-roadmap",
+     "publisher": "tenterhook.example",
+     "date": "2026-05-14",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "oxbowcommerce.example",
+   "name": "Oxbow Commerce",
+   "domain": "oxbowcommerce.example",
+   "sub": "online marketplace, Nashville",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "why": "Four openings to move off an old in-house warehouse",
+   "why_seller": "A migration runs two systems side by side, and counts must match. Offer to compare both sides every night.",
+   "fact": "450",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 34.0,
+    "prize": 17.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (1250)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (39)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (39)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (450)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Four data engineers needed for an eighteen-month move out of our own server room.",
+     "url": "https://oxbowcommerce.example/careers/migration-team",
+     "publisher": "oxbowcommerce.example",
+     "date": "2026-06-16",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Jobs are already managed by a hosted orchestrator, even though the warehouse is not hosted.",
+     "url": "https://oxbowcommerce.example/careers/migration-team",
+     "publisher": "oxbowcommerce.example",
+     "date": "2026-06-16",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "pulsegrove.example",
+   "name": "Pulsegrove",
+   "domain": "pulsegrove.example",
+   "sub": "health technology, San Diego",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "Hiring data engineers for a second wearable device line",
+   "why_seller": "A second device doubles the incoming streams before the team doubles. Coverage without extra hands is the pitch.",
+   "fact": "200",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (460)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (15)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (15)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (200)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Three data engineers to support readings from Grove Band 2, which ships in the new year.",
+     "url": "https://pulsegrove.example/careers",
+     "publisher": "pulsegrove.example",
+     "date": "2026-09-11",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Readings land hourly through a managed scheduler and are checked once, on arrival.",
+     "url": "https://pulsegrove.example/engineering/ingest",
+     "publisher": "pulsegrove.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "quorumly.example",
+   "name": "Quorumly",
+   "domain": "quorumly.example",
+   "sub": "software, Ottawa",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Vote totals in one client report were short last December",
+   "why_seller": "It serves boards and unions, where a wrong count is front-page news. A record of every run is the thing to show.",
+   "fact": "120",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 10.0,
+    "awareness": 15.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (330)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (8)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (8)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (120)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "One client's turnout report omitted votes cast in the final hour because the export began before the count had finished.",
+     "url": "https://quorumly.example/trust/december-report",
+     "publisher": "quorumly.example",
+     "date": "2025-12-16",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Exports are started by cron at fixed times. We are moving to exports that wait.",
+     "url": "https://quorumly.example/trust/december-report",
+     "publisher": "quorumly.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "floatbridge.example",
+   "name": "Floatbridge",
+   "domain": "floatbridge.example",
+   "sub": "financial technology, Charlotte",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "A large team with 1,900 pipelines and no event yet",
+   "why_seller": "Size alone puts it here. Hold the call until a hire, an incident or a launch gives you something to open with.",
+   "fact": "1,900",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 25.0,
+    "awareness": 0.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (2900)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (78)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (78)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (1900)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Pipelines",
+     "quote": "1,900 pipelines, 78 people, one warehouse, and a coffee machine we would rather not discuss.",
+     "url": "https://floatbridge.example/engineering/numbers",
+     "publisher": "floatbridge.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "larkrise.example",
+   "name": "Larkrise",
+   "domain": "larkrise.example",
+   "sub": "media, Los Angeles",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "Underpaid podcast hosts after download counts fell short",
+   "why_seller": "Hosts are paid from download counts, so a missing hour is missing pay. Show row checks on the counting job.",
+   "fact": "430",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Media",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 32.0,
+    "prize": 17.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (620)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (23)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (23)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (430)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "July payouts were low for 640 shows. Six hours of downloads never reached the counting system.",
+     "url": "https://larkrise.example/creators/july-payouts",
+     "publisher": "larkrise.example",
+     "date": "2026-08-13",
+     "date_note": ""
+    },
+    {
+     "label": "Open data roles",
+     "quote": "Four openings on audience data, including one just for payouts.",
+     "url": "https://larkrise.example/jobs",
+     "publisher": "larkrise.example",
+     "date": "2026-08-31",
+     "date_note": ""
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "clauseworth.example",
+   "name": "Clauseworth",
+   "domain": "clauseworth.example",
+   "sub": "software, Washington",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "New head of data is joining a contract search company",
+   "why_seller": "Search results depend on a nightly index that nobody watches. Ask the new leader how they would know if it were half built.",
+   "fact": "150",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (350)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (13)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (13)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (150)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "We have a head of data now, and a promise to write down how our contract index gets built.",
+     "url": "https://clauseworth.example/blog/data-at-clauseworth",
+     "publisher": "clauseworth.example",
+     "date": "2026-04-15",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "duesmark.example",
+   "name": "Duesmark",
+   "domain": "duesmark.example",
+   "sub": "financial technology, Columbus",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Raised $17 million to collect dues for 900 associations",
+   "why_seller": "Each association sends its own member file in its own shape. Column-change alerts fit from day one.",
+   "fact": "160",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (190)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (9)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (9)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (160)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "With $17 million in new capital, Duesmark will take on dues collection for 900 professional associations.",
+     "url": "https://duesmark.example/news/seventeen-million",
+     "publisher": "duesmark.example",
+     "date": "2026-09-30",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "cargonest.example",
+   "name": "Cargonest",
+   "domain": "cargonest.example",
+   "sub": "online marketplace, Rotterdam",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "why": "Freight quotes come from port data loaded by shell script",
+   "why_seller": "A missed port file gives a wrong quote with nobody told. A wrapper on those scripts is a week of work at most.",
+   "fact": "145",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 14.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (700)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (20)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (20)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (145)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Port schedules are fetched by shell scripts on a timer. You should be at ease reading other people's bash.",
+     "url": "https://cargonest.example/careers/integrations",
+     "publisher": "cargonest.example",
+     "date": "2026-08-09",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "barrowgate.example",
+   "name": "Barrowgate",
+   "domain": "barrowgate.example",
+   "sub": "online marketplace, Glasgow",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "why": "Auction totals went out twice in one January newsletter",
+   "why_seller": "A duplicate load is quiet until a customer adds it up. Show the double-run check and keep it light.",
+   "fact": "90",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 30.0,
+    "prize": 10.0,
+    "awareness": 15.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (130)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (8)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (8)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (90)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Last week's sale totals were counted twice. The hammer price for the walnut bureau was also, sadly, not £48,000.",
+     "url": "https://barrowgate.example/news/correction",
+     "publisher": "barrowgate.example",
+     "date": "2026-01-27",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Results are gathered by a cron job each evening at seven.",
+     "url": "https://barrowgate.example/about/how-it-works",
+     "publisher": "barrowgate.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "lindentrials.example",
+   "name": "Linden Trials",
+   "domain": "lindentrials.example",
+   "sub": "health technology, Durham",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "why": "Three openings to clean up trial site data",
+   "why_seller": "Trial data is audited line by line. Lead with the run history that an auditor could read.",
+   "fact": "260",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 17.0,
+    "awareness": 0.0,
+    "timing": 10.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (590)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (28)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (28)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (260)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "We are looking for three data engineers who will not be offended by a site that still sends us faxes.",
+     "url": "https://lindentrials.example/careers/clinical-data",
+     "publisher": "lindentrials.example",
+     "date": "2026-06-29",
+     "date_note": ""
+    },
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Linden Trials took $40 million from two health funds to run studies outside large hospitals.",
+     "url": "https://trialsreport.example/linden-funding",
+     "publisher": "trialsreport.example",
+     "date": "2026-03-11",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "corvidsystems.example",
+   "name": "Corvid Systems",
+   "domain": "corvidsystems.example",
+   "sub": "software, Halifax",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "Wants data engineers who can carry an on-call phone",
+   "why_seller": "People are about to be woken at night by data jobs. Fewer, clearer alerts will matter to them more than to their boss.",
+   "fact": "280",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 34.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (410)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (15)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (15)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (280)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Three roles, one shared on-call phone, and an honest estimate of two calls a week.",
+     "url": "https://corvidsystems.example/careers/data-on-call",
+     "publisher": "corvidsystems.example",
+     "date": "2026-11-14",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "rentledge.example",
+   "name": "Rentledge",
+   "domain": "rentledge.example",
+   "sub": "online marketplace, Phoenix",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "New head of data must make rent estimates trustworthy",
+   "why_seller": "Rent estimates are public, and landlords argue with them. Offer to watch the inputs behind the estimate.",
+   "fact": "220",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 17.0,
+    "awareness": 0.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (980)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (25)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (25)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (220)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Rentledge has hired a head of data to answer critics who say its rent estimates swing too much from week to week.",
+     "url": "https://propertypages.example/rentledge-data-head",
+     "publisher": "propertypages.example",
+     "date": "2026-05-12",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "cobblestack.example",
+   "name": "Cobblestack",
+   "domain": "cobblestack.example",
+   "sub": "software, Salt Lake City",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "Engineering post describes a homemade job runner in detail",
+   "why_seller": "The team is proud of its runner, so praise it. Tracewell sits beside it and does not replace it.",
+   "fact": "155",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 30.0,
+    "prize": 13.0,
+    "awareness": 11.0,
+    "timing": 0.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (120)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (8)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (8)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (155)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "We wrote our own scheduler in 900 lines. It starts jobs from cron and remembers what it did, which is most of what you need.",
+     "url": "https://cobblestack.example/blog/our-tiny-scheduler",
+     "publisher": "cobblestack.example",
+     "date": "2026-06-04",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "halfcrown.example",
+   "name": "Halfcrown",
+   "domain": "halfcrown.example",
+   "sub": "financial technology, Birmingham",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "Took new funding to open a card for sole traders",
+   "why_seller": "Card data brings daily settlement files, which must balance. Come in as the card goes live.",
+   "fact": "140",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 25.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (140)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (140)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Halfcrown has raised £14 million to launch a spending card for sole traders before next spring.",
+     "url": "https://halfcrown.example/press/sole-trader-card",
+     "publisher": "halfcrown.example",
+     "date": "2026-08-20",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "ticketfen.example",
+   "name": "Ticketfen",
+   "domain": "ticketfen.example",
+   "sub": "software, Cambridge",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Three data roles listed after moving to usage pricing",
+   "why_seller": "Usage pricing turns every missed event into lost revenue. Put a figure on one bad day before the call.",
+   "fact": "130",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (300)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (130)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Since July we charge by ticket handled. Three new roles will make sure we count them properly.",
+     "url": "https://ticketfen.example/careers/metering",
+     "publisher": "ticketfen.example",
+     "date": "2026-07-28",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "trowelwise.example",
+   "name": "Trowelwise",
+   "domain": "trowelwise.example",
+   "sub": "software, Sacramento",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "why": "New head of data came over from the finance team",
+   "why_seller": "A leader with a finance background will care about numbers that tie out. Talk about totals and leave the tooling for later.",
+   "fact": "175",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 13.0,
+    "awareness": 0.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (520)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (14)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (14)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (175)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Our finance director's deputy is now head of data, on the grounds that nobody else reads the reports as closely.",
+     "url": "https://trowelwise.example/updates/people",
+     "publisher": "trowelwise.example",
+     "date": "2026-02-17",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "tansyhealth.example",
+   "name": "Tansy Health",
+   "domain": "tansyhealth.example",
+   "sub": "health technology, Minneapolis",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "why": "Lab results are loaded by scheduled scripts from 30 labs",
+   "why_seller": "Thirty labs means thirty file formats that can change without notice. Start with the five largest.",
+   "fact": "165",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Health",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 13.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (210)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (9)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (9)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (165)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Thirty partner labs send files on thirty schedules, and our cron table reflects every one of them.",
+     "url": "https://tansyhealth.example/careers/interfaces",
+     "publisher": "tansyhealth.example",
+     "date": "2026-11-10",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "juniperrail.example",
+   "name": "Juniper Rail",
+   "domain": "juniperrail.example",
+   "sub": "online marketplace, Omaha",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "why": "Hiring to track rail cars it sells space on",
+   "why_seller": "Car locations go stale within hours. Agree a freshness limit per railroad and alert on that alone.",
+   "fact": "120",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 10.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (370)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (10)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (10)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (120)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Three data jobs, each about the same thing: knowing where 11,000 rail cars are right now.",
+     "url": "https://juniperrail.example/jobs/car-location",
+     "publisher": "juniperrail.example",
+     "date": "2026-10-09",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "sandgrove.example",
+   "name": "Sandgrove",
+   "domain": "sandgrove.example",
+   "sub": "software, Tucson",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Help page tells users the nightly job may run late",
+   "why_seller": "Customers are told to expect late numbers, so somebody has given up on fixing it. That page is your opening line.",
+   "fact": "110",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 0.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (260)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (110)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Reports refresh when our nightly cron job completes. This is usually by 8 a.m. but can be noon on busy days.",
+     "url": "https://sandgrove.example/help/why-is-my-data-old",
+     "publisher": "sandgrove.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "yardarmsoftware.example",
+   "name": "Yardarm Software",
+   "domain": "yardarmsoftware.example",
+   "sub": "software, Norfolk",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "why": "Raised growth money for its ship repair planner",
+   "why_seller": "The pipelines are few and heavy. Offer a small plan for the ones that feed repair dates.",
+   "fact": "95",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 38.0,
+    "prize": 10.0,
+    "awareness": 7.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (890)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (16)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (16)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (95)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Yardarm raised $27 million from a shipping investor to sell its repair planner to European yards.",
+     "url": "https://harbortradepress.example/yardarm-growth",
+     "publisher": "harbortradepress.example",
+     "date": "2026-05-28",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "thimbleshop.example",
+   "name": "Thimbleshop",
+   "domain": "thimbleshop.example",
+   "sub": "online marketplace, Richmond",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Craft sellers get sales figures from a job run by hand",
+   "why_seller": "Running it by hand is a sign of a job people do not trust. Ask what goes wrong when they let it run alone.",
+   "fact": "90",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (160)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (90)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Sales figures update after we start the cron job, which someone does once coffee has been made.",
+     "url": "https://thimbleshop.example/sellers/faq",
+     "publisher": "thimbleshop.example",
+     "date": "2026-09-27",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "vaultmere.example",
+   "name": "Vaultmere",
+   "domain": "vaultmere.example",
+   "sub": "financial technology, Zurich",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "Very large team, but nothing public says it needs help",
+   "why_seller": "At 95 data staff it may have built its own monitoring. Find that out from an engineer before spending time here.",
+   "fact": "3,200",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 29.0,
+    "prize": 25.0,
+    "awareness": 0.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (4100)",
+      "note": "6 points"
+     },
+     {
+      "text": "data team (95)",
+      "note": "5 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (95)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (3200)",
+      "note": "10 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Data team",
+     "quote": "The data group grew to 95 at year end, across Zurich, Porto and Singapore.",
+     "url": "https://vaultmere.example/annual-review/people",
+     "publisher": "vaultmere.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "osierworks.example",
+   "name": "Osierworks",
+   "domain": "osierworks.example",
+   "sub": "software, Dublin",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "New head of data, though the pipeline count is small",
+   "why_seller": "With 85 pipelines the need may still be a year away. A short intro now keeps the door open.",
+   "fact": "85",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 23.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (140)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (85)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Say hello to our head of data, who has already renamed most of the dashboards.",
+     "url": "https://osierworks.example/blog/welcome-head-of-data",
+     "publisher": "osierworks.example",
+     "date": "2026-08-04",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "nightdesknews.example",
+   "name": "Nightdesk News",
+   "domain": "nightdesknews.example",
+   "sub": "media, Washington",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Corrected an election map fed by a delayed county file",
+   "why_seller": "Newsrooms fear a public correction most of all. Keep the talk to live events and the feeds behind them.",
+   "fact": "240",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Media",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 32.0,
+    "prize": 13.0,
+    "awareness": 15.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (1500)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (18)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (18)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (240)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     },
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "For 35 minutes our county map showed results from an earlier file. The totals on air were not affected.",
+     "url": "https://nightdesknews.example/corrections/county-map",
+     "publisher": "nightdesknews.example",
+     "date": "2026-11-05",
+     "date_note": ""
+    },
+    {
+     "label": "Orchestration",
+     "quote": "Between elections, the data desk runs on cron. During one, it runs on people.",
+     "url": "https://nightdesknews.example/product/how-we-publish-results",
+     "publisher": "nightdesknews.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "harrowgateapps.example",
+   "name": "Harrowgate Apps",
+   "domain": "harrowgateapps.example",
+   "sub": "software, York",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "why": "Three data openings on a team of six",
+   "why_seller": "The team is under your usual size today and growing by half. Check back when the first two hires have started.",
+   "fact": "160",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 9.0,
+    "awareness": 11.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (220)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (160)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Our data team is six people. By spring we would like it to be nine.",
+     "url": "https://harrowgateapps.example/jobs",
+     "publisher": "harrowgateapps.example",
+     "date": "2026-10-15",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "mendhamlabs.example",
+   "name": "Mendham Labs",
+   "domain": "mendhamlabs.example",
+   "sub": "health technology, Princeton",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "why": "Large lab group still on its own servers, no event found",
+   "why_seller": "Without a cloud warehouse the fit is partial. Watch for a migration notice before calling.",
+   "fact": "390",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Health",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 26.0,
+    "prize": 21.0,
+    "awareness": 0.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (3400)",
+      "note": "6 points"
+     },
+     {
+      "text": "data team (52)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (52)",
+      "note": "15 points"
+     },
+     {
+      "text": "pipelines (390)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Pipelines",
+     "quote": "Data services maintains 390 scheduled interfaces between instruments, records and billing.",
+     "url": "https://mendhamlabs.example/it/data-services",
+     "publisher": "mendhamlabs.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "hobbinet.example",
+   "name": "Hobbinet",
+   "domain": "hobbinet.example",
+   "sub": "online marketplace, Cardiff",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "why": "Model train marketplace that runs every job from cron",
+   "why_seller": "A pleasant fit in all but size. Send the datasheet and let them come to you.",
+   "fact": "75",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 23.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (140)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (75)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "We are nine engineers and a crontab, and we would like to be ten engineers and something else.",
+     "url": "https://hobbinet.example/about/jobs",
+     "publisher": "hobbinet.example",
+     "date": "2026-06-27",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "plumbob.example",
+   "name": "Plumbob",
+   "domain": "plumbob.example",
+   "sub": "software, Tulsa",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Raised seed money for site survey software",
+   "why_seller": "It is too early for monitoring with 60 pipelines. Keep it on the list for the next round.",
+   "fact": "60",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 31.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (150)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (60)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Survey startup Plumbob raised a $6 million seed round and has a five-person data team already.",
+     "url": "https://softwareledger.example/plumbob-seed",
+     "publisher": "softwareledger.example",
+     "date": "2026-04-02",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "sundogsports.example",
+   "name": "Sundog Sports",
+   "domain": "sundogsports.example",
+   "sub": "media, Denver",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "why": "Hiring three people to run live score feeds",
+   "why_seller": "Scores are fast and mistakes are public, yet media budgets are thin. Offer a plan for match days only.",
+   "fact": "180",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Media",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 32.0,
+    "prize": 13.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (450)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (12)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (12)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (180)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Three live data jobs. Weekends required, for reasons that will be obvious to anyone who follows sport.",
+     "url": "https://sundogsports.example/careers/live-data",
+     "publisher": "sundogsports.example",
+     "date": "2026-08-22",
+     "date_note": ""
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "binderyone.example",
+   "name": "Bindery One",
+   "domain": "binderyone.example",
+   "sub": "software, Milwaukee",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "New head of data at a small print planning company",
+   "why_seller": "The hire is recent and the setup is small. One friendly message is enough for now.",
+   "fact": "70",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 23.0,
+    "prize": 6.0,
+    "awareness": 0.0,
+    "timing": 9.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (120)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (70)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     },
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a new data leader is setting the platform roadmap, our assumption",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Bindery One, which plans jobs for 300 print shops, has a head of data for the first time.",
+     "url": "https://printtrade.example/bindery-one-data",
+     "publisher": "printtrade.example",
+     "date": "2026-06-09",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "stallfinder.example",
+   "name": "Stallfinder",
+   "domain": "stallfinder.example",
+   "sub": "online marketplace, Lisbon",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Food stall marketplace with fresh funding",
+   "why_seller": "Funding came before the data team did. Wait for the first data engineer to be hired.",
+   "fact": "65",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 23.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (130)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (6)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (65)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "We raised €8 million to list every market stall in Portugal and Spain, and to know which ones have run out of pastries.",
+     "url": "https://stallfinder.example/noticias/funding-en",
+     "publisher": "stallfinder.example",
+     "date": "2026-10-21",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "latchford.example",
+   "name": "Latchford",
+   "domain": "latchford.example",
+   "sub": "software, Reading",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "No event found, and its reports run in an old server room",
+   "why_seller": "Nothing suggests a change is coming. Leave it until a job post or a hire appears.",
+   "fact": "100",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 34.0,
+    "prize": 10.0,
+    "awareness": 0.0,
+    "timing": 0.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (740)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (13)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (13)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (100)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": []
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Data team",
+     "quote": "Data and reporting: thirteen people looking after a hundred feeds from our own machine room.",
+     "url": "https://latchford.example/company/teams",
+     "publisher": "latchford.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "quarterlight.example",
+   "name": "Quarterlight",
+   "domain": "quarterlight.example",
+   "sub": "media, Bath",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "why": "Film archive that updates rights data by script",
+   "why_seller": "Rights errors are costly, but four people run everything. Point them to the free plan.",
+   "fact": "55",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Media",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 17.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (90)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (4)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (4)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (55)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Rights and royalties are refreshed weekly by a script on a timer. Please do not turn off the computer it lives on.",
+     "url": "https://quarterlight.example/vacancies/archive-systems",
+     "publisher": "quarterlight.example",
+     "date": "2026-09-02",
+     "date_note": ""
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "vitalcote.example",
+   "name": "Vitalcote",
+   "domain": "vitalcote.example",
+   "sub": "health technology, Tampa",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "why": "No event found, small data team for its size",
+   "why_seller": "The team is just under the size that buys. A new head of data would change the picture.",
+   "fact": "80",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 29.0,
+    "prize": 6.0,
+    "awareness": 7.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (390)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (7)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (80)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Pipelines",
+     "quote": "Eighty documented data flows connect the coating lab, our customers' portals and the warehouse.",
+     "url": "https://vitalcote.example/security/data-flow",
+     "publisher": "vitalcote.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "restwellsleep.example",
+   "name": "Restwell Sleep",
+   "domain": "restwellsleep.example",
+   "sub": "health technology, Eugene",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "why": "Sleep clinic chain raised money for new sites",
+   "why_seller": "New clinics bring new feeds next year. Set a reminder for the summer.",
+   "fact": "70",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Health",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 29.0,
+    "prize": 6.0,
+    "awareness": 0.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (170)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (70)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Restwell Sleep will open twelve clinics with a $19 million investment announced on Tuesday.",
+     "url": "https://clinicbusiness.example/restwell-expansion",
+     "publisher": "clinicbusiness.example",
+     "date": "2026-02-10",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "marqueeandvine.example",
+   "name": "Marquee and Vine",
+   "domain": "marqueeandvine.example",
+   "sub": "media, Nashville",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "No event found at this ticket and venue publisher",
+   "why_seller": "Fit is thin outside of ticket sales. Only call if a ticketing contact comes to you.",
+   "fact": "70",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Media",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 32.0,
+    "prize": 10.0,
+    "awareness": 0.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (260)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (8)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (8)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (70)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Data team",
+     "quote": "Eight of us work on audience data, and all eight can also run a box office.",
+     "url": "https://marqueeandvine.example/about/people",
+     "publisher": "marqueeandvine.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "reelandrod.example",
+   "name": "Reelandrod",
+   "domain": "reelandrod.example",
+   "sub": "online marketplace, Duluth",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Tackle marketplace whose stock counts sync by cron",
+   "why_seller": "Friendly, small and a year or two early. The free plan covers what it has.",
+   "fact": "50",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 23.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 0.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (85)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (4)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (4)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (50)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Stock counts sync by cron every fifteen minutes. If yours look wrong, wait for quarter past.",
+     "url": "https://reelandrod.example/shop-owners/stock-sync",
+     "publisher": "reelandrod.example",
+     "date": "2026-04-19",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "broadsheetnine.example",
+   "name": "Broadsheet Nine",
+   "domain": "broadsheetnine.example",
+   "sub": "media, Leeds",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230f766e'/%3E%3Cpath d='M16 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23e6fff8'/%3E%3C/svg%3E",
+   "why": "Regional newspaper group, no event found",
+   "why_seller": "The size is there and the need is hard to see. Reader revenue data is the only likely way in.",
+   "fact": "130",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Media",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 22.0,
+    "prize": 14.0,
+    "awareness": 0.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (5200)",
+      "note": "6 points"
+     },
+     {
+      "text": "data team (22)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (22)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (130)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Staff",
+     "quote": "Nine titles, 5,200 staff, and presses in four towns.",
+     "url": "https://broadsheetnine.example/group/facts",
+     "publisher": "broadsheetnine.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "pebblepoint.example",
+   "name": "Pebblepoint",
+   "domain": "pebblepoint.example",
+   "sub": "software, Boise",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23ffffff'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%232456e6' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "No event found, and only three people work on data",
+   "why_seller": "Nothing here suggests a need. Leave it for the yearly refresh.",
+   "fact": "60",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 19.0,
+    "prize": 6.0,
+    "awareness": 0.0,
+    "timing": 0.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (110)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (3)",
+      "note": "3 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (3)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (60)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": []
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Data team",
+     "quote": "Our analysts, all three of them, sit next to support so that questions reach them quickly.",
+     "url": "https://pebblepoint.example/about",
+     "publisher": "pebblepoint.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "bellwater.example",
+   "name": "Bellwater",
+   "domain": "bellwater.example",
+   "sub": "health technology, Milwaukee",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Cpath d='M16 6v20M6 16h20' stroke='%232f6f4f' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Wants three engineers to connect 40 dialysis centers",
+   "why_seller": "Treatment data comes from machines in 40 places, and any one can stop sending. Offer an alert for silence as well as for errors.",
+   "fact": "210",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": 36.0,
+    "prize": 17.0,
+    "awareness": 0.0,
+    "timing": 5.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (820)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (24)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (24)",
+      "note": "11 points"
+     },
+     {
+      "text": "pipelines (210)",
+      "note": "6 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (3)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Director of Data Engineering",
+   "owner_basis": "a team this size has a dedicated engineering lead, our assumption",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Three data engineers to join up treatment records from forty centers, no two of which bought the same machines.",
+     "url": "https://bellwater.example/careers/device-data",
+     "publisher": "bellwater.example",
+     "date": "2026-07-08",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "tallyhoe.example",
+   "name": "Tallyhoe",
+   "domain": "tallyhoe.example",
+   "sub": "financial technology, Lexington",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffd9c2'/%3E%3Cpath d='M9 24V13m7 11V8m7 16v-7' stroke='%238a2d0b' stroke-width='5'/%3E%3C/svg%3E",
+   "why": "Horse syndicate accounts that settle by a weekly script",
+   "why_seller": "Five people cannot run another tool today. Share the cron wrapper, which is free, and check in next year.",
+   "fact": "80",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": 25.0,
+    "prize": 6.0,
+    "awareness": 11.0,
+    "timing": 2.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (95)",
+      "note": "4 points"
+     },
+     {
+      "text": "data team (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (5)",
+      "note": "3 points"
+     },
+     {
+      "text": "pipelines (80)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (1)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Owners are paid on Fridays, once the weekly settlement script has run and one of us has looked it over.",
+     "url": "https://tallyhoe.example/help/settlement",
+     "publisher": "tallyhoe.example",
+     "date": "2026-08-03",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "coldharbourfreightbank.example",
+   "name": "Coldharbour Freight Bank",
+   "domain": "coldharbourfreightbank.example",
+   "sub": "financial technology, Hull",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2312355b'/%3E%3Cpath d='M7 21V11l9-5 9 5v10l-9 5z' fill='%23ffd447'/%3E%3C/svg%3E",
+   "why": "Raised funding to lend against cargo while it is at sea",
+   "why_seller": "Loans are priced from ship positions, so an old position is a bad loan. Freshness is the whole conversation.",
+   "fact": "130",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": 40.0,
+    "prize": 10.0,
+    "awareness": 7.0,
+    "timing": 7.0
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (260)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (9)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (9)",
+      "note": "7 points"
+     },
+     {
+      "text": "pipelines (130)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "managed orchestrator, no monitoring",
+      "note": "7 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     },
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": null,
+   "note": "",
+   "owner": "Head of Data",
+   "owner_basis": "a small team buys at the top, our assumption",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Coldharbour has secured £25 million to lend against cargo that has not yet reached port.",
+     "url": "https://lendingpost.example/coldharbour",
+     "publisher": "lendingpost.example",
+     "date": "2026-11-19",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "underpostinsurance.example",
+   "name": "Underpost Insurance",
+   "domain": "underpostinsurance.example",
+   "sub": "financial technology, Des Moines",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffffff'/%3E%3Ccircle cx='11' cy='16' r='5' fill='%23d7263d'/%3E%3Ccircle cx='22' cy='16' r='5' fill='%23d7263d' opacity='.6'/%3E%3C/svg%3E",
+   "why": "Announced a data incident, but the notice has been taken down",
+   "why_seller": "The news report is promising and the detail is gone. Ask for the notice before you score it.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (610)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (30)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (30)",
+      "note": "11 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Underpost Insurance mailed renewal letters with last year's premiums and blamed a data load that did not complete.",
+     "url": "https://insurancecourier.example/underpost-letters",
+     "publisher": "insurancecourier.example",
+     "date": "2026-07-31",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "coinbury.example",
+   "name": "Coinbury",
+   "domain": "coinbury.example",
+   "sub": "financial technology, Miami",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%233a3a3f'/%3E%3Cpath d='M9 9l14 14M23 9 9 23' stroke='%237fe3ff' stroke-width='4.500'/%3E%3C/svg%3E",
+   "why": "Four data openings, but team size and stack are hidden",
+   "why_seller": "The roles look right. One call with a recruiter would show how big the team is.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (480)",
+      "note": "12 points"
+     }
+    ],
+    "prize": [],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": [
+     {
+      "text": "open data roles (4)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Data Engineer (4). Location: Miami. Details shared at interview.",
+     "url": "https://coinbury.example/careers",
+     "publisher": "coinbury.example",
+     "date": "2026-10-13",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "gavelstone.example",
+   "name": "Gavelstone",
+   "domain": "gavelstone.example",
+   "sub": "online marketplace, Edinburgh",
+   "tag": "leader",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "New head of data named, with little else on its site",
+   "why_seller": "The hire is a real reason to call. Read the job ads next month to learn what they run.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Marketplaces",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (330)",
+      "note": "12 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "new head of data",
+      "note": "7 points"
+     }
+    ]
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "New head of data",
+     "quote": "Gavelstone's appointment of a head of data ends a search that began in January.",
+     "url": "https://auctionreview.example/gavelstone",
+     "publisher": "auctionreview.example",
+     "date": "2026-10-30",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "ovalis.example",
+   "name": "Ovalis",
+   "domain": "ovalis.example",
+   "sub": "health technology, Basel",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Five data openings in German that still need reading",
+   "why_seller": "Only the job titles have been read so far. A German reader could score this one in ten minutes.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (950)",
+      "note": "12 points"
+     }
+    ],
+    "prize": [],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (5)",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Five open positions: Data Engineer (m/w/d), Basel, starting as soon as possible.",
+     "url": "https://ovalis.example/karriere",
+     "publisher": "ovalis.example",
+     "date": "2026-09-21",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "marlowdesk.example",
+   "name": "Marlowdesk",
+   "domain": "marlowdesk.example",
+   "sub": "software, Melbourne",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "Raised funding, but its engineering pages need a login",
+   "why_seller": "Funding and team size fit. What they run on is behind a login, so ask on the first call.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (420)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (16)",
+      "note": "10 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (16)",
+      "note": "7 points"
+     }
+    ],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "funding in last 12 months",
+      "note": "5 points"
+     }
+    ]
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Help desk maker Marlowdesk raised A$33 million and said it would double its product team.",
+     "url": "https://softwareledger.example/marlowdesk-raises",
+     "publisher": "softwareledger.example",
+     "date": "2026-06-03",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "nettlefinance.example",
+   "name": "Nettle Finance",
+   "domain": "nettlefinance.example",
+   "sub": "financial technology, Leicester",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "Site was being rebuilt on the day it was read",
+   "why_seller": "Come back when the new site is up. The old one named 90 pipelines and little else.",
+   "fact": "90",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Finance",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "financial technology",
+      "note": "14 points"
+     },
+     {
+      "text": "size (150)",
+      "note": "12 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "pipelines (90)",
+      "note": "3 points"
+     }
+    ],
+    "awareness": [],
+    "timing": []
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Pipelines",
+     "quote": "Our 90 pipelines move four million records on a normal night.",
+     "url": "https://nettlefinance.example/old/engineering",
+     "publisher": "nettlefinance.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "pinfold.example",
+   "name": "Pinfold",
+   "domain": "pinfold.example",
+   "sub": "software, Christchurch",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "One old talk mentions cron, and nothing since then",
+   "why_seller": "The talk may be out of date. Confirm that the jobs still run that way before you use it.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "software company",
+      "note": "12 points"
+     },
+     {
+      "text": "size (200)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (8)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (8)",
+      "note": "7 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "homegrown cron jobs",
+      "note": "11 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Sheep are weighed at the gate. The numbers reach us by cron, usually before the sheep reach the paddock.",
+     "url": "https://pinfold.example/talks/farm-data",
+     "publisher": "pinfold.example",
+     "date": "2025-12-04",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "dosegate.example",
+   "name": "Dosegate",
+   "domain": "dosegate.example",
+   "sub": "health technology, Lyon",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%232456e6'/%3E%3Cpath d='M8 8h7v7H8zM17 17h7v7h-7z' fill='%23ffffff'/%3E%3Cpath d='M17 8h7v7h-7z' fill='%23ffffff' opacity='.5'/%3E%3C/svg%3E",
+   "why": "Two data roles, on a careers page that shows only titles",
+   "why_seller": "Pharmacy data is a good match in theory. Get the job text before deciding.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Health",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "health technology",
+      "note": "10 points"
+     },
+     {
+      "text": "size (310)",
+      "note": "12 points"
+     },
+     {
+      "text": "runs a cloud warehouse",
+      "note": "4 points"
+     }
+    ],
+    "prize": [],
+    "awareness": [],
+    "timing": [
+     {
+      "text": "open data roles (2)",
+      "note": "2 points"
+     }
+    ]
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Current vacancies: Data Engineer, Senior Data Engineer, Pharmacist.",
+     "url": "https://dosegate.example/en/careers",
+     "publisher": "dosegate.example",
+     "date": "2026-08-12",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  },
+  {
+   "id": "crateful.example",
+   "name": "Crateful",
+   "domain": "crateful.example",
+   "sub": "online marketplace, Oakland",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23fff1b8'/%3E%3Cpath d='M8 14a8 8 0 0 1 16 0v10H8z' fill='%236b2fb3'/%3E%3C/svg%3E",
+   "why": "Apologized for wrong wine prices without saying what went wrong",
+   "why_seller": "The apology is real and the cause is missing. Find its engineering page before you score it.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Marketplaces",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "online marketplace",
+      "note": "12 points"
+     },
+     {
+      "text": "size (270)",
+      "note": "12 points"
+     },
+     {
+      "text": "data team (11)",
+      "note": "10 points"
+     }
+    ],
+    "prize": [
+     {
+      "text": "data engineers (11)",
+      "note": "7 points"
+     }
+    ],
+    "awareness": [
+     {
+      "text": "public data incident write-up",
+      "note": "4 points"
+     }
+    ],
+    "timing": []
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Full cases were listed at the price of one bottle this weekend. We are sorry, and still finding out why.",
+     "url": "https://crateful.example/notes/weekend-prices",
+     "publisher": "crateful.example",
+     "date": "2026-09-15",
+     "date_note": ""
+    }
+   ],
+   "group": "Marketplaces"
+  },
+  {
+   "id": "driftwoodmedia.example",
+   "name": "Driftwood Media",
+   "domain": "driftwoodmedia.example",
+   "sub": "media, Savannah",
+   "tag": "none",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b1b1e'/%3E%3Cpath d='M8 23 16 8l8 15z' fill='%23ff8fab'/%3E%3C/svg%3E",
+   "why": "No engineering page and no job posts were found",
+   "why_seller": "There is too little to go on. Skip it unless someone there gets in touch.",
+   "fact": "",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Media",
+    "orchestration": "Not known"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {
+    "fit": [
+     {
+      "text": "media company",
+      "note": "6 points"
+     },
+     {
+      "text": "size (340)",
+      "note": "12 points"
+     }
+    ],
+    "prize": [],
+    "awareness": [],
+    "timing": []
+   },
+   "held": "research",
+   "note": "Its public pages have not said enough yet, so it has no score.",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Staff",
+     "quote": "We are 340 people making programs about boats, marshes and the occasional murder.",
+     "url": "https://driftwoodmedia.example/about",
+     "publisher": "driftwoodmedia.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "sablecrest.example",
+   "name": "Sablecrest",
+   "domain": "sablecrest.example",
+   "sub": "financial technology, Frankfurt",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23cfe8ff'/%3E%3Cpath d='M6 20c4-10 7-10 10-4s6 6 10-4' fill='none' stroke='%2312355b' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Named as a customer on the Tracewell site",
+   "why_seller": "Already a customer, so it is out of the ranking. Pass anything new here to the account manager.",
+   "fact": "1,100",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "1,000 or more",
+    "industry": "Finance",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: existing customer",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Six data engineers to finish moving us off scheduled scripts. Monitoring is already in place.",
+     "url": "https://sablecrest.example/careers/data",
+     "publisher": "sablecrest.example",
+     "date": "2026-10-05",
+     "date_note": ""
+    }
+   ],
+   "group": "Finance"
+  },
+  {
+   "id": "glasslineanalytics.example",
+   "name": "Glassline Analytics",
+   "domain": "glasslineanalytics.example",
+   "sub": "software, San Jose",
+   "tag": "hiring",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23f4c430'/%3E%3Cpath d='M10 7v18l13-9z' fill='%231b1b1e'/%3E%3C/svg%3E",
+   "why": "Sells its own data quality alerts to the same buyers",
+   "why_seller": "This is a competitor. Track its hiring and pricing pages, and keep it out of any campaign.",
+   "fact": "300",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "300 to 999",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: competitor",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Open data roles",
+     "quote": "Help us tell data teams about bad data before their users do. Five roles open.",
+     "url": "https://glasslineanalytics.example/careers",
+     "publisher": "glasslineanalytics.example",
+     "date": "2026-08-26",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "wrenfield.example",
+   "name": "Wrenfield",
+   "domain": "wrenfield.example",
+   "sub": "software, Albany",
+   "tag": "incident",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%238b1e3f'/%3E%3Cpath d='M8 24V8h8a5 5 0 0 1 0 10H8' fill='none' stroke='%23ffc6d9' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Its status page thanks Tracewell for an early warning",
+   "why_seller": "Already a customer. The status note could make a good public story if they agree to one.",
+   "fact": "200",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: existing customer",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Public data incident write-up",
+     "quote": "Import delays were spotted by our Tracewell monitor at 05:52 and fixed before opening hours.",
+     "url": "https://wrenfield.example/status/april-17",
+     "publisher": "wrenfield.example",
+     "date": "2026-04-17",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "checksumhouse.example",
+   "name": "Checksum House",
+   "domain": "checksumhouse.example",
+   "sub": "software, Tallinn",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%236b2fb3'/%3E%3Cpath d='M16 6a10 10 0 0 1 0 20z' fill='%23f7e9ff'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23f7e9ff' stroke-width='3'/%3E%3C/svg%3E",
+   "why": "Open-source data checks with a paid hosted version",
+   "why_seller": "A competitor at the small end. Worth reading its release notes, and not worth a call.",
+   "fact": "120",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "50 to 299",
+    "industry": "Software",
+    "orchestration": "Nothing named"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: competitor",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Hosted Checksum is out of beta, and a €5 million round will keep the open version free.",
+     "url": "https://checksumhouse.example/blog/hosted-is-here",
+     "publisher": "checksumhouse.example",
+     "date": "2026-03-26",
+     "date_note": ""
+    }
+   ],
+   "group": "Software"
+  },
+  {
+   "id": "saltmarshmedia.example",
+   "name": "Saltmarsh Media",
+   "domain": "saltmarshmedia.example",
+   "sub": "media, Norwich",
+   "tag": "cron",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23205c3b'/%3E%3Cpath d='M7 9h18v11H15l-5 5v-5H7z' fill='%23b9f28c'/%3E%3C/svg%3E",
+   "why": "A 38-person studio, under the size limit",
+   "why_seller": "Fewer than 50 staff, so the rules leave it out. It would come back in by itself if it grew.",
+   "fact": "40",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "Under 50",
+    "industry": "Media",
+    "orchestration": "Homemade cron"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: under 50 employees",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Orchestration",
+     "quote": "Subscriber numbers are pulled each night by cron and printed for the kitchen wall.",
+     "url": "https://saltmarshmedia.example/studio/tools",
+     "publisher": "saltmarshmedia.example",
+     "date": "",
+     "date_note": "read 2026-12-01"
+    }
+   ],
+   "group": "Media"
+  },
+  {
+   "id": "scriptwell.example",
+   "name": "Scriptwell",
+   "domain": "scriptwell.example",
+   "sub": "health technology, Galway",
+   "tag": "funding",
+   "icon": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e4572e'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='%23fff4e6' stroke-width='4'/%3E%3C/svg%3E",
+   "why": "Pharmacy startup with 44 staff, just under the limit",
+   "why_seller": "It misses the 50-person rule by six. Check the headcount again in spring.",
+   "fact": "85",
+   "fact_label": "pipelines",
+   "fact_missing": "Not found",
+   "facets": {
+    "size": "Under 50",
+    "industry": "Health",
+    "orchestration": "Managed scheduler"
+   },
+   "parts": {
+    "fit": null,
+    "prize": null,
+    "awareness": null,
+    "timing": null
+   },
+   "receipt": {},
+   "held": "out",
+   "note": "Ruled out: under 50 employees",
+   "owner": "",
+   "owner_basis": "",
+   "evidence": [
+    {
+     "label": "Funding in the last 12 months",
+     "quote": "Scriptwell raised €3 million to pilot repeat prescriptions with sixty Irish pharmacies.",
+     "url": "https://clinicbusiness.example/scriptwell-pilot",
+     "publisher": "clinicbusiness.example",
+     "date": "2026-09-17",
+     "date_note": ""
+    }
+   ],
+   "group": "Health"
+  }
+ ],
+ "csv": [
+  [
+   "rank",
+   "rank"
+  ],
+  [
+   "company",
+   "name"
+  ],
+  [
+   "domain",
+   "domain"
+  ],
+  [
+   "score",
+   "total"
+  ],
+  [
+   "tier",
+   "tier"
+  ],
+  [
+   "fit_points",
+   "part.fit"
+  ],
+  [
+   "prize_points",
+   "part.prize"
+  ],
+  [
+   "awareness_points",
+   "part.awareness"
+  ],
+  [
+   "timing_points",
+   "part.timing"
+  ],
+  [
+   "size",
+   "facet.size"
+  ],
+  [
+   "industry",
+   "facet.industry"
+  ],
+  [
+   "orchestration",
+   "facet.orchestration"
+  ],
+  [
+   "reason_now",
+   "tag"
+  ],
+  [
+   "why",
+   "why"
+  ],
+  [
+   "likely_owner",
+   "owner"
+  ],
+  [
+   "quote",
+   "ev.quote"
+  ],
+  [
+   "source_url",
+   "ev.url"
+  ],
+  [
+   "source_date",
+   "ev.date"
+  ],
+  [
+   "all_sources",
+   "evidence"
+  ],
+  [
+   "note",
+   "note"
+  ]
+ ]
+}

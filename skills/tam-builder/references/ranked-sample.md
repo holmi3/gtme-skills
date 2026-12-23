@@ -2,7 +2,7 @@
 
 A ranked sample is a small version of the TAM (about 40 to 100 accounts, or about 200 for a larger run) built for one seller from public pages only, to show in an outreach message or a first meeting: "here is who you should call first, and why". It skips the interview, the tuning loop and the briefs of the full build, so its rules carry the weight. Every rule below came from a review that caught a real mistake.
 
-The kit is in `sample/`: `rank_sample.py` scores, orders and checks the rows; `build_page.py` and `rankpage.html` make one self-contained page; `tests.js` tests that page; `record.js` and `scenes.py` film it as a GIF. `sample/example/` runs the whole thing on an invented seller.
+`sample/rank_sample.py` scores, orders and checks the rows. The page comes from the kit in `page/`, in a design made for this seller (`bespoke-page.md`). `sample/example/` runs the whole thing on an invented seller with its own invented website.
 
 ## Steps
 
@@ -13,8 +13,8 @@ The kit is in `sample/`: `rank_sample.py` scores, orders and checks the rows; `b
 5. **Exclude before you rank, and say why.** The seller itself, companies it names as customers, sponsors or partners, its owners and resellers, and rival vendors go in `excluded` with a reason. Search the seller's site, blog and newsroom for each ranked name one by one: customer pages miss a lot.
 6. **Run `rank_sample.py`.** It moves any row that fails a check into `excluded` with the reason, scores the rest, orders them and stops if the top rows are not clean.
 7. **Customer-fit check.** Score the seller's named customers blind with the same size rule, next to a few small firms that should not fit (the example computes it from `example/customers.json`). Report the medians and the misses on the page. If customers do not score where the sample sits, the size rule is wrong: fix it before anyone sees the page.
-8. **Build, test, film.** Make the page with `build_page.py` (copy `sample/example/make_example.py`), run `node sample/tests.js <page.html> <accounts.json>` at 1280 px and 390 px until it passes, then `node sample/record.js <page.html> <frames>` and encode the GIF and MP4 (commands in `sample/README.md`). Check `scenes.py` output: the first frame is a working page, not a title card, and every caption stays up at least 1.5 seconds.
-9. **Fresh review.** Someone who did not build it re-opens every link in the top rows and a spread of the rest, checks each quote is on its page, each size matches its source and date, and the page says nothing the data cannot back. At most two correction rounds; then ship what passes and list what is open.
+8. **Design, build and test the page.** Follow `bespoke-page.md`: study the seller's live site first, then turn the rows into `data.json` with `page/from_sample.py`, design the page, build it and run `page/tests.js` until it passes.
+9. **Fresh review.** Someone who did not build it re-opens every link in the top rows and a spread of the rest, checks each quote is on its page, each size matches its source and date, and the page says nothing the data cannot back. They also answer the two design questions in `bespoke-page.md`. At most two correction rounds; then ship what passes and list what is open.
 
 ## Rules (each one caught a real mistake)
 
@@ -26,17 +26,17 @@ The kit is in `sample/`: `rank_sample.py` scores, orders and checks the rows; `b
 | Every event has a dated year, and last year's event scores as last year's event. | An old event scored like a current one and lifted a row into the top tier. | `rank_sample.py` (`event_year`, `old_event_sigs`) |
 | Drop rows whose event has nothing to do with the seller's offer. | Off-topic events (a store opening for a phone-system seller) filled the list. | judgment: set `off_offer` on the row and `rank_sample.py` excludes it |
 | The first five rows are scored, whole-company, and have no rival named. | A switch play once sat at #1. | `rank_sample.py --top-clean` |
-| Switch plays (a rival names the account on a public page) get a tag and sit last in their tier, after clean and unit rows, with the rival's page linked. Any row with a rival named is a switch play. | Readers need to see why the row is different. | `rank_sample.py` order, `tests.js` tag test |
+| Switch plays (a rival names the account on a public page) get a tag and sit last in their tier, after clean and unit rows, with the rival's page linked. Any row with a rival named is a switch play. | Readers need to see why the row is different. | `rank_sample.py` order, `page/tests.js` |
 | No person names in URLs. | A quote link carried an executive's name in its slug. | `rank_sample.py --names` (a private, local file; never commit it) |
 | No builder notes on the page or in its embedded data. | Working notes ("blocking", "backfill") were found inside the page's JSON. | `rank_sample.py`: only `PUBLIC_FIELDS` reach the page, and a word list is checked in their text (not in quotes); the method text you write is review only |
-| No "ICP" on the page; say "inferred profile". | You were not given the seller's ICP. | `tests.js` |
-| Contacts are "a next step", never included or downloadable; the CSV is a "preview" of the rows on screen. | The page must not promise what it does not hold. | `rankpage.html`, `tests.js` |
-| Unknown size is its own group, never the lowest tier. | Missing data is not a low score. | `rank_sample.py`, `tests.js` |
-| No "not a customer" claims; say "status unknown" when the seller's pages were checked and nothing was found. | Public pages do not list every customer. | review only (the example's method text shows the wording) |
+| No "ICP" on the page; say "inferred profile". | You were not given the seller's ICP. | `page/build.py`, `page/tests.js` |
+| Contacts are "a next step", never included or downloadable; the CSV holds the rows on screen and nothing else. | The page must not promise what it does not hold. | contacts: review only; the CSV: `page/tests.js` |
+| Unknown size is its own group, never the lowest tier. | Missing data is not a low score. | `rank_sample.py`, `page/tests.js` |
+| No "not a customer" claims; say "status unknown" when the seller's pages were checked and nothing was found. | Public pages do not list every customer. | `page/build.py` |
 | Use the seller's own rules on the #1 row (for example, a unit president is not a company-wide buyer). | A top row once failed the seller's own definition. | review only (step 9) |
 
 ## What a sample says and does not say
 
 - Say: "ranked account sample", "Prepared <month> · source dates shown", the count per tier, the date every link was re-opened.
-- Do not say: "whole TAM", "your ICP", "verified" without a date, "saved" for a CSV preview, or any number not in the data.
+- Do not say: "whole TAM", "your ICP", "verified" without a date, or any number not in the data.
 - In the outreach message, describe the sample in one line from the data (how many companies, ranked by what), and end on one yes/no question, for example "Want the full list?".

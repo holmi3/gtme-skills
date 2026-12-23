@@ -44,6 +44,8 @@ Python 3.8+ (standard library) and Node with Playwright.
 - Open row `.detail > .quote, .explain > .matters .parts(.part) .when(.year > .axis .fade .mark .m) .note .more`.
 - Hover card `.tip > .top(.name .n) p dl`, CSV `dialog.csv`, buttons `.btn(.quiet)`, `.next`, `.empty`.
 
+These names are the engine's. In your own markup avoid `.top`, `.bar`, `.mark`, `.row`, `.tag` and `.note`, or your styles will land on its parts.
+
 ## The big picture in `look.js`
 ```js
 TAM.picture({

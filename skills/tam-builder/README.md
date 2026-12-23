@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/hero.png" alt="TAM builder: three ranked account pages, one per market, each in its own colors" width="100%">
+<img src="docs/images/hero.png" alt="TAM builder: three ranked account pages for three invented companies, each designed from that company's own website" width="100%">
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-0f766e.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8%2B%2C%20standard%20library-1d3b53.svg)](#quick-start)
@@ -21,31 +21,46 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent rea
 - **A reason for every score.** Open a row and see the points line by line: "fit 33 = 12 B2B software + 12 size (640) + ...".
 - **Quotes that check out.** Facts come word for word from public pages. A script throws out any quote that isn't on the saved page.
 - **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it came from.
-- **A page in the client's own look.** It reads the homepage for colors, fonts and corner shape, builds a light and a dark theme, and checks the contrast. One HTML file that opens from disk.
-- **Weights you can drag in the meeting.** Move a slider and the list re-sorts on the spot; the panel then says which model edits give the same result.
+- **A page designed for that one company.** The agent opens their live site, studies how it looks, and designs the page from it: their colors and type, and one big picture where every account is a mark. The next company gets a new design. One HTML file that opens from disk.
+- **A working page for your own team,** with a slider for every scoring rule, charts and a history of every run.
+- **Weights you can drag in the meeting.** Move the points or the cut-offs and the list ranks again on the spot. On the working page, a panel says which model edits give the same result.
 - **The tools you already pay for, or none.** It asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export, uses the ones you have and falls back to free public pages for the rest.
 - **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
-- **A short ranked sample for outreach,** when a full build is too much: 40 to 200 accounts for one seller, size plus a dated event, every size and quote linked, tested at desktop and phone widths and filmed into a GIF from the page itself ([`sample/`](sample/)).
+- **A short ranked sample for outreach,** when a full build is too much: 40 to 200 accounts for one seller, size plus a dated event, every size and quote linked, on a page made for that seller ([`sample/`](sample/)).
 - **A person signs off** after stages 1, 4, 7 and 8. Nothing is sent or synced to a CRM without a yes.
 
 ## See it
 
-Three demo pages built with this skill, and the capstone page it grew out of. Binwright is full size, in the built-in canvas look; the two client demos take on their client's colors.
+### The page a client sees
+
+Three invented companies, each with its own invented website (left) and the account page made from it (right). The working parts are the same in all three, and the design is new each time.
 
 <table>
 <tr>
-<td colspan="2"><img src="docs/images/binwright.png" alt="Binwright demo page: the scoring graph, with part cards and sliders feeding the score, feeding a full bar graph of 1,582 scored totals and the band counts"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 1,800 made-up distributors scored on fit, need, timing and access, with the scoring graph, both charts and a score history of four runs.</td>
+<td><img src="docs/images/callbright.png" alt="Callbright's invented homepage beside its account page, where the accounts are cords on a telephone switchboard"><br><b>Callbright</b>: cloud phones and contact centers. The picture is a switchboard, and each account is a cord. <a href="sample/example/">Files</a></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/images/dispatchly.png" alt="Dispatchly demo page, light theme"><br><b>Dispatchly</b> (invented): scheduling software for home-services contractors like heating, plumbing and electrical shops. 24 made-up companies in the client's light theme.</td>
-<td width="50%"><img src="docs/images/tracewell.png" alt="Tracewell demo page, dark theme"><br><b>Tracewell</b> (invented): pipeline monitoring for data teams. 22 made-up companies; the site is dark, so the page opens dark.</td>
+<td><img src="docs/images/dispatchly.png" alt="Dispatchly's invented homepage beside its account page, where the accounts are buildings in a small town"><br><b>Dispatchly</b>: scheduling for home-services contractors like heating, plumbing and electrical shops. The picture is a town, and each account is a building. <a href="demos/dispatchly/">Files</a></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone: 1,987 live accounts scored on public signals only, rendered by the earlier capstone script. The header explains the four score parts in plain words before anyone sees a number.</td>
+<td><img src="docs/images/tracewell.png" alt="Tracewell's invented homepage beside its account page, where the accounts are traces on a circuit board"><br><b>Tracewell</b>: pipeline monitoring for data teams. The picture is a circuit board, and each account is a trace. <a href="demos/tracewell/">Files</a></td>
 </tr>
 </table>
 
-The three invented demos are in [`demos/`](demos/) (`python3 demos/make_demos.py` rebuilds them). Every company there uses a `.example` domain.
+Every company, quote and number in them is made up, on `.example` domains. How a page gets made is in [`references/bespoke-page.md`](references/bespoke-page.md).
+
+### The working page
+
+<table>
+<tr>
+<td><img src="docs/images/binwright.png" alt="Binwright demo page: the scoring graph, with part cards and sliders feeding the score, feeding a full bar graph of 1,582 scored totals and the band counts"><br><b>Binwright</b> (invented): bin slotting and pick-path software for mid-size distributors. 1,800 made-up distributors scored on fit, need, timing and access, with the scoring graph, both charts and a score history of four runs. <code>python3 demos/make_demos.py</code> rebuilds it.</td>
+</tr>
+<tr>
+<td><img src="docs/images/wispr.png" alt="Wispr Flow TAM page header showing the four score parts"><br><b>Wispr Flow</b>: the real run this skill grew out of, my independent GTM Engineer School capstone: 1,987 live accounts scored on public signals only, rendered by the earlier capstone script. The header explains the four score parts in plain words before anyone sees a number.</td>
+</tr>
+</table>
+
+The next five are parts of the working page.
 
 ### Scoring graph
 
@@ -88,6 +103,13 @@ open output/ranked.html        # or xdg-open / start
 
 That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to break it.
 
+To build and open one of the pages a client sees:
+
+```bash
+python3 ../demos/dispatchly/make.py
+open ../demos/dispatchly/ranked.html
+```
+
 **2. Install the skill.** Copy this folder into your agent's skills directory:
 
 ```bash
@@ -126,7 +148,7 @@ flowchart LR
     S2 --> S3["3 · Read pages,<br/>check quotes"]
     S3 --> S4["4 · Score and tune ✋"]
     S4 --> S5["5 · Briefs and owner"]
-    S5 --> S6["6 · Page in the<br/>client's look"]
+    S5 --> S6["6 · Working page, then<br/>the page they see"]
     S6 --> S7["7 · Hand check ✋"]
     S7 --> S8["8 · Export ✋"]
 ```
@@ -147,14 +169,16 @@ The score has four parts, 100 points by default: **fit** (is this the kind of co
 | Path | What it is |
 |---|---|
 | [`SKILL.md`](SKILL.md) | the nine stages the agent follows |
-| [`scripts/`](scripts/) | fetching, quote checking, scoring, briefs, theme and page (Python standard library, plus one browser script that reads the client's look) |
+| [`scripts/`](scripts/) | fetching, quote checking, scoring, briefs and the working page (Python standard library, plus one browser script that reads the client's colors) |
+| [`page/`](page/) | the page kit: the working parts of the page a client sees, plus the scripts that study a site, build and test. Needs Node with Playwright to study and test |
 | [`references/`](references/) | the prompts and notes each stage uses, and the [model format](references/model-format.md) |
 | [`skills/scored-lead-model/`](skills/scored-lead-model/) | how the scoring model is designed |
 | [`skills/score-tuning/`](skills/score-tuning/) | the tuning loop: change one thing, rerun, log it |
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
-| [`demos/`](demos/) | the three invented demo pages shown above |
-| [`themes/`](themes/) | the built-in canvas look, for pages that are not for a client |
+| [`demos/`](demos/) | Dispatchly, Tracewell and Binwright, shown above |
+| [`sample/`](sample/) | the short ranked sample, with Callbright as the example |
+| [`themes/`](themes/) | the built-in canvas look, for working pages that are not for a client |
 
 Everything it needs is in this folder; copy it on its own.
 

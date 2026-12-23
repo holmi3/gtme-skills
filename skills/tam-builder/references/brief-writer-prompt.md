@@ -21,6 +21,14 @@ Rules:
 - If a pack is too thin for a useful brief, leave the brief blank and write why in the note column.
 
 Output: a CSV with columns domain, brief, note, one row per pack, in pack order.
+Also write lines.csv with columns domain, why_line, why_seller, for the page the client is shown:
+- why_line: one plain line on the best reason to call now, under 75 characters, no closing period. A fact about this
+  company from the pack, for example "Opened two branches in March and is hiring 11 technicians".
+- why_seller: one or two sentences on why that fact matters to the seller. Specific to this row: if the sentence would
+  fit any other row, rewrite it.
+The same rules hold for both: only the pack, plain words, no score language, no hype.
 Then run: python scripts/check_briefs.py --model model.json --facts <your shard> --briefs <your csv>
 and fix every failure before returning.
 ```
+
+Join `lines.csv` onto `accounts.csv` by domain. `page/from_tam.py` needs `why_line` on every row it shows, the ones without a brief too; `why_seller` falls back to the brief. `check_briefs.py` checks the briefs only, so read the lines yourself or give them to the reviewer.
