@@ -50,6 +50,7 @@ Python 3.8+ (standard library) and Node with Playwright.
 These names are the engine's. In your own markup avoid `.top`, `.bar`, `.mark`, `.row`, `.tag` and `.note`, or your styles will land on its parts.
 
 ## The big picture in `look.js`
+Draw it two ways, toward a center and outward, then pick ([how](../references/bespoke-page.md#try-it-both-ways-then-pick)).
 ```js
 TAM.picture({
   label: 'Street map. Each house is one account ...',      // read aloud in place of the drawing

@@ -95,7 +95,7 @@ Follow `references/bespoke-page.md` and use the kit in `page/`. The kit holds th
 1. Look at the stage 0 study of the client's live site again: every screenshot, then `study.json`. If it is more than a few weeks old, run it again.
 2. Write the five notes in `design.json` before any code: palette, type, signature detail, the big picture and why it fits this client, and the headline finding.
 3. `python page/from_tam.py --model model.json --file accounts.csv --evidence evidence.csv --page <folder>/page.json --out <folder>/data.json`
-4. Design it: `words.json`, `screen.html`, `look.css`, `look.js` (`page/README.md` is the contract).
+4. Design it: `words.json`, `screen.html`, `look.css`, `look.js` (`page/README.md` is the contract). Draw the big picture two ways, toward a center like a target and outward, and keep the one that looks better and reads faster.
 5. `python page/build.py <folder> --out <folder>/page.html`, then `node page/tests.js` and `node page/finish.js` until both pass, then `node page/shots.js` and look at every size.
 6. A reviewer who did not build it sees the page, the client's site and your best earlier page side by side. Is it as good as the best one? Does it look like this client and not like the earlier page? Either "no" goes back. A second reviewer reads every `why_line` and `why_seller` against `evidence.csv` and lists each claim the quotes don't make.
 
