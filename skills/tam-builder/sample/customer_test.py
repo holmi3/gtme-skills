@@ -60,6 +60,12 @@ def lists_partners(key, seller):
     return any(NOT_BUYERS.match(s) for s in path[:1] + ([host[:-len(seller)]] if host != seller else []))
 
 
+def short_names(company):
+    """What a seller may call it in passing: CVX for CVX Health, Amber Eagle for Amber Eagle Outfitters."""
+    words = (names(company) or [company])[-1].split()
+    return [w for w in words[:1] if len(w) > 1 and w.isupper()] + ([" ".join(words[:2])] if len(words) > 2 and words[1].lower() not in ("and", "of", "the", "for") else [])
+
+
 def row_problems(x, group, rules, pages, seller):
     from_seller = lambda dom: dom == seller or dom.endswith("." + seller)
     own = {k: p for k, p in pages.items() if from_seller(p["domain"])}
@@ -71,7 +77,7 @@ def row_problems(x, group, rules, pages, seller):
         elif all(lists_partners(k, seller) for k in on):
             out.append(f"the seller only names it on {on[0]}, which lists partners, not buyers")
     else:
-        near = next((p["file"] for p in own.values() if any(says(p["cased"].lower(), o.lower()) for o in names(x["n"]) + [first_word(x["n"])] if o)), None)
+        near = next((p["file"] for p in own.values() if any(says(p["cased"].lower(), o.lower()) for o in names(x["n"]) + [first_word(x["n"])] if o) or named(p["cased"], short_names(x["n"]))), None)
         if near and not x.get("seller_note"):
             out.append(f"{near} seems to name it, so it can't be one of the others. Take the next name on the list, or say in seller_note what the words mean instead")
     facts = {} if bad_facts(x) else x.get("facts") or {}
@@ -194,7 +200,7 @@ def self_test():
         good = {"customers": ours, "others_from": "every 40th name on an invented list", "others": theirs}
         event = {"sig": "move", "tim_q": "is moving this year", "tim_url": "https://wire.example/a", "pub_date": "2026-05"}
         listed = {"accounts": [{**row(f"Marl{i} Stores", 5000, "old"), **event} for i in range(3)], "excluded": [{"n": "Peverell Voice", "domain": "peverell.example", "cat": "rival"}]}
-        save("seller.example", "customers", "https://seller.example/customers", "Trusted by " + ", ".join(x["n"] for x in ours) + ". Peverell Voice resells us. A progressive rollout.")
+        save("seller.example", "customers", "https://seller.example/customers", "Trusted by " + ", ".join(x["n"] for x in ours) + ". Peverell Voice resells us. A progressive rollout. CVX\u2019s bill fell, and Amber Eagle's too.")
         save("seller.example", "partners", "https://seller.example/partners", "We work with Ostrel Cloud.")
         save("blog.seller.example", "story", "https://blog.seller.example/story", "Zorvex0 Clinics runs on old tools and employs 9,000 people.")
         pages, bad = load(d), 0
@@ -210,9 +216,11 @@ def self_test():
                 ("a partner as a customer", {**good, "customers": ours + [row("Ostrel Cloud", 500)]}, "lists partners"), ("one of the others is a customer", swap("others", 0, n="Zorvex3 Foods"), "seems to name it"),
                 ("a customer on the account list", swap("customers", 0, domain="www.marl0.example"), "also on the account list"), ("the same name on the account list", swap("others", 0, n="The Marl0 Stores, Inc."), "also on the account list"),
                 ("an excluded rival as one of the others", swap("others", 0, n="Peverell Voice"), "was excluded"), ("a rival as a customer", {**good, "customers": ours + [row("Peverell Voice", 500)]}, "as the seller, a partner or a rival"),
-                ("a common word on the seller's site", swap("others", 0, n="Progressive Foods"), "seems to name it"), ("a common word, explained", {**good, "others": [{**row("Progressive Foods", 1500), "seller_note": "the word, not the company"}] + theirs[1:]}, None),
+                ("a common word on the seller's site", swap("others", 0, n="Progressive Foods"), "seems to name it"), ("a short name in capitals", swap("others", 0, n="CVX Health"), "seems to name it"), ("two words of three", swap("others", 0, n="Amber Eagle Outfitters"), "seems to name it"),
+                ("a common word, explained", {**good, "others": [{**row("Progressive Foods", 1500), "seller_note": "the word, not the company"}] + theirs[1:]}, None),
                 ("a name in brackets", swap("others", 0, n="(Foo)"), "never names it"), ("one company twice", {**good, "others": theirs + [theirs[0]]}, "twice"),
                 ("a fact from the seller's blog", swap("customers", 0, facts=story), "seller's own site"), ("a size from the seller's blog", swap("customers", 0, employees=9000, size_q="employs 9,000 people", size_url="https://blog.seller.example/story"), "its size comes from"),
+                ("a seller's size next to another quote", swap("customers", 0, employees=9000, size_q="employs 9,000 people ... employs 2,000 people"), "size_q is not on the page it links to"),
                 ("a size with no quote", swap("customers", 1, size_q=None), "no size_q"), ("a size with no link", swap("customers", 1, size_url=None), "no size_url"), ("a quote not on its page", swap("customers", 1, facts={"tools": {**ours[1]["facts"]["tools"], "q": "runs on ancient tools"}}), "not word for word"),
                 ("a value not on the list", swap("customers", 1, facts={"tools": {**ours[1]["facts"]["tools"], "value": "odd"}}), "not one of its values"), ("empty facts", swap("customers", 1, facts={"tools": None}), "leave out a point"), ("facts as a list", swap("customers", 1, facts=["old"]), "one entry per scoring point"),
                 ("no word on where the others come from", {**good, "others_from": ""}, "others_from"), ("a size typed as text", swap("others", 1, employees="300"), "whole numbers"), ("a row with no name", {**good, "others": [{}]}, "needs its name"), ("a list for a file", [], "must read")]:
