@@ -164,3 +164,4 @@ dialog.csv h2{margin:0 -24px;background:var(--ink);color:#fff;padding:16px 24px 
 @media (max-width:700px){.top nav{display:none}.top .in{justify-content:space-between}h1{line-height:1.19}}
 @media (max-width:1139px){.by{display:none}.say .by2{display:block;font-size:15px;color:var(--soft)}}
 @media (max-width:640px){.title{font-size:17px;padding:0 11px 2px}.top .plate:not(.title){padding:3px 13px 0;font-size:15px}}
+@media (max-width:480px){[data-tam=clear][hidden]{display:inline-block!important;visibility:hidden}}

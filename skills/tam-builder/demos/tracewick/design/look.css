@@ -166,3 +166,4 @@ footer{padding-top:44px}footer .wrap{display:flex;align-items:center;justify-con
  footer .wrap{flex-direction:column;align-items:flex-start}}
 @media(max-width:659px){.read{display:block;margin:14px 0 0;color:var(--dim);font-size:13.500px;line-height:1.4}[data-tam=points]{margin-top:26px}}
 @media(max-width:380px){.by{white-space:normal}.title svg{display:none}h1{font-size:39px}}
+@media (max-width:480px){[data-tam=clear][hidden]{display:inline-block!important;visibility:hidden}}
