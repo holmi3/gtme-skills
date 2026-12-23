@@ -1,0 +1,15 @@
+{
+ "seller": "Cordlark",
+ "csv_name": "cordlark_ranked_sample.csv",
+ "as_of": "2026-12-01",
+ "group_label": "Industry",
+ "rival_last": true,
+ "groups": {
+  "Health care": ["Hospitals", "Clinics", "Specialty care", "Dental offices", "Pharmacy", "Senior living", "Animal hospitals"],
+  "Banking and insurance": ["Banking", "Insurance", "Consumer lending"],
+  "Retail and auto": ["Apparel", "Home goods", "Hardware stores", "Pet and farm supply", "Auto service", "Auto dealers"],
+  "Home and property": ["Self storage", "Home services", "Property management"],
+  "Hotels and dining": ["Hotels", "Restaurants", "Fitness clubs", "Travel"],
+  "Utilities and transport": ["Utilities", "Freight", "Parcel delivery", "Waste collection", "Passenger transport"]
+ }
+}

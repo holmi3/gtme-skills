@@ -142,7 +142,7 @@
       "none_found": 0
      },
      "names": {
-      "whiteboard_phone": "dispatches by phone and whiteboard",
+      "whiteboard_phone": "dispatches by whiteboard, paper or phone",
       "legacy_desktop": "older desktop dispatch tool"
      }
     },
@@ -253,6 +253,18 @@
   {
    "when": [
     {
+     "column": "new_ops_leader",
+     "op": "eq",
+     "value": "yes"
+    }
+   ],
+   "owner": "new operations leader",
+   "champion": "dispatch manager",
+   "basis": "a new operations leader usually reviews the tools first [assumption]"
+  },
+  {
+   "when": [
+    {
      "column": "acquired_12m",
      "op": "eq",
      "value": "yes"
@@ -278,7 +290,7 @@
    "when": [],
    "owner": "Owner or General Manager",
    "champion": "",
-   "basis": "single-branch shops buy at the top [assumption]"
+   "basis": "shops with one or two branches buy at the top [assumption]"
   }
  ],
  "brief": {
@@ -302,7 +314,7 @@
   },
   "value_labels": {
    "dispatch_tool": {
-    "whiteboard_phone": "phone and whiteboard",
+    "whiteboard_phone": "whiteboard, paper or phone",
     "legacy_desktop": "an older desktop tool",
     "none_found": "no tool named on its pages"
    },

@@ -1,0 +1,96 @@
+# The page you show: one bar, a new design for every company
+
+The page a client or prospect opens should look like their own team made it. So the quality carries over from page to page and the design never does. The kit in [`../page/`](../page/README.md) holds the working parts with no look at all, and you design the rest for each company from its live site.
+
+## The bar
+
+The first screen
+- [ ] The headline is a finding from the data, with its number, and the number matches the list.
+- [ ] One big picture where every account is a mark, drawn from this company's own world. Score and tier can be read in it.
+- [ ] Tier counts and the event legend sit next to it, and both filter.
+- [ ] It says who built it and "Not affiliated with <company>".
+
+The controls
+- [ ] The viewer can move the tier cut-offs and the points, and the list ranks again in front of them.
+- [ ] Moved weights, filters and hover show in the picture too.
+- [ ] No control appearing or changing makes the page jump.
+
+The list
+- [ ] Each row has the company's icon, the event, one plain line on why, and the score in parts. The part bars keep equal widths whatever the weights.
+- [ ] An open row shows the short quote, a button to its source, why it matters to this seller, how the score was earned and how old the event is.
+- [ ] A row with no public size, or not read enough yet, says so and has no score.
+- [ ] The CSV matches the screen and carries the quote and the source link.
+
+The craft
+- [ ] It works at 1440, 1280, 768 and 390 px: no sideways scroll, nothing overlapping, no text under 13 px, enough contrast.
+- [ ] Rows, open rows, menus, hover card, CSV box, method section and footer are all designed, not only the first screen.
+- [ ] Plain words. No "ICP" (you were not told theirs), no names of people, no em dashes, and never "not a customer": say the status is unknown.
+
+`page/build.py` and `page/tests.js` check what a script can. The rest is for your eyes and a fresh reviewer's.
+
+## Steps
+
+1. **Study the live site before anything else.**
+   ```
+   node page/study_site.js https://<company> <folder>/study
+   ```
+   It opens the homepage in a real browser, takes screenshots on desktop and phone, and lists colors, fonts, letter spacing, corners, borders and buttons in `study.json`. Look at every screenshot. The numbers tell you what the site is made of; only the pictures tell you what it feels like. If the site turns the script away, open it in your own browser tool and save the screenshots by hand. Never design from memory or old notes: sites change.
+2. **Write the five notes, before any code.** They go in `design.json` under `note`, a sentence each:
+   - `palette`: their colors, and which one they save for the important thing
+   - `type`: their fonts and the closest open ones
+   - `signature`: the one detail that makes the site theirs, and how the page uses it
+   - `picture`: what the big picture is, and why it fits this company
+   - `finding`: the headline finding
+3. **Get the data.** `page/from_sample.py` for a ranked sample, `page/from_tam.py` for a full scored list. Both write `data.json`; don't edit it by hand.
+4. **Write the words.** `words.json` holds every sentence. Counts are written `{n:tag=leader}` and filled from the data, so the headline can't drift from the list. The words come from the company's market: their name for an account, their reason to call.
+5. **Design the page.** `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Fetch open fonts with `page/get_fonts.py`.
+6. **Build and test.**
+   ```
+   python3 page/build.py <folder> --out <folder>/page.html
+   node page/tests.js <folder>/page.html
+   node page/shots.js <folder>/page.html <folder>/shots --beside <folder>/study/desktop-1.png
+   ```
+7. **Look at it.** Open the screenshots at 1440, 1280, 768 and 390 px, then the open row, the hover card and the moved weights. Write down what a picky designer would say, fix it, look again. Expect three rounds.
+8. **Get a fresh review.** Someone who did not build it gets three things side by side: this page, the company's homepage and your best earlier page. They check the facts, then answer two questions:
+   - Is it as good as the best one?
+   - Does it look like this company, and not like the earlier page?
+
+   Either "no" sends it back.
+
+## Finding the big picture
+
+It is the part people remember, so take it from what the company does or how its site draws things. Ask:
+- What does the product look like when it is working? What moves, fills up, lights up or connects?
+- What does a customer have on the desk, the wall or the truck?
+- How does the site draw? Line art, photos, flat shapes, grids, light?
+- In that scene, what is one account? What gets taller, brighter, closer or fuller when the score goes up?
+- What would the groups be: streets, rows, shelves, lanes?
+
+If the same picture would work for a company in another market, keep looking.
+
+| Seller (invented) | What it sells | The picture | One account |
+|---|---|---|---|
+| [Cordlark](../sample/example/) | cloud phones and contact centers | a telephone switchboard | a cord, plugged in higher for a higher score |
+| [Dispatchly](../demos/dispatchly/) | scheduling for home-services crews | a small town | a building on its trade's street, taller for a higher score |
+| [Tracewick](../demos/tracewick/) | pipeline monitoring for data teams | a circuit board | a copper trace that ends in a pad |
+
+These three are taken. Using one again for another company is a fail, even with new colors.
+
+## What never carries over
+The backdrop, the picture, the palette, the fonts, the shape of buttons and rows, the first-screen layout and the sentences. Only the engine does.
+
+## Traps
+- A page that is "the last one in other colors". Put both side by side before you call it done.
+- A copy of the homepage. This is a tool: take the colors, type, corners and drawing style, and leave the marketing sections.
+- A pretty picture that says nothing. Cover the list: can you still tell which accounts to call?
+- A headline that describes the page ("Your top accounts") when it could state a finding.
+- A first screen with care in it and a default-looking list below.
+- Text laid over the picture. The contrast check skips it, so check it by eye.
+- A picture that crowds on a phone. Give it its own layout there.
+
+## Limits
+- Never lift a paid font, an image or an illustration from their site. Pick the closest open font and draw everything yourself.
+- No logo, unless the company asks for one and provides it.
+- Say who built it and that it is not affiliated. It should feel like theirs and never pass as theirs.
+- It suits up to a few hundred accounts. With 1,800, dragging a divider lags, so use the working page (`scripts/render_page.py`) for a list that long.
+- It is for that company. Share it with them in private, and use an invented seller for anything public.

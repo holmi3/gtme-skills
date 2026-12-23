@@ -1,0 +1,19 @@
+{
+ "site": "../site/index.html",
+ "studied_on": "2026-12-23",
+ "built_by": "Aaron Holmblad",
+ "title": "85 accounts for Tracewick, ranked",
+ "fonts": [
+  {"family": "Stack Sans Notch", "weight": 400, "style": "normal", "file": "stack-sans-notch-latin-400-normal.woff2"},
+  {"family": "Stack Sans Text", "weight": 400, "style": "normal", "file": "stack-sans-text-latin-400-normal.woff2"},
+  {"family": "Stack Sans Text", "weight": 600, "style": "normal", "file": "stack-sans-text-latin-600-normal.woff2"},
+  {"family": "Sometype Mono", "weight": 500, "style": "normal", "file": "sometype-mono-latin-500-normal.woff2"}
+ ],
+ "note": {
+  "palette": "aubergine circuit board #2b1533, copper traces #dd8f5f, gold pads #f0b879, white part labels #f4eff6, one hot fault color #ff5130, and lilac-white paper #f1edf4 for datasheets",
+  "type": "Stack Sans Notch for headlines, whose letters have small cuts like a broken trace; Stack Sans Text for reading; Sometype Mono only for data and part labels",
+  "signature": "copper traces that turn together at 45 degrees, chips with one clipped corner at pin 1, and a red diamond where a trace is broken; panels, buttons and the opened account all take the clipped corner",
+  "picture": "the site's own board, rewired: every account is a trace out of one Tracewick chip, grouped by industry, and it runs higher the higher its score; companies that published a data incident have a broken trace",
+  "finding": "how many of the companies had to explain bad data in public, and how many more just hired a head of data"
+ }
+}

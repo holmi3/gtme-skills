@@ -1,0 +1,35 @@
+{
+ "seller": "Tracewick",
+ "csv_name": "tracewick-accounts.csv",
+ "as_of": "2026-12-01",
+ "scale_min": 20,
+ "parts": {
+  "fit": {"label": "Right kind of company", "short": "Fit"},
+  "prize": {"label": "Size of the setup", "short": "Setup"},
+  "awareness": {"label": "Feels the problem", "short": "Pain"},
+  "timing": {"label": "Moving now", "short": "Timing"}
+ },
+ "tiers": {
+  "hot": {"label": "Call first", "means": "Right size, a real problem, and something happening now."},
+  "warm": {"label": "Call next", "means": "A good match with one piece missing."},
+  "cold": {"label": "Not now", "means": "Small, slow, or nothing to open with yet."},
+  "research": {"label": "Look closer", "means": "Too little is public to give a fair score."},
+  "out": {"label": "Ruled out", "note": "with a reason", "means": "Kept here with the reason."}
+ },
+ "tags": [
+  {"key": "incident", "label": "Published a data incident", "field": "public_incident", "when": [{"column": "public_incident", "value": "yes"}]},
+  {"key": "leader", "label": "New head of data", "field": "new_data_leader", "when": [{"column": "new_data_leader", "value": "yes"}]},
+  {"key": "hiring", "label": "Hiring data engineers", "field": "open_data_roles", "when": [{"column": "open_data_roles", "op": "gte", "value": 3}]},
+  {"key": "funding", "label": "Raised funding", "field": "funding_12m", "when": [{"column": "funding_12m", "value": "yes"}]},
+  {"key": "cron", "label": "Still on homemade cron", "field": "orchestration", "when": [{"column": "orchestration", "value": "homegrown_cron"}]},
+  {"key": "none", "label": "No event found"}
+ ],
+ "facets": [
+  {"key": "size", "label": "Company size", "column": "employees", "steps": [[1000, "1,000 or more"], [300, "300 to 999"], [50, "50 to 299"], [0, "Under 50"]]},
+  {"key": "industry", "label": "Industry", "column": "industry", "names": {"saas": "Software", "fintech": "Finance", "marketplace": "Marketplaces", "health_tech": "Health", "media": "Media"}},
+  {"key": "orchestration", "label": "Runs jobs with", "column": "orchestration", "names": {"homegrown_cron": "Homemade cron", "managed_orchestrator": "Managed scheduler", "none_found": "Nothing named"}, "unknown": "Not known"}
+ ],
+ "group": "industry",
+ "sub": "{industry}, {hq_city}",
+ "fact": {"column": "pipelines", "label": "pipelines"}
+}

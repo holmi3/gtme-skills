@@ -1,0 +1,29 @@
+{
+ "seller": "Dispatchly", "csv_name": "dispatchly-accounts.csv", "as_of": "2026-12-01",
+ "parts": {
+  "fit": {"label": "Right kind of shop", "short": "Shop"},
+  "prize": {"label": "Size of the sale", "short": "Size"},
+  "awareness": {"label": "Dispatch today", "short": "Dispatch"},
+  "timing": {"label": "Reason to call now", "short": "Timing"}
+ },
+ "tiers": {
+  "hot": {"label": "Call this week", "means": "Right size, and usually a known gap in dispatch or something new this year"},
+  "warm": {"label": "Call this month", "means": "A good fit with one piece missing"},
+  "cold": {"label": "Check in spring", "means": "Small, quiet or both"},
+  "research": {"label": "Needs a closer read", "note": "no score yet", "means": "Their public pages did not say enough to score"},
+  "out": {"label": "Ruled out", "note": "reason kept", "means": "Open one to see why"}
+ },
+ "tags": [
+  {"key": "leader", "label": "New operations leader", "field": "new_ops_leader", "when": [{"column": "new_ops_leader", "value": "yes"}]},
+  {"key": "merger", "label": "Joined a larger group", "field": "acquired_12m", "when": [{"column": "acquired_12m", "value": "yes"}]},
+  {"key": "hiring", "label": "Hiring technicians", "field": "open_tech_roles", "when": [{"column": "open_tech_roles", "op": "gte", "value": 3}]},
+  {"key": "phone", "label": "Dispatch gap only", "field": "dispatch_tool", "when": [{"column": "dispatch_tool", "value": "whiteboard_phone"}]},
+  {"key": "none", "label": "No clear reason yet"}
+ ],
+ "facets": [
+  {"key": "crew", "label": "Crew", "column": "technicians", "steps": [[150, "150 or more"], [75, "75 to 149"], [25, "25 to 74"], [8, "8 to 24"], [0, "Under 8"]], "unknown": "Not found"},
+  {"key": "trade", "label": "Trade", "column": "trade", "names": {"hvac": "Heating and cooling", "plumbing": "Plumbing", "electrical": "Electrical", "multi_trade": "Multi-trade", "roofing": "Roofing"}},
+  {"key": "dispatch", "label": "Dispatch today", "column": "dispatch_tool", "names": {"whiteboard_phone": "Whiteboard, paper or phone", "legacy_desktop": "Older desktop tool", "none_found": "No tool named"}, "unknown": "Not recorded"}
+ ],
+ "group": "trade", "sub": "{trade}, {hq_state}", "fact": {"column": "technicians", "label": "technicians"}
+}

@@ -118,6 +118,25 @@ def score_row(a, rules):
     return a
 
 
+def flat(kept, rules):
+    """Warnings for a list that does not separate its accounts. A judgement call, so it never stops the run."""
+    rated = [a for a in kept if a['score'] is not None]
+    if len(rated) < 10:
+        return []
+    best = max(a['score'] for a in rated)
+    ties, high = sum(1 for a in rated if a['score'] == best), sum(1 for a in rated if a['tier'] == 'High fit')
+    common = max(set(a['sig'] for a in kept), key=lambda s: sum(1 for a in kept if a['sig'] == s))
+    n = sum(1 for a in kept if a['sig'] == common)
+    out = []
+    if ties > max(3, len(rated) // 20):
+        out.append(f'{ties} accounts tie at the top score of {best}; split the size or event ladder')
+    if high > len(rated) * .6:
+        out.append(f'{high} of {len(rated)} scored accounts are High fit; raise the cut-off or the ladders')
+    if n > len(kept) * .5:
+        out.append(f'{n} of {len(kept)} accounts share one event type ({rules["event_points"][common]["short"]}); split it or look for other events')
+    return out
+
+
 def order_key(a):
     return (TIER_ORDER[a['tier']], 1 if is_switch(a) else 0, 1 if a.get('unit') else 0,
             -(a['score'] if a['score'] is not None else -1), a['n'].lower())
@@ -162,6 +181,8 @@ def main():
     counts = {t: sum(1 for a in kept if a['tier'] == t) for t in TIER_ORDER}
     json.dump({'accounts': public, 'excluded': excluded, 'counts': counts, 'tiers': rules['tiers']}, open(args.out, 'w'), indent=1, ensure_ascii=False)
     print(f'{len(public)} ranked', counts, f'{len(excluded)} excluded')
+    for w in flat(kept, rules):
+        print('  warning: ' + w)
     for x in excluded:
         if x.get('cat') in ('failed check', 'duplicate'):
             print(f'  excluded {x["n"]}: {x["reason"]}')

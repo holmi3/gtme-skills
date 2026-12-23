@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dispatchly: scheduling and dispatch for home-services shops</title>
+<meta name="description" content="Scheduling and dispatch for heating, plumbing, electrical and multi-trade shops.">
+<style>
+@font-face{font-family:Bevan;font-weight:400;font-display:block;src:url(../design/fonts/bevan-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Overpass;font-weight:400;font-display:block;src:url(../design/fonts/overpass-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Overpass;font-weight:600;font-display:block;src:url(../design/fonts/overpass-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:Overpass;font-weight:700;font-display:block;src:url(../design/fonts/overpass-latin-700-normal.woff2) format('woff2')}
+:root{--ink:#10243E;--road:#1D3350;--sky:#DFF1FB;--mist:#BFDDEE;--soft:#47607A;--tomato:#D8391F;--butter:#F9C22E;--leaf:#1F8A4C;--blue:#1F74BD;--stone:#A9BCCB;--rule:#C9DAE6;--pad:clamp(20px,4.6vw,72px)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:400 18px/1.5 Overpass,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:Bevan,serif;font-weight:400;letter-spacing:-.012em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{max-width:1400px;margin:0 auto;padding:0 var(--pad)}
+/* the enamel plate: color, then a white line just inside the edge */
+.plate{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:4px 22px 0;border-radius:7px;background:var(--p,var(--tomato));color:#fff;font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 0 0 0 3px var(--p,var(--tomato)),inset 0 0 0 4.5px #fff;white-space:nowrap;transition:background .15s,box-shadow .15s}
+.plate:hover{--p:var(--ink)}
+.plate.two{--p:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink),inset 0 0 0 4.5px #fff,inset 0 0 0 5.5px var(--ink)}
+.plate.two:hover{--p:var(--sky)}
+header .in{display:flex;align-items:center;gap:36px;height:76px}
+.logo{font-family:Bevan,serif;font-size:25px;font-weight:400;text-decoration:none;padding:5px 18px 6px;min-height:46px}
+.logo:hover{--p:var(--tomato)}
+nav{display:flex;gap:30px;margin-right:auto;font-weight:600;font-size:17px}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+header .plate:not(.logo){min-height:46px;font-size:16px}
+
+.hero{background:var(--sky);position:relative}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 64px;align-items:end;padding-top:clamp(40px,4.6vw,66px)}
+h1{font-size:clamp(45px,6.5vw,98px);line-height:.98}
+.hero p{font-size:20px;line-height:1.48;max-width:27em}
+.acts{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+#street{display:block;width:100%;height:clamp(330px,34vw,480px);margin-top:4px}
+
+.board{padding:clamp(64px,8vw,116px) 0}
+.board .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:36px}
+h2{font-size:clamp(34px,4.3vw,62px);line-height:1.04}
+.day{border:2px solid var(--ink);border-radius:10px;overflow:hidden;display:grid;grid-template-columns:236px 1fr}
+.wait{border-right:2px solid var(--ink);background:var(--sky);padding:16px 14px}
+.wait h3,.grid .hrs,.crew b{font-family:Overpass,sans-serif;font-weight:700;letter-spacing:0}
+.wait h3{font-size:16px;display:flex;justify-content:space-between;margin:2px 4px 12px}
+.call{position:relative;background:#fff;border:1.5px solid var(--ink);padding:11px 12px 9px 17px;font-size:15px;line-height:1.35;margin-bottom:10px}
+.call::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:var(--c)}
+.call b{display:block;font-size:16px}.call.lift{transform:rotate(-2.4deg) translate(26px,2px);z-index:2;width:212px}
+.call.lift::after{content:"";position:absolute;right:-7px;bottom:-15px;width:15px;height:22px;background:var(--ink);clip-path:polygon(0 0,100% 58%,60% 62%,82% 95%,62% 100%,42% 68%,0 92%)}
+.grid{position:relative;overflow:hidden}
+.hrs{display:grid;grid-template-columns:150px repeat(9,1fr);border-bottom:2px solid var(--ink);font-size:15px;height:46px;align-items:center}
+.hrs span{padding-left:8px}
+.crew{display:grid;grid-template-columns:150px 1fr;min-height:74px;border-bottom:1px solid var(--rule)}
+.crew:last-of-type{border:0}
+.crew>div:first-child{padding:15px 0 0 18px;line-height:1.25;font-size:15px;color:var(--soft)}.crew b{display:block;font-size:16px;color:var(--ink)}
+.lane{position:relative;background:repeating-linear-gradient(90deg,var(--rule) 0 1px,transparent 1px 11.111%)}
+.job{position:absolute;top:9px;bottom:9px;left:calc(var(--a)*11.111%);width:calc(var(--n)*11.111% - 6px);background:var(--c);color:var(--t,#fff);padding:9px 12px 0;font-size:15px;line-height:1.25;overflow:hidden;white-space:nowrap;border:1.5px solid var(--ink)}
+.crew .job{z-index:1}.crew .job b{color:inherit;font-size:15px}
+.job.done{background:#fff;color:var(--ink);border-color:var(--stone)}
+.job.gap{background:#fff;border:1.5px dashed var(--ink);color:var(--ink)}
+.now{font-style:normal;position:absolute;top:32px;bottom:0;left:calc(150px + (100% - 150px)*.402);width:2px;background:var(--tomato)}
+.now::before{content:"11:37";position:absolute;top:-22px;left:-27px;width:54px;text-align:center;background:var(--tomato);color:#fff;font-weight:700;font-size:14px;line-height:22px;border-radius:4px;padding-top:2px}
+
+.ticket{background:var(--sky);padding:clamp(64px,8vw,112px) 0}
+.ticket .in{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:48px clamp(40px,6vw,96px);align-items:center}
+.wo{display:grid;grid-template-columns:128px 1fr;filter:drop-shadow(0 0 0 var(--ink));background:#fff;border:2px solid var(--ink);position:relative}
+.stub{border-right:2px dashed var(--ink);background:var(--butter);padding:20px 0;display:flex;align-items:center;justify-content:space-between;writing-mode:vertical-rl;transform:rotate(180deg);border-right:0;border-left:2px dashed var(--ink)}
+.stub b{font:400 40px/1 Bevan}.stub span{font-weight:700}
+.wo::before,.wo::after{content:"";position:absolute;left:115px;width:26px;height:13px;background:var(--sky);border:2px solid var(--ink)}
+.wo::before{top:-2px;border-radius:0 0 14px 14px;border-top-color:var(--sky)}.wo::after{bottom:-2px;border-radius:14px 14px 0 0;border-bottom-color:var(--sky)}
+.f{display:grid;grid-template-columns:1fr 1fr}
+.f div{padding:18px 22px 16px;border-bottom:1.5px solid var(--ink);line-height:1.3;font-size:20px;font-weight:600}
+.f div:nth-child(odd):not(.w){border-right:1.5px solid var(--ink)}.f .w{grid-column:1/-1;text-wrap:pretty}.f div:last-child{border-bottom:0}
+.f small{display:block;font-size:15px;font-weight:400;color:var(--soft)}
+.f .big{font:400 30px/1.1 Bevan}
+.f .txt{background:var(--ink);color:#fff}.f .txt small{color:#C6DBEA}
+.ticket ol{list-style:none;margin:30px 0 0;padding:0}
+.ticket li{padding:18px 0;border-top:1.5px solid var(--ink);display:grid;grid-template-columns:112px 1fr;gap:18px}
+.ticket li b{font:400 21px/1.3 Bevan}
+
+.shops{padding:clamp(64px,8vw,116px) 0 0}
+.shops .top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
+.row{display:grid;grid-template-columns:1.25fr 1.05fr 1fr 1.2fr .95fr;align-items:end;border-bottom:2px solid var(--ink)}
+.shop{border:2px solid var(--ink);border-bottom:0;margin-left:-2px;background:#fff;display:flex;flex-direction:column}
+.shop h3{background:var(--c);color:var(--t,#fff);font-size:clamp(20px,1.75vw,26px);line-height:1.1;padding:17px 14px 14px;text-align:center;border-bottom:2px solid var(--ink);box-shadow:inset 0 0 0 4px var(--c),inset 0 0 0 5.5px var(--t,#fff)}
+.aw{height:30px;filter:drop-shadow(0 1.5px 0 var(--ink));margin-top:-1px}
+.aw::before{content:"";display:block;height:28px;background:repeating-linear-gradient(90deg,var(--c) 0 25px,#fff 25px 50px);-webkit-mask:radial-gradient(circle at 50% 15px,#000 12.2px,transparent 12.8px) 0 0/25px 28px repeat-x,linear-gradient(#000 0 0) 0 0/100% 15px no-repeat;mask:radial-gradient(circle at 50% 15px,#000 12.2px,transparent 12.8px) 0 0/25px 28px repeat-x,linear-gradient(#000 0 0) 0 0/100% 15px no-repeat}
+.shop p{padding:14px 18px 22px;font-size:17px;line-height:1.42;flex:1}
+.shop:nth-child(1) p{min-height:224px}.shop:nth-child(2) p{min-height:180px}.shop:nth-child(3) p{min-height:200px}.shop:nth-child(4) p{min-height:248px}.shop:nth-child(5) p{min-height:170px}
+.path{height:16px;background:var(--rule);border-bottom:2px solid var(--ink)}
+
+.ride{background:var(--sky);position:relative;overflow:hidden;border-top:0}
+.ride .in{padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(230px,17vw,250px);position:relative;z-index:1}
+.ride p{max-width:25em;margin:18px 0 26px;font-size:20px}
+.ride h2{max-width:11em}
+#van{position:absolute;right:0;bottom:0;width:100%;height:100%}
+footer{background:var(--road);color:#fff;font-size:16px}
+footer .in{display:flex;gap:14px 34px;flex-wrap:wrap;padding-top:30px;padding-bottom:34px;align-items:center}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}footer .lg{font:400 22px Bevan;margin-right:auto}
+@media (max-width:1000px){nav{display:none}header .in{justify-content:space-between;height:68px}.hero .in,.board .top,.ticket .in,.shops .top{grid-template-columns:minmax(0,1fr)}
+ .day{grid-template-columns:1fr}.wait{border-right:0;border-bottom:2px solid var(--ink);display:none}.row{grid-template-columns:1fr 1fr;border:0;row-gap:30px}.shop{border-bottom:2px solid var(--ink)}.shop p{min-height:0!important}.shop:last-child{grid-column:1/-1}.shops{padding-bottom:64px}.path{display:none}}
+@media (max-width:640px){body{font-size:17px}.hero p{font-size:18px}.day{overflow-x:auto}.grid{width:800px}
+ .wo{grid-template-columns:64px 1fr}.stub b{font-size:26px}.wo::before,.wo::after{left:51px}.f div{padding:10px 12px 9px;font-size:16px}.f .big{font-size:22px}.ticket li{grid-template-columns:1fr;gap:4px}.row{grid-template-columns:1fr;row-gap:22px}.shop{margin:0}.ride .in{padding-bottom:210px}header .plate:not(.logo){padding:4px 16px 0}.logo{font-size:22px;padding:4px 14px 5px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="in"><a class="plate logo" href="#top">Dispatchly</a><nav aria-label="Main"><a href="#board">The board</a><a href="#ticket">Work orders</a><a href="#shops">Who it's for</a></nav><a class="plate" href="#ride">Book a demo</a></div></header>
+<main id="top">
+<section class="hero"><div class="in"><h1>Every van knows where it's going.</h1><div><p>Dispatchly is scheduling and dispatch for home-services shops. Take the call, pick the crew, and text the homeowner a real arrival time, all from one board.</p><div class="acts"><a class="plate" href="#ride">Book a demo</a><a class="plate two" href="#board">See the board</a></div></div></div>
+<canvas id="street" role="img" aria-label="A street of shops and houses. Dispatchly vans pull up to the doors that have a booked time."></canvas></section>
+
+<section class="board" id="board"><div class="in"><div class="top"><h2>The whiteboard had a good run.</h2><p>It can't see traffic, it can't text a homeowner, and it only hangs in one office. Dispatchly puts every crew and every call on a board all your branches can see.</p></div>
+<div class="day"><div class="wait"><h3>Waiting for a crew <span>3</span></h3><div class="call" style="--c:var(--tomato)"><b>No heat, two kids</b>Maple Row, before noon</div><div class="call lift" style="--c:var(--blue)"><b>Water heater leak</b>Dock Street, today</div><div class="call" style="--c:var(--leaf);margin-top:18px"><b>Panel upgrade quote</b>Quarry Lane, any day</div></div>
+<div class="grid"><div class="hrs"><span></span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>1</span><span>2</span><span>3</span><span>4</span></div>
+<div class="crew"><div><b>Van 4</b>Heating</div><div class="lane"><div class="job done" style="--a:0;--n:2"><b>Tune-up</b><span>Done 9:48</span></div><div class="job" style="--a:2.4;--n:2.4;--c:var(--tomato)"><b>Furnace swap</b><span>On site since 10:20</span></div><div class="job" style="--a:5.4;--n:2;--c:var(--tomato)"><b>No airflow</b><span>1:30 to 3:00</span></div></div></div>
+<div class="crew"><div><b>Van 7</b>Plumbing</div><div class="lane"><div class="job done" style="--a:.3;--n:2.6"><b>Drain clear</b><span>Done 10:55</span></div><div class="job gap" style="--a:3.3;--n:2.2"><b>Water heater?</b><span>9 minutes away</span></div><div class="job" style="--a:6;--n:2.4;--c:var(--blue)"><b>Sump pump</b><span>2:00 to 4:00</span></div></div></div>
+<div class="crew"><div><b>Van 9</b>Electrical</div><div class="lane"><div class="job" style="--a:1;--n:3.6;--c:var(--leaf)"><b>EV charger install</b><span>On site since 9:05</span></div><div class="job" style="--a:5;--n:1.8;--c:var(--leaf)"><b>Dead outlet</b><span>1:00 to 2:30</span></div></div></div>
+<div class="crew"><div><b>Van 12</b>Two trades</div><div class="lane"><div class="job" style="--a:.4;--n:2.7;--c:var(--butter);--t:var(--ink)"><b>Kitchen rough-in</b><span>Runs 20 minutes over</span></div><div class="job" style="--a:3.6;--n:2.2;--c:var(--butter);--t:var(--ink)"><b>Bath fan</b><span>Moved to 11:40</span></div><div class="job" style="--a:6.4;--n:2.3;--c:var(--butter);--t:var(--ink)"><b>Heat pump quote</b><span>2:30 to 4:30</span></div></div></div>
+<i class="now" aria-hidden="true"></i></div></div></div></section>
+
+<section class="ticket" id="ticket"><div class="in">
+<div class="wo"><div class="stub"><span>Work order</span><b>04417</b></div><div class="f"><div><small>Job</small>Water heater leak</div><div><small>Window</small><span class="big">12 to 2</span></div><div><small>Crew</small>Van 7, plumbing</div><div><small>Parts on the van</small>50-gallon tank, yes</div><div class="w"><small>Notes from the call</small>Shutoff is behind the dryer. Dog is friendly, gate is not.</div><div class="w txt"><small>Text sent to the homeowner at 11:38</small>Your plumber is 9 minutes away in van 7. If it gets worse, reply SHUTOFF and we'll walk you through it.</div></div></div>
+<div><h2>One call, one ticket, nothing retyped.</h2><ol><li><b>The call</b><span>The office fills in a ticket while the homeowner is still talking.</span></li><li><b>The crew</b><span>Dispatchly shows who has the skill, the part and the shortest drive.</span></li><li><b>The door</b><span>The crew sees the notes, the homeowner gets the text, the office sees it close.</span></li></ol></div></div></section>
+
+<section class="shops" id="shops"><div class="in"><div class="top"><h2>Built for shops with 25 to 400 technicians.</h2><p>Most run more than one branch. If your dispatcher still works from a whiteboard and a phone, start here.</p></div>
+<div class="row"><div class="shop" style="--c:var(--tomato)"><h3>Heating and cooling</h3><i class="aw"></i><p>First hot week of June, 90 calls before lunch. The board sorts them by who has no air, how far the drive is, and which van carries the part.</p></div>
+<div class="shop" style="--c:var(--blue)"><h3>Plumbing</h3><i class="aw"></i><p>Leaks go first. Remodel work fills the gaps between them, so nobody sits in a parking lot.</p></div>
+<div class="shop" style="--c:var(--leaf)"><h3>Electrical</h3><i class="aw"></i><p>Match the license to the job. A panel swap never lands on a first-year apprentice.</p></div>
+<div class="shop" style="--c:var(--butter);--t:var(--ink)"><h3>Multi-trade</h3><i class="aw"></i><p>One homeowner, three trades, one visit plan. Heating, plumbing and electrical crews share a board, so the drywall gets opened once and closed once.</p></div>
+<div class="shop" style="--c:var(--stone);--t:var(--ink)"><h3>Roofing</h3><i class="aw"></i><p>Rain at two? Move the whole crew with one drag, and every homeowner hears about it.</p></div></div></div><div class="path"></div></section>
+
+<section class="ride" id="ride"><canvas id="van" aria-hidden="true"></canvas><div class="in"><h2>Let us ride along for a morning.</h2><p>We sit next to your dispatcher from the first call to lunch, then show you the same morning on Dispatchly.</p><a class="plate" href="#ride">Book a demo</a></div></section>
+</main>
+<footer><div class="in"><span class="lg">Dispatchly</span><a href="#board">The board</a><a href="#ticket">Work orders</a><a href="#shops">Who it's for</a><span>Dispatchly is an invented company, made for a portfolio demo.</span></div></footer>
+<script>
+/*STREET*/
+/* The Dispatchly street: ink-outlined buildings, vans, trees, poles. make.py copies this into the site and the account page,
+   so both are drawn by the same hand. u is the size of one drawing unit in pixels. */
+const STREET = (() => {
+  const P = {ink: '#10243E', road: '#1D3350', white: '#FFFFFF', sky: '#DFF1FB', glass: '#D3EBF8', mist: '#BFDDEE', tomato: '#D8391F', butter: '#F9C22E', leaf: '#1F8A4C', blue: '#1F74BD', stone: '#A9BCCB', lawn: '#CFE7D3'};
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, k) => { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+  const seed = s => { let h = 2166136261; for (const ch of String(s)) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return () => { h = Math.imul(h ^ h >>> 15, 2246822507); h = Math.imul(h ^ h >>> 13, 3266489909); h ^= h >>> 16; return (h >>> 0) / 4294967296; }; };
+  const box = (c, x, y, w, h, fill, line, lw) => { if (fill) { c.fillStyle = fill; c.fillRect(x, y, w, h); } if (line) { c.strokeStyle = line; c.lineWidth = lw; c.strokeRect(x, y, w, h); } };
+  const poly = (c, pts, fill, line, lw) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = lw; c.lineJoin = 'round'; c.stroke(); } };
+  const line = (c, pts, col, lw) => { c.beginPath(); pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.stroke(); };
+  const disc = (c, x, y, r, fill, ln, lw) => { c.beginPath(); c.arc(x, y, r, 0, 7); if (fill) { c.fillStyle = fill; c.fill(); } if (ln) { c.strokeStyle = ln; c.lineWidth = lw; c.stroke(); } };
+
+  /* what stands on the roof tells you the trade; it sits above the roof line, which is where the score is read */
+  const roof = {
+    hvac(c, x, y, w, u, k) { const n = w > 40 * u ? 2 : 1; for (let i = 0; i < n; i++) { const bw = 13 * u, bx = x + w * (n > 1 ? [.12, .56][i] : .5) - (n > 1 ? 0 : bw / 2); box(c, bx, y - 9 * u, bw, 9 * u, k.body, k.ln, k.lw); disc(c, bx + bw / 2, y - 4.7 * u, 2.9 * u, k.trim, k.ln, k.lw * .8); line(c, [[bx + bw / 2 - 2.6 * u, y - 4.7 * u], [bx + bw / 2 + 2.6 * u, y - 4.7 * u]], k.ln, k.lw * .7); line(c, [[bx + bw / 2, y - 7.3 * u], [bx + bw / 2, y - 2.1 * u]], k.ln, k.lw * .7); } },
+    plumbing(c, x, y, w, u, k) { const cx = x + w * .5, tw = 14 * u; line(c, [[cx - 5 * u, y], [cx - 4 * u, y - 7 * u]], k.ln, k.lw); line(c, [[cx + 5 * u, y], [cx + 4 * u, y - 7 * u]], k.ln, k.lw); line(c, [[cx - 4.6 * u, y - 3 * u], [cx + 4.6 * u, y - 3 * u]], k.ln, k.lw * .8);
+      box(c, cx - tw / 2, y - 17 * u, tw, 10 * u, k.body, k.ln, k.lw); line(c, [[cx - tw / 2, y - 13.6 * u], [cx + tw / 2, y - 13.6 * u]], k.ln, k.lw * .7); poly(c, [[cx - tw / 2 - u, y - 17 * u], [cx, y - 22 * u], [cx + tw / 2 + u, y - 17 * u]], k.trim, k.ln, k.lw); },
+    electrical(c, x, y, w, u, k) { const cx = x + w * .5; poly(c, [[cx - 4 * u, y], [cx, y - 20 * u], [cx + 4 * u, y]], null, k.ln, k.lw); line(c, [[cx - 3 * u, y - 5 * u], [cx + 2 * u, y - 10 * u], [cx - 1.2 * u, y - 14 * u]], k.ln, k.lw * .7); line(c, [[cx + 3 * u, y - 5 * u], [cx - 2 * u, y - 10 * u]], k.ln, k.lw * .7); disc(c, cx, y - 21 * u, 2.2 * u, k.body, k.ln, k.lw); },
+    multi_trade(c, x, y, w, u, k) { const bw = Math.min(w * .62, 26 * u), cx = x + w / 2; box(c, cx - bw / 2, y - 6 * u, bw, 6 * u, k.trim, k.ln, k.lw); poly(c, [[cx - bw / 2 - 1.5 * u, y - 6 * u], [cx, y - 13 * u], [cx + bw / 2 + 1.5 * u, y - 6 * u]], k.body, k.ln, k.lw); },
+    roofing() {},
+  };
+
+  /* paint: full (color wall), trim (white wall, color trim), line (outline only), frame (going up), lot (empty) */
+  function building(c, b) {
+    const {x, y, w, h, u, trade, hue, paint = 'full', name, lit = 0} = b, r = seed(b.seed), lw = (b.lw || 1.3) * Math.sqrt(u);
+    if (paint === 'lot') return lot(c, b, lw);
+    if (paint === 'frame') return frame(c, b, lw);
+    const plain = paint === 'line', ln = plain ? '#9FC3D8' : P.ink, wall = plain ? '#F4FAFD' : paint === 'trim' ? P.white : hue, shade = plain ? wall : paint === 'trim' ? '#E3EDF3' : mix(hue, P.ink, .2);
+    const trim = plain ? wall : paint === 'trim' ? hue : P.white, body = plain ? wall : paint === 'trim' ? mix(hue, P.white, .25) : mix(hue, P.white, .22), glass = plain ? '#DCEDF6' : paint === 'trim' ? '#C4DFEE' : P.glass, k = {ln, lw, trim, body: trade === 'plumbing' || trade === 'hvac' ? (plain ? wall : paint === 'trim' ? P.white : trim) : body};
+    if (trade !== 'roofing') k.trim = plain ? wall : trade === 'multi_trade' ? trim : hue;
+    const gable = trade === 'roofing' ? Math.min(w * .62, h * .5, 30 * u) : 0, top = y - h, eave = top + gable, style = Math.floor(r() * 4), front = Math.floor(r() * 3), sw = Math.max(3 * u, w * .13);
+    if (!gable) roof[trade]?.(c, x, top, w, u, k);
+    if (gable && w > 26 * u) box(c, x + w * .72, top + gable * .18, 5 * u, gable * .6, trim, ln, lw);
+    box(c, x, eave, w, y - eave, wall); box(c, x + w - sw, eave, sw, y - eave, shade);
+    if (gable) { const cx = x + w / 2, over = 2.5 * u; poly(c, [[x - over, eave], [cx, top], [x + w + over, eave]], plain ? wall : paint === 'trim' ? hue : shade, ln, lw);
+      c.save(); c.beginPath(); c.moveTo(x - over, eave); c.lineTo(cx, top); c.lineTo(x + w + over, eave); c.closePath(); c.clip(); c.strokeStyle = plain ? ln : mix(paint === 'trim' ? hue : shade, P.white, .35); c.lineWidth = lw * .7;
+      for (let yy = eave - 4 * u, i = 0; yy > top; yy -= 4 * u, i++) for (let xx = x - 6 * u + (i % 2) * 2.5 * u; xx < x + w + 6 * u; xx += 5 * u) { c.beginPath(); c.arc(xx, yy, 2.5 * u, 0, Math.PI); c.stroke(); } c.restore(); }
+    /* ground floor */
+    const gf = Math.min(17 * u, (y - eave) * .5), gy = y - gf, inner = w - sw;
+    if (gf > 9 * u) {
+      if (front === 0) { const dw = Math.min(inner * .74, 26 * u), dx = x + (inner - dw) / 2; box(c, dx, gy + 3 * u, dw, gf - 3 * u, plain ? wall : paint === 'trim' ? '#EAF2F7' : P.white, ln, lw * .85); for (let yy = gy + 6.4 * u; yy < y - u; yy += 3.4 * u) line(c, [[dx, yy], [dx + dw, yy]], ln, lw * .5); }
+      else if (front === 1) { const dw = 6.5 * u, gx = x + 3 * u, gw = inner - dw - 7 * u; if (gw > 4 * u) box(c, gx, gy + 5 * u, gw, gf - 9 * u, glass, ln, lw * .85); box(c, x + inner - dw - 1.5 * u, gy + 5 * u, dw, gf - 5 * u, plain ? wall : P.ink, ln, lw * .85);
+        const aw = inner - 2 * u, n = Math.max(3, Math.round(aw / (5 * u))), s = aw / n; for (let i = 0; i < n; i++) { c.beginPath(); c.moveTo(x + u + i * s, gy + u); c.lineTo(x + u + (i + 1) * s, gy + u); c.lineTo(x + u + (i + 1) * s, gy + 5 * u); c.arc(x + u + (i + .5) * s, gy + 5 * u, s / 2, 0, Math.PI); c.closePath(); c.fillStyle = plain ? wall : i % 2 ? P.white : paint === 'trim' ? hue : P.ink; c.fill(); c.strokeStyle = ln; c.lineWidth = lw * .6; c.stroke(); } }
+      else { const dw = 7 * u, dx = x + (inner - dw) / 2; box(c, dx, gy + 4 * u, dw, gf - 4 * u, plain ? wall : P.ink, ln, lw * .85); const sx = Math.min(8 * u, (inner - dw) / 2 - 4 * u); if (sx > 3 * u && gf > 13 * u) { box(c, dx - sx - 2 * u, gy + 5 * u, sx, gf - 10 * u, glass, ln, lw * .85); box(c, dx + dw + 2 * u, gy + 5 * u, sx, gf - 10 * u, glass, ln, lw * .85); } }
+      line(c, [[x, gy], [x + w, gy]], ln, lw * .85);
+    }
+    /* a name painted down the wall, the way old shops did it */
+    let wx = x + 3 * u, ww = inner - 5 * u;
+    if (name && !plain) { const pw = Math.min(14 * u, inner * .5), px = inner > 30 * u ? x + inner - pw - 3 * u : x + (inner - pw) / 2, len = gy - eave - 9 * u; if (inner > 30 * u) ww -= pw + 3 * u; else ww = 0;
+      const pt = paint === 'trim' ? P.ink : hue === P.butter || hue === P.stone ? P.ink : P.white; box(c, px, eave + 5 * u, pw, len, paint === 'trim' ? P.white : hue, pt, lw * .8);
+      c.save(); c.translate(px + pw / 2, eave + 5 * u + len / 2); c.rotate(-Math.PI / 2); let fs = pw * .82; c.font = `400 ${fs}px Bevan`; const tw = c.measureText(name).width; if (tw > len - 6 * u) { fs *= (len - 6 * u) / tw; c.font = `400 ${fs}px Bevan`; } c.fillStyle = pt; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(name, 0, fs * .36); c.restore(); }
+    /* windows */
+    const fh = [15, 14, 16, 13][style] * u, tall = [9, 7, 10, 6][style] * u, span = [9.5, 11, 10, 14][style] * u, wide = [5, 7, 5, 10.5][style] * u, y0 = eave + 5.5 * u, floors = Math.floor((gy - y0 - tall - 2 * u) / fh) + 1, cols = ww > wide ? Math.max(1, Math.floor((ww - wide) / span) + 1) : 0, off = (ww - ((cols - 1) * span + wide)) / 2;
+    for (let f = 0; f < floors; f++) for (let i = 0; i < cols; i++) { const a = wx + off + i * span, d = y0 + f * fh, on = !plain && r() < lit; if (d + tall > gy - 2 * u) continue;
+      c.beginPath(); if (style === 2) { c.moveTo(a, d + tall); c.lineTo(a, d + wide / 2); c.arc(a + wide / 2, d + wide / 2, wide / 2, Math.PI, 0); c.lineTo(a + wide, d + tall); c.closePath(); } else c.rect(a, d, wide, tall);
+      c.fillStyle = on ? (hue === P.butter ? P.white : '#FFE08A') : hue === P.butter && paint === 'full' ? '#FFF3CF' : glass; c.fill(); c.strokeStyle = ln; c.lineWidth = lw * .7; c.stroke();
+      if (style === 3) line(c, [[a + wide / 2, d], [a + wide / 2, d + tall]], ln, lw * .5); else line(c, [[a, d + tall * .5], [a + wide, d + tall * .5]], ln, lw * .5); }
+    /* roof edge and outline */
+    if (!gable) { const ch = 3 * u; box(c, x - 1.5 * u, top, w + 3 * u, ch, plain ? wall : paint === 'trim' ? hue : P.white, ln, lw); }
+    c.strokeStyle = ln; c.lineWidth = lw; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x, eave + (gable ? 0 : 3 * u)); c.moveTo(x + w, eave + (gable ? 0 : 3 * u)); c.lineTo(x + w, y); c.stroke();
+  }
+  function frame(c, b, lw) { const {x, y, w, h, u} = b, col = b.line ? '#9FC3D8' : '#5C7A92', n = Math.max(2, Math.round(h / (13 * u))), m = Math.max(2, Math.round(w / (15 * u)));
+    for (let i = 0; i <= n; i++) line(c, [[x, y - h * i / n], [x + w, y - h * i / n]], col, lw * .9); for (let j = 0; j <= m; j++) line(c, [[x + w * j / m, y], [x + w * j / m, y - h - (j % 2 ? 0 : 4 * u)]], col, lw * .9);
+    for (let i = 0; i < n; i++) { const j = i % m; line(c, [[x + w * j / m, y - h * i / n], [x + w * (j + 1) / m, y - h * (i + 1) / n]], col, lw * .6); } }
+  function lot(c, b, lw) { const {x, y, w, u} = b, col = b.line ? '#9FC3D8' : '#3C5872'; for (let xx = x; xx < x + w - 2 * u; xx += 4.4 * u) poly(c, [[xx, y], [xx, y - 8 * u], [xx + 1.8 * u, y - 10 * u], [xx + 3.6 * u, y - 8 * u], [xx + 3.6 * u, y]], P.white, col, lw * .85); line(c, [[x, y - 4 * u], [x + w, y - 4 * u]], col, lw); }
+
+  function van(c, x, y, u, o = {}) { /* x is the middle of the van, y the road under its wheels, dir 1 drives right */
+    const lw = 1.3 * Math.sqrt(u), body = o.body || P.white, stripe = o.stripe || P.tomato; c.save(); c.translate(x, y); c.scale((o.dir || 1) * u, u); const L = lw / u;
+    const shell = new Path2D('M-19 -3V-18.4Q-19 -20 -17.4 -20H6Q9.5 -20 11.4 -17L14.6 -11.4L18.4 -9.8Q20 -9 20 -7.4V-3Z');
+    c.fillStyle = body; c.fill(shell); c.save(); c.clip(shell); c.fillStyle = P.ink; c.fillRect(-20, -5.4, 41, 4); c.fillStyle = stripe; c.fill(new Path2D('M-20 -9.8H2Q7 -9.8 11 -7.6H21V-5.4H-20Z')); c.fillStyle = P.butter; c.fillRect(-20, -5.4, 41, .9); c.restore();
+    c.strokeStyle = P.ink; c.lineWidth = L; c.lineJoin = 'round'; c.stroke(shell);
+    poly(c, [[5.6, -17.4], [9, -17.4], [12.4, -11.2], [5.6, -11.2]], '#BFE2F5', P.ink, L * .8); c.beginPath(); c.moveTo(4, -20); c.lineTo(4, -5.6); c.lineWidth = L * .6; c.stroke();
+    if (o.name && u > 1.4) { c.scale(o.dir || 1, 1); c.fillStyle = P.ink; c.font = '400 3.35px Bevan'; c.textAlign = 'center'; c.fillText(o.name, -7.6 * (o.dir || 1), -13); c.scale(o.dir || 1, 1); } else if (!o.name) disc(c, -8, -14.6, 2.6, stripe);
+    for (const wx of [-11.5, 12]) { disc(c, wx, -2.6, 4, P.ink); disc(c, wx, -2.6, 1.7, '#C9D6E0'); } c.fillStyle = P.butter; c.beginPath(); c.arc(18.3, -7.6, 1.1, 0, 7); c.fill(); c.lineWidth = L * .6; c.stroke(); c.restore(); }
+  function tree(c, x, y, u, kind = 0, ghost) { const lw = 1.2 * Math.sqrt(u), g = ghost ? '#E9F4EC' : kind % 2 ? P.leaf : '#2FA15F', ln = ghost ? '#9FC3D8' : P.ink; line(c, [[x, y], [x, y - 9 * u]], ln, lw * 1.3); if (kind === 2) poly(c, [[x - 6 * u, y - 6 * u], [x, y - 27 * u], [x + 6 * u, y - 6 * u]], g, ln, lw); else { c.beginPath(); c.ellipse(x, y - 15 * u, 7 * u, 9.5 * u, 0, 0, 7); c.fillStyle = g; c.fill(); c.strokeStyle = ln; c.lineWidth = lw; c.stroke(); line(c, [[x, y - 8 * u], [x, y - 17 * u]], ln, lw * .8); line(c, [[x, y - 12 * u], [x + 3 * u, y - 15.5 * u]], ln, lw * .8); } }
+  function cloud(c, x, y, u) { c.fillStyle = P.white; for (const [dx, dy, r] of [[-22, -8, 8], [-6, -13, 13], [13, -9, 9], [25, -5, 5]]) { c.beginPath(); c.arc(x + dx * u, y + dy * u, r * u, 0, 7); c.fill(); } c.beginPath(); c.roundRect(x - 34 * u, y - 9 * u, 68 * u, 9 * u, 4.5 * u); c.fill(); }
+  function plate(c, x, y, text, size, o = {}) { /* an enamel sign: color, then a thin white line just inside the edge */
+    c.font = `${o.weight || 700} ${size}px ${o.font || 'Overpass'}`; const w = o.w || c.measureText(text).width + size * 1.3, h = size * 1.75, left = o.align === 'left' ? x : x - w / 2; c.fillStyle = o.fill || P.ink; c.beginPath(); c.roundRect(left, y - h / 2, w, h, size * .28); c.fill(); c.strokeStyle = o.edge || P.white; c.lineWidth = Math.max(1, size * .09); c.beginPath(); c.roundRect(left + size * .2, y - h / 2 + size * .2, w - size * .4, h - size * .4, size * .16); c.stroke();
+    c.fillStyle = o.ink || P.white; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(text, left + w / 2, y + size * .34); return w; }
+  function ease(k) { return 1 - (1 - k) ** 3; }
+  return {P, mix, seed, box, poly, line, disc, building, van, tree, cloud, plate, ease};
+})();
+/*END STREET*/
+(() => {
+  const S = STREET, P = S.P, CALM = matchMedia('(prefers-reduced-motion: reduce)').matches, cv = document.getElementById('street'), big = document.getElementById('van');
+  /* trade, width, height, color, paint, name on the wall, booked time */
+  const LOTS = [['multi_trade', 112, 168, 'butter', 'full', '', ''], ['hvac', 104, 262, 'tomato', 'full', 'Heat & Air', ''], ['roofing', 122, 176, 'stone', 'full', '', '8 to 10'], ['plumbing', 92, 214, 'blue', 'trim', '', ''], ['electrical', 118, 292, 'leaf', 'full', 'Electric', ''], ['roofing', 118, 158, 'tomato', 'trim', '', '10 to 12'], ['tree'], ['plumbing', 132, 250, 'blue', 'full', 'Plumbing', ''], ['multi_trade', 104, 190, 'stone', 'full', '', ''], ['hvac', 128, 224, 'butter', 'full', '', '12 to 2'], ['electrical', 96, 172, 'leaf', 'trim', '', ''], ['roofing', 126, 232, 'blue', 'full', '', ''], ['tree'], ['hvac', 98, 276, 'tomato', 'full', 'Comfort', ''], ['plumbing', 118, 186, 'leaf', 'full', '', '2 to 4'], ['multi_trade', 116, 242, 'butter', 'full', '', ''], ['roofing', 122, 166, 'stone', 'trim', '', ''], ['electrical', 108, 262, 'blue', 'full', '', ''], ['hvac', 120, 200, 'leaf', 'full', '', '']];
+  const size = el => { const d = Math.min(2, devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight; el.width = w * d; el.height = h * d; const c = el.getContext('2d'); c.scale(d, d); return [c, w, h]; };
+  let still, stops = [], k = 1, W = 0, H = 0, ctx;
+  function town() {
+    [ctx, W, H] = size(cv); k = H / 480; const u = 2.2 * k, road = 78 * k, walk = 15 * k, ground = H - road - walk; stops = [];
+    still = document.createElement('canvas'); still.width = cv.width; still.height = cv.height; const c = still.getContext('2d'); c.scale(cv.width / W, cv.width / W);
+    S.cloud(c, W * .56, 84 * k, 1.4 * k); S.cloud(c, W * .88, 70 * k, 1.9 * k); S.cloud(c, W * .15, 96 * k, 1.6 * k);
+    const wire = ground - 268 * k; for (const y of [wire, wire + 12 * k]) S.line(c, [[0, y], [W, y]], P.ink, 1.2);
+    let x = -34 * k;
+    LOTS.forEach((l, i) => { if (x > W) return; if (l[0] === 'tree') { S.tree(c, x + 24 * k, ground, u, 0); S.tree(c, x + 62 * k, ground, u * .8, 2); x += 92 * k; return; }
+      const [trade, w, h, hue, paint, name, slot] = l; S.building(c, {x, y: ground, w: w * k, h: h * k, u, trade, hue: P[hue], paint, name, seed: 'home' + i, lit: h > 240 ? .45 : .15}); if (slot) stops.push({x: x + w * k * .5, slot}); x += (w + 9) * k; });
+    c.fillStyle = '#C9DAE6'; c.fillRect(0, ground, W, walk); c.fillStyle = P.road; c.fillRect(0, ground + walk, W, road); S.line(c, [[0, ground], [W, ground]], P.ink, 2); S.line(c, [[0, ground + walk], [W, ground + walk]], P.ink, 2);
+    c.fillStyle = '#fff'; for (let a = 20 * k; a < W; a += 74 * k) c.fillRect(a, ground + walk + road * .72, 38 * k, 4 * k);
+  }
+  function frame(n) { const road = 78 * k, y = H - road * .42; ctx.clearRect(0, 0, W, H); ctx.drawImage(still, 0, 0, W, H);
+    stops.forEach((s, i) => { const t = CALM ? 1 : Math.min(1, Math.max(0, (n - 250 - i * 260) / 1500)), e = S.ease(t), from = i % 2 ? W + 120 : -120, u = 3.1 * k, x = from + (s.x - from) * e; S.van(ctx, x, y, u, {name: 'Dispatchly', dir: i % 2 ? -1 : 1});
+      if (t > .97) { const py = H - 78 * k - 15 * k - 66 * k; S.line(ctx, [[s.x, y - 20 * u], [s.x, py]], P.ink, 2); S.plate(ctx, s.x, py, s.slot, Math.max(14, 19 * k), {fill: P.white, ink: P.ink, edge: P.ink}); } }); }
+  let raf; function play() { cancelAnimationFrame(raf); const t0 = performance.now(), go = n => { frame(n - t0); if (n - t0 < 3200) raf = requestAnimationFrame(go); }; raf = requestAnimationFrame(go); }
+  function ride() { const [c, w, h] = size(big), u = Math.min(w < 700 ? 6.4 : 13.4, w / 58), x = w < 700 ? w * .6 : w - 23 * u, y = h - 24; c.fillStyle = P.road; c.fillRect(0, h - 58, w, 58); S.line(c, [[0, h - 58], [w, h - 58]], P.ink, 2); if (w > 900) { S.cloud(c, w * .62, 90, 1.9); S.tree(c, w * .53, h - 58, 3.2, 0); S.tree(c, w * .48, h - 58, 2.5, 2); } S.van(c, x, y, u, {name: 'Dispatchly', dir: -1}); }
+  document.fonts.ready.then(() => Promise.all([...document.fonts].map(f => f.load()))).then(() => { town(); play(); ride(); });
+  let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { town(); frame(9999); ride(); }, 80); });
+})();
+</script>
+</body>
+</html>

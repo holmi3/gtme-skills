@@ -21,7 +21,7 @@ Only the client's own site and public pages about them. No logins, no forms, no 
    ```
    python scripts/brand_theme.py --probe <client>-context/research/homepage_probe.json --client "<Client>" --out theme.json
    ```
-   Where Playwright is installed, `--url https://<client-domain>` does both in one step. See `client-theme.md`.
+   Where Playwright is installed, `--url https://<client-domain>` does both in one step. See `client-theme.md`. For the page the client is shown, also run `node page/study_site.js https://<client-domain> <folder>/study` and look at every screenshot (`bespoke-page.md`).
 
 4. **Draft the context files from the saved pages.** One pass per file, quoting the page each line rests on:
 

@@ -1,17 +1,17 @@
 ---
 name: tam-builder
-description: Build a scored, ranked TAM (total addressable market) account list for a client company from public signals, end to end - learn the client from their website into a context layer, define the ICP and exclusions, build the account universe, read public pages and keep only quotes that check out, score with a deterministic formula, tune it on a known test set, write a brief and likely owner per top account, and render a ranked page in the client's own colors and fonts. Use when asked to build a TAM, a target account list, an ICP-scored account list, account tiers for sales, or "which accounts should we go after first and why".
+description: Build a scored, ranked TAM (total addressable market) account list for a client company from public signals, end to end - learn the client from their website into a context layer, define the ICP and exclusions, build the account universe, read public pages and keep only quotes that check out, score with a deterministic formula, tune it on a known test set, write a brief and likely owner per top account, and build a ranked page designed for that client from its own live website. Use when asked to build a TAM, a target account list, an ICP-scored account list, account tiers for sales, or "which accounts should we go after first and why".
 ---
 
 # TAM builder
 
 A TAM is not a list of logos. It is a ranked list where every account says why it ranks, who likely owns the decision, and what is still unknown, built so a rep trusts it and a RevOps lead can change a weight and rerun it in seconds.
 
-This skill runs the whole flow, from a client's homepage to a ranked page in the client's look, in nine stages with a human checkpoint after stages 1, 4, 7 and 8. It builds a context layer from `context-layer-template/`, reuses the scoring approach of `skills/scored-lead-model/` and the tuning loop of `skills/score-tuning/`, and ships the scripts to run it (`scripts/`, Python 3 standard library only; the theme probe is page JavaScript). A complete worked example on invented data is in `example/` (`bash example/run_example.sh`).
+This skill runs the whole flow, from a client's homepage to a ranked page designed for that client, in nine stages with a human checkpoint after stages 1, 4, 7 and 8. It builds a context layer from `context-layer-template/`, reuses the scoring approach of `skills/scored-lead-model/` and the tuning loop of `skills/score-tuning/`, and ships the scripts to run it (`scripts/` and `page/`; Python 3 standard library, plus Node with Playwright to study a site and test a page). A complete worked example on invented data is in `example/` (`bash example/run_example.sh`).
 
 ```
 client website --> 0 context layer + theme --> 1 ICP and model --> 2 universe --> 3 pages, extraction, quote check
-  --> 4 score and tune --> 5 briefs and owner --> 6 ranked page in the client's look --> 7 hand check --> 8 export
+  --> 4 score and tune --> 5 briefs and owner --> 6 working page, then the page you show --> 7 hand check --> 8 export
 ```
 
 ## Ground rules (every stage)
@@ -28,7 +28,7 @@ Before stage 0, ask the owner y or n for each common data platform (Clay, Sumble
 ## Stage 0: learn the client from their website
 Follow `references/context-from-website.md`:
 1. `python scripts/fetch_pages.py --domain <client-domain> --preset client --out <client>-context/research/pages` saves the client's homepage, pricing, customers, product, integrations, trust, about and careers pages as text (robots.txt obeyed, a pause between requests, nothing behind a login). Pages a script cannot read are read with a browser tool and registered with `--import-text`.
-2. Run `scripts/theme_probe.js` on the homepage in a browser tool, save the JSON, and `python scripts/brand_theme.py --probe homepage_probe.json --client "<Client>" --out theme.json` (details in `references/client-theme.md`).
+2. Run `scripts/theme_probe.js` on the homepage in a browser tool, save the JSON, and `python scripts/brand_theme.py --probe homepage_probe.json --client "<Client>" --out theme.json` for the working page (`references/client-theme.md`). For the page you show, run `node page/study_site.js https://<client-domain> <folder>/study` and look at every screenshot (`references/bespoke-page.md`).
 3. Draft the context layer files (company, positioning, personas, ICP, signals, competitors, suppression) from the saved pages, every line tagged with its source page or `[assumption]`, and every assumption a `QUESTIONS.md` line.
 4. Show the client the draft on one screen, then run the template's bootstrap interview, each question opening with the drafted answer and its source.
 
@@ -71,25 +71,37 @@ For hot and warm rows only:
 1. `python scripts/brief_facts.py --model model.json --file accounts.csv --evidence evidence.csv --out facts.jsonl` builds one fact pack per row: what the company is, the reasons it ranks (strongest first, points removed), signals, the likely owner from the model's first-match `owner_rules`, and what is unknown.
 2. Writers (people, or model subagents in shards of about 150 rows) write one paragraph per pack from the pack alone, using `references/brief-writer-prompt.md`.
 3. `python scripts/check_briefs.py --model model.json --facts facts.jsonl --briefs briefs.csv` fails any brief with a number not in its pack, score language, internal wording, a dash, a link, a missing owner title, the wrong length, or a duplicate. Fix and rerun until it passes, then add `--apply accounts.csv`.
+4. The same writers fill two more columns for the page you show: `why_line`, one plain line on the best reason to call now, and `why_seller`, why that matters to the client. Every row on that page needs a `why_line`, the ones without a brief too.
 
 The owner is a title, never a person, and every owner basis that rests on judgment ends `[assumption]`.
 
-## Stage 6: ranked page in the client's look
-`python scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv --out ranked.html --title "..." --theme theme.json --as-of <the date score.py used>`. One self-contained file: band tiles that filter, search, the ranked table, and per account the brief, the owner, a receipt for every point and, when `--evidence` is passed, "All signals". For an account with lines in `evidence.csv` that is a section that opens and closes and lists every line: each fact found, with its confidence, the date it was read, the quote and a link to the page (the link text is only the site name), then what was checked with nothing found and what is still unknown. An account with no lines gets one sentence saying so. Field and value names use the plain words in the model's `brief.fields` and `brief.value_labels`. The top line counts exactly what the section lists, and it reads data only, so it never changes a score. It also carries a closed "Try other weights" panel: a slider per rule that adds points (starting at the model's weights) and the hot and warm cut-offs, which re-score and re-sort the list in the browser, for talking through weights with the owner. Nothing on disk changes. The panel lists the model.json edits that reproduce a what-if ranking; ones the owner wants go into the model file and back through stage 4. The script only adds the panel when the model reproduces every part, total, band and confidence on the file, so pass the same `--as-of` as the scoring run; otherwise it leaves the panel out and says why (`--no-weights` leaves it out on purpose). With the stage 0 theme it uses the client's colors, font and corners, says "Prepared for <Client>", opens in the site's own mode, and has a Light / Dark switch; every color pair has passed a contrast check. Open it next to the client's homepage and compare before anyone else sees it (`references/client-theme.md`). Readability for sales matters more than completeness: bands with plain definitions, a legend, the brief first, numbers second.
+## Stage 6: two pages
+The **working page** is for tuning and for working the full list. The **page you show** is for anyone at the client or a prospect, and it is the default whenever someone outside the build will open it.
 
-**Ask the owner which chart they want** above the band tiles, and pass it as `--chart`:
-- `target`: the list as a round target. Every account is a dot, a higher total sits closer to the center, the rings are the hot and warm cut-offs, and the slices are one column the owner picks (`--slice-by`, or `chart.slice_by` in the model; company size works well). Research and out rows wait on the rim. Good for showing the whole market at once.
-- `bands`: a bar graph of totals, each bar split by band, with the cut-offs as dashed lines. Good for setting the cut-offs, because it shows where the list bunches up.
-- `both`, or `none` (the default).
-Both follow the what-if panel.
+### 6a. The working page
+`python scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv --out ranked.html --title "..." --theme theme.json --as-of <the date score.py used>`
 
-**Scoring graph.** `--graph` puts the model itself at the top of the page, drawn like nodes on a board: one card per part with its question (`question` in the model's part), its points and a slider per rule, wired into a Score card (the formula and the top six), wired into a Bands card (a bar graph of every total, the band counts and the hot and warm cut-offs). Its sliders move the same what-if weights as the panel, and a count filters the list. It reads best on a list of a few hundred accounts or more; long lists show 100 rows at a time.
+One self-contained file: band tiles that filter, search, the ranked table, and per account the brief, the owner, a receipt for every point and "All signals" (every line in `evidence.csv` with its confidence, date, quote and link, then what was checked with nothing found and what is unknown). It reads data only and never changes a score. Field and value names use the plain words in the model's `brief.fields` and `brief.value_labels`. Compare it with the client's homepage before anyone uses it (`references/client-theme.md`).
 
-**Score history.** Pass `--runs runs.jsonl` (stage 4, step 5) and the page lists every run of the model, newest first, on a timeline: the label and time, one stacked bar of the band counts, the counts, and the note. The newest run is marked current; while the what-if panel is in use, a dashed "What-if now (not saved)" card sits on top. After the stage 7 hand check, log the next run with `--agree <percent marked right band>` so the history shows how often the model agreed with a person.
+- **Try other weights.** A closed panel with a slider per rule and the band cut-offs. It re-scores in the browser and lists the model.json edits that give the same ranking; the ones the owner wants go into the model and back through stage 4. It appears only when the model reproduces every part, total, band and confidence on the file, so pass the same `--as-of` as the scoring run (`--no-weights` leaves it out).
+- **Chart.** Ask the owner which one they want and pass `--chart`. `target`: every account is a dot, a higher total sits closer to the center, the rings are the cut-offs and the slices are one column (`--slice-by`, or `chart.slice_by` in the model). `bands`: a bar graph of totals with the cut-offs as dashed lines, good for setting them. `both`, or `none` (the default).
+- **Scoring graph.** `--graph` draws the model at the top: a card per part with its question, points and sliders, wired into a Score card and a Bands card. Best on a few hundred accounts or more.
+- **Score history.** `--runs runs.jsonl` lists every run of the model, newest first, with its band counts and note. After the stage 7 hand check, log the next run with `--agree <percent marked right band>`.
 
-For a page that is not made for a client (an internal list, your own team's working page), `--theme themes/canvas.json` gives a built-in look instead of a client's (`references/client-theme.md`). `demos/binwright/` shows the whole set on 1,800 invented distributors: the scoring graph, the canvas look, both charts and four logged runs.
+For an internal list, `--theme themes/canvas.json` gives a built-in look. `demos/binwright/` shows the whole set on 1,800 invented distributors.
 
-The theme is for a page made for that client. Do not publish a page that imitates a company to anyone else, and leave the logo out unless the client provides it.
+### 6b. The page you show
+Follow `references/bespoke-page.md` and use the kit in `page/`. The kit holds the working parts (scoring, cut-offs, points bar, filters, list, open rows, CSV) and no look at all, so each client gets a design of its own:
+1. Look at the stage 0 study of the client's live site again: every screenshot, then `study.json`. If it is more than a few weeks old, run it again.
+2. Write the five notes in `design.json` before any code: palette, type, signature detail, the big picture and why it fits this client, and the headline finding.
+3. `python page/from_tam.py --model model.json --file accounts.csv --evidence evidence.csv --page <folder>/page.json --out <folder>/data.json`
+4. Design it: `words.json`, `screen.html`, `look.css`, `look.js` (`page/README.md` is the contract).
+5. `python page/build.py <folder> --out <folder>/page.html`, then `node page/tests.js` until it passes, then `node page/shots.js` and look at every size.
+6. A reviewer who did not build it sees the page, the client's site and your best earlier page side by side. Is it as good as the best one? Does it look like this client and not like the earlier page? Either "no" goes back.
+
+Never reuse an earlier page's look or picture in new colors. `demos/dispatchly/`, `demos/tracewick/` and `sample/example/` each hold an invented client's website next to the page made from it.
+
+Both pages are for that client. Do not publish one that imitates a company to anyone else, and leave the logo out unless the client provides it.
 
 ## Stage 7: hand check (checkpoint)
 Follow `references/hand-check.md`: a fixed-seed sample of 25 hot accounts, one claim and its link per account, checked by a person. Record good, stale (a closed job post), wrong. Fix the input or the rule behind each wrong row, rerun stages 4 to 6, and note the result in the research log. **Stop for the owner's sign-off.** Do not quote an accuracy number before a hand check.
@@ -100,10 +112,10 @@ Follow `references/hand-check.md`: a fixed-seed sample of 25 hot accounts, one c
 - Ask the owner before anything leaves the folder: emailing it, sharing a link, or a CRM import. Contacts are a separate, later step.
 
 ## Ranked sample (a short list for outreach or a first meeting)
-When the ask is a small list for one seller to show in a message or a first call, not a full build, follow `references/ranked-sample.md` and use the kit in `sample/`. It infers the seller's profile from its own pages (and says so: never "your ICP"), scores size plus the best dated event of the year, puts accounts with no public size in their own "Size not found" group, runs a blind customer-fit check, and makes one tested page and a GIF filmed from it. `sample/rank_sample.py` turns each review lesson into a check: a row with no openable source, a size with no public link or date, a unit event scored with the parent's size, or last year's event scored as this year's is moved to `excluded` with the reason, and the build stops if a switch play or a unit row would sit in the top five. `sample/example/` runs it on an invented seller.
+When the ask is a small list for one seller to show in a message or a first call, not a full build, follow `references/ranked-sample.md` and use the kit in `sample/`. It infers the seller's profile from its own pages (and says so: never "your ICP"), scores size plus the best dated event of the year, puts accounts with no public size in their own "Size not found" group, runs a blind customer-fit check, and makes one tested page in a design made for that seller (`references/bespoke-page.md`). `sample/rank_sample.py` turns each review lesson into a check: a row with no openable source, a size with no public link or date, a unit event scored with the parent's size, or last year's event scored as this year's is moved to `excluded` with the reason, and the build stops if a switch play or a unit row would sit in the top five. `sample/example/` runs it on an invented seller, with that seller's website next to the page.
 
 ## Refreshing
-Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull the fluid signals (timing) on a schedule; fit and prize change rarely. Any change to the model goes through the iteration log, never a hand edit to a score column.
+Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull the fluid signals (timing) on a schedule; fit and prize change rarely. After a refresh, rebuild the page you show from new `data.json`; the design stays, and the counts in its words update themselves. Any change to the model goes through the iteration log, never a hand edit to a score column.
 
 ## Files
 | Path | What |
@@ -115,21 +127,23 @@ Rerunning is cheap by design: change a weight and rerun stage 4 onward. Re-pull 
 | `scripts/score.py` | the scorer: JSON model in, S<n>- column sets out, `--next`, `--groups`, `--test`, `--check` |
 | `scripts/brief_facts.py` | fact packs and likely owner for hot and warm rows |
 | `scripts/check_briefs.py` | holds every brief to its pack; `--apply` writes briefs onto the list |
-| `scripts/render_page.py` | the ranked page, with `--theme` for the client's look, an "All signals" section per account built from `--evidence`, a what-if weights panel, `--chart target|bands|both`, a scoring graph from `--graph` and a score history from `--runs` |
+| `scripts/render_page.py` | the working page, with `--theme` for the client's look, an "All signals" section per account built from `--evidence`, a what-if weights panel, `--chart target|bands|both`, a scoring graph from `--graph` and a score history from `--runs` |
 | `scripts/log_run.py` | appends one run (label, time, band counts, plain note) to the score history `runs.jsonl` |
-| `themes/canvas.json` | a built-in look for pages that are not for a client |
+| `page/` | the kit for the page you show: `study_site.js` (look at a live site), `from_tam.py` and `from_sample.py` (data in), `build.py`, `tests.js`, `shots.js`, `get_fonts.py`, and `engine.js` (the working parts). Contract in `page/README.md` |
+| `themes/canvas.json` | a built-in look for working pages that are not for a client |
 | `references/context-from-website.md` | stage 0: the context layer and theme from the client's website |
 | `references/page-extraction-prompt.md` | the prompt that turns saved pages into checked facts |
-| `references/client-theme.md` | reading the client's look and checking the page against it |
+| `references/bespoke-page.md` | the page you show: the bar, the steps and how to find the big picture |
+| `references/client-theme.md` | the working page in the client's colors |
 | `references/model-format.md` | the model JSON: parts, rule types, disqualify, confidence, bands, owner rules, brief settings |
 | `references/data-platforms.md` | the y/n question for data platforms, what each is used for and its free fallback |
 | `references/universe.md` | building and cleaning the universe |
 | `references/brief-writer-prompt.md` | the prompt for brief writers |
 | `references/hand-check.md` | the hand check procedure |
 | `references/ranked-sample.md` | the ranked sample: steps, and the rules each review lesson became |
-| `sample/` | the ranked sample kit: `rank_sample.py` (score, order, checks), `build_page.py` + `rankpage.html` (one page), `tests.js` (Playwright, 1280 and 390 px), `record.js` + `scenes.py` (GIF from the page), `example/` (invented seller) |
+| `sample/` | the ranked sample: `rank_sample.py` (score, order, checks) and `example/` (Cordlark, an invented seller with its website, design and page) |
 | `example/` | the whole flow on invented data |
-| `demos/` | three invented demo pages; `binwright/` is the full one: 1,800 accounts, the scoring graph, the canvas look, both charts and a score history |
+| `demos/` | `dispatchly/` and `tracewick/`: an invented client's website, the design made from it and the page you show. `binwright/`: the working page on 1,800 accounts, with the scoring graph, both charts and a score history |
 
 ## Credits
 The TAM method (breadth list first, formula scoring, readable bands for sales, hand check before any accuracy number) was learned in Jared Waxman's GTM Engineer School.

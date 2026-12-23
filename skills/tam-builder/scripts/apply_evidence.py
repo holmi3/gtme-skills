@@ -10,6 +10,7 @@ only when all of these hold:
   - the quote appears word for word in that saved page (case, spacing, curly quotes and dashes ignored)
   - the value is on the field's closed list (model "fields", or the keys of the model's map rules, or yes/no for flags)
   - for a number field, the number is in the quote
+  - event_date, when given, is a real date (YYYY-MM or YYYY-MM-DD) that is not after the day the page was read
   - a "none_found" or "no" value carries a quote that starts with [checked] and names what was read; it is checked
     against the saved page existing, not the text, because absence cannot be quoted
 Kept lines go to --evidence-out (merged with what is already there). For each domain and field the best kept line
@@ -18,14 +19,26 @@ holds a different value is reported as a conflict and left alone (out of the evi
 model's read column (for example page_read) set to yes. --report lists every line with what happened to it.
 """
 import argparse, csv, json, re, sys, unicodedata
+from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score import read, write  # noqa: E402
 
 RANK = {"high": 3, "medium": 2, "low": 1}
-EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence"]
+EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}
+
+
+def real_date(s):
+    """YYYY-MM or YYYY-MM-DD, and a day that exists."""
+    if not re.fullmatch(r"\d{4}(-\d\d){1,2}", s):
+        return False
+    try:
+        date(*(int(x) for x in (s + "-01")[:10].split("-")))
+    except ValueError:
+        return False
+    return True
 
 
 def norm(s):
@@ -101,6 +114,9 @@ def check(e, pages, rules):
             return "rejected: not a number", read_on
         if num not in re.sub(r"(?<=\d),(?=\d{3})", "", quote):
             return "rejected: the number is not in the quote", read_on
+    when = str(e.get("event_date") or "").strip()
+    if when and (not real_date(when) or (read_on and when > read_on[:len(when)])):
+        return "rejected: event_date must be YYYY-MM or YYYY-MM-DD, and not after the page was read", read_on
     q = norm(quote)
     if len(q.split()) < 3:
         return "rejected: quote shorter than three words", read_on
