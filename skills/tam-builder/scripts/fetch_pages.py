@@ -17,7 +17,7 @@ When the script cannot reach the web (a locked-down sandbox, a site that blocks 
 read the page with a browser tool instead, save its text, and register it with --import-text so the rest of the flow
 treats it the same way.
 """
-import argparse, csv, datetime as dt, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, csv, datetime as dt, gzip, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser, zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -113,6 +113,26 @@ def root_domain(s):
     return s[4:] if s.startswith("www.") else s
 
 
+def norm_url(u):
+    return re.sub(r"^https?://(www\.)?", "", (u or "").strip()).split("#")[0].rstrip("/").lower()
+
+
+class OffsiteRedirect(Exception):
+    def __init__(self, target):
+        self.target = target
+
+
+class SameDomainRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, domain):
+        self.domain = domain
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = root_domain(newurl)
+        if target != self.domain and not target.endswith("." + self.domain):
+            raise OffsiteRedirect(target)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class Reader:
     def __init__(self, out, delay, timeout, refresh):
         self.out, self.delay, self.timeout, self.refresh = Path(out), delay, timeout, refresh
@@ -160,61 +180,91 @@ class Reader:
         return path
 
     def fetch(self, domain, url):
-        """Returns the parser on success, None otherwise. Every outcome goes in the index."""
+        """Returns (parser_or_'cached', final_url) on success, (None, None) otherwise. Every outcome goes in the index."""
         path = self.out / domain / f"{slug(url)}.txt"
         if path.exists() and not self.refresh:
-            return "cached"
+            return "cached", url
         if not self.allowed(url):
             self.log(domain, url, "robots_disallow", 0)
-            return None
+            return None, None
         host = urllib.parse.urlparse(url).netloc
         self.wait(host)
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,text/plain"})
+        opener = urllib.request.build_opener(SameDomainRedirect(domain))
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            with opener.open(req, timeout=self.timeout) as r:
                 final = r.geturl()
                 if root_domain(final) != domain and not root_domain(final).endswith("." + domain):
                     self.log(domain, url, f"redirect_offsite:{root_domain(final)}", 0)
-                    return None
+                    return None, None
                 ctype = r.headers.get("Content-Type", "")
                 if "html" not in ctype and "text" not in ctype:
                     self.log(domain, url, f"skipped_type:{ctype.split(';')[0]}", 0)
-                    return None
-                body = r.read(2_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+                    return None, None
+                raw = r.read(2_000_000)
+                enc = (r.headers.get("Content-Encoding") or "").lower()
+                if "gzip" in enc or raw.startswith(b"\x1f\x8b"):
+                    raw = gzip.decompress(raw)
+                elif "deflate" in enc:
+                    try:
+                        raw = zlib.decompress(raw)
+                    except zlib.error:
+                        raw = zlib.decompress(raw, -zlib.MAX_WBITS)
+                if b"\x00" in raw:
+                    self.log(domain, url, "skipped_binary", 0)
+                    return None, None
+                body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
+                if body and body.count("\ufffd") / len(body) > 0.05:
+                    self.log(domain, url, "skipped_binary", 0)
+                    return None, None
+        except OffsiteRedirect as e:
+            self.log(domain, url, f"redirect_offsite:{e.target}", 0)
+            return None, None
         except urllib.error.HTTPError as e:
             self.log(domain, url, f"http_{e.code}", 0)
-            return None
-        except Exception as e:  # DNS, TLS, timeout, proxy refusal
+            return None, None
+        except Exception as e:  # DNS, TLS, timeout, proxy refusal, bad encoding
             self.log(domain, url, f"error:{type(e).__name__}", 0)
-            return None
+            return None, None
         p = Text()
         p.feed(body)
         text = p.text()
         if len(text) < 200:
             self.log(domain, url, "thin_page_try_browser", len(text))
-            return None
+            return None, None
+        final_path = self.out / domain / f"{slug(final)}.txt"
+        if final_path.exists() and not self.refresh:
+            return "cached", final
         self.save(domain, final, text, p.title, published=published(body))
-        return p
+        return p, final
 
 
 def run_domain(rd, domain, paths, max_pages, base=None):
     base = base or f"https://{domain}"
     queue = [base + p for p in paths]
-    seen, n = set(), 0
+    seen, counted, n = set(), set(), 0
     while queue and n < max_pages:
         url = queue.pop(0)
-        if url in seen:
+        key = norm_url(url)
+        if key in seen or slug(url) in counted:
             continue
-        seen.add(url)
-        res = rd.fetch(domain, url)
+        seen.add(key)
+        res, final = rd.fetch(domain, url)
         if res is None:
             continue
-        n += 1
+        if final:
+            seen.add(norm_url(final))
+            s = slug(final)
+            if s not in counted:
+                counted.add(s)
+                n += 1
         if url == base + "/" and res != "cached":
             # Follow the homepage's own links to careers, about, customers and the like, on the same domain only.
             for href in res.links:
                 full = urllib.parse.urljoin(base + "/", href).split("#")[0].split("?")[0]
-                if root_domain(full) == domain and DISCOVER.search(urllib.parse.urlparse(full).path) and full not in seen:
+                fkey = norm_url(full)
+                if (root_domain(full) == domain and DISCOVER.search(urllib.parse.urlparse(full).path)
+                        and fkey not in seen and slug(full) not in counted):
                     queue.insert(0, full) if re.search(r"career|jobs", full, re.I) else queue.append(full)
     return n
 

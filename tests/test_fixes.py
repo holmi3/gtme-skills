@@ -259,5 +259,97 @@ class TestW4W5PersonalDataAndProfileLinks(unittest.TestCase):
             self.assertIn("[URL]", kept)
 
 
+
+class TestW6W7L6FetchPages(unittest.TestCase):
+    def test_gzip_decompressed_and_offsite_redirect_blocked_and_deduped(self):
+        import gzip
+        import http.server
+        import threading
+
+        offsite_hits = []
+        main_hits = []
+
+        class OffsiteHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                offsite_hits.append(self.path)
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html")
+                self.end_headers()
+                self.wfile.write(b"<html><body>offsite secret</body></html>")
+            def log_message(self, *a):
+                pass
+
+        offsite_srv = http.server.HTTPServer(("127.0.0.1", 0), OffsiteHandler)
+        offsite_port = offsite_srv.server_address[1]
+        threading.Thread(target=offsite_srv.serve_forever, daemon=True).start()
+
+        long_body = ("<html><title>Test Co</title><body><p>" + "Public B2B software details for testing. " * 12 + "</p></body></html>").encode("utf-8")
+        gz_body = gzip.compress(long_body)
+
+        class MainHandler(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                main_hits.append(self.path)
+                if self.path == "/robots.txt":
+                    self.send_response(404)
+                    self.end_headers()
+                elif self.path == "/gz":
+                    self.send_response(200)
+                    self.send_header("Content-Type", "text/html; charset=utf-8")
+                    self.send_header("Content-Encoding", "gzip")
+                    self.end_headers()
+                    self.wfile.write(gz_body)
+                elif self.path == "/go-other":
+                    self.send_response(302)
+                    self.send_header("Location", f"http://127.0.0.1:{offsite_port}/landed")
+                    self.end_headers()
+                elif self.path in ("/product", "/product-analytics", "/product-analytics/"):
+                    if self.path == "/product":
+                        self.send_response(302)
+                        self.send_header("Location", "/product-analytics")
+                        self.end_headers()
+                    else:
+                        self.send_response(200)
+                        self.send_header("Content-Type", "text/html; charset=utf-8")
+                        self.end_headers()
+                        self.wfile.write(long_body)
+                else:
+                    self.send_response(404)
+                    self.end_headers()
+            def log_message(self, *a):
+                pass
+
+        main_srv = http.server.HTTPServer(("127.0.0.1", 0), MainHandler)
+        main_port = main_srv.server_address[1]
+        threading.Thread(target=main_srv.serve_forever, daemon=True).start()
+
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                out_dir = Path(td) / "pages"
+                res = run_py(
+                    TAM_SCRIPTS / "fetch_pages.py",
+                    "--domain", f"http://127.0.0.1:{main_port}",
+                    "--paths", "/gz,/go-other,/product,/product-analytics,/product-analytics/",
+                    "--out", out_dir,
+                    "--delay", "1",
+                )
+                self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                # W6: gzip decompressed cleanly
+                gz_txt = (out_dir / f"127.0.0.1:{main_port}" / "gz.txt").read_text(encoding="utf-8")
+                self.assertIn("Public B2B software details", gz_txt)
+                self.assertNotIn("\x00", gz_txt)
+                # L6: offsite redirect target was NEVER requested
+                self.assertEqual(offsite_hits, [])
+                index_txt = (out_dir / "index.csv").read_text(encoding="utf-8")
+                self.assertIn(f"redirect_offsite:127.0.0.1:{offsite_port}", index_txt)
+                # W7: product + product-analytics + product-analytics/ saved & counted ONCE
+                saved_files = list((out_dir / f"127.0.0.1:{main_port}").glob("*.txt"))
+                self.assertEqual(len(saved_files), 2)  # gz.txt and product-analytics.txt
+                self.assertIn("done: 2 pages", res.stdout)
+                self.assertEqual(index_txt.count("product-analytics,ok"), 1)
+        finally:
+            main_srv.shutdown(); main_srv.server_close()
+            offsite_srv.shutdown(); offsite_srv.server_close()
+
+
 if __name__ == "__main__":
     unittest.main()
