@@ -29,9 +29,9 @@ for x in ("model", "file", "evidence", "page", "out"):
     ap.add_argument("--" + x, required=True, type=Path)
 ap.add_argument("--prefix", default="S1-", help="the score set to show (default S1-)")
 a = ap.parse_args()
-model, pg = (json.loads(p.read_text(encoding="utf-8")) for p in (a.model, a.page))
-rows, ev = (list(csv.DictReader(open(p, newline="", encoding="utf-8"))) for p in (a.file, a.evidence))
-icons = json.loads(p.read_text(encoding="utf-8")) if (p := a.page.parent / "icons.json").exists() else {}
+model, pg = (json.loads(p.read_text(encoding="utf-8-sig")) for p in (a.model, a.page))
+rows, ev = (list(csv.DictReader(open(p, newline="", encoding="utf-8-sig"))) for p in (a.file, a.evidence))
+icons = json.loads(p.read_text(encoding="utf-8-sig")) if (p := a.page.parent / "icons.json").exists() else {}
 key, brief, P = model.get("key", "domain"), model.get("brief", {}), a.prefix
 labels, fields = brief.get("value_labels", {}), brief.get("fields", {})
 show = lambda r, c: labels.get(c, {}).get(str(r.get(c, "")).lower(), f"{num(r[c]):,.0f}" if num(r.get(c)) is not None and num(r[c]) >= 1000 else r.get(c, ""))

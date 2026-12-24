@@ -40,7 +40,7 @@ EMOJI = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0001
 
 def load_phrases():
     out = []
-    for line in (HERE / "banned_phrases.txt").read_text(encoding="utf-8").splitlines():
+    for line in (HERE / "banned_phrases.txt").read_text(encoding="utf-8-sig").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
             out.append(line.lower())
@@ -170,7 +170,7 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("path", nargs="?", default="-")
     a = ap.parse_args()
-    text = sys.stdin.read() if a.path == "-" else Path(a.path).read_text(encoding="utf-8")
+    text = sys.stdin.read() if a.path == "-" else Path(a.path).read_text(encoding="utf-8-sig")
     r = lint(text, a.channel)
     if a.json:
         print(json.dumps(r, indent=2))

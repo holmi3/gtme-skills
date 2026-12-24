@@ -204,13 +204,13 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--facts", required=True)
     ap.add_argument("--briefs", required=True); ap.add_argument("--apply")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
     cfg, key = model["brief"], model.get("key", "domain")
     packs = {}
-    for line in open(a.facts, encoding="utf-8"):
+    for line in open(a.facts, encoding="utf-8-sig"):
         p = json.loads(line)
         packs[p[key]] = p
-    briefs = {b[key]: b for b in csv.DictReader(open(a.briefs, newline="", encoding="utf-8"))}
+    briefs = {b[key]: b for b in csv.DictReader(open(a.briefs, newline="", encoding="utf-8-sig"))}
     banned = [(re.compile(r"\b" + re.escape(w) + r"\b", re.I), w) for w in cfg.get("banned", [])]
     fails, seen = [], {}
 

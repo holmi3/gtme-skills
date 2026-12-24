@@ -216,7 +216,7 @@ def model_columns(model):
 
 
 def read(path):
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         r = csv.DictReader(f)
         cols = list(r.fieldnames or [])
         rows = list(r)
@@ -291,7 +291,7 @@ def main():
         return self_check()
     if not (a.model and a.file):
         ap.error("--model and --file are required")
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
     rows, cols = read(a.file)
     if a.groups:
         sys.exit(0 if groups_report(rows, cols, a.gap) else 1)

@@ -602,8 +602,8 @@ def main():
     ap.add_argument("--runs", help="the score history log_run.py writes (runs.jsonl)")
     ap.add_argument("--graph", action="store_true", help="a scoring graph at the top: each part's rules feed the score, the score feeds the bands")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
-    theme = json.loads(Path(a.theme).read_text(encoding="utf-8")) if a.theme else None
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    theme = json.loads(Path(a.theme).read_text(encoding="utf-8-sig")) if a.theme else None
     key, parts = model.get("key", "domain"), list(model["parts"])
     rows, cols = read(a.file)
     sets = sorted({int(m.group(1)) for c in cols if (m := re.match(r"S(\d+)-total$", c))})
@@ -612,7 +612,7 @@ def main():
     p = f"S{sets[-1]}-"
     ev, sig_spec = {}, None  # sig_spec: the model's plain words for "All signals"; None leaves the section out
     if a.evidence:
-        for e in csv.DictReader(open(a.evidence, newline="", encoding="utf-8")):
+        for e in csv.DictReader(open(a.evidence, newline="", encoding="utf-8-sig")):
             ev.setdefault(e[key], []).append(e)
         brief = model.get("brief") or {}
         sig_spec = {"fields": brief.get("fields") or {}, "values": brief.get("value_labels") or {}}
@@ -640,7 +640,7 @@ def main():
                 ch_note += f", no slices ({problem})"
     runs = None
     if a.runs:
-        runs = [json.loads(line) for line in open(a.runs, encoding="utf-8") if line.strip()]
+        runs = [json.loads(line) for line in open(a.runs, encoding="utf-8-sig") if line.strip()]
         runs = [r for _, r in sorted(enumerate(runs), key=lambda x: (str(x[1].get("at", "")), x[0]), reverse=True)]
     wt_spec, note = None, "left out (--no-weights)"
     if not a.no_weights:

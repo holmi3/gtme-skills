@@ -58,7 +58,7 @@ def write_jsonl(path, rows):
 
 
 def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
@@ -66,7 +66,7 @@ def add_names(d, names, me):
     f = d / "names_to_mask.txt"
     existing = set()
     if f.exists():
-        existing = {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()}
+        existing = {l.strip() for l in f.read_text(encoding="utf-8-sig").splitlines() if l.strip()}
     mine = {n.lower() for n in me}
     new = {n.strip() for n in names if n and n.strip() and n.strip().lower() not in mine}
     d.mkdir(parents=True, exist_ok=True)
@@ -217,7 +217,7 @@ def cmd_linkedin(path):
 def cmd_text(path):
     d = data_dir()
     channel = arg("--channel", "cold-email")
-    blocks = [b.strip() for b in re.split(r"\n\s*\n", Path(path).read_text(encoding="utf-8")) if b.strip()]
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", Path(path).read_text(encoding="utf-8-sig")) if b.strip()]
     rows = [{"source": "text", "id": f"{Path(path).stem}:{i}", "date": "", "channel": channel, "step": "first-touch",
              "text": b, "replied": None, "counterpart_names": [], "meta": {}} for i, b in enumerate(blocks)]
     write_jsonl(d / "work" / f"text_{Path(path).stem}.jsonl", rows)
@@ -252,10 +252,10 @@ def cmd_scrub():
     d = data_dir()
     names = []
     if (d / "names_to_mask.txt").exists():
-        names = [l.strip() for l in (d / "names_to_mask.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+        names = [l.strip() for l in (d / "names_to_mask.txt").read_text(encoding="utf-8-sig").splitlines() if l.strip()]
     me = []
     if (d / "me.txt").exists():
-        me = [l.strip() for l in (d / "me.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+        me = [l.strip() for l in (d / "me.txt").read_text(encoding="utf-8-sig").splitlines() if l.strip()]
     kept, dropped = [], []
     for f in sorted((d / "work").glob("*.jsonl")):
         for r in read_jsonl(f):
@@ -398,7 +398,7 @@ def cmd_tally():
 def cmd_draft():
     d = data_dir()
     rows = read_jsonl(d / "clean" / "kept.jsonl")
-    st = json.loads((d / "clean" / "stats.json").read_text(encoding="utf-8"))
+    st = json.loads((d / "clean" / "stats.json").read_text(encoding="utf-8-sig"))
     a, rep, no = st["ALL"], st["replied"], st["no_reply"]
     fmt = lambda pairs: ", ".join(f'"{k}" ({v})' for k, v in pairs[:8]) or "none yet"
     md = [

@@ -294,7 +294,7 @@ def main():
     if a.import_text:
         if not a.url:
             ap.error("--import-text needs --url")
-        text = Path(a.import_text).read_text(encoding="utf-8")
+        text = Path(a.import_text).read_text(encoding="utf-8-sig")
         p = rd.save(root_domain(a.url), a.url, text.strip(), source="browser", published=a.published)
         print(f"saved {p}")
         return
@@ -304,12 +304,12 @@ def main():
     else:
         f = Path(a.domains)
         if f.suffix.lower() == ".csv":
-            rows = list(csv.DictReader(open(f, newline="", encoding="utf-8")))
+            rows = list(csv.DictReader(open(f, newline="", encoding="utf-8-sig")))
             if a.only_missing:
                 rows = [r for r in rows if not (r.get(a.only_missing) or "").strip()]
             domains = [root_domain(r["domain"]) for r in rows if r.get("domain")]
         else:
-            domains = [root_domain(x) for x in f.read_text(encoding="utf-8").split() if x.strip()]
+            domains = [root_domain(x) for x in f.read_text(encoding="utf-8-sig").split() if x.strip()]
     domains = list(dict.fromkeys(domains))[: a.limit or None]
     paths = [p if p.startswith("/") else "/" + p for p in a.paths.split(",")] if a.paths else PRESETS[a.preset]
 

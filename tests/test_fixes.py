@@ -370,5 +370,57 @@ class TestW8L1AsOfDateAndReproducibleExample(unittest.TestCase):
             self.assertTrue(all(r["S1-scored_on"] == "2026-01-15" for r in rows))
 
 
+
+class TestS3Utf8BomHandling(unittest.TestCase):
+    def test_bom_csv_works_across_tam_scripts(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            bom = "\ufeff"
+            acc = td / "accounts.csv"
+            acc.write_text(bom + (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8"), encoding="utf-8")
+            ext = td / "extractions.csv"
+            ext.write_text(bom + (TAM_EXAMPLE / "input" / "extractions.csv").read_text(encoding="utf-8"), encoding="utf-8")
+            ev = td / "evidence.csv"
+            rep = td / "report.csv"
+            r1 = run_py(
+                TAM_SCRIPTS / "apply_evidence.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--extractions", ext,
+                "--pages", TAM_EXAMPLE / "input" / "pages",
+                "--accounts", acc,
+                "--evidence-out", ev,
+                "--report", rep,
+            )
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            self.assertIn("9 kept, 4 rejected", r1.stdout)
+            r2 = run_py(
+                TAM_SCRIPTS / "score.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--file", acc,
+                "--as-of", "2026-01-15",
+                "--write",
+            )
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            self.assertIn("hot 6, warm 8, cold 8, research 3, out 3", r2.stdout)
+            facts = td / "facts.jsonl"
+            r3 = run_py(
+                TAM_SCRIPTS / "brief_facts.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--file", acc,
+                "--evidence", ev,
+                "--out", facts,
+            )
+            self.assertEqual(r3.returncode, 0, r3.stderr)
+            briefs = td / "briefs.csv"
+            briefs.write_text(bom + (TAM_EXAMPLE / "briefs.csv").read_text(encoding="utf-8"), encoding="utf-8")
+            r4 = run_py(
+                TAM_SCRIPTS / "check_briefs.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--facts", facts,
+                "--briefs", briefs,
+            )
+            self.assertEqual(r4.returncode, 0, r4.stdout + r4.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()

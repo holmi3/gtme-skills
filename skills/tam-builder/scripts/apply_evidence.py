@@ -60,7 +60,7 @@ def load_pages(folder):
     """url_key -> (text, read_on, domain) for every saved page."""
     pages = {}
     for f in Path(folder).glob("*/*.txt"):
-        raw = f.read_text(encoding="utf-8")
+        raw = f.read_text(encoding="utf-8-sig")
         head, _, body = raw.partition("\n\n")
         meta = dict(ln.split(": ", 1) for ln in head.splitlines() if ": " in ln)
         if "URL" in meta:
@@ -90,8 +90,8 @@ def field_rules(model):
 def load_extractions(path):
     p = Path(path)
     if p.suffix.lower() == ".jsonl":
-        return [json.loads(ln) for ln in p.read_text(encoding="utf-8").splitlines() if ln.strip()]
-    return list(csv.DictReader(open(p, newline="", encoding="utf-8")))
+        return [json.loads(ln) for ln in p.read_text(encoding="utf-8-sig").splitlines() if ln.strip()]
+    return list(csv.DictReader(open(p, newline="", encoding="utf-8-sig")))
 
 
 def check(e, pages, rules):
@@ -153,7 +153,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="report only; change no file but the report")
     ap.add_argument("--overwrite", action="store_true", help="let a better-sourced value replace a different one")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
     key = model.get("key", "domain")
     read_col = (model.get("confidence") or {}).get("read_column")
     pages, rules = load_pages(a.pages), field_rules(model)
@@ -209,7 +209,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=EV_COLS + ["status"], lineterminator="\n")
         w.writeheader(); w.writerows(report)
     if not a.dry_run:
-        old = list(csv.DictReader(open(a.evidence_out, newline="", encoding="utf-8"))) if Path(a.evidence_out).exists() else []
+        old = list(csv.DictReader(open(a.evidence_out, newline="", encoding="utf-8-sig"))) if Path(a.evidence_out).exists() else []
         seen = {(o["domain"], o["field"], url_key(o["url"]), norm(o["quote"])) for o in old}
         new = [e for e, rep in kept if not rep["status"].startswith("conflict")
                and (e["domain"], e["field"], url_key(e["url"]), norm(e["quote"])) not in seen]
