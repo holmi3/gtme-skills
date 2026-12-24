@@ -78,8 +78,14 @@ def first_word(company):
 
 
 def named(cased, options):
-    """Case counts, so "hit your target" is not the company Target. NVIDIA and Nvidia, or eBay and EBay, are the same."""
-    forms = {f for n in options for f in (n, n.upper(), n[0].upper() + n[1:], n.capitalize() if n.isupper() and len(n) > 3 else n)}
+    """Case counts, so "hit your target" is not the company Target. NVIDIA/Nvidia, eBay/EBay, and DocuSign/Docusign are the same."""
+    forms = set()
+    for n in options:
+        forms.update((n, n.upper(), n[0].upper() + n[1:]))
+        if n.isupper() and len(n) > 3:
+            forms.add(n.capitalize())
+        if re.search(r"[a-z][A-Z]", n):
+            forms.add(re.sub(r"[A-Za-z]+", lambda m: m.group(0).capitalize() if re.search(r"[a-z][A-Z]", m.group(0)) else m.group(0), n))
     return any(re.search(rf"(?<![A-Za-z0-9]){re.escape(f)}(?![A-Za-z0-9])", cased) for f in forms)
 
 

@@ -422,5 +422,14 @@ class TestS3Utf8BomHandling(unittest.TestCase):
             self.assertEqual(r4.returncode, 0, r4.stdout + r4.stderr)
 
 
+
+class TestD1CheckRowsCamelCase(unittest.TestCase):
+    def test_camelcase_company_matches_sentence_case_page(self):
+        sys.path.insert(0, str(REPO / "skills" / "tam-builder" / "sample"))
+        import check_rows
+        self.assertEqual(check_rows.about("Docusign announced a new product today.", "DocuSign"), "name")
+        self.assertIsNone(check_rows.about("Hit your target every quarter.", "Target"))
+
+
 if __name__ == "__main__":
     unittest.main()
