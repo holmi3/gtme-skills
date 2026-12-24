@@ -114,6 +114,25 @@ class BriefNumbers(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0, res.stdout)
         self.assertIn("nine hundred", res.stdout)
 
+    def test_true_wording_passes(self):
+        staff, roles, start = "with 640 staff, 85 of them in support", "it has 6 open support roles", "Start with the VP"
+        for old, new in [
+            (staff, "with a support team of 85 within a company of 640"),
+            (staff, "with 640 people, and 85 people answer tickets"),
+            (staff, "with 640 staff, 85 staff in support"),
+            (roles, "it is hiring 6 more people for 6 open support roles"),
+            (roles, "it is recruiting 6 agents"),
+            (start, "In the first hundred days, start with the VP"),
+            (start, "Start with Help Desk migration, then the VP"),
+            (start, "Open with Monday Morning volume, then the VP"),
+        ]:
+            res = self._run_with_mutation(old, new)
+            self.assertEqual(res.returncode, 0, (new, res.stdout))
+
+    def test_wrong_label_on_a_number_fails(self):
+        for new in ("it has 85 open support roles", "it has a staff of 85"):
+            self.assertNotEqual(self._run_with_mutation("it has 6 open support roles", new).returncode, 0, new)
+
     def test_number_in_the_company_name_passes(self):
         with tempfile.TemporaryDirectory() as td:
             out = []
@@ -257,6 +276,10 @@ class NamesAndProfileLinks(unittest.TestCase):
         )
         self.assertNotEqual(res.returncode, 0, res.stdout)
         self.assertIn("Jane Doe", res.stdout)
+
+    def test_person_after_a_plain_start_fails_check_briefs(self):
+        for new in ("Start with Jane Doe, the VP of Support", "Call Jane Doe and then the VP of Support"):
+            self.assertIn("Jane Doe", self._mutate_brief("Start with the VP of Support", new).stdout)
 
     def test_voice_corpus_masks_bare_profile_links(self):
         with tempfile.TemporaryDirectory() as td:
@@ -455,14 +478,14 @@ class FetchPathsAndExampleHint(unittest.TestCase):
         import threading
 
         seen_paths = []
-        body = ("<html><body><p>" + "Asana Inc public profile text for comma path test. " * 10 + "</p></body></html>").encode("utf-8")
+        body = ("<html><body><p>" + "Cordlark Inc public profile text for comma path test. " * 10 + "</p></body></html>").encode("utf-8")
 
         class H(http.server.BaseHTTPRequestHandler):
             def do_GET(self):
                 seen_paths.append(self.path)
                 if self.path == "/robots.txt":
                     self.send_response(404); self.end_headers()
-                elif self.path == "/wiki/Asana,_Inc.":
+                elif self.path == "/wiki/Cordlark,_Inc.":
                     self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(body)
                 else:
                     self.send_response(404); self.end_headers()
@@ -477,13 +500,17 @@ class FetchPathsAndExampleHint(unittest.TestCase):
                 res = run_py(
                     TAM_SCRIPTS / "fetch_pages.py",
                     "--domain", f"http://127.0.0.1:{port}",
-                    "--paths", "/wiki/Asana,_Inc.",
+                    "--path", "/wiki/Cordlark,_Inc.",
                     "--out", Path(td) / "pages",
                     "--delay", "1",
                 )
                 self.assertEqual(res.returncode, 0, res.stderr)
-                self.assertIn("/wiki/Asana,_Inc.", seen_paths)
-                self.assertNotIn("/wiki/Asana", seen_paths)
+                self.assertIn("/wiki/Cordlark,_Inc.", seen_paths)
+                self.assertNotIn("/wiki/Cordlark", seen_paths)
+                run_py(TAM_SCRIPTS / "fetch_pages.py", "--domain", f"http://127.0.0.1:{port}", "--paths", "/careers, about",
+                       "--out", Path(td) / "pages", "--delay", "1")
+                self.assertIn("/careers", seen_paths)
+                self.assertIn("/about", seen_paths)
         finally:
             srv.shutdown(); srv.server_close()
 
@@ -691,6 +718,7 @@ class NameMasking(unittest.TestCase):
             ("Zoe\u0308 wrote back.", "Zoe Papas", "[NAME] wrote back."),              # accent as its own character
             ("Met Bo Li at the event.", "Bo Li", "Met [NAME] at the event."),          # both parts too short to mask alone
             ("I will mark it done, Will.", "Will Mark", "I will mark it done, [NAME]."),
+            ("\uace0\ubbfc\uc11c met \uae40\ubbfc\uc218", "\uae40\ubbfc\uc218", "\uace0\ubbfc\uc11c met [NAME]"),
         ]:
             self.assertEqual(self.mask(text, name), want)
 
@@ -702,11 +730,13 @@ class NameMasking(unittest.TestCase):
             ("Hey Dana\nI noticed your team is hiring", "Hey [NAME]\nI noticed your team is hiring"),
             ("Hey Dana Thanks for connecting", "Hey [NAME] Thanks for connecting"),
             ("Hey Hope, quick one", "Hey [NAME], quick one"),
+            ("Hi Dr. Patel, thanks", "Hi Dr. [NAME], thanks"),
         ]:
             self.assertEqual(self.mask(text), want)
 
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
+                     "Hey Loving your stuff", "Hey Curious how you handle routing", "Hello World", "I said hi Monday.",
                      "Dear Hiring Manager,", "R\u00e9sum\u00e9 attached, thanks", "I moved here from S\u00e3o Paulo",
                      "\u00dcber die L\u00f6sung reden wir Montag"]:
             self.assertEqual(self.mask(text), text)

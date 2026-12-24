@@ -244,18 +244,24 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 WORD = r"[^\W\d_][\w'’-]*"
 GREETING = re.compile(
-    rf"\b((?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+)({WORD})"
+    rf"((?:^[ \t]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
     rf"((?:[ \t]+{WORD}){{1,2}}(?=[ \t]*(?:[,!.?:;–—-]|$)))?(?=([ \t]*(?:[,!.?:;–—-]|$))?)", re.M)
-NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam".split())
+NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
-OPENERS = set("""appreciate are as congrats did glad good great happy have hope how if is it just long love loved my nice
-                 not noticed quick really saw so sorry thank thanks that the this wanted was we what you your""".split())
+OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
+                 do excited fellow first glad good great happy have hope how huge if in is it just long love loved my nice not
+                 noticed on quick random read really same saw so sorry super thank thanks that the this wanted was we what when
+                 where why would you your""".split())
 
 
 @lru_cache(maxsize=1 << 16)
 def plain(s):
     """Drop accents and keep the length, so a match in the result points at the same place in the text."""
-    return s if s.isascii() else "".join(unicodedata.normalize("NFD", c)[0] for c in s)
+    if s.isascii():
+        return s
+    split = ((c, unicodedata.normalize("NFD", c)) for c in s)
+    return "".join(d[0] if all(map(unicodedata.combining, d[1:])) else c for c, d in split)
 
 
 def mask_name(text, name):
@@ -275,7 +281,7 @@ def mask_greeting(text, mine):
         word = first.lower()
         if len(first) < 2 or not first[0].isupper() or word.startswith(("i'", "i’")) or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        if word in OPENERS and (rest or ends is None):
+        if (word in OPENERS or word.endswith("ing")) and (rest or ends is None):
             return m.group(0)
         if rest and not all(w[0].isupper() for w in rest.split()):
             return hello + "[NAME]" + rest

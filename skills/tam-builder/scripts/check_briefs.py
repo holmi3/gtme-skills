@@ -38,10 +38,11 @@ ROLE_WORDS = {
     "Officer", "President", "Vice", "General", "Managing", "Senior", "Principal",
     "Staff", "Partner", "Founder", "Human", "Resources", "IT", "HR", "The",
 }
+PERSON = r"(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?([A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20})\b"
 PERSON_CUE = re.compile(
-    r"(?i:\b(?:ask|contact|email|call|message|dm|pitch|ping|reach(?:\s+out\s+to)?|"
-    r"talk\s+to|speak\s+(?:with|to)|start\s+with|open\s+with))\s+"
-    r"(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?([A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20})\b"
+    r"(?i:\b(?:ask|contact|message|dm|pitch|ping|reach\s+out\s+to|talk\s+to|speak\s+(?:with|to)))\s+" + PERSON
+    # These also open a line about a product ("Start with Help Desk migration"), so the name has to end the phrase.
+    + r"|(?i:\b(?:email|call|start\s+with|open\s+with))\s+" + PERSON + r"(?=\s*(?:[,.;:]|$)|\s+(?:and|or|who|first|at)\b)"
 )
 
 ONES = {
@@ -54,8 +55,8 @@ SCALES = {"hundred": 100, "thousand": 1000, "million": 1_000_000, "billion": 1_0
 NUM_WORDS = set(ONES) | set(TENS) | set(SCALES)
 STOPWORDS = {"a", "an", "and", "at", "by", "count", "for", "in", "last", "number", "of", "on", "or", "the", "to", "total"}
 LABEL_SYNONYMS = {
-    "staff": {"people", "employees", "employee", "headcount", "person"},
-    "employees": {"staff", "people", "headcount", "person"},
+    "staff": {"employees", "employee", "headcount"},
+    "employees": {"staff", "employee", "headcount"},
     "agents": {"agent"},
     "roles": {"role", "jobs", "job", "positions", "position", "openings", "opening"},
 }
@@ -70,7 +71,7 @@ def strip_dates_and_mults(text):
 
 
 def word_nums(text):
-    """Extract spelled-out cardinal numbers as (value_str, phrase) pairs, skipping standalone 'one'."""
+    """Extract spelled-out cardinal numbers as (value_str, phrase) pairs, skipping a lone 'one' or 'hundred'."""
     tokens = re.findall(r"[A-Za-z]+|[^A-Za-z\s]+", text)
     out, i = [], 0
     while i < len(tokens):
@@ -89,7 +90,7 @@ def word_nums(text):
                 i += 1
             else:
                 break
-        if phrase == ["one"]:
+        if phrase == ["one"] or all(w in SCALES for w in phrase):  # "one of", "its first hundred days"
             continue
         total, cur = 0, 0
         for pw in phrase:
@@ -187,29 +188,29 @@ def check_numbers_and_swaps(text, p):
             for w in list(words):
                 expanded |= LABEL_SYNONYMS.get(w, set())
             num_facts[k] = (sv, expanded)
-    if len({v for v, _ in num_facts.values()}) >= 2:
-        # Map each value to union of its own fact keywords, and compute exclusive keywords for other facts
-        val_to_kw = {}
-        for _, (val, kw) in num_facts.items():
-            val_to_kw.setdefault(val, set()).update(kw)
-        for clause in re.split(r"[,.;:]|\band\b|\bwith\b", text, flags=re.I):
-            clause_words = set(re.findall(r"[a-z]+", clause.lower()))
-            for m in NUM.finditer(clause):
-                n_str = m.group(0).replace(",", "").rstrip(".")
-                if n_str not in val_to_kw:
+    own = {}  # value -> every word that can name it
+    for val, kw in num_facts.values():
+        own.setdefault(val, set()).update(kw)
+    for clause in re.split(r"[.;:]|,(?!\d)|\band\b|\bwith\b", text, flags=re.I):
+        if re.search(r"\b(?:hir|recruit)", clause, re.I):  # "hiring 6 agents" is the open roles, not the agent count
+            continue
+        said = set(re.findall(r"[a-z]+", clause.lower()))
+        for m in NUM.finditer(clause):
+            n_str = m.group(0).replace(",", "").rstrip(".")
+            before = re.search(r"([a-z]+) of $", clause[:m.start()].lower())
+            after = re.match(r"(?: [a-z]+)*", clause[m.end():].lower()).group(0).split()
+            for label, (val, kw) in num_facts.items():
+                if n_str not in own or val == n_str or said & (own[n_str] - kw):
                     continue
-                own_kw = val_to_kw[n_str]
-                if clause_words & own_kw:
-                    continue
-                for other_label, (other_val, other_kw) in num_facts.items():
-                    if other_val == n_str:
-                        continue
-                    excl = other_kw - own_kw
-                    if clause_words & excl:
-                        errs.append(
-                            f"number {n_str} appears next to '{other_label}' wording (pack has {other_label}={other_val})"
-                        )
+                # Only a label right on the number counts: "85 staff", "85 open support roles", "a staff of 85".
+                touching = {before.group(1)} if before else set()
+                for w in after:
+                    if w not in kw:
                         break
+                    touching.add(w)
+                if touching & (kw - own[n_str]):
+                    errs.append(f"number {n_str} is given as '{label}' (pack has {label}={val})")
+                    break
     return errs
 
 
@@ -258,7 +259,7 @@ def main():
         # Names the pack itself uses for the company, its place or its tools. Not the evidence quotes: those can name a person.
         known = " ".join([p.get("company") or "", *map(str, (p.get("facts") or {}).values())]).lower()
         for pm in PERSON_CUE.finditer(text):
-            cand = pm.group(1)
+            cand = pm.group(1) or pm.group(2)
             if cand.lower() in known or any(w in ROLE_WORDS for w in cand.split()):
                 continue
             fails.append(f"{k}: possible person name '{cand}' in the brief")
