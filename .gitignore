@@ -3,3 +3,5 @@ __pycache__/
 *.bak
 .env
 _inbox/
+skills/tam-builder/example/output/ranked_single.html
+skills/tam-builder/pages/

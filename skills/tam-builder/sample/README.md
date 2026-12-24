@@ -17,7 +17,7 @@ A small, checked account list for one seller, as one page you can open from disk
 python3 example/make_example.py
 node ../page/tests.js example/ranked.html
 ```
-Python 3.8+ (standard library) and Node with Playwright. `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
+Python 3.8+ (standard library) and Node with Playwright. To install Playwright and set `NODE_PATH`, see [`../page/README.md`](../page/README.md) (one-time setup in a separate tools folder). `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
 
 ## Make one for a real seller
 Keep the data format of `rules.json`, `accounts_in.json` and `customers.json`, and take every quote, URL, size and date from public pages. Save those pages, check the rows and build:
