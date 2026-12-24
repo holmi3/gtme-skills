@@ -74,5 +74,55 @@ class TestW1MissingScoringColumns(unittest.TestCase):
         self.assertIn("bands: hot 6, warm 8, cold 8, research 3, out 3", res.stdout)
 
 
+
+class TestW2BriefNumbers(unittest.TestCase):
+    def _run_with_mutation(self, old, new):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = (TAM_EXAMPLE / "briefs.csv").read_text(encoding="utf-8")
+            self.assertIn(old, src)
+            briefs_path = td / "briefs.csv"
+            briefs_path.write_text(src.replace(old, new, 1), encoding="utf-8")
+            return run_py(
+                TAM_SCRIPTS / "check_briefs.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--facts", TAM_EXAMPLE / "output" / "facts.jsonl",
+                "--briefs", briefs_path,
+            )
+
+    def test_example_briefs_pass(self):
+        res = run_py(
+            TAM_SCRIPTS / "check_briefs.py",
+            "--model", TAM_EXAMPLE / "model_v3.json",
+            "--facts", TAM_EXAMPLE / "output" / "facts.jsonl",
+            "--briefs", TAM_EXAMPLE / "briefs.csv",
+        )
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+        self.assertIn("0 failures", res.stdout)
+
+    def test_swapped_numbers_fail(self):
+        res = self._run_with_mutation(
+            "with 640 staff, 85 of them in support",
+            "with 85 staff, 640 of them in support",
+        )
+        self.assertNotEqual(res.returncode, 0, res.stdout)
+
+    def test_spelled_out_number_fails(self):
+        res = self._run_with_mutation(
+            "with 640 staff, 85 of them in support",
+            "with nine hundred staff, 85 of them in support",
+        )
+        self.assertNotEqual(res.returncode, 0, res.stdout)
+        self.assertIn("nine hundred", res.stdout)
+
+    def test_date_colliding_number_fails(self):
+        res = self._run_with_mutation(
+            "working remotely.",
+            "working remotely and 12 offices.",
+        )
+        self.assertNotEqual(res.returncode, 0, res.stdout)
+        self.assertIn("12", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

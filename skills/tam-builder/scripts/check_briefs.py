@@ -9,7 +9,8 @@ briefs.csv columns: domain (the model's key), brief, note. A blank brief needs a
 Checks, one line per failure, exit code 1 if any:
 - every pack in scope has a brief, or a note explaining the blank
 - word count inside the model's brief.min_words to brief.max_words, one paragraph
-- every number in the brief appears in the pack (facts, reasons or evidence)
+- every number in the brief (digits or spelled-out words) appears in the pack (excluding date month/day digits),
+  and numeric facts are not swapped across labels
 - no score language, no internal wording (model brief.banned), no dash used as punctuation, no URL or email
 - the brief names the pack's owner title
 - no two briefs are the same once the company name is taken out
@@ -23,12 +24,164 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score import read, write  # noqa: E402
 
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+ISO_DATE = re.compile(r"\b(\d{4})-\d{2}(?:-\d{2})?\b")
+MULT = re.compile(r"\bx\d+(?:\.\d+)?\b", re.I)
 DASH = re.compile("[—–]| -- | - ")
 LINK = re.compile(r"https?://|www\.|\S+@\S+\.\w")
+
+ONES = {
+    "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+    "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+    "seventeen": 17, "eighteen": 18, "nineteen": 19,
+}
+TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+SCALES = {"hundred": 100, "thousand": 1000, "million": 1_000_000, "billion": 1_000_000_000}
+NUM_WORDS = set(ONES) | set(TENS) | set(SCALES)
+STOPWORDS = {"a", "an", "and", "at", "by", "count", "for", "in", "last", "number", "of", "on", "or", "the", "to", "total"}
+LABEL_SYNONYMS = {
+    "staff": {"people", "employees", "employee", "headcount", "person"},
+    "employees": {"staff", "people", "headcount", "person"},
+    "agents": {"agent"},
+    "roles": {"role", "jobs", "job", "positions", "position", "openings", "opening"},
+}
 
 
 def nums(text):
     return {t.replace(",", "").rstrip(".") for t in NUM.findall(text)}
+
+
+def strip_dates_and_mults(text):
+    return MULT.sub("", ISO_DATE.sub(r"\1", text))
+
+
+def word_nums(text):
+    """Extract spelled-out cardinal numbers as (value_str, phrase) pairs, skipping standalone 'one'."""
+    tokens = re.findall(r"[A-Za-z]+|[^A-Za-z\s]+", text)
+    out, i = [], 0
+    while i < len(tokens):
+        w = tokens[i].lower()
+        if w not in NUM_WORDS:
+            i += 1
+            continue
+        start = i
+        phrase = []
+        while i < len(tokens):
+            lw = tokens[i].lower()
+            if lw in NUM_WORDS:
+                phrase.append(lw)
+                i += 1
+            elif lw in ("-", "and") and i + 1 < len(tokens) and tokens[i + 1].lower() in NUM_WORDS:
+                i += 1
+            else:
+                break
+        if phrase == ["one"]:
+            continue
+        total, cur = 0, 0
+        for pw in phrase:
+            if pw in ONES:
+                cur += ONES[pw]
+            elif pw in TENS:
+                cur += TENS[pw]
+            elif pw == "hundred":
+                cur = (cur or 1) * 100
+            elif pw in SCALES:
+                total += (cur or 1) * SCALES[pw]
+                cur = 0
+        val = total + cur
+        out.append((str(val), " ".join(tokens[start:i])))
+    return out
+
+
+def pack_allowed_numbers(p):
+    """Return (free_nums, unit_nums) allowed from a fact pack without leaking date month/day digits."""
+    free = set()
+    unit_nums = {}  # num_str -> set of unit stems required nearby when num appears only in a label/phrase
+    for k, v in (p.get("facts") or {}).items():
+        sv = str(v).strip()
+        if sv.lower() in ("no", "none", "unknown", ""):
+            continue
+        free |= nums(strip_dates_and_mults(sv))
+        for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s+([A-Za-z]+)", strip_dates_and_mults(str(k))):
+            n_str = m.group(1).replace(",", "").rstrip(".")
+            unit = m.group(2).lower().rstrip("s")
+            unit_nums.setdefault(n_str, set()).add(unit)
+    for r in p.get("reasons_strongest_first") or []:
+        sr = strip_dates_and_mults(str(r))
+        # Numbers tied to a unit in a reason (e.g. "last 12 months") stay unit-scoped unless already free
+        for m in re.finditer(r"(\d[\d,]*(?:\.\d+)?)\s+([A-Za-z]+)", sr):
+            n_str = m.group(1).replace(",", "").rstrip(".")
+            unit = m.group(2).lower().rstrip("s")
+            if unit in ("month", "year", "day", "week"):
+                unit_nums.setdefault(n_str, set()).add(unit)
+        cleaned = re.sub(r"\b\d[\d,]*(?:\.\d+)?\s+(?:months?|years?|days?|weeks?)\b", "", sr, flags=re.I)
+        free |= nums(cleaned)
+    for ev in p.get("evidence") or []:
+        free |= nums(strip_dates_and_mults(str(ev.get("quote", ""))))
+        free |= nums(strip_dates_and_mults(str(ev.get("value", ""))))
+    return free, unit_nums
+
+
+def check_numbers_and_swaps(text, p):
+    """Return list of error strings for unsupported numbers, spelled-out numbers, or swapped fact values."""
+    errs = []
+    free, unit_nums = pack_allowed_numbers(p)
+
+    # 1. Digit numbers in brief
+    bad_digits = []
+    for m in NUM.finditer(text):
+        n_str = m.group(0).replace(",", "").rstrip(".")
+        if n_str in free:
+            continue
+        if n_str in unit_nums:
+            after = text[m.end():m.end() + 25].lower()
+            if any(re.search(r"\b" + re.escape(u) + r"s?\b", after) for u in unit_nums[n_str]):
+                continue
+        bad_digits.append(n_str)
+    if bad_digits:
+        errs.append(f"numbers not in the pack: {', '.join(sorted(set(bad_digits)))}")
+
+    # 2. Spelled-out number words
+    bad_words = []
+    for val, phrase in word_nums(text):
+        if val not in free and val not in unit_nums:
+            bad_words.append(f"{phrase} ({val})")
+    if bad_words:
+        errs.append(f"spelled-out numbers not in the pack: {', '.join(bad_words)}")
+
+    # 3. Swapped metric-value pairs across numeric facts
+    num_facts = {}  # label -> (val_str, keyword_set)
+    for k, v in (p.get("facts") or {}).items():
+        sv = str(v).strip().replace(",", "")
+        if re.fullmatch(r"\d+(?:\.\d+)?", sv):
+            words = {w for w in re.findall(r"[a-z]+", str(k).lower()) if w not in STOPWORDS}
+            expanded = set(words)
+            for w in list(words):
+                expanded |= LABEL_SYNONYMS.get(w, set())
+            num_facts[k] = (sv, expanded)
+    if len({v for v, _ in num_facts.values()}) >= 2:
+        # Map each value to union of its own fact keywords, and compute exclusive keywords for other facts
+        val_to_kw = {}
+        for _, (val, kw) in num_facts.items():
+            val_to_kw.setdefault(val, set()).update(kw)
+        for clause in re.split(r"[,.;:]|\band\b|\bwith\b", text, flags=re.I):
+            clause_words = set(re.findall(r"[a-z]+", clause.lower()))
+            for m in NUM.finditer(clause):
+                n_str = m.group(0).replace(",", "").rstrip(".")
+                if n_str not in val_to_kw:
+                    continue
+                own_kw = val_to_kw[n_str]
+                if clause_words & own_kw:
+                    continue
+                for other_label, (other_val, other_kw) in num_facts.items():
+                    if other_val == n_str:
+                        continue
+                    excl = other_kw - own_kw
+                    if clause_words & excl:
+                        errs.append(
+                            f"number {n_str} appears next to '{other_label}' wording (pack has {other_label}={other_val})"
+                        )
+                        break
+    return errs
 
 
 def main():
@@ -58,10 +211,8 @@ def main():
             fails.append(f"{k}: more than one paragraph")
         if not cfg["min_words"] <= words <= cfg["max_words"]:
             fails.append(f"{k}: {words} words (allowed {cfg['min_words']} to {cfg['max_words']})")
-        allowed = nums(json.dumps(p, ensure_ascii=False))
-        extra = sorted(nums(text) - allowed)
-        if extra:
-            fails.append(f"{k}: numbers not in the pack: {', '.join(extra)}")
+        for err in check_numbers_and_swaps(text, p):
+            fails.append(f"{k}: {err}")
         for rx, w in banned:
             if rx.search(text):
                 fails.append(f"{k}: banned wording '{w}'")
