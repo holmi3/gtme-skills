@@ -40,11 +40,11 @@ The craft
    - `palette`: their colors, and which one they save for the important thing
    - `type`: their fonts and the closest open ones
    - `signature`: the one detail that makes the site theirs, and how the page uses it
-   - `picture`: what the big picture is, and why it fits this company. After step 5, add which of the two versions you kept and why
+   - `picture`: what the big picture is, and why it fits this company. After step 5, add which version you kept and why
    - `finding`: the headline finding
 3. **Get the data.** `page/from_sample.py` for a ranked sample, `page/from_tam.py` for a full scored list. Both write `data.json`; don't edit it by hand.
 4. **Write the words.** `words.json` holds every sentence. Counts are written `{n:tag=leader}` and filled from the data, so the headline can't drift from the list. The words come from the company's market: their name for an account, their reason to call.
-5. **Design the page.** Use the strongest model you have for this step: in our test the smaller ones did not reach the bar. Keep a finished example open next to you (`sample/example/`, `demos/`) to see how complete every part has to be, then draw your own. `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Draw the picture twice, once toward a center and once outward, and keep the better one ([below](#try-it-both-ways-then-pick)). Fetch open fonts with `page/get_fonts.py`.
+5. **Design the page.** Use the strongest model you have for this step: in our test the smaller ones did not reach the bar. Keep a finished example open next to you (`sample/example/`, `demos/`) to see how complete every part has to be, then draw your own. `screen.html` is the layout, `look.css` the look, `look.js` the picture and any row or card this design changes. Draw the picture twice, once toward a center and once outward, and keep the better one ([below](#try-it-both-ways-then-pick)). If the person asked for height or a line, draw that one instead ([two more options](#two-more-options-height-and-a-line)). Fetch open fonts with `page/get_fonts.py`.
 6. **Build and test.**
    ```
    python3 page/build.py <folder> --out <folder>/page.html
@@ -88,7 +88,26 @@ node page/shots.js <folder>-2/page.html <folder>-2/shots
 - Which one looks more like this company drew it?
 - Which one still reads on a phone?
 
-The pick is yours. If they are close, take the target: closer to the middle already means better. Another rule, such as height in Dispatchly's town, is fine when it beats both. If the second one wins, copy its `look.js` over the first. Then remove the `-2` folder, so only the version you kept is delivered.
+The pick is yours. If they are close, take the target: closer to the middle already means better. Another rule is fine when it beats both. If the second one wins, copy its `look.js` over the first. Then remove the `-2` folder, so only the version you kept is delivered.
+
+### Two more options: height and a line
+- **Height.** The best accounts stand tallest, like the buildings in Dispatchly's town.
+- **A line.** The best accounts sit furthest along one scale.
+
+If the person asks for one of these, draw that one and skip the two above. Otherwise add one as a third version when it suits this company's world, when the list is long (about 300 accounts), or when neither drawing above passes the five-second question. Build and compare it the same way, in a `-3` folder. If it wins, copy its `look.js` over the first before you remove the extra folders. The drawing still comes from this company's world: a plain bar chart fails like a plain bullseye does.
+
+Why these two: in a small test, AI readers looked at plain gray dots placed by each rule and had to name the top five accounts and count the top tier.
+
+| Where the best accounts go | Top five named, 53 accounts | Top tier counted right, 53 accounts | Top five named, 300 accounts | Top tier counted right, 300 accounts |
+|---|---:|---:|---:|---:|
+| Tallest | 100% | 10 of 10 | 100% | 10 of 10 |
+| Furthest along a line | 100% | 10 of 10 | 90% | 9 of 10 |
+| Closest to a center | 100% | 10 of 10 | 98% | 1 of 10 |
+| Furthest outward | 100% | 2 of 10 | 88% | 0 of 10 |
+
+Read it as a hint. Each cell is 10 readings by AI, not people. The height and line pictures had a numbered score scale and the two round ones did not, so the scale may explain part of the gap. The outward phone picture of 300 accounts also cut off its top mark. Most misses toward a center were off by one. On the real page the tier counts are printed next to the picture, so a miscount costs less there.
+
+### Pictures already taken
 
 | Seller (invented) | What it sells | The picture | One account |
 |---|---|---|---|
