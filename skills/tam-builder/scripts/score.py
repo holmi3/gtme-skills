@@ -188,10 +188,39 @@ def band(total, conf, b):
 
 
 # ---------- files ----------
+def model_columns(model):
+    """Columns the model reads when scoring a row, in model order."""
+    cols = [model.get("key", "domain")]
+    def add(c):
+        if c and c not in cols:
+            cols.append(c)
+    for d in model.get("disqualify", []):
+        add(d.get("column"))
+    for spec in model["parts"].values():
+        for r in spec["rules"]:
+            for c in r.get("only_if", []):
+                add(c.get("column"))
+            add(r.get("column"))
+            if r.get("type") == "ratio":
+                add(r.get("num")); add(r.get("den"))
+            if r.get("type") == "count_of":
+                for c in r.get("any", []):
+                    add(c.get("column"))
+            if "recency" in r:
+                add(r["recency"].get("column"))
+    conf = model.get("confidence", {})
+    add(conf.get("read_column"))
+    for q in conf.get("quotable", []):
+        add(q.get("column"))
+    return cols
+
+
 def read(path):
     with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    return rows, (list(rows[0].keys()) if rows else [])
+        r = csv.DictReader(f)
+        cols = list(r.fieldnames or [])
+        rows = list(r)
+    return rows, cols
 
 
 def write(path, rows, cols):
@@ -266,6 +295,9 @@ def main():
     rows, cols = read(a.file)
     if a.groups:
         sys.exit(0 if groups_report(rows, cols, a.gap) else 1)
+    missing_cols = [c for c in model_columns(model) if c not in cols]
+    if missing_cols:
+        sys.exit(f"error: {a.file} is missing column(s) named in {a.model}: {', '.join(missing_cols)}")
     as_of = dt.date.fromisoformat(a.as_of) if a.as_of else dt.date.today()
     key = model.get("key", "domain")
     parts = list(model["parts"])
