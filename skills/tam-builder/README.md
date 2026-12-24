@@ -110,10 +110,11 @@ python3 ../demos/dispatchly/make.py
 open ../demos/dispatchly/ranked.html
 ```
 
-**2. Install the skill.** Copy this folder into your agent's skills directory:
+**2. Install the skill.** From the `gtme-skills/` repo root (if you are still in `example/`, run `cd ../../..` first), copy this folder into your agent's skills directory:
 
 ```bash
-cp -r gtme-skills/skills/tam-builder ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r skills/tam-builder ~/.claude/skills/
 ```
 
 **3. Ask for a TAM.** In Claude Code:
