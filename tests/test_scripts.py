@@ -493,6 +493,7 @@ class RankedSampleNegation(unittest.TestCase):
         sys.path.insert(0, str(REPO / "skills" / "tam-builder" / "sample"))
         import check_rows
         for page, quote in [("a not-for-profit grocer will open nine sites", "a not-for-profit grocer will open nine sites"),
+                            ("no plan changes for the nine sites", "no plan changes for the nine sites"),
                             ("it isn't just opening stores", "isn't just opening stores"), ("it has not only nine stores", "only nine stores"),
                             ("it will open nine sites without closing any", "open nine sites without closing any")]:
             self.assertIsNone(check_rows.negated([quote], [page]), quote)
@@ -796,6 +797,26 @@ class DataFolderStaysOutOfGit(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             seen = subprocess.run(["git", "status", "--short", "-uall"], cwd=td, text=True, capture_output=True, check=True).stdout
             self.assertNotIn("my-data", seen)
+
+    def test_folder_that_holds_only_the_zip(self):
+        with tempfile.TemporaryDirectory() as td:
+            data = Path(td) / "private"
+            data.mkdir()
+            shutil.make_archive(str(data / "export"), "zip", REPO / "skills" / "organic-outreach" / "example" / "sample-export")
+            res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", data / "export.zip", "--data", data)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("*", (data / ".gitignore").read_text(encoding="utf-8").splitlines())
+
+    def test_subject_lines_are_masked(self):
+        with tempfile.TemporaryDirectory() as td:
+            work = Path(td) / "work"
+            work.mkdir()
+            row = {"id": "1", "text": "Saw your post on routing and had one question.", "counterpart_names": ["Priya Oakes"],
+                   "meta": {"subject": "Priya, one question for priya@oakes.example"}}
+            (work / "linkedin.jsonl").write_text(json.dumps(row) + "\n", encoding="utf-8")
+            self.assertEqual(run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "scrub", "--data", td).returncode, 0)
+            kept = json.loads((Path(td) / "clean" / "kept.jsonl").read_text(encoding="utf-8"))
+            self.assertEqual(kept["meta"]["subject"], "[NAME], one question for [EMAIL]")
 
     def test_folder_in_use_is_left_alone(self):
         with tempfile.TemporaryDirectory() as td:

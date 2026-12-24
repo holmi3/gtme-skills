@@ -26,7 +26,7 @@ Other people's messages are read once to mark "replied" and are never stored. Th
 
 ## Where to put it
 
-Anywhere outside a git repo, or inside `my-data/`, which keeps itself out of git once the import has created it. The zip holds your whole inbox: treat it like a password file. Delete the zip once the import has run if you don't need it.
+Anywhere outside a git repo. The import writes to `my-data/`, which keeps itself out of git from then on. The zip holds your whole inbox: treat it like a password file. Delete the zip once the import has run if you don't need it.
 
 ## Limits worth knowing
 
@@ -43,4 +43,4 @@ The agent reads the masked copy, so what it holds goes to the AI model you use. 
 python3 scripts/voice_corpus.py all ~/Downloads/Basic_LinkedInDataExport.zip --data my-data
 ```
 
-Then skim `my-data/clean/kept.jsonl`. Masking misses people you mention who aren't in your export, names typed in lower case, two-letter names like Bo, some phone numbers outside the US, and links without `https://` or `www.`. To mask one more name, add it on its own line to `my-data/names_to_mask.txt`, then run `scrub`, `stats`, `tally` and `draft` again with the same `--data my-data`.
+Then skim `my-data/clean/kept.jsonl`. Masking misses people you mention who aren't in your export, names typed in lower case, two-letter names like Bo, some phone numbers outside the US, and links without `https://` or `www.`. To mask one more name, add it on its own line to `my-data/names_to_mask.txt`, then run `scrub`, `stats`, `tally` and `draft` again with the same `--data my-data`. When you ask the agent to draft, tell it where that `my-data` folder is.

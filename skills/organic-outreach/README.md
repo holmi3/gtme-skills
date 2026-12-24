@@ -35,7 +35,7 @@ No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic un
 - **No made-up facts.** Every claim about you comes from your `facts.md`. Anything missing, the agent asks.
 - **Sequence aware.** It reads what you already sent, so a follow-up never repeats the first ask or re-pitches. [Steps](references/sequence.md).
 - **A learning loop.** The [outreach learning loop](skills/outreach-learning-loop/) subskill compares each new export with the last one and proposes rule changes you approve.
-- **What stays on your computer.** The import script runs locally and uploads nothing. It writes to `my-data/`, a folder that keeps itself out of git, and it never stores other people's messages. The agent then reads the masked copy of yours, so that text goes to the AI model you use. Masking can miss a name; [check it yourself first](references/linkedin-export.md#check-the-masked-copy-first).
+- **What stays on your computer.** The import script runs locally and uploads nothing. It writes to `my-data/`, a folder that keeps itself out of git, and it never stores other people's messages. The agent then reads the masked copy of yours, so that text goes to the AI model you use. Messages you paste into the chat go there unmasked. Masking can miss a name, so [check it yourself first](references/linkedin-export.md#check-the-masked-copy-first).
 
 ## Quick start
 

@@ -12,13 +12,14 @@ Stops on: a quote that is not on its page word for word ("..." may join two piec
 date the page doesn't carry, a size whose number is not quoted from a saved page, a company the seller names on its own pages.
 Every fact behind an extra scoring point ("facts") is held the same way: its quote on its own page, the company named, the date.
 A row with a size needs size_q: the page's words that give it, with every number the row uses ("..." joins two pages' words).
-A quote for the event or the size that says "not", "never" or "no longer", or that follows one on its page, stops too. A fact's
+A quote for the event or the size that says "not", "never" or "no longer", or that comes right after one on its page, stops too. A fact's
 quote only gets a warning, because "we do not book online yet" can be the fact itself.
 Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), seller_note
 (why a mention on the seller's site is not about this company), neg_note (why the event is the "not" itself, as in "will not renew
 its phone contract").
 What it can't judge: whether "why" and "why_seller" stay inside what the page says, whether size_q counts the right thing,
-or whether a fact's value fits its quote. That is the facts review's job.
+whether a fact's value fits its quote, or a "not" that stands further off ("has not announced plans to open") or that "..." skips.
+That is the facts review's job.
 """
 import argparse, json, re, sys, tempfile, unicodedata
 from pathlib import Path

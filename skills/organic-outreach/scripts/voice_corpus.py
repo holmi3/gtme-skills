@@ -10,7 +10,7 @@
   python3 scripts/voice_corpus.py draft    [--data DIR]   # stats + tally -> voice-profile.draft.md and exemplar candidates
   python3 scripts/voice_corpus.py all <export> [--me ...] [--data DIR]   # linkedin, scrub, stats, tally, draft
 
-DIR defaults to ./my-data. It holds your real messages, so a new DIR gets its own .gitignore that keeps all of it out of git.
+DIR defaults to ./my-data. It holds your real messages, so my-data, or a new DIR, gets its own .gitignore that keeps all of it out of git.
 Never commit it.
 
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
@@ -65,8 +65,9 @@ def read_jsonl(path):
 
 
 def start_private(d):
-    """A new data folder keeps itself out of git, whichever repo it is made in. A folder already in use is left alone."""
-    if not d.exists() or not any(d.iterdir()):
+    """my-data, or a new folder that holds nothing but the export zip, keeps itself out of git. A folder used for other things is left alone."""
+    held = [p for p in d.iterdir() if p.suffix.lower() != ".zip"] if d.exists() else []
+    if not (d / ".gitignore").exists() and (d.name == "my-data" or not held):
         d.mkdir(parents=True, exist_ok=True)
         (d / ".gitignore").write_text("# Your real messages. Never commit.\n*\n", encoding="utf-8")
 
@@ -346,11 +347,13 @@ def cmd_scrub():
                     cut["sensitive"] += 1
                     continue
                 good.append(s)
-            clean = mask(" ".join(good), names + r.get("counterpart_names", []), me)
+            theirs = names + r.get("counterpart_names", [])
+            clean = mask(" ".join(good), theirs, me)
             if len(clean.split()) < 4:
                 dropped.append({"id": r["id"], "drop_reasons": ["too little left after scrub"] + list(cut)})
                 continue
-            kept.append({**r, "text": clean, "counterpart_names": [], "scrubbed": dict(cut),
+            meta = {k: mask(v, theirs, me) for k, v in (r.get("meta") or {}).items()}
+            kept.append({**r, "text": clean, "meta": meta, "counterpart_names": [], "scrubbed": dict(cut),
                          "weight": 3 if r.get("replied") else 1})
     write_jsonl(d / "clean" / "kept.jsonl", kept)
     write_jsonl(d / "clean" / "dropped.jsonl", dropped)

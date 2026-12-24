@@ -33,7 +33,7 @@ NEG_BEFORE = re.compile(
     r"(?:(?:currently|actively|yet|plans?|planning|expect|expected|intend|going|to|be)\s+)*$"
 )
 NEG_INSIDE = re.compile(
-    r"\b(?:not(?! only\b| just\b|[- ]for[- ]profit)|never|neither|nor|without|cannot|no longer|no plans?)\b|n't\b(?! only\b| just\b)|\b(?:has|have|is|are|there's) no\b"
+    r"\b(?:not(?! only\b| just\b|[- ]for[- ]profit)|never|neither|nor|without|cannot|no longer|no plans? (?:to|for))\b|n't\b(?! only\b| just\b)|\b(?:has|have|is|are|there's) no\b"
 )
 EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}

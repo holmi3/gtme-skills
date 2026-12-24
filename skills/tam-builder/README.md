@@ -15,7 +15,7 @@ Most target account lists are a spreadsheet of logos with a score nobody can exp
 
 It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent reads and writes; small Python scripts check and count, so every fact traces back to a quote on a public page.
 
-**How the score gets tested.** The [short ranked sample](sample/) comes with [`customer_test.py`](sample/customer_test.py). It scores companies the seller names as customers next to companies from the same industries that it doesn't name, and counts how often the customer comes out higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77% (6 customers, 10 others), and company size alone gets 63%. The test leaves out the reason to call now and the phone system in use, 55 of the 100 points, because a customer has already bought. Invented companies say nothing about real accuracy, so [run it on your own seller](references/ranked-sample.md#the-customer-test).
+**How the score gets tested.** The [short ranked sample](sample/) comes with [`customer_test.py`](sample/customer_test.py). It scores the seller's listed customers and similar companies it doesn't list, then counts how often the customer scores higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77% (6 customers, 10 others), and company size alone gets 63%. The test leaves out the reason to call now and the phone system in use, 55 of the 100 points, because a customer has already bought. Invented companies say nothing about real accuracy, so [run it on your own seller](references/ranked-sample.md#the-customer-test).
 
 ## What you get
 

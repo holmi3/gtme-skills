@@ -18,7 +18,7 @@ In both, the agent reads and writes while small scripts do the counting, so you 
 
 Cordlark is an invented phone company. Its website is on the left, and the account page the TAM builder made for it is on the right. Each cord is one account, plugged in as high as its score.
 
-**How the score gets tested.** The kit scores companies the seller names as customers next to companies from the same industries that it doesn't name, then counts how often the customer comes out higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77%, and company size alone gets 63%. Invented companies say nothing about real accuracy; that takes a run on a real seller. [How to run the test](skills/tam-builder/references/ranked-sample.md#the-customer-test).
+**How the score gets tested.** The kit scores the seller's listed customers and similar companies it doesn't list, then counts how often the customer scores higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77%, and company size alone gets 63%. The test covers 45 of the 100 points: the rest are things a customer has already acted on. Invented companies say nothing about real accuracy; that takes a run on a real seller. [How to run the test](skills/tam-builder/references/ranked-sample.md#the-customer-test).
 
 ## Try it
 
