@@ -170,7 +170,16 @@ def main():
     ap.add_argument("--json", action="store_true")
     ap.add_argument("path", nargs="?", default="-")
     a = ap.parse_args()
-    text = sys.stdin.read() if a.path == "-" else Path(a.path).read_text(encoding="utf-8-sig")
+    if a.path == "-":
+        text = sys.stdin.read()
+    else:
+        p = Path(a.path)
+        if not p.exists():
+            sys.exit(f"error: file not found: {a.path}")
+        try:
+            text = p.read_text(encoding="utf-8-sig")
+        except UnicodeDecodeError:
+            sys.exit(f"error: {a.path} is not valid UTF-8")
     r = lint(text, a.channel)
     if a.json:
         print(json.dumps(r, indent=2))

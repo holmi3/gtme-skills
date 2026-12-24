@@ -90,16 +90,25 @@ def iso(s):
 
 
 # ---------------- LinkedIn export ----------------
+def _decode_csv_bytes(raw):
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
 def open_csvs(path):
     p, out = Path(path), {}
+    if not p.exists():
+        sys.exit(f"error: export not found: {path}")
     if p.suffix.lower() == ".zip":
         with zipfile.ZipFile(p) as z:
             for n in z.namelist():
                 if n.lower().endswith(".csv"):
-                    out[Path(n).name.lower()] = z.read(n).decode("utf-8-sig", errors="replace")
+                    out[Path(n).name.lower()] = _decode_csv_bytes(z.read(n))
     else:
         for f in p.rglob("*.csv"):
-            out[f.name.lower()] = f.read_text(encoding="utf-8-sig", errors="replace")
+            out[f.name.lower()] = _decode_csv_bytes(f.read_bytes())
     return out
 
 
@@ -209,6 +218,8 @@ def cmd_linkedin(path):
                          "channel": "connection-note", "step": "first-touch", "text": r.get("message", ""),
                          "replied": replied, "accepted": accepted if con else None,
                          "counterpart_names": [to], "meta": {}})
+    if not rows:
+        sys.exit("error: no messages found for this archive owner (check that messages.csv has rows and --me matches the FROM column)")
     add_names(d, names, me)
     (d / "me.txt").write_text("\n".join(sorted(me)) + "\n", encoding="utf-8")
     write_jsonl(d / "work" / "linkedin.jsonl", rows)

@@ -216,10 +216,15 @@ def model_columns(model):
 
 
 def read(path):
-    with open(path, newline="", encoding="utf-8-sig") as f:
-        r = csv.DictReader(f)
-        cols = list(r.fieldnames or [])
-        rows = list(r)
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            r = csv.DictReader(f)
+            cols = list(r.fieldnames or [])
+            rows = list(r)
+    except FileNotFoundError:
+        sys.exit(f"error: file not found: {path}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {path} is not valid UTF-8; re-save it as UTF-8 CSV and retry")
     return rows, cols
 
 
@@ -291,8 +296,15 @@ def main():
         return self_check()
     if not (a.model and a.file):
         ap.error("--model and --file are required")
-    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    try:
+        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        sys.exit(f"error: model file not found: {a.model}")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {a.model}: {e}")
     rows, cols = read(a.file)
+    if not rows:
+        sys.exit(f"error: {a.file} has no account rows")
     if a.groups:
         sys.exit(0 if groups_report(rows, cols, a.gap) else 1)
     missing_cols = [c for c in model_columns(model) if c not in cols]

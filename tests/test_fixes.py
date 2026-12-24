@@ -484,5 +484,61 @@ class TestD2L5FetchPathsAndExampleHint(unittest.TestCase):
             self.assertNotIn("cannot reach the web", res.stderr)
 
 
+
+class TestD3MalformedAndEmptyInputs(unittest.TestCase):
+    def test_score_empty_and_missing_and_latin1_no_traceback(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            # header-only CSV
+            hdr = (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8").splitlines()[0]
+            empty_csv = td / "empty.csv"
+            empty_csv.write_text(hdr + "\n", encoding="utf-8")
+            r1 = run_py(TAM_SCRIPTS / "score.py", "--model", TAM_EXAMPLE / "model_v3.json", "--file", empty_csv)
+            self.assertNotEqual(r1.returncode, 0)
+            self.assertNotIn("Traceback", r1.stderr)
+            self.assertIn("no account rows", r1.stderr)
+            # missing file
+            r2 = run_py(TAM_SCRIPTS / "score.py", "--model", TAM_EXAMPLE / "model_v3.json", "--file", td / "nope.csv")
+            self.assertNotEqual(r2.returncode, 0)
+            self.assertNotIn("Traceback", r2.stderr)
+            # latin-1 bytes
+            bad_csv = td / "latin1.csv"
+            bad_csv.write_bytes((hdr + "\na.example,Caf\xe9,US\n").encode("latin-1"))
+            r3 = run_py(TAM_SCRIPTS / "score.py", "--model", TAM_EXAMPLE / "model_v3.json", "--file", bad_csv)
+            self.assertNotEqual(r3.returncode, 0)
+            self.assertNotIn("Traceback", r3.stderr)
+            self.assertIn("UTF-8", r3.stderr)
+
+    def test_lint_missing_file_no_traceback(self):
+        r = run_py(
+            REPO / "skills" / "organic-outreach" / "skills" / "copy-review" / "scripts" / "lint.py",
+            "--channel", "dm", "/nonexistent/draft.txt",
+        )
+        self.assertNotEqual(r.returncode, 0)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertIn("file not found", r.stderr)
+
+    def test_voice_corpus_header_only_fails_cleanly_and_latin1_decodes(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            exp = td / "exp"
+            exp.mkdir()
+            (exp / "Profile.csv").write_text("First Name,Last Name\nSam,Tester\n", encoding="utf-8")
+            (exp / "messages.csv").write_text("CONVERSATION ID,FROM,TO,DATE,SUBJECT,CONTENT,FOLDER,IS MESSAGE DRAFT\n", encoding="utf-8")
+            r1 = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", exp, "--data", td / "d1")
+            self.assertNotEqual(r1.returncode, 0)
+            self.assertIn("no messages found", r1.stderr)
+            # Latin-1 row decodes accented name without replacement chars
+            (exp / "messages.csv").write_bytes(
+                b"CONVERSATION ID,FROM,TO,DATE,SUBJECT,CONTENT,FOLDER,IS MESSAGE DRAFT\n"
+                b"c1,Sam Tester,Zo\xe9 M\xfcller,2026-01-10 10:00:00 UTC,,Quick note on your post about revops tooling.,INBOX,No\n"
+            )
+            r2 = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", exp, "--data", td / "d2")
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            names = (td / "d2" / "names_to_mask.txt").read_text(encoding="utf-8")
+            self.assertIn("Zo\xe9", names)
+            self.assertNotIn("\ufffd", names)
+
+
 if __name__ == "__main__":
     unittest.main()
