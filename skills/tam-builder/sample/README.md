@@ -28,3 +28,7 @@ python3 make_sample.py <folder> --seller <their domain> --data     # rows and sc
 python3 make_sample.py <folder> --seller <their domain>            # the whole page, once there is a design
 ```
 Design the page from the seller's own live site ([`../references/bespoke-page.md`](../references/bespoke-page.md)); don't start from Cordlark's look. Keep any `--names` file (people's names to keep out of URLs) outside the repo, and pass it to `make_sample.py`.
+
+Key checker rules before you build:
+- `check_rows.py` requires `pub_date` to match the saved page's `PUBLISHED` header or visible date (otherwise pass `date_q` quoting the event date on the page), and requires `size_q` to quote exact words on `size_url` (or `tim_url`) that contain the row's size number.
+- `customer_test.py` requires both `customers` and `others` to be completely disjoint from `accounts_in.json` (no shared company name or domain).

@@ -9,6 +9,7 @@ customers.json: {"customers": [...], "others_from": "every 40th name on <list>, 
   customers   companies the seller names as buyers on its own site: logo wall, case studies. A partner or integration page is not one.
   others      companies the seller doesn't name, taken at a fixed step from a public list of the same industries. Hand-picked small
               firms make the test too easy.
+  disjoint    neither "customers" nor "others" may overlap with accounts_in.json (no shared company name or domain).
 A row is written like an account without its event: n, domain, vertical, employees or locations, size_url, size_q, size_asof, facts.
 Look for the facts equally hard in both groups, and never on the seller's own site: they are there because the company bought.
 

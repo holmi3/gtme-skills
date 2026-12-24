@@ -21,7 +21,7 @@ Wherever there's a score, the model reads and a script does the math, so you can
 ```
 cd skills/tam-builder/example
 bash run_example.sh        # Python 3.8+, standard library only
-open output/ranked.html
+open output/ranked.html    # macOS; on Linux run: xdg-open output/ranked.html & (or open in a browser)
 ```
 
 To install a skill, copy its folder into your agent's skills directory. Each skill has a `SKILL.md`, the format Claude Code reads.

@@ -98,7 +98,7 @@ One slider per rule, plus the hot and warm cut-offs, and presets like "Timing co
 git clone https://github.com/holmi3/gtme-skills
 cd gtme-skills/skills/tam-builder/example
 bash run_example.sh
-open output/ranked.html        # or xdg-open / start
+open output/ranked.html        # macOS; on Linux use xdg-open output/ranked.html & or open in a browser
 ```
 
 That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to break it.
@@ -181,7 +181,7 @@ The score has four parts, 100 points by default: **fit** (is this the kind of co
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
 | [`demos/`](demos/) | Dispatchly, Tracewick and Binwright, shown above |
-| [`sample/`](sample/) | the short ranked sample, with Cordlark as the example |
+| [`sample/`](sample/) | the short ranked sample, with Cordlark as the example, plus [`sample/customer_test.py`](sample/customer_test.py) to test whether real customers outscore same-industry peers |
 | [`themes/`](themes/) | the built-in canvas look, for working pages that are not for a client |
 
 Everything it needs is in this folder; copy it on its own.
