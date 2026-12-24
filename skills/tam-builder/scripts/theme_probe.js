@@ -39,7 +39,7 @@
   return {
     url: location.href,
     title: document.title,
-    read_on: new Date().toISOString().slice(0, 10),
+    read_on: ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)(new Date()),
     page_bg: bgOf(body),
     text: solid(getComputedStyle(body).color) || (top(ink, 1)[0] || {}).color,
     heading_color: h1 ? solid(getComputedStyle(h1).color) : null,

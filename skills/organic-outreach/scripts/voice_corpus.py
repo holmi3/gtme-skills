@@ -371,7 +371,7 @@ def cmd_tally():
     rows = read_jsonl(d / "clean" / "kept.jsonl")
     firsts = [r for r in rows if r.get("step") == "first-touch" and r.get("replied") is not None]
     lines = ["# Reply tally", "",
-             f"Built {datetime.now():%Y-%m-%d} from {len(rows)} of your sent messages. A reply means the other person",
+             f"Built {arg('--as-of') or f'{datetime.now():%Y-%m-%d}'} from {len(rows)} of your sent messages. A reply means the other person",
              "wrote anything later in the same conversation. Small groups (n under 10) are a hint, not a finding.", "",
              "## First touches by channel", "", "| Channel | Sent | Replied | Rate | Accepted |", "|---|---|---|---|---|"]
     for ch in sorted({r["channel"] for r in firsts}):

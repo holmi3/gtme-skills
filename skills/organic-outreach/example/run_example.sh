@@ -9,6 +9,6 @@ fi
 cd "$(dirname "$0")"
 python3 make_sample_export.py
 rm -rf output
-python3 ../scripts/voice_corpus.py all sample-export --data output
+python3 ../scripts/voice_corpus.py all sample-export --data output --as-of 2026-12-01
 echo
 echo "Now open output/reply-tally.md, output/voice-profile.draft.md and output/exemplar-candidates.md"
