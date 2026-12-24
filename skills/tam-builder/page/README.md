@@ -52,7 +52,7 @@ A scoring point's line in `receipt` is `{text, url, quote, note}`: the open row 
 These names are the engine's. In your own markup avoid `.top`, `.bar`, `.mark`, `.row`, `.tag` and `.note`, or your styles will land on its parts.
 
 ## The big picture in `look.js`
-Draw it two ways, toward a center and outward, then pick ([how](../references/bespoke-page.md#try-it-both-ways-then-pick)).
+Draw it two ways, toward a center and outward, then pick ([how](../references/bespoke-page.md#try-it-both-ways-then-pick)). If the person asks for height or a line, draw that one instead ([when else to try them](../references/bespoke-page.md#two-more-options-height-and-a-line)).
 ```js
 TAM.picture({
   label: 'Street map. Each house is one account ...',      // read aloud in place of the drawing
