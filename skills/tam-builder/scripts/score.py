@@ -322,7 +322,7 @@ def main():
     new_cols = set_columns(prefix, parts)
     for c in new_cols + ["band"]:
         if c not in cols: cols.append(c)
-    today = dt.date.today().isoformat()
+    today = as_of.isoformat()
     for r, s in scored:
         for p in parts: r[prefix + p] = fmt(s["parts"][p])
         r[prefix + "total"] = fmt(s["total"]); r[prefix + "confidence"] = s["confidence"]

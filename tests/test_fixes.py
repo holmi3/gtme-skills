@@ -351,5 +351,24 @@ class TestW6W7L6FetchPages(unittest.TestCase):
             offsite_srv.shutdown(); offsite_srv.server_close()
 
 
+
+class TestW8L1AsOfDateAndReproducibleExample(unittest.TestCase):
+    def test_scored_on_uses_as_of_date(self):
+        with tempfile.TemporaryDirectory() as td:
+            acc = Path(td) / "accounts.csv"
+            shutil.copyfile(TAM_EXAMPLE / "input" / "accounts.csv", acc)
+            res = run_py(
+                TAM_SCRIPTS / "score.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--file", acc,
+                "--as-of", "2026-01-15",
+                "--write",
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(acc, newline="", encoding="utf-8") as f:
+                rows = list(csv.DictReader(f))
+            self.assertTrue(all(r["S1-scored_on"] == "2026-01-15" for r in rows))
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -124,16 +124,19 @@ Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
 
 It asks which data platforms you have, then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks only what the pages couldn't answer.
 
-**Run a single step yourself.** Each script works on its own:
+**Run a single step yourself.** From `skills/tam-builder/` (using the worked example's files; pass `--as-of 2026-01-15` so recency multipliers match the example's fixed date):
 
 ```bash
-python3 scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10   # read public pages politely
-python3 scripts/apply_evidence.py --model model.json --extractions extractions.jsonl \
-  --pages pages --accounts accounts.csv --evidence-out evidence.csv --report evidence_check.csv --dry-run
-python3 scripts/score.py --model model.json --file accounts.csv                 # dry run: spread and top 10
-python3 scripts/score.py --model model.json --file accounts.csv --write         # write the scores
-python3 scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv \
-  --theme theme.json --out ranked.html
+cd gtme-skills/skills/tam-builder
+python3 scripts/apply_evidence.py --model example/model_v3.json --extractions example/input/extractions.csv \
+  --pages example/input/pages --accounts example/output/accounts.csv \
+  --evidence-out example/output/evidence.csv --report example/output/evidence_check.csv   # add --dry-run to check without writing
+python3 scripts/score.py --model example/model_v3.json --file example/output/accounts.csv --as-of 2026-01-15          # dry run: spread and top 10
+python3 scripts/score.py --model example/model_v3.json --file example/output/accounts.csv --as-of 2026-01-15 --write  # write the scores
+python3 scripts/render_page.py --model example/model_v3.json --file example/output/accounts.csv \
+  --evidence example/output/evidence.csv --theme example/output/theme.json --as-of 2026-01-15 --out example/output/ranked.html
+# On real domains (not the invented .example domains), fetch public pages politely:
+python3 scripts/fetch_pages.py --domain acme.com --preset client --out pages
 ```
 
 Every script has `--help`.
