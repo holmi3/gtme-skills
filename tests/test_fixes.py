@@ -124,5 +124,86 @@ class TestW2BriefNumbers(unittest.TestCase):
         self.assertIn("12", res.stdout)
 
 
+
+class TestW3QuoteVerification(unittest.TestCase):
+    def _run_apply(self, td, page_text, extractions_rows):
+        pages_dir = td / "pages" / "negate.example"
+        pages_dir.mkdir(parents=True)
+        (pages_dir / "careers.txt").write_text(
+            "URL: https://negate.example/careers\nREAD: 2026-01-10\n\n" + page_text,
+            encoding="utf-8",
+        )
+        acc = td / "accounts.csv"
+        shutil.copyfile(TAM_EXAMPLE / "input" / "accounts.csv", acc)
+        ext = td / "extractions.csv"
+        cols = ["domain", "field", "value", "quote", "url", "confidence", "event_date"]
+        with open(ext, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            w.writerows(extractions_rows)
+        rep = td / "report.csv"
+        ev = td / "evidence.csv"
+        res = run_py(
+            TAM_SCRIPTS / "apply_evidence.py",
+            "--model", TAM_EXAMPLE / "model_v3.json",
+            "--extractions", ext,
+            "--pages", td / "pages",
+            "--accounts", acc,
+            "--evidence-out", ev,
+            "--report", rep,
+        )
+        with open(rep, newline="", encoding="utf-8") as f:
+            report_rows = list(csv.DictReader(f))
+        return res, report_rows
+
+    def test_mid_word_quote_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            res, rep = self._run_apply(
+                Path(td),
+                "Experience administering our helpdesk and its macros is a plus.",
+                [{
+                    "domain": "negate.example", "field": "rival_tool", "value": "legacy_helpdesk",
+                    "quote": "xperience administering our helpdesk",
+                    "url": "https://negate.example/careers", "confidence": "high", "event_date": "",
+                }],
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue(rep[0]["status"].startswith("rejected:"), rep[0]["status"])
+            self.assertIn("mid-word", rep[0]["status"])
+
+    def test_preceding_negation_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            res, rep = self._run_apply(
+                Path(td),
+                "We are not hiring any support staff this year.",
+                [{
+                    "domain": "negate.example", "field": "new_support_leader", "value": "yes",
+                    "quote": "hiring any support staff this year",
+                    "url": "https://negate.example/careers", "confidence": "high", "event_date": "",
+                }],
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertTrue(rep[0]["status"].startswith("rejected:"), rep[0]["status"])
+            self.assertIn("negated", rep[0]["status"])
+
+    def test_example_extractions_still_match_cleanly(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            acc = td / "accounts.csv"
+            shutil.copyfile(TAM_EXAMPLE / "input" / "accounts.csv", acc)
+            res = run_py(
+                TAM_SCRIPTS / "apply_evidence.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--extractions", TAM_EXAMPLE / "input" / "extractions.csv",
+                "--pages", TAM_EXAMPLE / "input" / "pages",
+                "--accounts", acc,
+                "--evidence-out", td / "ev.csv",
+                "--report", td / "rep.csv",
+            )
+            self.assertEqual(res.returncode, 0, res.stderr)
+            # Example has 13 lines: 9 kept and 4 rejected
+            self.assertIn("9 kept, 4 rejected", res.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

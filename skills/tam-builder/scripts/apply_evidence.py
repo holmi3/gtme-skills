@@ -26,6 +26,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from score import read, write  # noqa: E402
 
 RANK = {"high": 3, "medium": 2, "low": 1}
+NEG_BEFORE = re.compile(
+    r"\b(?:not|no|never|neither|nor|without|cannot|can't|aren't|isn't|wasn't|weren't|"
+    r"don't|doesn't|didn't|won't|wouldn't|haven't|hasn't|hadn't|no longer)\s+(?:currently\s+|actively\s+)?$"
+)
 EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}
 
@@ -122,8 +126,22 @@ def check(e, pages, rules):
         return "rejected: quote shorter than three words", read_on
     if len(q.split()) > 40:
         return "rejected: quote longer than 40 words; quote the sentence that says it", read_on
-    if q not in norm(text):
+    body = norm(text)
+    pat = (r"\b" if q[0].isalnum() else "") + re.escape(q) + (r"\b" if q[-1].isalnum() else "")
+    matches = list(re.finditer(pat, body))
+    if not matches:
+        if q in body:
+            return "rejected: quote starts or ends mid-word", read_on
         return "rejected: quote not found on the saved page", read_on
+    non_negated = False
+    for m in matches:
+        before = body[max(0, m.start() - 40):m.start()]
+        before = re.split(r"[.!?;:\n]", before)[-1]
+        if not NEG_BEFORE.search(before):
+            non_negated = True
+            break
+    if not non_negated:
+        return "rejected: quote is negated by the words just before it on the saved page", read_on
     return "ok", read_on
 
 
