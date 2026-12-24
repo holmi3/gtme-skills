@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regression tests for stranger-test fixes. Standard library only."""
+"""Tests for the scripts in skills/. Standard library only: python3 tests/test_scripts.py"""
 import csv
 import json
 import shutil
@@ -24,7 +24,7 @@ def run_py(script, *args, cwd=None):
     )
 
 
-class TestW1MissingScoringColumns(unittest.TestCase):
+class MissingScoringColumns(unittest.TestCase):
     def test_renamed_column_fails_loudly(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -74,8 +74,7 @@ class TestW1MissingScoringColumns(unittest.TestCase):
         self.assertIn("bands: hot 6, warm 8, cold 8, research 3, out 3", res.stdout)
 
 
-
-class TestW2BriefNumbers(unittest.TestCase):
+class BriefNumbers(unittest.TestCase):
     def _run_with_mutation(self, old, new):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -115,6 +114,29 @@ class TestW2BriefNumbers(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0, res.stdout)
         self.assertIn("nine hundred", res.stdout)
 
+    def test_number_in_the_company_name_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = []
+            for name in ("output/facts.jsonl", "briefs.csv"):
+                f = Path(td) / Path(name).name
+                f.write_text((TAM_EXAMPLE / name).read_text(encoding="utf-8").replace("Brightpath CRM", "Studio54"), encoding="utf-8")
+                out.append(f)
+            res = run_py(TAM_SCRIPTS / "check_briefs.py", "--model", TAM_EXAMPLE / "model_v3.json",
+                         "--facts", out[0], "--briefs", out[1])
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+    def test_day_and_month_from_a_pack_date_pass(self):
+        old, facts = "posted in December 2025", TAM_EXAMPLE / "output" / "facts.jsonl"
+        with tempfile.TemporaryDirectory() as td:
+            pack = Path(td) / "facts.jsonl"
+            pack.write_text(facts.read_text(encoding="utf-8").replace("2025-12-02", "2025-12-18"), encoding="utf-8")
+            for new, code in [("posted on December 18, 2025", 0), ("posted on 18 Dec 2025", 0), ("posted on December 19, 2025", 1)]:
+                briefs = Path(td) / "briefs.csv"
+                briefs.write_text((TAM_EXAMPLE / "briefs.csv").read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+                res = run_py(TAM_SCRIPTS / "check_briefs.py", "--model", TAM_EXAMPLE / "model_v3.json",
+                             "--facts", pack, "--briefs", briefs)
+                self.assertEqual(res.returncode, code, (new, res.stdout + res.stderr))
+
     def test_date_colliding_number_fails(self):
         res = self._run_with_mutation(
             "working remotely.",
@@ -124,8 +146,7 @@ class TestW2BriefNumbers(unittest.TestCase):
         self.assertIn("12", res.stdout)
 
 
-
-class TestW3QuoteVerification(unittest.TestCase):
+class QuoteCase(unittest.TestCase):
     def _run_apply(self, td, page_text, extractions_rows):
         pages_dir = td / "pages" / "negate.example"
         pages_dir.mkdir(parents=True)
@@ -156,6 +177,8 @@ class TestW3QuoteVerification(unittest.TestCase):
             report_rows = list(csv.DictReader(f))
         return res, report_rows
 
+
+class QuoteOnThePage(QuoteCase):
     def test_mid_word_quote_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             res, rep = self._run_apply(
@@ -205,8 +228,7 @@ class TestW3QuoteVerification(unittest.TestCase):
             self.assertIn("9 kept, 4 rejected", res.stdout)
 
 
-
-class TestW4W5PersonalDataAndProfileLinks(unittest.TestCase):
+class NamesAndProfileLinks(unittest.TestCase):
     def _mutate_brief(self, old, new):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -259,8 +281,7 @@ class TestW4W5PersonalDataAndProfileLinks(unittest.TestCase):
             self.assertIn("[URL]", kept)
 
 
-
-class TestW6W7L6FetchPages(unittest.TestCase):
+class FetchPages(unittest.TestCase):
     def test_gzip_decompressed_and_offsite_redirect_blocked_and_deduped(self):
         import gzip
         import http.server
@@ -333,15 +354,15 @@ class TestW6W7L6FetchPages(unittest.TestCase):
                     "--delay", "1",
                 )
                 self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
-                # W6: gzip decompressed cleanly
+                # gzip decompressed cleanly
                 gz_txt = (out_dir / f"127.0.0.1:{main_port}" / "gz.txt").read_text(encoding="utf-8")
                 self.assertIn("Public B2B software details", gz_txt)
                 self.assertNotIn("\x00", gz_txt)
-                # L6: offsite redirect target was NEVER requested
+                # offsite redirect target was NEVER requested
                 self.assertEqual(offsite_hits, [])
                 index_txt = (out_dir / "index.csv").read_text(encoding="utf-8")
                 self.assertIn(f"redirect_offsite:127.0.0.1:{offsite_port}", index_txt)
-                # W7: product + product-analytics + product-analytics/ saved & counted ONCE
+                # product + product-analytics + product-analytics/ saved & counted ONCE
                 saved_files = list((out_dir / f"127.0.0.1:{main_port}").glob("*.txt"))
                 self.assertEqual(len(saved_files), 2)  # gz.txt and product-analytics.txt
                 self.assertIn("done: 2 pages", res.stdout)
@@ -351,8 +372,7 @@ class TestW6W7L6FetchPages(unittest.TestCase):
             offsite_srv.shutdown(); offsite_srv.server_close()
 
 
-
-class TestW8L1AsOfDateAndReproducibleExample(unittest.TestCase):
+class AsOfDate(unittest.TestCase):
     def test_scored_on_uses_as_of_date(self):
         with tempfile.TemporaryDirectory() as td:
             acc = Path(td) / "accounts.csv"
@@ -370,8 +390,7 @@ class TestW8L1AsOfDateAndReproducibleExample(unittest.TestCase):
             self.assertTrue(all(r["S1-scored_on"] == "2026-01-15" for r in rows))
 
 
-
-class TestS3Utf8BomHandling(unittest.TestCase):
+class ByteOrderMark(unittest.TestCase):
     def test_bom_csv_works_across_tam_scripts(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -422,8 +441,7 @@ class TestS3Utf8BomHandling(unittest.TestCase):
             self.assertEqual(r4.returncode, 0, r4.stdout + r4.stderr)
 
 
-
-class TestD1CheckRowsCamelCase(unittest.TestCase):
+class CompanyNameCase(unittest.TestCase):
     def test_camelcase_company_matches_sentence_case_page(self):
         sys.path.insert(0, str(REPO / "skills" / "tam-builder" / "sample"))
         import check_rows
@@ -431,8 +449,7 @@ class TestD1CheckRowsCamelCase(unittest.TestCase):
         self.assertIsNone(check_rows.about("Hit your target every quarter.", "Target"))
 
 
-
-class TestD2L5FetchPathsAndExampleHint(unittest.TestCase):
+class FetchPathsAndExampleHint(unittest.TestCase):
     def test_comma_in_path_not_split(self):
         import http.server
         import threading
@@ -484,8 +501,7 @@ class TestD2L5FetchPathsAndExampleHint(unittest.TestCase):
             self.assertNotIn("cannot reach the web", res.stderr)
 
 
-
-class TestD3MalformedAndEmptyInputs(unittest.TestCase):
+class BadInputs(unittest.TestCase):
     def test_score_empty_and_missing_and_latin1_no_traceback(self):
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
@@ -540,15 +556,15 @@ class TestD3MalformedAndEmptyInputs(unittest.TestCase):
             self.assertNotIn("\ufffd", names)
 
 
-
-
-class TestRound2InternalNegationAndNumberBoundary(TestW3QuoteVerification):
+class QuoteNegationAndNumbers(QuoteCase):
     PAGE = (
         "Negtest is a team of 300 people.\n"
         "We are not hiring support engineers this year.\n"
         "The role is not fully remote, forever; you work onsite.\n"
         "We do not use an older helpdesk.\n"
         "Our support team is not remote.\n"
+        "There is no support SLA for this plan.\n"
+        "Not only do we run an older helpdesk, we built it.\n"
     )
 
     def _rows(self, td, rows):
@@ -567,11 +583,17 @@ class TestRound2InternalNegationAndNumberBoundary(TestW3QuoteVerification):
                 self._row("rival_tool", "legacy_helpdesk", "We do not use an older helpdesk."),
                 self._row("work_mode", "remote", "Our support team is not remote."),
                 self._row("work_mode", "remote", "The role is not fully remote, forever"),
+                self._row("public_sla", "yes", "There is no support SLA for this plan."),
                 self._row("new_support_leader", "yes", "We are not hiring support engineers this year."),
             ])
             for r in rep:
                 self.assertTrue(r["status"].startswith("rejected:"), (r["quote"], r["status"]))
                 self.assertIn("negation", r["status"])
+
+    def test_not_only_is_not_a_negation(self):
+        with tempfile.TemporaryDirectory() as td:
+            rep = self._rows(td, [self._row("rival_tool", "legacy_helpdesk", "Not only do we run an older helpdesk")])
+            self.assertTrue(rep[0]["status"].startswith("kept"), rep[0]["status"])
 
     def test_number_must_match_whole_number(self):
         with tempfile.TemporaryDirectory() as td:
@@ -583,8 +605,7 @@ class TestRound2InternalNegationAndNumberBoundary(TestW3QuoteVerification):
             self.assertFalse(rep[1]["status"].startswith("rejected"), rep[1]["status"])
 
 
-
-class TestRound2SampleKitBomErrorsAndMasking(unittest.TestCase):
+class SampleKitInputs(unittest.TestCase):
     SAMPLE = REPO / "skills" / "tam-builder" / "sample"
     EX = SAMPLE / "example"
 
@@ -654,34 +675,54 @@ class TestRound2SampleKitBomErrorsAndMasking(unittest.TestCase):
             self.assertEqual(res.returncode, 0, res.stderr)
             self.assertIn("Usage:", res.stdout)
 
-    def test_voice_corpus_masks_accented_and_pasted_greeting_names(self):
+
+class NameMasking(unittest.TestCase):
+    """What people are called goes; everything else about how you write stays, or the voice profile learns [NAME]."""
+
+    def setUp(self):
+        sys.path.insert(0, str(OUTREACH_SCRIPTS))
+        import voice_corpus
+        self.addCleanup(sys.path.remove, str(OUTREACH_SCRIPTS))
+        self.mask = lambda text, *names: voice_corpus.mask(text, names, ["Sam Rivera", "Sam", "Rivera"])
+
+    def test_names_on_the_list(self):
+        for text, name, want in [
+            ("Thanks Zo\u00eb, Muller sent it.", "Zoe M\u00fcller", "Thanks [NAME], [NAME] sent it."),
+            ("Zoe\u0308 wrote back.", "Zoe Papas", "[NAME] wrote back."),              # accent as its own character
+            ("Met Bo Li at the event.", "Bo Li", "Met [NAME] at the event."),          # both parts too short to mask alone
+            ("I will mark it done, Will.", "Will Mark", "I will mark it done, [NAME]."),
+        ]:
+            self.assertEqual(self.mask(text, name), want)
+
+    def test_name_after_a_greeting(self):
+        for text, want in [
+            ("Hi Priya, saw your post", "Hi [NAME], saw your post"),
+            ("hey Zo\u00eb, loved it", "hey [NAME], loved it"),
+            ("Hello \u00c9lodie Jean-Baptiste,\nthanks", "Hello [NAME],\nthanks"),
+            ("Hey Dana\nI noticed your team is hiring", "Hey [NAME]\nI noticed your team is hiring"),
+            ("Hey Dana Thanks for connecting", "Hey [NAME] Thanks for connecting"),
+            ("Hey Hope, quick one", "Hey [NAME], quick one"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
+    def test_ordinary_words_stay(self):
+        for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
+                     "Dear Hiring Manager,", "R\u00e9sum\u00e9 attached, thanks", "I moved here from S\u00e3o Paulo",
+                     "\u00dcber die L\u00f6sung reden wir Montag"]:
+            self.assertEqual(self.mask(text), text)
+
+    def test_pasted_text_end_to_end(self):
         S = OUTREACH_SCRIPTS / "voice_corpus.py"
         with tempfile.TemporaryDirectory() as td:
             td = Path(td)
-            exp = td / "exp"
-            exp.mkdir()
-            (exp / "Profile.csv").write_text("First Name,Last Name\nSam,Rivera\n", encoding="utf-8")
-            cols = ["CONVERSATION ID", "FROM", "TO", "DATE", "SUBJECT", "CONTENT", "FOLDER", "IS MESSAGE DRAFT"]
-            with open(exp / "messages.csv", "w", newline="", encoding="utf-8") as fh:
-                w = csv.writer(fh)
-                w.writerow(cols)
-                w.writerow(["c1", "Sam Rivera", "Zoe Papadopoulos", "2026-01-10 10:00:00 UTC", "",
-                            "Hey Zo\u00eb, loved the caf\u00e9 chat with Jos\u00e9 \u00c1lvarez. Happy to share notes.", "INBOX", "No"])
-            r = run_py(S, "all", exp, "--data", td / "d1")
-            self.assertEqual(r.returncode, 0, r.stderr)
-            kept = (td / "d1" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
-            for name in ("Zo\u00eb", "Jos\u00e9", "\u00c1lvarez"):
-                self.assertNotIn(name, kept)
-            self.assertIn("caf\u00e9", kept)
             pasted = td / "pasted.txt"
-            pasted.write_text("Hi Priya, saw your post on routing and wanted to ask one question.\n\n"
-                              "Hey Zo\u00eb, loved the caf\u00e9 chat, happy to share the notes.\n", encoding="utf-8")
-            self.assertEqual(run_py(S, "text", pasted, "--data", td / "d2").returncode, 0)
-            self.assertEqual(run_py(S, "scrub", "--data", td / "d2").returncode, 0)
-            kept2 = (td / "d2" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
-            self.assertNotIn("Priya", kept2)
-            self.assertNotIn("Zo\u00eb", kept2)
-            self.assertIn("Hi [NAME]", kept2)
+            pasted.write_text("Hi Priya, saw your post on routing and wanted to ask one question.\n", encoding="utf-8")
+            self.assertEqual(run_py(S, "text", pasted, "--data", td / "d").returncode, 0)
+            self.assertEqual(run_py(S, "scrub", "--data", td / "d").returncode, 0)
+            kept = (td / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
+            self.assertNotIn("Priya", kept)
+            self.assertIn("Hi [NAME], saw", kept)
+
 
 if __name__ == "__main__":
     unittest.main()

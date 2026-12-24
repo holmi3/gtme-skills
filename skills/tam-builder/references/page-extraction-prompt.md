@@ -21,6 +21,9 @@ For every fact, write one JSON line:
 Rules:
 - quote: copy the sentence that says it, word for word from the file, 3 to 40 words. Do not fix typos, shorten
   inside the quote, or join two sentences. The checker rejects any quote that is not on the page.
+- If that sentence has a "not", "never", "no longer" or "without" in it, quote only the clause that states the fact, and
+  only when the fact is still true: "tickets in our helpdesk queue", not "... without leaving the inbox". The checker
+  rejects a quote with a negation inside it or right before it.
 - url: the URL: line of the file the quote came from.
 - event_date: only for something that happened (a new leader, a purchase, funding), and only when the page gives the date.
   Write YYYY-MM-DD, or YYYY-MM when it names just the month. Leave it out otherwise; never use the date you read the page.

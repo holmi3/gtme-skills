@@ -9,7 +9,7 @@ briefs.csv columns: domain (the model's key), brief, note. A blank brief needs a
 Checks, one line per failure, exit code 1 if any:
 - every pack in scope has a brief, or a note explaining the blank
 - word count inside the model's brief.min_words to brief.max_words, one paragraph
-- every number in the brief (digits or spelled-out words) appears in the pack (excluding date month/day digits),
+- every number in the brief (digits or spelled-out words) appears in the pack (a date gives its year, and its day next to the month),
   and numeric facts are not swapped across labels
 - no score language, no internal wording (model brief.banned), no dash used as punctuation, no URL or email
 - the brief names the pack's owner title
@@ -17,11 +17,11 @@ Checks, one line per failure, exit code 1 if any:
 --apply (only when every check passes) writes brief, owner, champion and owner_basis onto the account file, after
 saving a .bak copy beside it.
 """
-import argparse, csv, json, re, shutil, sys
+import argparse, json, re, shutil, sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import read, write  # noqa: E402
+from score import read, read_json, read_text, write  # noqa: E402
 
 NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 ISO_DATE = re.compile(r"\b(\d{4})-\d{2}(?:-\d{2})?\b")
@@ -107,9 +107,22 @@ def word_nums(text):
     return out
 
 
+MONTHS = "January February March April May June July August September October November December".split()
+
+
+def drop_pack_dates(text, p):
+    """Take "December 18" and "18 Dec" out of a brief when the pack has that date, so the 18 isn't read as a count."""
+    for m, d in set(re.findall(r"\b\d{4}-(\d\d)-(\d\d)\b", json.dumps(p.get("facts") or {}))):
+        if 1 <= int(m) <= 12:
+            name = MONTHS[int(m) - 1]
+            month, day = rf"(?:{name}|{name[:3]}\.?)", rf"{int(d)}(?:st|nd|rd|th)?"
+            text = re.sub(rf"\b(?:{month} {day}|{day} {month})(?!\w)", " ", text, flags=re.I)
+    return text
+
+
 def pack_allowed_numbers(p):
     """Return (free_nums, unit_nums) allowed from a fact pack without leaking date month/day digits."""
-    free = set()
+    free = nums(p.get("company") or "")  # a name like Studio54
     unit_nums = {}  # num_str -> set of unit stems required nearby when num appears only in a label/phrase
     for k, v in (p.get("facts") or {}).items():
         sv = str(v).strip()
@@ -140,6 +153,7 @@ def check_numbers_and_swaps(text, p):
     """Return list of error strings for unsupported numbers, spelled-out numbers, or swapped fact values."""
     errs = []
     free, unit_nums = pack_allowed_numbers(p)
+    text = drop_pack_dates(text, p)
 
     # 1. Digit numbers in brief
     bad_digits = []
@@ -204,26 +218,11 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--facts", required=True)
     ap.add_argument("--briefs", required=True); ap.add_argument("--apply")
     a = ap.parse_args()
-    try:
-        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
-    except FileNotFoundError:
-        sys.exit(f"error: model file not found: {a.model}")
-    except UnicodeDecodeError:
-        sys.exit(f"error: {a.model} is not valid UTF-8; re-save it as UTF-8 and retry")
-    except json.JSONDecodeError as e:
-        sys.exit(f"error: invalid JSON in {a.model}: {e}")
-    if not isinstance(model, dict) or "brief" not in model:
-        sys.exit(f"error: {a.model} is not a scoring model (no 'brief' section)")
+    model = read_json(a.model, "brief")
     cfg, key = model["brief"], model.get("key", "domain")
     packs = {}
     try:
-        fact_lines = Path(a.facts).read_text(encoding="utf-8-sig").splitlines()
-    except FileNotFoundError:
-        sys.exit(f"error: facts file not found: {a.facts}")
-    except UnicodeDecodeError:
-        sys.exit(f"error: {a.facts} is not valid UTF-8; re-save it as UTF-8 and retry")
-    try:
-        for line in fact_lines:
+        for line in read_text(a.facts).split("\n"):
             if line.strip():
                 p = json.loads(line)
                 packs[p[key]] = p
@@ -231,13 +230,7 @@ def main():
         sys.exit(f"error: {a.facts} is not a facts file written by brief_facts.py ({e})")
     if not packs:
         sys.exit(f"error: {a.facts} has no fact packs")
-    try:
-        with open(a.briefs, newline="", encoding="utf-8-sig") as f:
-            briefs = {b.get(key): b for b in csv.DictReader(f)}
-    except FileNotFoundError:
-        sys.exit(f"error: briefs file not found: {a.briefs}")
-    except UnicodeDecodeError:
-        sys.exit(f"error: {a.briefs} is not valid UTF-8; re-save it as UTF-8 CSV and retry")
+    briefs = {b.get(key): b for b in read(a.briefs)[0]}
     banned = [(re.compile(r"\b" + re.escape(w) + r"\b", re.I), w) for w in cfg.get("banned", [])]
     fails, seen = [], {}
 
@@ -262,14 +255,11 @@ def main():
             fails.append(f"{k}: dash used as punctuation")
         if LINK.search(text):
             fails.append(f"{k}: URL or email in the brief")
-        company_l = (p.get("company") or "").lower()
-        owner_l = (p.get("owner") or "").lower()
+        # Names the pack itself uses for the company, its place or its tools. Not the evidence quotes: those can name a person.
+        known = " ".join([p.get("company") or "", *map(str, (p.get("facts") or {}).values())]).lower()
         for pm in PERSON_CUE.finditer(text):
             cand = pm.group(1)
-            parts = cand.split()
-            if cand.lower() in company_l or cand.lower() in owner_l:
-                continue
-            if any(w in ROLE_WORDS for w in parts):
+            if cand.lower() in known or any(w in ROLE_WORDS for w in cand.split()):
                 continue
             fails.append(f"{k}: possible person name '{cand}' in the brief")
         if p["owner"] and p["owner"].lower() not in text.lower():

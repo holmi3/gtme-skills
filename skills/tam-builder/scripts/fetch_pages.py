@@ -17,7 +17,7 @@ When the script cannot reach the web (a locked-down sandbox, a site that blocks 
 read the page with a browser tool instead, save its text, and register it with --import-text so the rest of the flow
 treats it the same way.
 """
-import argparse, csv, datetime as dt, gzip, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser, zlib
+import argparse, csv, datetime as dt, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser, zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -117,6 +117,14 @@ def norm_url(u):
     return re.sub(r"^https?://(www\.)?", "", (u or "").strip()).split("#")[0].rstrip("/").lower()
 
 
+def unzip(raw, limit=2_000_000):
+    """gzip or deflate bytes to plain bytes, up to the same limit as an uncompressed page."""
+    try:
+        return zlib.decompressobj(47).decompress(raw, limit)   # 47: gzip or zlib, whichever the header says
+    except zlib.error:
+        return zlib.decompressobj(-15).decompress(raw, limit)  # deflate with no header
+
+
 class OffsiteRedirect(Exception):
     def __init__(self, target):
         self.target = target
@@ -203,18 +211,10 @@ class Reader:
                     return None, None
                 raw = r.read(2_000_000)
                 enc = (r.headers.get("Content-Encoding") or "").lower()
-                if "gzip" in enc or raw.startswith(b"\x1f\x8b"):
-                    raw = gzip.decompress(raw)
-                elif "deflate" in enc:
-                    try:
-                        raw = zlib.decompress(raw)
-                    except zlib.error:
-                        raw = zlib.decompress(raw, -zlib.MAX_WBITS)
-                if b"\x00" in raw:
-                    self.log(domain, url, "skipped_binary", 0)
-                    return None, None
+                if raw.startswith(b"\x1f\x8b") or "gzip" in enc or "deflate" in enc:
+                    raw = unzip(raw)
                 body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
-                if body and body.count("\ufffd") / len(body) > 0.05:
+                if body and (body.count("\ufffd") + body.count("\x00")) / len(body) > 0.05:
                     self.log(domain, url, "skipped_binary", 0)
                     return None, None
         except OffsiteRedirect as e:
@@ -315,7 +315,7 @@ def main():
     if a.path_list:
         paths = [p if p.startswith("/") else "/" + p for p in a.path_list]
     elif a.paths:
-        raw_paths = re.split(r",(?=/)", a.paths) if a.paths.startswith("/") else a.paths.split(",")
+        raw_paths = re.split(r",\s*(?=/)", a.paths) if a.paths.startswith("/") else a.paths.split(",")
         paths = [p if p.startswith("/") else "/" + p for p in raw_paths]
     else:
         paths = PRESETS[a.preset]

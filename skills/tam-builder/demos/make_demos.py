@@ -10,11 +10,11 @@ template, so this shows the scoring, brief check and page, not the page reading 
 The other demos show the page a client sees, each in its own design. Each has its own script: demos/<name>/make.py.
 """
 import csv, json, random, subprocess, sys
+from pathlib import Path
 
 if any(x in ("-h", "--help") for x in sys.argv[1:]):
     print((__doc__ or "").strip())
     sys.exit(0)
-from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 S = HERE.parent / "scripts"

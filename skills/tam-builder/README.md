@@ -125,7 +125,7 @@ Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
 
 It asks which data platforms you have, then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks only what the pages couldn't answer.
 
-**Run a single step yourself.** From `skills/tam-builder/` (using the worked example's files; pass `--as-of 2026-01-15` so recency multipliers match the example's fixed date):
+**Run a single step yourself.** From the `gtme-skills/` repo root, on the worked example's files (pass `--as-of 2026-01-15` so recency multipliers match the example's fixed date):
 
 ```bash
 cd skills/tam-builder

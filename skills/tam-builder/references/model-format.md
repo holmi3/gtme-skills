@@ -30,7 +30,7 @@ Every rule may carry `label`, `note` (why it exists; name the row that exposed i
 `recency`: `{"column": "last_job_post", "multipliers": [[183, 1.0], [365, 0.85], [548, 0.65], [null, 0.4]]}` (days since the date, then the multiplier).
 
 ## Unknown
-A rule whose input cell is blank or `unknown` is unknown. A part where every rule is unknown scores 0, is listed in `S<n>-missing`, and the receipt reads `<part> unknown (<unknown_note>)`. It is never filled with an average. Negative rules count; each part is clamped to 0 and its max.
+A rule whose input cell is blank or `unknown` is unknown. A part where every rule is unknown scores 0, is listed in `S<n>-missing`, and the receipt reads `<part> unknown (<unknown_note>)`. It is never filled with an average. The column itself has to be there: `score.py` stops when `accounts.csv` has no column by a name the model reads, so a renamed header can't quietly change every score. Add the column empty when you have no data for it. Negative rules count; each part is clamped to 0 and its max.
 
 ## Conditions
 `{"column": "...", "op": "...", "value": ...}` with ops `eq`, `ne`, `in`, `not_in`, `nonblank`, `blank`, `gte`, `lt`, `contains`.

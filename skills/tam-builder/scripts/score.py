@@ -15,7 +15,7 @@ score: the same table applies to every row, and every row carries a receipt of t
 Earlier sets are never overwritten unless named with --prefix. The plain `band` column always follows the set just
 written. Use --as-of YYYY-MM-DD to fix "today" for recency (default: today), so a rerun is reproducible.
 """
-import argparse, csv, datetime as dt, json, re, sys
+import argparse, csv, datetime as dt, io, json, re, sys
 from pathlib import Path
 
 UNKNOWN = {"", "unknown", "n/a", "na", "none", "null", "?"}
@@ -215,17 +215,31 @@ def model_columns(model):
     return cols
 
 
-def read(path):
+def read_text(path):
+    """A file's text, or a plain message and exit 1. A leading byte-order mark (Excel's "CSV UTF-8") is dropped."""
     try:
         with open(path, newline="", encoding="utf-8-sig") as f:
-            r = csv.DictReader(f)
-            cols = list(r.fieldnames or [])
-            rows = list(r)
+            return f.read()
     except FileNotFoundError:
         sys.exit(f"error: file not found: {path}")
     except UnicodeDecodeError:
-        sys.exit(f"error: {path} is not valid UTF-8; re-save it as UTF-8 CSV and retry")
-    return rows, cols
+        sys.exit(f"error: {path} is not valid UTF-8; save it again as UTF-8 and retry")
+
+
+def read_json(path, needs):
+    """A JSON object holding the key `needs`, or a plain message and exit 1."""
+    try:
+        got = json.loads(read_text(path))
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {path}: {e}")
+    if not isinstance(got, dict) or needs not in got:
+        sys.exit(f"error: {path} has no '{needs}' section")
+    return got
+
+
+def read(path):
+    r = csv.DictReader(io.StringIO(read_text(path), newline=""))
+    return list(r), list(r.fieldnames or [])
 
 
 def write(path, rows, cols):
@@ -296,12 +310,7 @@ def main():
         return self_check()
     if not (a.model and a.file):
         ap.error("--model and --file are required")
-    try:
-        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
-    except FileNotFoundError:
-        sys.exit(f"error: model file not found: {a.model}")
-    except json.JSONDecodeError as e:
-        sys.exit(f"error: invalid JSON in {a.model}: {e}")
+    model = read_json(a.model, "parts")
     rows, cols = read(a.file)
     if not rows:
         sys.exit(f"error: {a.file} has no account rows")
@@ -309,7 +318,8 @@ def main():
         sys.exit(0 if groups_report(rows, cols, a.gap) else 1)
     missing_cols = [c for c in model_columns(model) if c not in cols]
     if missing_cols:
-        sys.exit(f"error: {a.file} is missing column(s) named in {a.model}: {', '.join(missing_cols)}")
+        sys.exit(f"error: {a.file} is missing column(s) named in {a.model}: {', '.join(missing_cols)}. "
+                 "Fix the header if a column was renamed; add it empty if you have no data for it yet")
     as_of = dt.date.fromisoformat(a.as_of) if a.as_of else dt.date.today()
     key = model.get("key", "domain")
     parts = list(model["parts"])

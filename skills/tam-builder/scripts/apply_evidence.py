@@ -8,8 +8,9 @@ The extraction file has one line per fact (CSV or JSONL): domain, field, value, 
 only when all of these hold:
   - the url is a page saved by fetch_pages.py (so a person can open the same text later)
   - the quote appears word for word in that saved page (case, spacing, curly quotes and dashes ignored)
+  - the quote says yes: no "not", "never", "without" or the like inside it, or right before it on the page
   - the value is on the field's closed list (model "fields", or the keys of the model's map rules, or yes/no for flags)
-  - for a number field, the number is in the quote
+  - for a number field, the number is in the quote as a whole number (30 is not in "300 people")
   - event_date, when given, is a real date (YYYY-MM or YYYY-MM-DD) that is not after the day the page was read
   - a "none_found" or "no" value carries a quote that starts with [checked] and names what was read; it is checked
     against the saved page existing, not the text, because absence cannot be quoted
@@ -23,7 +24,7 @@ from datetime import date
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from score import read, write  # noqa: E402
+from score import read, read_json, read_text, write  # noqa: E402
 
 RANK = {"high": 3, "medium": 2, "low": 1}
 NEG_BEFORE = re.compile(
@@ -31,7 +32,7 @@ NEG_BEFORE = re.compile(
     r"don't|doesn't|didn't|won't|wouldn't|haven't|hasn't|hadn't|no longer)\s+(?:currently\s+|actively\s+)?$"
 )
 NEG_INSIDE = re.compile(
-    r"\b(?:not|never|neither|nor|without|cannot|no longer)\b|n't\b"
+    r"\b(?:not(?! only\b| just\b)|never|neither|nor|without|cannot|no longer)\b|n't\b|\b(?:has|have|is|are|there's) no\b"
 )
 EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}
@@ -91,10 +92,12 @@ def field_rules(model):
 
 
 def load_extractions(path):
-    p = Path(path)
-    if p.suffix.lower() == ".jsonl":
-        return [json.loads(ln) for ln in p.read_text(encoding="utf-8-sig").splitlines() if ln.strip()]
-    return list(csv.DictReader(open(p, newline="", encoding="utf-8-sig")))
+    if Path(path).suffix.lower() != ".jsonl":
+        return read(path)[0]
+    try:
+        return [json.loads(ln) for ln in read_text(path).split("\n") if ln.strip()]
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {path}: {e}")
 
 
 def check(e, pages, rules):
@@ -127,7 +130,7 @@ def check(e, pages, rules):
         return "rejected: event_date must be YYYY-MM or YYYY-MM-DD, and not after the page was read", read_on
     q = norm(quote)
     if NEG_INSIDE.search(q):
-        return "rejected: quote contains a negation, so it does not support this value", read_on
+        return "rejected: quote contains a negation; quote only the words that state the fact, or leave it out", read_on
     if len(q.split()) < 3:
         return "rejected: quote shorter than three words", read_on
     if len(q.split()) > 40:
@@ -159,31 +162,13 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="report only; change no file but the report")
     ap.add_argument("--overwrite", action="store_true", help="let a better-sourced value replace a different one")
     a = ap.parse_args()
-    try:
-        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
-    except FileNotFoundError:
-        sys.exit(f"error: model file not found: {a.model}")
-    except UnicodeDecodeError:
-        sys.exit(f"error: {a.model} is not valid UTF-8; re-save it as UTF-8 and retry")
-    except json.JSONDecodeError as e:
-        sys.exit(f"error: invalid JSON in {a.model}: {e}")
-    if not isinstance(model, dict) or "parts" not in model:
-        sys.exit(f"error: {a.model} is not a scoring model (no 'parts' section)")
+    model = read_json(a.model, "parts")
     key = model.get("key", "domain")
     read_col = (model.get("confidence") or {}).get("read_column")
     if not Path(a.pages).is_dir():
         sys.exit(f"error: pages folder not found: {a.pages}")
     pages, rules = load_pages(a.pages), field_rules(model)
-    try:
-        lines = load_extractions(a.extractions)
-    except FileNotFoundError:
-        sys.exit(f"error: extractions file not found: {a.extractions}")
-    except UnicodeDecodeError:
-        sys.exit(f"error: {a.extractions} is not valid UTF-8; re-save it as UTF-8 and retry")
-    except json.JSONDecodeError as e:
-        sys.exit(f"error: invalid JSON in {a.extractions}: {e}")
-    if not Path(a.accounts).is_file():
-        sys.exit(f"error: accounts file not found: {a.accounts}")
+    lines = load_extractions(a.extractions)
 
     report, kept = [], []
     for e in lines:

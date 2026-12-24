@@ -15,10 +15,10 @@ DIR defaults to ./my-data. It holds your real messages, so it is git-ignored. Ne
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
 dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
 """
-import unicodedata
-import csv, io, json, re, statistics, sys, zipfile
+import csv, io, json, re, statistics, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|\n+")
@@ -242,23 +242,50 @@ SENSITIVE = (r"\b(salary|salaries|rent|mortgage|debt|loan|bank|unemploy\w*|laid 
 EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 
-GREETING_NAME = re.compile(
-    r"\b(Hi|Hey|Hello|Dear|Hiya|Heya|Good morning|Good afternoon|Good evening)(\s+)"
-    r"([A-Z][^\W\d_]*(?:[-'’][^\W\d_]+)*(?:\s+[A-Z][^\W\d_]*(?:[-'’][^\W\d_]+)*)?)"
-)
-NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again".split())
+WORD = r"[^\W\d_][\w'’-]*"
+GREETING = re.compile(
+    rf"\b((?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+)({WORD})"
+    rf"((?:[ \t]+{WORD}){{1,2}}(?=[ \t]*(?:[,!.?:;–—-]|$)))?(?=([ \t]*(?:[,!.?:;–—-]|$))?)", re.M)
+NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam".split())
+# Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
+OPENERS = set("""appreciate are as congrats did glad good great happy have hope how if is it just long love loved my nice
+                 not noticed quick really saw so sorry thank thanks that the this wanted was we what you your""".split())
 
 
-ACCENTED_WORD = re.compile(r"(?<![^\W\d_])[^\W\d_]+(?![^\W\d_])")
+@lru_cache(maxsize=1 << 16)
+def plain(s):
+    """Drop accents and keep the length, so a match in the result points at the same place in the text."""
+    return s if s.isascii() else "".join(unicodedata.normalize("NFD", c)[0] for c in s)
 
 
-def fold(s):
-    """Lowercase and drop accents, so Zoë matches Zoe."""
-    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+def mask_name(text, name):
+    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe); case does (Will is not will)."""
+    name, bare = plain(name), plain(text)
+    if name not in bare:  # most names aren't in most messages, and an export can hold thousands of both
+        return text
+    for m in reversed(list(re.finditer(rf"\b{re.escape(name)}\b", bare))):
+        text = text[:m.start()] + "[NAME]" + text[m.end():]
+    return text
+
+
+def mask_greeting(text, mine):
+    """Mask the name after a greeting. Pasted messages come with no list of names, so this is all that catches them."""
+    def one(m):
+        hello, first, rest, ends = m.groups()
+        word = first.lower()
+        if len(first) < 2 or not first[0].isupper() or word.startswith(("i'", "i’")) or word in NOT_A_NAME or word in mine:
+            return m.group(0)
+        if word in OPENERS and (rest or ends is None):
+            return m.group(0)
+        if rest and not all(w[0].isupper() for w in rest.split()):
+            return hello + "[NAME]" + rest
+        return hello + "[NAME]"
+    return GREETING.sub(one, text)
 
 
 def mask(text, names, me):
-    t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", text)
+    t = unicodedata.normalize("NFC", text)
+    t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", t)
     t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
     t = re.sub(
         r"https?://\S+|www\.\S+|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)\S*",
@@ -266,34 +293,14 @@ def mask(text, names, me):
     )
     mine = {m.lower() for m in me}
     for n in sorted(names, key=len, reverse=True):
+        n = unicodedata.normalize("NFC", n)
         if len(n) < 2 or n.lower() in mine:
             continue
         t = mask_name(t, n)
         for part in n.split():
             if len(part) > 2 and part.lower() not in mine:
                 t = mask_name(t, part)
-    # A greeting names the person even when no export listed them (pasted text has no names list).
-    def greet(m):
-        words = m.group(3).split()
-        if fold(words[0]) in NOT_A_NAME or all(fold(w) in mine for w in words):
-            return m.group(0)
-        return m.group(1) + m.group(2) + "[NAME]"
-    t = GREETING_NAME.sub(greet, t)
-    # A capitalized word written with accented letters (Jose with an accent, say) is a person's name far more
-    # often than not, even when it is not in the greeting or the names list.
-    def accented(m):
-        w = m.group(0)
-        if w.isascii() or not w[0].isupper() or fold(w) in mine or not any(ord(c) > 127 and c.isalpha() for c in w):
-            return w
-        return "[NAME]"
-    return ACCENTED_WORD.sub(accented, t)
-
-
-def mask_name(t, n):
-    """Replace n with [NAME] as a whole word, ignoring case-insensitive accent differences."""
-    want = fold(n)
-    pat = re.compile(r"(?<![^\W\d_])[^\W\d_](?:[^\W\d_]|[\u0300-\u036f'’-])*(?![^\W\d_])")
-    return pat.sub(lambda m: "[NAME]" if fold(m.group(0)) == want else m.group(0), t)
+    return mask_greeting(t, mine)
 
 
 def cmd_scrub():

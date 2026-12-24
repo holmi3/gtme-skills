@@ -9,12 +9,12 @@ page/build.py joins it with the look in design/. This file adds what is worked o
 tables and the customer test in the method section. Standard library only; the same input gives the same page.
 """
 import html, json, math, subprocess, sys
+from pathlib import Path
+from urllib.parse import quote
 
 if any(x in ("-h", "--help") for x in sys.argv[1:]):
     print((__doc__ or "").strip())
     sys.exit(0)
-from pathlib import Path
-from urllib.parse import quote
 
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent.parent / "page"
