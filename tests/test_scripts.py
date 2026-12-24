@@ -122,6 +122,9 @@ class BriefNumbers(unittest.TestCase):
             (staff, "with 640 staff, 85 staff in support"),
             (roles, "it is hiring 6 more people for 6 open support roles"),
             (roles, "it is recruiting 6 agents"),
+            (roles, "it is adding 6 support agents"),
+            (roles, "it has 6 open support roles, the last posted 2025-12-02"),
+            (roles, "it raised money in the last twelve months"),
             (start, "In the first hundred days, start with the VP"),
             (start, "Start with Help Desk migration, then the VP"),
             (start, "Open with Monday Morning volume, then the VP"),
@@ -130,7 +133,7 @@ class BriefNumbers(unittest.TestCase):
             self.assertEqual(res.returncode, 0, (new, res.stdout))
 
     def test_wrong_label_on_a_number_fails(self):
-        for new in ("it has 85 open support roles", "it has a staff of 85"):
+        for new in ("it has 85 open support roles", "it has a staff of 85", "it has twelve support agents"):
             self.assertNotEqual(self._run_with_mutation("it has 6 open support roles", new).returncode, 0, new)
 
     def test_number_in_the_company_name_passes(self):
@@ -278,7 +281,8 @@ class NamesAndProfileLinks(unittest.TestCase):
         self.assertIn("Jane Doe", res.stdout)
 
     def test_person_after_a_plain_start_fails_check_briefs(self):
-        for new in ("Start with Jane Doe, the VP of Support", "Call Jane Doe and then the VP of Support"):
+        for new in ("Start with Jane Doe, the VP of Support", "Call Jane Doe and then the VP of Support",
+                    "Start with Jane Doe (the VP of Support)"):
             self.assertIn("Jane Doe", self._mutate_brief("Start with the VP of Support", new).stdout)
 
     def test_voice_corpus_masks_bare_profile_links(self):
@@ -334,14 +338,19 @@ class FetchPages(unittest.TestCase):
             def do_GET(self):
                 main_hits.append(self.path)
                 if self.path == "/robots.txt":
-                    self.send_response(404)
+                    self.send_response(200)
                     self.end_headers()
+                    self.wfile.write(b"User-agent: *\nDisallow: /private/")
                 elif self.path == "/gz":
                     self.send_response(200)
                     self.send_header("Content-Type", "text/html; charset=utf-8")
                     self.send_header("Content-Encoding", "gzip")
                     self.end_headers()
                     self.wfile.write(gz_body)
+                elif self.path == "/to-private":
+                    self.send_response(302)
+                    self.send_header("Location", "/private/x")
+                    self.end_headers()
                 elif self.path == "/go-other":
                     self.send_response(302)
                     self.send_header("Location", f"http://127.0.0.1:{offsite_port}/landed")
@@ -372,11 +381,12 @@ class FetchPages(unittest.TestCase):
                 res = run_py(
                     TAM_SCRIPTS / "fetch_pages.py",
                     "--domain", f"http://127.0.0.1:{main_port}",
-                    "--paths", "/gz,/go-other,/product,/product-analytics,/product-analytics/",
+                    "--paths", "/gz,/go-other,/to-private,/product,/product-analytics,/product-analytics/",
                     "--out", out_dir,
                     "--delay", "1",
                 )
                 self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+                self.assertNotIn("/private/x", main_hits)  # robots.txt also holds for where a redirect leads
                 # gzip decompressed cleanly
                 gz_txt = (out_dir / f"127.0.0.1:{main_port}" / "gz.txt").read_text(encoding="utf-8")
                 self.assertIn("Public B2B software details", gz_txt)
@@ -717,6 +727,8 @@ class NameMasking(unittest.TestCase):
             ("Thanks Zo\u00eb, Muller sent it.", "Zoe M\u00fcller", "Thanks [NAME], [NAME] sent it."),
             ("Zoe\u0308 wrote back.", "Zoe Papas", "[NAME] wrote back."),              # accent as its own character
             ("Met Bo Li at the event.", "Bo Li", "Met [NAME] at the event."),          # both parts too short to mask alone
+            ("Amy Wong, and again Wong. O\u2019Neil too.", "Amy Wong, PhD", "[NAME] [NAME], and again [NAME]. O\u2019Neil too."),
+            ("Ask O\u2019Neil about it.", "Pat O'Neil", "Ask [NAME] about it."),
             ("I will mark it done, Will.", "Will Mark", "I will mark it done, [NAME]."),
             ("\uace0\ubbfc\uc11c met \uae40\ubbfc\uc218", "\uae40\ubbfc\uc218", "\uace0\ubbfc\uc11c met [NAME]"),
         ]:
@@ -736,7 +748,7 @@ class NameMasking(unittest.TestCase):
 
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
-                     "Hey Loving your stuff", "Hey Curious how you handle routing", "Hello World", "I said hi Monday.",
+                     "Hey Loving your stuff", "Hey Let me know", "Hey Curious how you handle routing", "Hello World", "I said hi Monday.",
                      "Dear Hiring Manager,", "R\u00e9sum\u00e9 attached, thanks", "I moved here from S\u00e3o Paulo",
                      "\u00dcber die L\u00f6sung reden wir Montag"]:
             self.assertEqual(self.mask(text), text)

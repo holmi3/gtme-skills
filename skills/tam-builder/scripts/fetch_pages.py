@@ -125,19 +125,20 @@ def unzip(raw, limit=2_000_000):
         return zlib.decompressobj(-15).decompress(raw, limit)  # deflate with no header
 
 
-class OffsiteRedirect(Exception):
-    def __init__(self, target):
-        self.target = target
+class BlockedRedirect(Exception):
+    """A redirect not to follow. The message is the status for the index."""
 
 
 class SameDomainRedirect(urllib.request.HTTPRedirectHandler):
-    def __init__(self, domain):
-        self.domain = domain
+    def __init__(self, domain, allowed):
+        self.domain, self.allowed = domain, allowed
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         target = root_domain(newurl)
         if target != self.domain and not target.endswith("." + self.domain):
-            raise OffsiteRedirect(target)
+            raise BlockedRedirect(f"redirect_offsite:{target}")
+        if not self.allowed(newurl):
+            raise BlockedRedirect("robots_disallow")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
@@ -198,7 +199,7 @@ class Reader:
         host = urllib.parse.urlparse(url).netloc
         self.wait(host)
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,text/plain"})
-        opener = urllib.request.build_opener(SameDomainRedirect(domain))
+        opener = urllib.request.build_opener(SameDomainRedirect(domain, self.allowed))
         try:
             with opener.open(req, timeout=self.timeout) as r:
                 final = r.geturl()
@@ -217,8 +218,8 @@ class Reader:
                 if body and (body.count("\ufffd") + body.count("\x00")) / len(body) > 0.05:
                     self.log(domain, url, "skipped_binary", 0)
                     return None, None
-        except OffsiteRedirect as e:
-            self.log(domain, url, f"redirect_offsite:{e.target}", 0)
+        except BlockedRedirect as e:
+            self.log(domain, url, str(e), 0)
             return None, None
         except urllib.error.HTTPError as e:
             self.log(domain, url, f"http_{e.code}", 0)

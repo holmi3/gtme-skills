@@ -38,11 +38,12 @@ ROLE_WORDS = {
     "Officer", "President", "Vice", "General", "Managing", "Senior", "Principal",
     "Staff", "Partner", "Founder", "Human", "Resources", "IT", "HR", "The",
 }
-PERSON = r"(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?([A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20})\b"
+NAME = r"[A-ZÀ-ÖØ-Þ](?=\w*[^\W\d_A-Z])[\w'’-]{1,20}"
+PERSON = rf"(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?({NAME}\s+{NAME})\b"
 PERSON_CUE = re.compile(
     r"(?i:\b(?:ask|contact|message|dm|pitch|ping|reach\s+out\s+to|talk\s+to|speak\s+(?:with|to)))\s+" + PERSON
     # These also open a line about a product ("Start with Help Desk migration"), so the name has to end the phrase.
-    + r"|(?i:\b(?:email|call|start\s+with|open\s+with))\s+" + PERSON + r"(?=\s*(?:[,.;:]|$)|\s+(?:and|or|who|first|at)\b)"
+    + r"|(?i:\b(?:email|call|start\s+with|open\s+with))\s+" + PERSON + r"(?=\s*(?:[,.;:(]|$)|\s+(?:and|or|who|first|at)\b)"
 )
 
 ONES = {
@@ -113,7 +114,8 @@ MONTHS = "January February March April May June July August September October No
 
 def drop_pack_dates(text, p):
     """Take "December 18" and "18 Dec" out of a brief when the pack has that date, so the 18 isn't read as a count."""
-    for m, d in set(re.findall(r"\b\d{4}-(\d\d)-(\d\d)\b", json.dumps(p.get("facts") or {}))):
+    for y, m, d in set(re.findall(r"\b(\d{4})-(\d\d)-(\d\d)\b", json.dumps(p.get("facts") or {}))):
+        text = text.replace(f"{y}-{m}-{d}", y)
         if 1 <= int(m) <= 12:
             name = MONTHS[int(m) - 1]
             month, day = rf"(?:{name}|{name[:3]}\.?)", rf"{int(d)}(?:st|nd|rd|th)?"
@@ -173,7 +175,8 @@ def check_numbers_and_swaps(text, p):
     # 2. Spelled-out number words
     bad_words = []
     for val, phrase in word_nums(text):
-        if val not in free and val not in unit_nums:
+        last = phrase.split()[-1]
+        if val not in free and not any(re.search(rf"\b{last}\W+{u}s?\b", text, re.I) for u in unit_nums.get(val, ())):
             bad_words.append(f"{phrase} ({val})")
     if bad_words:
         errs.append(f"spelled-out numbers not in the pack: {', '.join(bad_words)}")
@@ -192,7 +195,7 @@ def check_numbers_and_swaps(text, p):
     for val, kw in num_facts.values():
         own.setdefault(val, set()).update(kw)
     for clause in re.split(r"[.;:]|,(?!\d)|\band\b|\bwith\b", text, flags=re.I):
-        if re.search(r"\b(?:hir|recruit)", clause, re.I):  # "hiring 6 agents" is the open roles, not the agent count
+        if re.search(r"\b(?:hir|recruit|add|seek|look|vacanc)", clause, re.I):  # "hiring 6 agents" is the open roles, not the agent count
             continue
         said = set(re.findall(r"[a-z]+", clause.lower()))
         for m in NUM.finditer(clause):

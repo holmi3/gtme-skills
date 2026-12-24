@@ -250,14 +250,15 @@ GREETING = re.compile(
 NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
-                 do excited fellow first glad good great happy have hope how huge if in is it just long love loved my nice not
-                 noticed on quick random read really same saw so sorry super thank thanks that the this wanted was we what when
-                 where why would you your""".split())
+                 do excited fellow first from glad good great happy have hope how huge if in is it just let long looks love loved my nice no not
+                 noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
+                 when where why would wow yes you your""".split())
 
 
 @lru_cache(maxsize=1 << 16)
 def plain(s):
-    """Drop accents and keep the length, so a match in the result points at the same place in the text."""
+    """Drop accents, straighten apostrophes and keep the length, so a match in the result points at the same place in the text."""
+    s = s.replace("’", "'")
     if s.isascii():
         return s
     split = ((c, unicodedata.normalize("NFD", c)) for c in s)
@@ -303,7 +304,7 @@ def mask(text, names, me):
         if len(n) < 2 or n.lower() in mine:
             continue
         t = mask_name(t, n)
-        for part in n.split():
+        for part in (p.strip(".,()") for p in n.split()):
             if len(part) > 2 and part.lower() not in mine:
                 t = mask_name(t, part)
     return mask_greeting(t, mine)
