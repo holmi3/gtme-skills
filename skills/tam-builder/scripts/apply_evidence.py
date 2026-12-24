@@ -30,6 +30,9 @@ NEG_BEFORE = re.compile(
     r"\b(?:not|no|never|neither|nor|without|cannot|can't|aren't|isn't|wasn't|weren't|"
     r"don't|doesn't|didn't|won't|wouldn't|haven't|hasn't|hadn't|no longer)\s+(?:currently\s+|actively\s+)?$"
 )
+NEG_INSIDE = re.compile(
+    r"\b(?:not|never|neither|nor|without|cannot|no longer)\b|n't\b"
+)
 EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}
 
@@ -116,12 +119,15 @@ def check(e, pages, rules):
         num = value.replace(",", "")
         if not re.fullmatch(r"\d+(\.\d+)?", num):
             return "rejected: not a number", read_on
-        if num not in re.sub(r"(?<=\d),(?=\d{3})", "", quote):
+        qnum = re.sub(r"(?<=\d),(?=\d{3})", "", quote)
+        if not re.search(r"(?<![\d.])" + re.escape(num) + r"(?!\d|\.\d)", qnum):
             return "rejected: the number is not in the quote", read_on
     when = str(e.get("event_date") or "").strip()
     if when and (not real_date(when) or (read_on and when > read_on[:len(when)])):
         return "rejected: event_date must be YYYY-MM or YYYY-MM-DD, and not after the page was read", read_on
     q = norm(quote)
+    if NEG_INSIDE.search(q):
+        return "rejected: quote contains a negation, so it does not support this value", read_on
     if len(q.split()) < 3:
         return "rejected: quote shorter than three words", read_on
     if len(q.split()) > 40:

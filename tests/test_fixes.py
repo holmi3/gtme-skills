@@ -540,5 +540,47 @@ class TestD3MalformedAndEmptyInputs(unittest.TestCase):
             self.assertNotIn("\ufffd", names)
 
 
+
+
+class TestRound2InternalNegationAndNumberBoundary(TestW3QuoteVerification):
+    PAGE = (
+        "Negtest is a team of 300 people.\n"
+        "We are not hiring support engineers this year.\n"
+        "The role is not fully remote, forever; you work onsite.\n"
+        "We do not use an older helpdesk.\n"
+        "Our support team is not remote.\n"
+    )
+
+    def _rows(self, td, rows):
+        res, rep = self._run_apply(Path(td), self.PAGE, rows)
+        self.assertEqual(res.returncode, 0, res.stderr)
+        return rep
+
+    @staticmethod
+    def _row(field, value, quote):
+        return {"domain": "negate.example", "field": field, "value": value, "quote": quote,
+                "url": "https://negate.example/careers", "confidence": "high", "event_date": ""}
+
+    def test_quote_containing_negation_rejected(self):
+        with tempfile.TemporaryDirectory() as td:
+            rep = self._rows(td, [
+                self._row("rival_tool", "legacy_helpdesk", "We do not use an older helpdesk."),
+                self._row("work_mode", "remote", "Our support team is not remote."),
+                self._row("work_mode", "remote", "The role is not fully remote, forever"),
+                self._row("new_support_leader", "yes", "We are not hiring support engineers this year."),
+            ])
+            for r in rep:
+                self.assertTrue(r["status"].startswith("rejected:"), (r["quote"], r["status"]))
+                self.assertIn("negation", r["status"])
+
+    def test_number_must_match_whole_number(self):
+        with tempfile.TemporaryDirectory() as td:
+            rep = self._rows(td, [
+                self._row("employees", "30", "Negtest is a team of 300 people."),
+                self._row("employees", "300", "Negtest is a team of 300 people."),
+            ])
+            self.assertEqual(rep[0]["status"], "rejected: the number is not in the quote")
+            self.assertFalse(rep[1]["status"].startswith("rejected"), rep[1]["status"])
+
 if __name__ == "__main__":
     unittest.main()
