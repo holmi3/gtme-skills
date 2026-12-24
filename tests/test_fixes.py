@@ -205,5 +205,59 @@ class TestW3QuoteVerification(unittest.TestCase):
             self.assertIn("9 kept, 4 rejected", res.stdout)
 
 
+
+class TestW4W5PersonalDataAndProfileLinks(unittest.TestCase):
+    def _mutate_brief(self, old, new):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            src = (TAM_EXAMPLE / "briefs.csv").read_text(encoding="utf-8")
+            briefs_path = td / "briefs.csv"
+            briefs_path.write_text(src.replace(old, new, 1), encoding="utf-8")
+            return run_py(
+                TAM_SCRIPTS / "check_briefs.py",
+                "--model", TAM_EXAMPLE / "model_v3.json",
+                "--facts", TAM_EXAMPLE / "output" / "facts.jsonl",
+                "--briefs", briefs_path,
+            )
+
+    def test_bare_profile_link_fails_check_briefs(self):
+        res = self._mutate_brief(
+            "Start with the VP of Support",
+            "See linkedin.com/in/janedoe-demo and start with the VP of Support",
+        )
+        self.assertNotEqual(res.returncode, 0, res.stdout)
+        self.assertIn("URL or email", res.stdout)
+
+    def test_person_name_fails_check_briefs(self):
+        res = self._mutate_brief(
+            "Start with the VP of Support",
+            "Ask Jane Doe first; start with the VP of Support",
+        )
+        self.assertNotEqual(res.returncode, 0, res.stdout)
+        self.assertIn("Jane Doe", res.stdout)
+
+    def test_voice_corpus_masks_bare_profile_links(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            exp = td / "export"
+            exp.mkdir()
+            (exp / "Profile.csv").write_text("First Name,Last Name\nSam,Tester\n", encoding="utf-8")
+            (exp / "messages.csv").write_text(
+                "CONVERSATION ID,FROM,TO,DATE,SUBJECT,CONTENT,FOLDER,IS MESSAGE DRAFT\n"
+                "c1,Sam Tester,Zoe Mueller,2026-01-10 10:00:00 UTC,,Hey Zoe check linkedin.com/in/zoe-mueller-demo and x.com/zoedemo when you have a minute.,INBOX,No\n",
+                encoding="utf-8",
+            )
+            data_dir = td / "data"
+            res = run_py(
+                OUTREACH_SCRIPTS / "voice_corpus.py",
+                "all", exp, "--data", data_dir,
+            )
+            self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+            kept = (data_dir / "clean" / "kept.jsonl").read_text(encoding="utf-8")
+            self.assertNotIn("linkedin.com/in/zoe-mueller-demo", kept)
+            self.assertNotIn("x.com/zoedemo", kept)
+            self.assertIn("[URL]", kept)
+
+
 if __name__ == "__main__":
     unittest.main()

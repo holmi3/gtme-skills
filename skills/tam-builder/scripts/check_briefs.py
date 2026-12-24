@@ -27,7 +27,22 @@ NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
 ISO_DATE = re.compile(r"\b(\d{4})-\d{2}(?:-\d{2})?\b")
 MULT = re.compile(r"\bx\d+(?:\.\d+)?\b", re.I)
 DASH = re.compile("[—–]| -- | - ")
-LINK = re.compile(r"https?://|www\.|\S+@\S+\.\w")
+LINK = re.compile(
+    r"https?://|www\.|\S+@\S+\.\w|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)",
+    re.I,
+)
+ROLE_WORDS = {
+    "VP", "Head", "Chief", "Director", "Manager", "Lead", "Leader", "Owner", "Team",
+    "Support", "Sales", "Operations", "Security", "Engineering", "Finance", "Legal",
+    "Product", "Marketing", "Revenue", "Customer", "Success", "Account", "Executive",
+    "Officer", "President", "Vice", "General", "Managing", "Senior", "Principal",
+    "Staff", "Partner", "Founder", "Human", "Resources", "IT", "HR", "The",
+}
+PERSON_CUE = re.compile(
+    r"(?i:\b(?:ask|contact|email|call|message|dm|pitch|ping|reach(?:\s+out\s+to)?|"
+    r"talk\s+to|speak\s+(?:with|to)|start\s+with|open\s+with))\s+"
+    r"(?:(?:Mr|Ms|Mrs|Dr)\.?\s+)?([A-Z][a-z]{1,20}\s+[A-Z][a-z]{1,20})\b"
+)
 
 ONES = {
     "zero": 0, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
@@ -220,6 +235,16 @@ def main():
             fails.append(f"{k}: dash used as punctuation")
         if LINK.search(text):
             fails.append(f"{k}: URL or email in the brief")
+        company_l = (p.get("company") or "").lower()
+        owner_l = (p.get("owner") or "").lower()
+        for pm in PERSON_CUE.finditer(text):
+            cand = pm.group(1)
+            parts = cand.split()
+            if cand.lower() in company_l or cand.lower() in owner_l:
+                continue
+            if any(w in ROLE_WORDS for w in parts):
+                continue
+            fails.append(f"{k}: possible person name '{cand}' in the brief")
         if p["owner"] and p["owner"].lower() not in text.lower():
             fails.append(f"{k}: does not name the owner title '{p['owner']}'")
         body = re.sub(re.escape(p.get("company", "")), "", text, flags=re.I).strip().lower() if p.get("company") else text.lower()

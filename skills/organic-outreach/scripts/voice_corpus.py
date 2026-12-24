@@ -233,7 +233,10 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 def mask(text, names, me):
     t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", text)
     t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
-    t = re.sub(r"https?://\S+|www\.\S+", "[URL]", t)
+    t = re.sub(
+        r"https?://\S+|www\.\S+|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)\S*",
+        "[URL]", t, flags=re.I
+    )
     mine = {m.lower() for m in me}
     for n in sorted(names, key=len, reverse=True):
         if len(n) < 2 or n.lower() in mine:
