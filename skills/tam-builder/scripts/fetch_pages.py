@@ -279,7 +279,8 @@ def main():
     ap.add_argument("--published", default="", help="with --import-text: the date the page shows for itself, YYYY-MM-DD")
     ap.add_argument("--out", default="pages")
     ap.add_argument("--preset", choices=PRESETS, default="account")
-    ap.add_argument("--paths", help="comma separated paths instead of the preset, e.g. /,/careers")
+    ap.add_argument("--paths", help="comma separated paths instead of the preset, e.g. /,/careers (commas inside a /path are preserved)")
+    ap.add_argument("--path", action="append", dest="path_list", help="one path to fetch (repeatable; never splits on commas)")
     ap.add_argument("--max-pages", type=int, default=8, help="pages saved per domain (default 8)")
     ap.add_argument("--limit", type=int, help="first N domains only; run 10 first and look before a big run")
     ap.add_argument("--only-missing", help="with --domains: skip rows where this column already has a value")
@@ -311,7 +312,13 @@ def main():
         else:
             domains = [root_domain(x) for x in f.read_text(encoding="utf-8-sig").split() if x.strip()]
     domains = list(dict.fromkeys(domains))[: a.limit or None]
-    paths = [p if p.startswith("/") else "/" + p for p in a.paths.split(",")] if a.paths else PRESETS[a.preset]
+    if a.path_list:
+        paths = [p if p.startswith("/") else "/" + p for p in a.path_list]
+    elif a.paths:
+        raw_paths = re.split(r",(?=/)", a.paths) if a.paths.startswith("/") else a.paths.split(",")
+        paths = [p if p.startswith("/") else "/" + p for p in raw_paths]
+    else:
+        paths = PRESETS[a.preset]
 
     # A domain given with http:// (a local test server) keeps its scheme; everything else is read over https.
     bases = {root_domain(a.domain): a.domain.rstrip("/")} if a.domain and a.domain.startswith("http://") else {}
@@ -322,8 +329,12 @@ def main():
         print(f"[{i}/{len(domains)}] {d}: {n} pages")
     print(f"done: {total} pages for {len(domains)} domains in {a.out}/ (index: {rd.index})")
     if total == 0:
-        print("Nothing saved. If every row in the index says error:..., this machine cannot reach the web: read the pages "
-              "with a browser tool and register each with --import-text.", file=sys.stderr)
+        if domains and all(d.endswith((".example", ".test", ".invalid", ".localhost")) or d in ("example.com", "example.org", "example.net") for d in domains):
+            print("Nothing saved. The requested domains are reserved example/test domains (RFC 2606) that do not exist on the public web. "
+                  "Use real domains, or the worked example's saved pages in input/pages/.", file=sys.stderr)
+        else:
+            print("Nothing saved. If every row in the index says error:..., this machine cannot reach the web: read the pages "
+                  "with a browser tool and register each with --import-text.", file=sys.stderr)
 
 
 if __name__ == "__main__":

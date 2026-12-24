@@ -431,5 +431,58 @@ class TestD1CheckRowsCamelCase(unittest.TestCase):
         self.assertIsNone(check_rows.about("Hit your target every quarter.", "Target"))
 
 
+
+class TestD2L5FetchPathsAndExampleHint(unittest.TestCase):
+    def test_comma_in_path_not_split(self):
+        import http.server
+        import threading
+
+        seen_paths = []
+        body = ("<html><body><p>" + "Asana Inc public profile text for comma path test. " * 10 + "</p></body></html>").encode("utf-8")
+
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                seen_paths.append(self.path)
+                if self.path == "/robots.txt":
+                    self.send_response(404); self.end_headers()
+                elif self.path == "/wiki/Asana,_Inc.":
+                    self.send_response(200); self.send_header("Content-Type", "text/html"); self.end_headers(); self.wfile.write(body)
+                else:
+                    self.send_response(404); self.end_headers()
+            def log_message(self, *a):
+                pass
+
+        srv = http.server.HTTPServer(("127.0.0.1", 0), H)
+        port = srv.server_address[1]
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                res = run_py(
+                    TAM_SCRIPTS / "fetch_pages.py",
+                    "--domain", f"http://127.0.0.1:{port}",
+                    "--paths", "/wiki/Asana,_Inc.",
+                    "--out", Path(td) / "pages",
+                    "--delay", "1",
+                )
+                self.assertEqual(res.returncode, 0, res.stderr)
+                self.assertIn("/wiki/Asana,_Inc.", seen_paths)
+                self.assertNotIn("/wiki/Asana", seen_paths)
+        finally:
+            srv.shutdown(); srv.server_close()
+
+    def test_example_domain_hint_does_not_blame_network(self):
+        with tempfile.TemporaryDirectory() as td:
+            res = run_py(
+                TAM_SCRIPTS / "fetch_pages.py",
+                "--domain", "brightpath-crm.example",
+                "--paths", "/",
+                "--out", Path(td) / "pages",
+                "--timeout", "2",
+            )
+            self.assertEqual(res.returncode, 0)
+            self.assertIn("RFC 2606", res.stderr)
+            self.assertNotIn("cannot reach the web", res.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
