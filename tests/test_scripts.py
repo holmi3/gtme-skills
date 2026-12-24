@@ -482,6 +482,18 @@ class CompanyNameCase(unittest.TestCase):
         self.assertIsNone(check_rows.about("Hit your target every quarter.", "Target"))
 
 
+class RankedSampleNegation(unittest.TestCase):
+    def test_quote_after_a_not(self):
+        sys.path.insert(0, str(REPO / "skills" / "tam-builder" / "sample"))
+        import check_rows
+        self.assertEqual(check_rows.negated(["open a new hub"], ["it will not open a new hub."]), "open a new hub")
+        self.assertIsNone(check_rows.negated(["open a new hub"], ["it will not open a new hub. later: we open a new hub."]))
+
+    def test_built_in_checks_pass(self):
+        res = run_py(REPO / "skills" / "tam-builder" / "sample" / "check_rows.py", "--check")
+        self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
+
+
 class FetchPathsAndExampleHint(unittest.TestCase):
     def test_comma_in_path_not_split(self):
         import http.server
@@ -764,6 +776,15 @@ class NameMasking(unittest.TestCase):
             kept = (td / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
             self.assertNotIn("Priya", kept)
             self.assertIn("Hi [NAME], saw", kept)
+
+
+class ReadmeNumbers(unittest.TestCase):
+    def test_customer_test_result_matches_the_example(self):
+        got = json.loads((REPO / "skills/tam-builder/sample/example/customer_test.json").read_text(encoding="utf-8"))
+        for readme in (REPO / "README.md", REPO / "skills/tam-builder/README.md"):
+            text = readme.read_text(encoding="utf-8")
+            self.assertIn(f"gets {got['share']}%", text)
+            self.assertIn(f"size alone gets {got['size_share']}%", text)
 
 
 if __name__ == "__main__":

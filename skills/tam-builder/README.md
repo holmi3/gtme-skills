@@ -15,17 +15,19 @@ Most target account lists are a spreadsheet of logos with a score nobody can exp
 
 It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent reads and writes; small Python scripts check and count, so every fact traces back to a quote on a public page.
 
+**It can be wrong, so there is a test.** [`customer_test.py`](sample/customer_test.py) scores companies the seller names as customers next to companies from the same industries that it doesn't name, and counts how often the customer comes out higher. 50% is a coin flip. The Cordlark example below gets 77% (6 customers, 10 others), and company size alone gets 63%. Those companies are invented, so the numbers show how the test works, not how accurate your list will be. Run it on your own seller and [put the result on the page](references/ranked-sample.md#the-customer-test), good or bad.
+
 ## What you get
 
 - **A ranked list.** Every account lands in hot, warm, cold, research or out, so sales knows who to call this week and who to leave alone.
 - **A reason for every score.** Open a row and see the points line by line: "fit 33 = 12 B2B software + 12 size (640) + ...".
 - **Quotes that check out.** Facts come word for word from public pages. A script throws out any quote that isn't on the saved page.
-- **A short brief for each top account,** plus the likely owner and champion. A checker makes sure every number in a brief matches the facts it came from.
+- **A short brief for each top account,** plus the job titles likely to own the decision and to push for it. A checker makes sure every number in a brief matches the facts it came from.
 - **A page designed for that one company.** The agent opens their live site, studies how it looks, and designs the page from it: their colors and type, and one big picture where every account is a mark. The next company gets a new design. One HTML file that opens from disk.
 - **A working page for your own team,** with a slider for every scoring rule, charts and a history of every run.
 - **Weights you can drag in the meeting.** Move the points or the cut-offs and the list ranks again on the spot. On the working page, a panel says which model edits give the same result.
 - **The tools you already pay for, or none.** It asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export, uses the ones you have and falls back to free public pages for the rest.
-- **Accounts, never people.** No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
+- **Accounts, never people.** The list says which job title to look for, like "Head of Support", and never who holds it. No names, emails or profile links go in the list or the page. Finding contacts is a separate, private step.
 - **A short ranked sample for outreach,** when a full build is too much: 40 to 200 accounts for one seller, size plus a dated event, every size and quote linked, on a page made for that seller ([`sample/`](sample/)).
 - **A person signs off** after stages 1, 4, 7 and 8. Nothing is sent or synced to a CRM without a yes.
 
@@ -141,7 +143,7 @@ python3 scripts/render_page.py --model example/model_v3.json --file example/outp
 python3 scripts/fetch_pages.py --domain acme.com --preset client --out pages
 ```
 
-Every script has `--help`.
+Every script in `scripts/` and `sample/` explains itself with `--help`.
 
 ## How it works
 
@@ -161,6 +163,11 @@ flowchart LR
 ✋ = a person signs off before the next stage.
 
 The score has four parts, 100 points by default: **fit** (is this the kind of company that buys?), **prize** (how big could the deal be?), **awareness** (do they already use something like this?) and **timing** (is now a good moment?). Weights live in a JSON file, so a change is a one-line edit and a rerun. Before rollout, the model is tuned on a small test set of strong, decent and bad accounts until they separate. [`SKILL.md`](SKILL.md) has every stage in full.
+
+## Where the accounts come from
+
+With no paid tools, the agent finds candidates by web search: job posts that name the problem or a rival tool, and the customer and partner pages of the seller's rivals. Then it reads each company's own site and public job board.
+A search can't list every company of a given size and industry the way a paid database can. Expect a shorter list, with more accounts marked "research" because a page didn't say enough. [What each tool adds, and its free fallback](references/data-platforms.md).
 
 ## How it stays honest
 
@@ -189,7 +196,7 @@ Everything it needs is in this folder; copy it on its own.
 
 ## FAQ
 
-**Do I need paid data tools?** No. It runs on public pages. At the start it asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export. Each yes is used in stages 2 and 3, and each no gets a free fallback ([the full table](references/data-platforms.md)). A yes is not a blank check: any paid step at scale starts with a 10-row sample and a cost.
+**Do I need paid data tools?** No. It runs on public pages, with [a shorter list](#where-the-accounts-come-from). At the start it asks y or n for Clay, Sumble, Apollo, Exa, Apify and a CRM export. Each yes is used in stages 2 and 3, and each no gets a free fallback ([the full table](references/data-platforms.md)). A yes is not a blank check: any paid step at scale starts with a 10-row sample and a cost.
 
 **Does it find contacts?** No, on purpose. It ranks companies. Who to email comes later, in your CRM or a private sheet, not in this list.
 

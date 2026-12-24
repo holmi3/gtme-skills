@@ -18,7 +18,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent wri
 Out of the box it only knows the basics of a good short message. It starts sounding like you after one short setup:
 
 1. **Export your LinkedIn data** (messages, invitations, connections, profile) from LinkedIn's own settings page. [How](references/linkedin-export.md). Takes a few clicks and usually arrives by email within minutes.
-2. **Run the import.** One command reads only the messages you wrote, masks every name, email and link, and counts your reply rate by channel, message shape, length and opener.
+2. **Run the import.** One command keeps only the messages you wrote, masks emails, phone numbers, links and the names of the people you messaged, and counts your reply rate by channel, message shape, length and opener.
 3. **Finish your voice profile with the agent,** about 15 minutes: how you open, how long your sentences run, how you ask, your sign-off, and a facts file that is the only source of claims about you. [How](references/voice-setup.md).
 
 No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic until it has real messages to learn from, and they keep improving every time you correct one.
@@ -35,7 +35,7 @@ No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic un
 - **No made-up facts.** Every claim about you comes from your `facts.md`. Anything missing, the agent asks.
 - **Sequence aware.** It reads what you already sent, so a follow-up never repeats the first ask or re-pitches. [Steps](references/sequence.md).
 - **A learning loop.** The [outreach learning loop](skills/outreach-learning-loop/) subskill compares each new export with the last one and proposes rule changes you approve.
-- **Private by default.** Your messages stay in `my-data/`, which is git-ignored. Other people's messages are read once to mark "replied" and never stored.
+- **Your export stays on your computer.** The import script runs locally and uploads nothing. It writes to `my-data/`, which git ignores, and reads other people's messages once to mark "replied" without storing them. The agent then works from the masked copy, so that text does go to the AI model you use. Someone you mention mid-message who isn't in your export won't be masked, so skim `my-data/clean/kept.jsonl` first.
 
 ## Quick start
 

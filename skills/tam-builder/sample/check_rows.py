@@ -12,8 +12,11 @@ Stops on: a quote that is not on its page word for word ("..." may join two piec
 date the page doesn't carry, a size whose number is not quoted from a saved page, a company the seller names on its own pages.
 Every fact behind an extra scoring point ("facts") is held the same way: its quote on its own page, the company named, the date.
 A row with a size needs size_q: the page's words that give it, with every number the row uses ("..." joins two pages' words).
+A quote for the event or the size that says "not", or that follows a "not" on its page, stops too. A fact's quote only gets a
+warning, because "we do not book online yet" can be the fact itself.
 Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), seller_note
-(why a mention on the seller's site is not about this company).
+(why a mention on the seller's site is not about this company), neg_note (why the event is the "not" itself, as in "will not renew
+its phone contract").
 What it can't judge: whether "why" and "why_seller" stay inside what the page says, whether size_q counts the right thing,
 or whether a fact's value fits its quote. That is the facts review's job.
 """
@@ -21,7 +24,7 @@ import argparse, json, re, sys, tempfile, unicodedata
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
-from apply_evidence import norm, real_date, url_key  # noqa: E402
+from apply_evidence import NEG_INSIDE, denied, norm, real_date, url_key  # noqa: E402
 from fetch_pages import root_domain  # noqa: E402
 
 MONTHS = "January February March April May June July August September October November December".split()
@@ -134,6 +137,15 @@ def split(quote):
     return [p for p in (norm(p).strip(" ,;:") for p in re.split(r"\[?(?:\u2026|\.\.\.)\]?", quote or "")) if p]
 
 
+def negated(pieces, texts):
+    """The first piece that says "not", or that follows a "not" everywhere it stands, or None."""
+    for p in pieces:
+        spots = [denied(t, m.start()) for t in texts for m in re.finditer(whole(p), t)]
+        if NEG_INSIDE.search(p) or (spots and all(spots)):
+            return p
+    return None
+
+
 ONES = "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 SPELLED = {**{w: i for i, w in enumerate(ONES, 1)}, **{t + (f"-{o}" if i else ""): n + i for n, t in zip(range(20, 100, 10), "twenty thirty forty fifty sixty seventy eighty ninety".split()) for i, o in enumerate([""] + ONES[:9])}}
 
@@ -171,6 +183,8 @@ def size_problem(x, pages):
             return f'size_q is not word for word on any saved page: "{q[:90]}"'
         if not any(named(p["cased"], names(who)) if x.get("unit") else about(p["cased"], who) for p in where):
             return f"size_q is on {where[0]['file']}, which never names it"
+        if negated([q], [p["text"] for p in where]):
+            return f'the page says "not" about its size: "{q[:90]}". Quote words that state the size, or leave the size out'
     return None if not source or any(sizes[0] in figures(q) and says(source["text"], q) for q in parts) else f"size_q is not on the page it links to, {source['file']}: that page must give the {sizes[0]:,}"
 
 
@@ -234,6 +248,8 @@ def check(rows, pages, seller=None):
                 stop.append(f"{n}, {key}: {wrong}")
             elif about(its["cased"], n) == "first word":
                 warn.append(f'{n}, {key}: {its["file"]} only says "{first_word(n)}"; check that it is the same company')
+            if not wrong and negated(split(f["q"]), [its["text"]]):
+                warn.append(f'{n}, {key}: the page says "not" here; check that "{f.get("value")}" is still right: "{f["q"][:90]}"')
         if not page:
             stop.append(f"{n}: no saved page for {x.get('tim_url') or '(no tim_url)'}")
             continue
@@ -241,6 +257,11 @@ def check(rows, pages, seller=None):
         lost = in_order(page["text"], pieces)
         if lost or not any(len(p.split()) >= 3 for p in pieces):
             stop.append(f'{n}: not word for word on {page["file"]}: "{(lost or "(quote missing or under three words)")[:90]}"')
+        elif negated(pieces, [page["text"]]):
+            if x.get("neg_note"):
+                warn.append(f"{n}: the page says \"not\" about the event, kept because: {x['neg_note']}")
+            else:
+                stop.append(f'{n}: the page says "not" about this: "{x["tim_q"][:90]}". Quote words that state the event, or drop the row. If the "not" is the event itself, say why in neg_note')
         how = about(page["cased"], n)
         if not how:
             stop.append(f"{n}: {page['file']} never names it, so the page may be about someone else. If the page uses another name, add it in brackets: Procter & Gamble (P&G)")
@@ -294,7 +315,16 @@ def self_test():
                   ("a fact with the wrong date", {**bank, "facts": {"tools": {"value": "x", "q": "picks a new chief", "url": "https://gazette.example/b?id=2", "date": "2025-06"}}}, "tools: date is 2025-06"),
                   ("a fact left empty", {**bank, "facts": {"tools": None}}, "leave out a point"),
                   ("a size typed as text", {**chip, "employees": "1,001,000"}, "whole number"), ("one common word left of the name", {**bank, "n": "First Group"}, "never names it")]
-        warned = [("several dates on the page", {**chip, "date_q": ""}, "several dates"), ("only the first word matches", inn, "same company"),
+        save("wire.example", "f", "https://wire.example/f", "June 4, 2026. Pellmere Stores said it will not open a new support hub. It does not employ 6,800 people; it employs 5,200 people. Pellmere will not renew its phone contract. It has not only two brands but 90 stores. We do not book online yet.")
+        shop = {"n": "Pellmere Stores", "tim_url": "https://wire.example/f", "tim_q": "has not only two brands but 90 stores", "pub_date": "2026-06-04", "employees": 5200, "size_q": "it employs 5,200 people"}
+        online = {"online": {"value": "phone only", "q": "We do not book online yet", "url": "https://wire.example/f", "date": "2026-06"}}
+        cases += [("not only", shop, None), ("an event that is not happening", {**shop, "tim_q": "it will not open a new support hub"}, 'says "not" about this'),
+                  ("an event quoted from after the not", {**shop, "tim_q": "open a new support hub"}, 'says "not" about this'), ("a not left out with ...", {**shop, "tim_q": "said it will ... open a new support hub"}, 'says "not" about this'),
+                  ("a not that is the event", {**shop, "tim_q": "will not renew its phone contract", "neg_note": "the contract ends"}, None),
+                  ("a size it does not have", {**shop, "employees": 6800, "size_q": "does not employ 6,800 people"}, "about its size"), ("a size quoted from after the not", {**shop, "employees": 6800, "size_q": "employ 6,800 people"}, "about its size"),
+                  ("a fact that is a not", {**shop, "facts": online}, None)]
+        warned = [("a not that is the event", {**shop, "tim_q": "will not renew its phone contract", "neg_note": "the contract ends"}, "the contract ends"), ("a fact that is a not", {**shop, "facts": online}, 'check that "phone only"'),
+                  ("several dates on the page", {**chip, "date_q": ""}, "several dates"), ("only the first word matches", inn, "same company"),
                   ("only the first word on the size page", {**inn, "size_url": "https://wire.example/e"}, "its size page"), ("a customer's short name", {**good, "n": "Marrowstone Resorts"}, "may be named on"), ("a customer in other letters", {**good, "n": "MARROWSTONE hotels"}, "may be named on")]
         pages, bad = load(d), 0
         for what, row, want in warned:

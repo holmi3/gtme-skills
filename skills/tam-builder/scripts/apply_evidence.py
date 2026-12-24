@@ -100,6 +100,12 @@ def load_extractions(path):
         sys.exit(f"error: invalid JSON in {path}: {e}")
 
 
+def denied(body, start):
+    """True when the words just before this spot, in the same sentence, turn it into a "not"."""
+    before = re.split(r"[.!?;:\n]", body[max(0, start - 40):start])[-1]
+    return NEG_BEFORE.search(before) is not None
+
+
 def check(e, pages, rules):
     """Returns (status, read_on). status 'ok' means keep."""
     field, value, quote = e.get("field", ""), str(e.get("value", "")).strip(), e.get("quote", "")
@@ -142,14 +148,7 @@ def check(e, pages, rules):
         if q in body:
             return "rejected: quote starts or ends mid-word", read_on
         return "rejected: quote not found on the saved page", read_on
-    non_negated = False
-    for m in matches:
-        before = body[max(0, m.start() - 40):m.start()]
-        before = re.split(r"[.!?;:\n]", before)[-1]
-        if not NEG_BEFORE.search(before):
-            non_negated = True
-            break
-    if not non_negated:
+    if all(denied(body, m.start()) for m in matches):
         return "rejected: quote is negated by the words just before it on the saved page", read_on
     return "ok", read_on
 

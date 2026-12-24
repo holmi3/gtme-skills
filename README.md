@@ -5,16 +5,20 @@
 
 # GTM Engineering skills
 
-Skills I built and ran for go-to-market work, cleaned up so anyone can use them.
+Two skills for Claude Code that I built and ran for go-to-market work, cleaned up so anyone can use them.
 
-Market Segmentation
-- [TAM builder](skills/tam-builder/) starts from a client's website and ends with a ranked account list, a short brief for each top account, and a page designed for that client from its own website, with weights and CSV export. Start with its [README](skills/tam-builder/).
-  Inside it are the [scored lead model](skills/tam-builder/skills/scored-lead-model/), which does the scoring, and [score tuning](skills/tam-builder/skills/score-tuning/), which adjusts it one change at a time. The [context layer template](skills/tam-builder/context-layer-template/) is the plain file "company brain" it fills in for each client.
+- **[TAM builder](skills/tam-builder/)** turns a company's website into a ranked list of the accounts it should sell to first, with the reason for every score.
+- **[Organic outreach](skills/organic-outreach/)** learns how you write from your own LinkedIn messages and drafts new ones that sound like you. It never touches LinkedIn: you paste and send every message yourself.
 
-Outreach
-- [Organic outreach](skills/organic-outreach/) writes easier drafts in your own voice. You export your LinkedIn messages, it learns how you write and which messages got replies, then drafts from that. It never touches LinkedIn, so there is no automation to get your account banned. Start with its [README](skills/organic-outreach/). Inside are [copy review](skills/organic-outreach/skills/copy-review/), a second reader that scores how AI a draft sounds and says PASS or REVISE, and the [outreach learning loop](skills/organic-outreach/skills/outreach-learning-loop/), which turns what got replies into rule changes a person approves.
+In both, the agent reads and writes while small scripts do the counting, so you can check every number. Nothing is sent without a person.
 
-Wherever there's a score, the model reads and a script does the math, so you can check every number. And nothing sends or merges until a person says yes.
+## What comes out
+
+[![Cordlark's homepage beside the account page made from it: 48 accounts drawn as cords on a telephone switchboard, each plugged in as high as its score](skills/tam-builder/docs/images/cordlark.png)](skills/tam-builder/sample/example/)
+
+Cordlark is an invented phone company. Its website is on the left, and the account page the TAM builder made for it is on the right. Each cord is one account, plugged in as high as its score.
+
+**Does the score find real buyers?** The kit has a test for that. It scores companies the seller names as customers next to companies from the same industries that it doesn't name, then counts how often the customer comes out higher. A coin flip would get 50%. The Cordlark example gets 77%, and company size alone gets 63%. All of those companies are invented, so this shows how the test works, not how accurate the scores are. [How the test works](skills/tam-builder/references/ranked-sample.md#the-customer-test).
 
 ## Try it
 

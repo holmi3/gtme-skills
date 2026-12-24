@@ -31,4 +31,5 @@ Design the page from the seller's own live site ([`../references/bespoke-page.md
 
 Key checker rules before you build:
 - `check_rows.py` requires `pub_date` to match the saved page's `PUBLISHED` header or visible date (otherwise pass `date_q` quoting the event date on the page), and requires `size_q` to quote exact words on `size_url` (or `tim_url`) that contain the row's size number.
+- `check_rows.py` rejects an event or size quote that says "not", or that follows a "not" on its page. If the "not" is the event itself ("will not renew its phone contract"), say why in `neg_note`. A fact's quote only gets a warning.
 - `customer_test.py` requires both `customers` and `others` to be completely disjoint from `accounts_in.json` (no shared company name or domain).
