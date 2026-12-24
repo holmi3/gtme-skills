@@ -2,6 +2,7 @@
 // Checks a built page against the data inside it, at 1440, 1280, 768, 390 and 360 px: counts, order, filters, weights, cut-offs,
 // open rows, CSV against the screen, the big picture under the pointer, type size, contrast, overlap, sideways scroll, outside requests.
 // The expected values are worked out here from the data, never read back from the page's own functions.
+if (process.argv.slice(2).some(a => a === '-h' || a === '--help')) { console.log('usage: node tests.js <page.html> [results.json]\nChecks a built account page against its embedded data at 1440, 1280, 768, 390, and 360 px.'); process.exit(0); }
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path');
 const [file, outFile] = process.argv.slice(2); if (!file) { console.error('usage: node tests.js <page.html> [results.json]'); process.exit(2); }
 const src = fs.readFileSync(file, 'utf8'), D = JSON.parse(src.match(/<script type="application\/json" id="tam-data">([\s\S]*?)<\/script>/)[1]), A = D.accounts;

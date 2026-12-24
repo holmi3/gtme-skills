@@ -17,7 +17,7 @@ When the script cannot reach the web (a locked-down sandbox, a site that blocks 
 read the page with a browser tool instead, save its text, and register it with --import-text so the rest of the flow
 treats it the same way.
 """
-import argparse, csv, datetime as dt, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
+import argparse, csv, datetime as dt, hashlib, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser, zlib
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -113,6 +113,35 @@ def root_domain(s):
     return s[4:] if s.startswith("www.") else s
 
 
+def norm_url(u):
+    return re.sub(r"^https?://(www\.)?", "", (u or "").strip()).split("#")[0].rstrip("/").lower()
+
+
+def unzip(raw, limit=2_000_000):
+    """gzip or deflate bytes to plain bytes, up to the same limit as an uncompressed page."""
+    try:
+        return zlib.decompressobj(47).decompress(raw, limit)   # 47: gzip or zlib, whichever the header says
+    except zlib.error:
+        return zlib.decompressobj(-15).decompress(raw, limit)  # deflate with no header
+
+
+class BlockedRedirect(Exception):
+    """A redirect not to follow. The message is the status for the index."""
+
+
+class SameDomainRedirect(urllib.request.HTTPRedirectHandler):
+    def __init__(self, domain, allowed):
+        self.domain, self.allowed = domain, allowed
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = root_domain(newurl)
+        if target != self.domain and not target.endswith("." + self.domain):
+            raise BlockedRedirect(f"redirect_offsite:{target}")
+        if not self.allowed(newurl):
+            raise BlockedRedirect("robots_disallow")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 class Reader:
     def __init__(self, out, delay, timeout, refresh):
         self.out, self.delay, self.timeout, self.refresh = Path(out), delay, timeout, refresh
@@ -160,61 +189,83 @@ class Reader:
         return path
 
     def fetch(self, domain, url):
-        """Returns the parser on success, None otherwise. Every outcome goes in the index."""
+        """Returns (parser_or_'cached', final_url) on success, (None, None) otherwise. Every outcome goes in the index."""
         path = self.out / domain / f"{slug(url)}.txt"
         if path.exists() and not self.refresh:
-            return "cached"
+            return "cached", url
         if not self.allowed(url):
             self.log(domain, url, "robots_disallow", 0)
-            return None
+            return None, None
         host = urllib.parse.urlparse(url).netloc
         self.wait(host)
         req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/html,text/plain"})
+        opener = urllib.request.build_opener(SameDomainRedirect(domain, self.allowed))
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            with opener.open(req, timeout=self.timeout) as r:
                 final = r.geturl()
                 if root_domain(final) != domain and not root_domain(final).endswith("." + domain):
                     self.log(domain, url, f"redirect_offsite:{root_domain(final)}", 0)
-                    return None
+                    return None, None
                 ctype = r.headers.get("Content-Type", "")
                 if "html" not in ctype and "text" not in ctype:
                     self.log(domain, url, f"skipped_type:{ctype.split(';')[0]}", 0)
-                    return None
-                body = r.read(2_000_000).decode(r.headers.get_content_charset() or "utf-8", "replace")
+                    return None, None
+                raw = r.read(2_000_000)
+                enc = (r.headers.get("Content-Encoding") or "").lower()
+                if raw.startswith(b"\x1f\x8b") or "gzip" in enc or "deflate" in enc:
+                    raw = unzip(raw)
+                body = raw.decode(r.headers.get_content_charset() or "utf-8", "replace")
+                if body and (body.count("\ufffd") + body.count("\x00")) / len(body) > 0.05:
+                    self.log(domain, url, "skipped_binary", 0)
+                    return None, None
+        except BlockedRedirect as e:
+            self.log(domain, url, str(e), 0)
+            return None, None
         except urllib.error.HTTPError as e:
             self.log(domain, url, f"http_{e.code}", 0)
-            return None
-        except Exception as e:  # DNS, TLS, timeout, proxy refusal
+            return None, None
+        except Exception as e:  # DNS, TLS, timeout, proxy refusal, bad encoding
             self.log(domain, url, f"error:{type(e).__name__}", 0)
-            return None
+            return None, None
         p = Text()
         p.feed(body)
         text = p.text()
         if len(text) < 200:
             self.log(domain, url, "thin_page_try_browser", len(text))
-            return None
+            return None, None
+        final_path = self.out / domain / f"{slug(final)}.txt"
+        if final_path.exists() and not self.refresh:
+            return "cached", final
         self.save(domain, final, text, p.title, published=published(body))
-        return p
+        return p, final
 
 
 def run_domain(rd, domain, paths, max_pages, base=None):
     base = base or f"https://{domain}"
     queue = [base + p for p in paths]
-    seen, n = set(), 0
+    seen, counted, n = set(), set(), 0
     while queue and n < max_pages:
         url = queue.pop(0)
-        if url in seen:
+        key = norm_url(url)
+        if key in seen or slug(url) in counted:
             continue
-        seen.add(url)
-        res = rd.fetch(domain, url)
+        seen.add(key)
+        res, final = rd.fetch(domain, url)
         if res is None:
             continue
-        n += 1
+        if final:
+            seen.add(norm_url(final))
+            s = slug(final)
+            if s not in counted:
+                counted.add(s)
+                n += 1
         if url == base + "/" and res != "cached":
             # Follow the homepage's own links to careers, about, customers and the like, on the same domain only.
             for href in res.links:
                 full = urllib.parse.urljoin(base + "/", href).split("#")[0].split("?")[0]
-                if root_domain(full) == domain and DISCOVER.search(urllib.parse.urlparse(full).path) and full not in seen:
+                fkey = norm_url(full)
+                if (root_domain(full) == domain and DISCOVER.search(urllib.parse.urlparse(full).path)
+                        and fkey not in seen and slug(full) not in counted):
                     queue.insert(0, full) if re.search(r"career|jobs", full, re.I) else queue.append(full)
     return n
 
@@ -230,6 +281,7 @@ def main():
     ap.add_argument("--out", default="pages")
     ap.add_argument("--preset", choices=PRESETS, default="account")
     ap.add_argument("--paths", help="comma separated paths instead of the preset, e.g. /,/careers")
+    ap.add_argument("--path", action="append", dest="path_list", help="one path to fetch, instead of --paths; repeat it for more, and use it for a path with a comma in it")
     ap.add_argument("--max-pages", type=int, default=8, help="pages saved per domain (default 8)")
     ap.add_argument("--limit", type=int, help="first N domains only; run 10 first and look before a big run")
     ap.add_argument("--only-missing", help="with --domains: skip rows where this column already has a value")
@@ -244,7 +296,7 @@ def main():
     if a.import_text:
         if not a.url:
             ap.error("--import-text needs --url")
-        text = Path(a.import_text).read_text(encoding="utf-8")
+        text = Path(a.import_text).read_text(encoding="utf-8-sig")
         p = rd.save(root_domain(a.url), a.url, text.strip(), source="browser", published=a.published)
         print(f"saved {p}")
         return
@@ -254,14 +306,19 @@ def main():
     else:
         f = Path(a.domains)
         if f.suffix.lower() == ".csv":
-            rows = list(csv.DictReader(open(f, newline="", encoding="utf-8")))
+            rows = list(csv.DictReader(open(f, newline="", encoding="utf-8-sig")))
             if a.only_missing:
                 rows = [r for r in rows if not (r.get(a.only_missing) or "").strip()]
             domains = [root_domain(r["domain"]) for r in rows if r.get("domain")]
         else:
-            domains = [root_domain(x) for x in f.read_text(encoding="utf-8").split() if x.strip()]
+            domains = [root_domain(x) for x in f.read_text(encoding="utf-8-sig").split() if x.strip()]
     domains = list(dict.fromkeys(domains))[: a.limit or None]
-    paths = [p if p.startswith("/") else "/" + p for p in a.paths.split(",")] if a.paths else PRESETS[a.preset]
+    if a.path_list:
+        paths = [p if p.startswith("/") else "/" + p for p in a.path_list]
+    elif a.paths:
+        paths = [p if p.startswith("/") else "/" + p for p in map(str.strip, a.paths.split(","))]
+    else:
+        paths = PRESETS[a.preset]
 
     # A domain given with http:// (a local test server) keeps its scheme; everything else is read over https.
     bases = {root_domain(a.domain): a.domain.rstrip("/")} if a.domain and a.domain.startswith("http://") else {}
@@ -272,8 +329,12 @@ def main():
         print(f"[{i}/{len(domains)}] {d}: {n} pages")
     print(f"done: {total} pages for {len(domains)} domains in {a.out}/ (index: {rd.index})")
     if total == 0:
-        print("Nothing saved. If every row in the index says error:..., this machine cannot reach the web: read the pages "
-              "with a browser tool and register each with --import-text.", file=sys.stderr)
+        if domains and all(d.endswith((".example", ".test", ".invalid", ".localhost")) or d in ("example.com", "example.org", "example.net") for d in domains):
+            print("Nothing saved. The requested domains are reserved example/test domains (RFC 2606) that do not exist on the public web. "
+                  "Use real domains, or the worked example's saved pages in input/pages/.", file=sys.stderr)
+        else:
+            print("Nothing saved. If every row in the index says error:..., this machine cannot reach the web: read the pages "
+                  "with a browser tool and register each with --import-text.", file=sys.stderr)
 
 
 if __name__ == "__main__":

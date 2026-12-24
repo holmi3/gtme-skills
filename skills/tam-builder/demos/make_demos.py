@@ -12,6 +12,10 @@ The other demos show the page a client sees, each in its own design. Each has it
 import csv, json, random, subprocess, sys
 from pathlib import Path
 
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
+
 HERE = Path(__file__).resolve().parent
 S = HERE.parent / "scripts"
 OUT = HERE

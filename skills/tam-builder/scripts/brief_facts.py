@@ -47,7 +47,7 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--file", required=True)
     ap.add_argument("--evidence"); ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
     cfg, key = model["brief"], model.get("key", "domain")
     rows, cols = read(a.file)
     p = newest_prefix(cols)
@@ -55,7 +55,7 @@ def main():
         sys.exit("no scored set on the file; run score.py --write first")
     ev = {}
     if a.evidence:
-        for e in csv.DictReader(open(a.evidence, newline="", encoding="utf-8")):
+        for e in csv.DictReader(open(a.evidence, newline="", encoding="utf-8-sig")):
             ev.setdefault(e[key], []).append({k: e[k] for k in ("field", "value", "quote", "url", "read_on", "confidence") if k in e})
     n = 0
     with open(a.out, "w", encoding="utf-8") as out:

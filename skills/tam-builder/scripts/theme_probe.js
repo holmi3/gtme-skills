@@ -2,6 +2,7 @@
 // Run it in the client's homepage after it has loaded: in a browser tool ("run JavaScript on the page"),
 // or from brand_theme.py, which runs it through Playwright. Read-only: it changes nothing on the page.
 (() => {
+  if (typeof process !== "undefined" && process.argv && (process.argv.includes("-h") || process.argv.includes("--help"))) { console.log("theme_probe.js: read-only browser snippet run on a client homepage by brand_theme.py (not a standalone CLI)."); process.exit(0); }
   const rgb = s => { const m = (s || "").match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/); return m ? { r: +m[1], g: +m[2], b: +m[3], a: m[4] === undefined ? 1 : +m[4] } : null; };
   const hex = c => "#" + [c.r, c.g, c.b].map(v => Math.round(v).toString(16).padStart(2, "0")).join("");
   const solid = s => { const c = rgb(s); return c && c.a > 0.5 ? hex(c) : null; };
@@ -38,7 +39,7 @@
   return {
     url: location.href,
     title: document.title,
-    read_on: new Date().toISOString().slice(0, 10),
+    read_on: ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)(new Date()),
     page_bg: bgOf(body),
     text: solid(getComputedStyle(body).color) || (top(ink, 1)[0] || {}).color,
     heading_color: h1 ? solid(getComputedStyle(h1).color) : null,

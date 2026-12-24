@@ -15,7 +15,7 @@ score: the same table applies to every row, and every row carries a receipt of t
 Earlier sets are never overwritten unless named with --prefix. The plain `band` column always follows the set just
 written. Use --as-of YYYY-MM-DD to fix "today" for recency (default: today), so a rerun is reproducible.
 """
-import argparse, csv, datetime as dt, json, re, sys
+import argparse, csv, datetime as dt, io, json, re, sys
 from pathlib import Path
 
 UNKNOWN = {"", "unknown", "n/a", "na", "none", "null", "?"}
@@ -188,10 +188,58 @@ def band(total, conf, b):
 
 
 # ---------- files ----------
+def model_columns(model):
+    """Columns the model reads when scoring a row, in model order."""
+    cols = [model.get("key", "domain")]
+    def add(c):
+        if c and c not in cols:
+            cols.append(c)
+    for d in model.get("disqualify", []):
+        add(d.get("column"))
+    for spec in model["parts"].values():
+        for r in spec["rules"]:
+            for c in r.get("only_if", []):
+                add(c.get("column"))
+            add(r.get("column"))
+            if r.get("type") == "ratio":
+                add(r.get("num")); add(r.get("den"))
+            if r.get("type") == "count_of":
+                for c in r.get("any", []):
+                    add(c.get("column"))
+            if "recency" in r:
+                add(r["recency"].get("column"))
+    conf = model.get("confidence", {})
+    add(conf.get("read_column"))
+    for q in conf.get("quotable", []):
+        add(q.get("column"))
+    return cols
+
+
+def read_text(path):
+    """A file's text, or a plain message and exit 1. A leading byte-order mark (Excel's "CSV UTF-8") is dropped."""
+    try:
+        with open(path, newline="", encoding="utf-8-sig") as f:
+            return f.read()
+    except FileNotFoundError:
+        sys.exit(f"error: file not found: {path}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {path} is not valid UTF-8; save it again as UTF-8 and retry")
+
+
+def read_json(path, needs):
+    """A JSON object holding the key `needs`, or a plain message and exit 1."""
+    try:
+        got = json.loads(read_text(path))
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {path}: {e}")
+    if not isinstance(got, dict) or needs not in got:
+        sys.exit(f"error: {path} has no '{needs}' section")
+    return got
+
+
 def read(path):
-    with open(path, newline="", encoding="utf-8") as f:
-        rows = list(csv.DictReader(f))
-    return rows, (list(rows[0].keys()) if rows else [])
+    r = csv.DictReader(io.StringIO(read_text(path), newline=""))
+    return list(r), list(r.fieldnames or [])
 
 
 def write(path, rows, cols):
@@ -262,10 +310,16 @@ def main():
         return self_check()
     if not (a.model and a.file):
         ap.error("--model and --file are required")
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = read_json(a.model, "parts")
     rows, cols = read(a.file)
+    if not rows:
+        sys.exit(f"error: {a.file} has no account rows")
     if a.groups:
         sys.exit(0 if groups_report(rows, cols, a.gap) else 1)
+    missing_cols = [c for c in model_columns(model) if c not in cols]
+    if missing_cols:
+        sys.exit(f"error: {a.file} is missing column(s) named in {a.model}: {', '.join(missing_cols)}. "
+                 "Fix the header if a column was renamed; add it empty if you have no data for it yet")
     as_of = dt.date.fromisoformat(a.as_of) if a.as_of else dt.date.today()
     key = model.get("key", "domain")
     parts = list(model["parts"])
@@ -290,7 +344,7 @@ def main():
     new_cols = set_columns(prefix, parts)
     for c in new_cols + ["band"]:
         if c not in cols: cols.append(c)
-    today = dt.date.today().isoformat()
+    today = as_of.isoformat()
     for r, s in scored:
         for p in parts: r[prefix + p] = fmt(s["parts"][p])
         r[prefix + "total"] = fmt(s["total"]); r[prefix + "confidence"] = s["confidence"]

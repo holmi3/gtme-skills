@@ -98,7 +98,7 @@ One slider per rule, plus the hot and warm cut-offs, and presets like "Timing co
 git clone https://github.com/holmi3/gtme-skills
 cd gtme-skills/skills/tam-builder/example
 bash run_example.sh
-open output/ranked.html        # or xdg-open / start
+open output/ranked.html        # macOS; on Linux use xdg-open output/ranked.html & or open in a browser
 ```
 
 That rescores 28 invented accounts for Relaydesk (a made-up support tool), checks 13 extracted facts against the saved pages, checks 14 briefs and rebuilds the page. [`example/README.md`](example/README.md) walks through each file and has four ways to break it.
@@ -110,10 +110,11 @@ python3 ../demos/dispatchly/make.py
 open ../demos/dispatchly/ranked.html
 ```
 
-**2. Install the skill.** Copy this folder into your agent's skills directory:
+**2. Install the skill.** From the `gtme-skills/` repo root (if you are still in `example/`, run `cd ../../..` first), copy this folder into your agent's skills directory:
 
 ```bash
-cp -r gtme-skills/skills/tam-builder ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r skills/tam-builder ~/.claude/skills/
 ```
 
 **3. Ask for a TAM.** In Claude Code:
@@ -124,16 +125,20 @@ Build a TAM for acme.com. They sell to mid-size logistics companies in the US.
 
 It asks which data platforms you have, then starts stage 0: it reads the client's site, drafts a context layer with a source on every line, and asks only what the pages couldn't answer.
 
-**Run a single step yourself.** Each script works on its own:
+**Run a single step yourself.** From the `gtme-skills/` repo root, on the worked example's files (pass `--as-of 2026-01-15` so recency multipliers match the example's fixed date):
 
 ```bash
-python3 scripts/fetch_pages.py --domains accounts.csv --preset account --out pages --limit 10   # read public pages politely
-python3 scripts/apply_evidence.py --model model.json --extractions extractions.jsonl \
-  --pages pages --accounts accounts.csv --evidence-out evidence.csv --report evidence_check.csv --dry-run
-python3 scripts/score.py --model model.json --file accounts.csv                 # dry run: spread and top 10
-python3 scripts/score.py --model model.json --file accounts.csv --write         # write the scores
-python3 scripts/render_page.py --model model.json --file accounts.csv --evidence evidence.csv \
-  --theme theme.json --out ranked.html
+cd skills/tam-builder
+python3 scripts/apply_evidence.py --model example/model_v3.json --extractions example/input/extractions.csv \
+  --pages example/input/pages --accounts example/output/accounts.csv \
+  --evidence-out example/output/evidence.csv --report example/output/evidence_check.csv   # add --dry-run to check without writing
+python3 scripts/score.py --model example/model_v3.json --file example/output/accounts.csv --as-of 2026-01-15          # dry run: spread and top 10
+python3 scripts/score.py --model example/model_v3.json --file example/output/accounts.csv --as-of 2026-01-15 --write  # write the scores
+python3 scripts/render_page.py --model example/model_v3.json --file example/output/accounts.csv \
+  --evidence example/output/evidence.csv --theme example/output/theme.json --as-of 2026-01-15 --title "Relaydesk target accounts (invented example)" \
+  --chart both --slice-by industry --runs example/output/runs.jsonl --out example/output/ranked_single.html
+# On real domains (not the invented .example domains), fetch public pages politely:
+python3 scripts/fetch_pages.py --domain acme.com --preset client --out pages
 ```
 
 Every script has `--help`.
@@ -177,7 +182,7 @@ The score has four parts, 100 points by default: **fit** (is this the kind of co
 | [`context-layer-template/`](context-layer-template/) | the blank "company brain" stage 0 fills in for each client |
 | [`example/`](example/) | the full worked run on Relaydesk, invented data |
 | [`demos/`](demos/) | Dispatchly, Tracewick and Binwright, shown above |
-| [`sample/`](sample/) | the short ranked sample, with Cordlark as the example |
+| [`sample/`](sample/) | the short ranked sample, with Cordlark as the example, plus [`sample/customer_test.py`](sample/customer_test.py) to test whether real customers outscore same-industry peers |
 | [`themes/`](themes/) | the built-in canvas look, for working pages that are not for a client |
 
 Everything it needs is in this folder; copy it on its own.

@@ -44,7 +44,7 @@ def load(folder):
     """url_key -> a saved page: file, published, domain, text (lower case, for quotes) and cased (for names)."""
     got = {}
     for f in sorted(Path(folder).glob("*/*.txt")):
-        head, _, body = f.read_text(encoding="utf-8", errors="replace").partition("\n\n")
+        head, _, body = f.read_text(encoding="utf-8-sig", errors="replace").partition("\n\n")
         meta = dict(ln.split(": ", 1) for ln in head.splitlines() if ": " in ln)
         if "URL" in meta:
             body = meta.get("TITLE", "") + " \n " + body
@@ -78,8 +78,14 @@ def first_word(company):
 
 
 def named(cased, options):
-    """Case counts, so "hit your target" is not the company Target. NVIDIA and Nvidia, or eBay and EBay, are the same."""
-    forms = {f for n in options for f in (n, n.upper(), n[0].upper() + n[1:], n.capitalize() if n.isupper() and len(n) > 3 else n)}
+    """Case counts, so "hit your target" is not the company Target. NVIDIA/Nvidia, eBay/EBay, and DocuSign/Docusign are the same."""
+    forms = set()
+    for n in options:
+        forms.update((n, n.upper(), n[0].upper() + n[1:]))
+        if n.isupper() and len(n) > 3:
+            forms.add(n.capitalize())
+        if re.search(r"[a-z][A-Z]", n):
+            forms.add(re.sub(r"[A-Za-z]+", lambda m: m.group(0).capitalize() if re.search(r"[a-z][A-Z]", m.group(0)) else m.group(0), n))
     return any(re.search(rf"(?<![A-Za-z0-9]){re.escape(f)}(?![A-Za-z0-9])", cased) for f in forms)
 
 
@@ -313,7 +319,18 @@ def main():
         return self_test()
     if not a.accounts or not a.pages:
         ap.error("--accounts and --pages are needed")
-    data = json.loads(a.accounts.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(a.accounts.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        sys.exit(f"error: accounts file not found: {a.accounts}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.accounts} is not valid UTF-8; re-save it as UTF-8 JSON and retry")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: {a.accounts} is empty or not valid JSON ({e})")
+    if not isinstance(data, dict) or not isinstance(data.get("accounts"), list):
+        sys.exit(f'error: {a.accounts} has no "accounts" list')
+    if not a.pages.is_dir():
+        sys.exit(f"error: pages folder not found: {a.pages}")
     stop, warn = check(data["accounts"], load(a.pages), root_domain(a.seller) if a.seller else None)
     for w in warn:
         print("warning: " + w)

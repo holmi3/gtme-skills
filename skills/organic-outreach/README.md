@@ -42,17 +42,18 @@ No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic un
 **1. See it on made-up data** (Python 3.8+, standard library only, no keys):
 
 ```bash
-git clone https://github.com/holmi3/gtme-skills
+git clone https://github.com/holmi3/gtme-skills   # skip if you already cloned gtme-skills
 cd gtme-skills/skills/organic-outreach/example
 bash run_example.sh
 ```
 
 That writes a sample LinkedIn export for an invented person, imports it, and builds `output/reply-tally.md`, `output/voice-profile.draft.md` and `output/exemplar-candidates.md`. [`example/README.md`](example/README.md) shows the finished voice files and one draft with its review.
 
-**2. Install the skill:**
+**2. Install the skill** (from the `gtme-skills/` repo root; if you are still in `example/`, run `cd ../../..` first):
 
 ```bash
-cp -r gtme-skills/skills/organic-outreach ~/.claude/skills/
+mkdir -p ~/.claude/skills
+cp -r skills/organic-outreach ~/.claude/skills/
 ```
 
 **3. Train it on your own messages.** In Claude Code:

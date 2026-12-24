@@ -9,6 +9,7 @@ customers.json: {"customers": [...], "others_from": "every 40th name on <list>, 
   customers   companies the seller names as buyers on its own site: logo wall, case studies. A partner or integration page is not one.
   others      companies the seller doesn't name, taken at a fixed step from a public list of the same industries. Hand-picked small
               firms make the test too easy.
+  disjoint    neither "customers" nor "others" may overlap with accounts_in.json (no shared company name or domain).
 A row is written like an account without its event: n, domain, vertical, employees or locations, size_url, size_q, size_asof, facts.
 Look for the facts equally hard in both groups, and never on the seller's own site: they are there because the company bought.
 
@@ -267,7 +268,7 @@ def main():
     lack = [x for x in ("customers", "accounts", "rules", "pages", "seller") + (() if a.rows else ("out",)) if not getattr(a, x)]
     if lack:
         ap.error(f"needs --{', --'.join(lack)}")
-    data, listed, rules = (json.loads(p.read_text(encoding="utf-8")) for p in (a.customers, a.accounts, a.rules))
+    data, listed, rules = (json.loads(p.read_text(encoding="utf-8-sig")) for p in (a.customers, a.accounts, a.rules))
     check_points(rules)
     bad = held(data, listed, rules, load(a.pages), canonical_domain(a.seller))
     if bad:
@@ -275,7 +276,7 @@ def main():
     if a.rows:
         print(f"{len(data['customers'])} customers and {len(data['others'])} others match their saved pages. They are scored once the points are final.")
         return 0
-    write(a.out, *score(data, listed, rules, json.loads(a.out.read_text(encoding="utf-8")) if a.out.exists() else None))
+    write(a.out, *score(data, listed, rules, json.loads(a.out.read_text(encoding="utf-8-sig")) if a.out.exists() else None))
 
 
 def write(out, result, say):

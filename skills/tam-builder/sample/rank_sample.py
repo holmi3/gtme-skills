@@ -224,10 +224,10 @@ def main():
     ap.add_argument('--names', help='private, local-only file of people names (one per line) that must not appear in URLs')
     ap.add_argument('--top-clean', type=int, default=5, help='the first N rows must be whole-company rows with no rival named')
     args = ap.parse_args()
-    rules = json.load(open(args.rules))
-    data = json.load(open(args.accounts))
+    rules = json.load(open(args.rules, encoding="utf-8-sig"))
+    data = json.load(open(args.accounts, encoding="utf-8-sig"))
     check_points(rules)
-    names = [url_slug(l).strip('-') for l in open(args.names) if l.strip()] if args.names else []
+    names = [url_slug(l).strip('-') for l in open(args.names, encoding="utf-8-sig") if l.strip()] if args.names else []
 
     kept, excluded, seen = [], list(data.get('excluded', [])), {}
     for a in data['accounts']:

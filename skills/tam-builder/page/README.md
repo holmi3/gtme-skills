@@ -21,7 +21,12 @@ node page/tests.js <folder>/page.html
 node page/finish.js <folder>/page.html
 node page/shots.js <folder>/page.html <folder>/shots --beside <folder>/study/desktop-1.png
 ```
-Python 3.8+ (standard library) and Node with Playwright.
+Python 3.8+ (standard library) and Node with Playwright. To install Playwright once in a separate tools folder (without adding dependencies to this repo):
+
+```bash
+mkdir -p ~/.tam-tools && npm --prefix ~/.tam-tools install playwright && ~/.tam-tools/node_modules/.bin/playwright install chromium
+export NODE_PATH=~/.tam-tools/node_modules
+```
 
 ## A company folder
 

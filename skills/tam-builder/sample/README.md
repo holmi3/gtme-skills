@@ -17,7 +17,7 @@ A small, checked account list for one seller, as one page you can open from disk
 python3 example/make_example.py
 node ../page/tests.js example/ranked.html
 ```
-Python 3.8+ (standard library) and Node with Playwright. `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
+Python 3.8+ (standard library) and Node with Playwright. To install Playwright and set `NODE_PATH`, see [`../page/README.md`](../page/README.md) (one-time setup in a separate tools folder). `make_example.py` runs `rank_sample.py`, prints what it excluded and why, and builds `ranked.html`. Open it next to `example/site/index.html`.
 
 ## Make one for a real seller
 Keep the data format of `rules.json`, `accounts_in.json` and `customers.json`, and take every quote, URL, size and date from public pages. Save those pages, check the rows and build:
@@ -28,3 +28,7 @@ python3 make_sample.py <folder> --seller <their domain> --data     # rows and sc
 python3 make_sample.py <folder> --seller <their domain>            # the whole page, once there is a design
 ```
 Design the page from the seller's own live site ([`../references/bespoke-page.md`](../references/bespoke-page.md)); don't start from Cordlark's look. Keep any `--names` file (people's names to keep out of URLs) outside the repo, and pass it to `make_sample.py`.
+
+Key checker rules before you build:
+- `check_rows.py` requires `pub_date` to match the saved page's `PUBLISHED` header or visible date (otherwise pass `date_q` quoting the event date on the page), and requires `size_q` to quote exact words on `size_url` (or `tim_url`) that contain the row's size number.
+- `customer_test.py` requires both `customers` and `others` to be completely disjoint from `accounts_in.json` (no shared company name or domain).

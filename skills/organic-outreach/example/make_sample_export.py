@@ -4,8 +4,12 @@
 Everyone in it is invented: the sender (Sam Rivera), the people messaged, and their companies. Profile links use
 example.com so none of them can point at a real person. The CSV headers and date formats copy the real export.
 """
-import csv
+import csv, sys
 from pathlib import Path
+
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
 
 OUT = Path(__file__).resolve().parent / "sample-export"
 ME = "Sam Rivera"

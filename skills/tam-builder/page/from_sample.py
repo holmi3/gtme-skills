@@ -17,8 +17,8 @@ for x in ("accounts", "rules", "page", "out"):
     ap.add_argument("--" + x, required=True, type=Path)
 ap.add_argument("--test", type=Path)
 a = ap.parse_args()
-d, rules, pg = (json.loads(p.read_text(encoding="utf-8")) for p in (a.accounts, a.rules, a.page))
-icons = json.loads(p.read_text(encoding="utf-8")) if (p := a.page.parent / "icons.json").exists() else {}
+d, rules, pg = (json.loads(p.read_text(encoding="utf-8-sig")) for p in (a.accounts, a.rules, a.page))
+icons = json.loads(p.read_text(encoding="utf-8-sig")) if (p := a.page.parent / "icons.json").exists() else {}
 group_of = {v: g for g, vs in (pg.get("groups") or {}).items() for v in vs}
 lost = sorted({x["vertical"] for x in d["accounts"]} - set(group_of)) if group_of else []
 if lost:
@@ -68,6 +68,6 @@ data = {"seller": pg["seller"], "as_of": pg["as_of"], "decimals": 0, "scale_min"
         "csv": [["rank", "rank"], ["company", "name"], ["domain", "domain"], ["score", "total"], ["fit_tier", "tier"], *([f"{p['key']}_points", f"part.{p['key']}"] for p in rules["points"]), ["size", "fact"], ["size_unit", "fact_label"],
                 ["size_url", "size_url"], ["size_as_of", "size_asof"], ["event", "why"], ["event_type", "event"], ["quote", "ev.quote"], ["source", "ev.publisher"], ["source_url", "ev.url"], ["source_date", "ev.date"], *([f"{p['key']}_{k}"] * 2 for p in EXTRA for k in ("finding", "quote", "url")), ["note", "note"]]}
 if a.test:
-    data["test"] = json.loads(a.test.read_text(encoding="utf-8"))
+    data["test"] = json.loads(a.test.read_text(encoding="utf-8-sig"))
 a.out.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 print(f"{a.out}: {len(out)} accounts, {sum(1 for x in out if x['held'])} with no public size")

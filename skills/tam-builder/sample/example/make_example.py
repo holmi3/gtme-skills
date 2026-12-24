@@ -12,6 +12,10 @@ import html, json, math, subprocess, sys
 from pathlib import Path
 from urllib.parse import quote
 
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
+
 HERE = Path(__file__).resolve().parent
 KIT = HERE.parent.parent / "page"
 sys.path.insert(0, str(HERE.parent))

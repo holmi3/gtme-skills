@@ -15,9 +15,10 @@ DIR defaults to ./my-data. It holds your real messages, so it is git-ignored. Ne
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
 dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
 """
-import csv, io, json, re, statistics, sys, zipfile
+import csv, io, json, re, statistics, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
+from functools import lru_cache
 from pathlib import Path
 
 SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|\n+")
@@ -58,7 +59,7 @@ def write_jsonl(path, rows):
 
 
 def read_jsonl(path):
-    with open(path, encoding="utf-8") as f:
+    with open(path, encoding="utf-8-sig") as f:
         return [json.loads(l) for l in f if l.strip()]
 
 
@@ -66,7 +67,7 @@ def add_names(d, names, me):
     f = d / "names_to_mask.txt"
     existing = set()
     if f.exists():
-        existing = {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip()}
+        existing = {l.strip() for l in f.read_text(encoding="utf-8-sig").splitlines() if l.strip()}
     mine = {n.lower() for n in me}
     new = {n.strip() for n in names if n and n.strip() and n.strip().lower() not in mine}
     d.mkdir(parents=True, exist_ok=True)
@@ -90,16 +91,25 @@ def iso(s):
 
 
 # ---------------- LinkedIn export ----------------
+def _decode_csv_bytes(raw):
+    try:
+        return raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        return raw.decode("cp1252", errors="replace")
+
+
 def open_csvs(path):
     p, out = Path(path), {}
+    if not p.exists():
+        sys.exit(f"error: export not found: {path}")
     if p.suffix.lower() == ".zip":
         with zipfile.ZipFile(p) as z:
             for n in z.namelist():
                 if n.lower().endswith(".csv"):
-                    out[Path(n).name.lower()] = z.read(n).decode("utf-8-sig", errors="replace")
+                    out[Path(n).name.lower()] = _decode_csv_bytes(z.read(n))
     else:
         for f in p.rglob("*.csv"):
-            out[f.name.lower()] = f.read_text(encoding="utf-8-sig", errors="replace")
+            out[f.name.lower()] = _decode_csv_bytes(f.read_bytes())
     return out
 
 
@@ -209,6 +219,8 @@ def cmd_linkedin(path):
                          "channel": "connection-note", "step": "first-touch", "text": r.get("message", ""),
                          "replied": replied, "accepted": accepted if con else None,
                          "counterpart_names": [to], "meta": {}})
+    if not rows:
+        sys.exit("error: no messages found for this archive owner (check that messages.csv has rows and --me matches the FROM column)")
     add_names(d, names, me)
     (d / "me.txt").write_text("\n".join(sorted(me)) + "\n", encoding="utf-8")
     write_jsonl(d / "work" / "linkedin.jsonl", rows)
@@ -217,7 +229,7 @@ def cmd_linkedin(path):
 def cmd_text(path):
     d = data_dir()
     channel = arg("--channel", "cold-email")
-    blocks = [b.strip() for b in re.split(r"\n\s*\n", Path(path).read_text(encoding="utf-8")) if b.strip()]
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", Path(path).read_text(encoding="utf-8-sig")) if b.strip()]
     rows = [{"source": "text", "id": f"{Path(path).stem}:{i}", "date": "", "channel": channel, "step": "first-touch",
              "text": b, "replied": None, "counterpart_names": [], "meta": {}} for i, b in enumerate(blocks)]
     write_jsonl(d / "work" / f"text_{Path(path).stem}.jsonl", rows)
@@ -230,29 +242,82 @@ SENSITIVE = (r"\b(salary|salaries|rent|mortgage|debt|loan|bank|unemploy\w*|laid 
 EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 
+WORD = r"[^\W\d_][\w'’-]*"
+GREETING = re.compile(
+    rf"((?:^[ \t]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
+    rf"((?:[ \t]+{WORD}){{1,2}}(?=[ \t]*(?:[,!.?:;–—-]|$)))?(?=([ \t]*(?:[,!.?:;–—-]|$))?)", re.M)
+NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world".split())
+# Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
+OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
+                 do excited fellow first from glad good great happy have hope how huge if in is it just let long looks love loved my nice no not
+                 noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
+                 when where why would wow yes you your""".split())
+
+
+@lru_cache(maxsize=1 << 16)
+def plain(s):
+    """Drop accents, straighten apostrophes and keep the length, so a match in the result points at the same place in the text."""
+    s = s.replace("’", "'")
+    if s.isascii():
+        return s
+    split = ((c, unicodedata.normalize("NFD", c)) for c in s)
+    return "".join(d[0] if all(map(unicodedata.combining, d[1:])) else c for c, d in split)
+
+
+def mask_name(text, name):
+    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe); case does (Will is not will)."""
+    name, bare = plain(name), plain(text)
+    if name not in bare:  # most names aren't in most messages, and an export can hold thousands of both
+        return text
+    for m in reversed(list(re.finditer(rf"\b{re.escape(name)}\b", bare))):
+        text = text[:m.start()] + "[NAME]" + text[m.end():]
+    return text
+
+
+def mask_greeting(text, mine):
+    """Mask the name after a greeting. Pasted messages come with no list of names, so this is all that catches them."""
+    def one(m):
+        hello, first, rest, ends = m.groups()
+        word = first.lower()
+        if len(first) < 2 or not first[0].isupper() or word.startswith(("i'", "i’")) or word in NOT_A_NAME or word in mine:
+            return m.group(0)
+        if (word in OPENERS or word.endswith("ing")) and (rest or ends is None):
+            return m.group(0)
+        if rest and not all(w[0].isupper() for w in rest.split()):
+            return hello + "[NAME]" + rest
+        return hello + "[NAME]"
+    return GREETING.sub(one, text)
+
+
 def mask(text, names, me):
-    t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", text)
+    t = unicodedata.normalize("NFC", text)
+    t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", t)
     t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
-    t = re.sub(r"https?://\S+|www\.\S+", "[URL]", t)
+    t = re.sub(
+        r"https?://\S+|www\.\S+|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)\S*",
+        "[URL]", t, flags=re.I
+    )
     mine = {m.lower() for m in me}
     for n in sorted(names, key=len, reverse=True):
+        n = unicodedata.normalize("NFC", n)
         if len(n) < 2 or n.lower() in mine:
             continue
-        t = re.sub(rf"\b{re.escape(n)}\b", "[NAME]", t)
-        for part in n.split():
+        t = mask_name(t, n)
+        for part in (p.strip(".,()") for p in n.split()):
             if len(part) > 2 and part.lower() not in mine:
-                t = re.sub(rf"\b{re.escape(part)}\b", "[NAME]", t)
-    return t
+                t = mask_name(t, part)
+    return mask_greeting(t, mine)
 
 
 def cmd_scrub():
     d = data_dir()
     names = []
     if (d / "names_to_mask.txt").exists():
-        names = [l.strip() for l in (d / "names_to_mask.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+        names = [l.strip() for l in (d / "names_to_mask.txt").read_text(encoding="utf-8-sig").splitlines() if l.strip()]
     me = []
     if (d / "me.txt").exists():
-        me = [l.strip() for l in (d / "me.txt").read_text(encoding="utf-8").splitlines() if l.strip()]
+        me = [l.strip() for l in (d / "me.txt").read_text(encoding="utf-8-sig").splitlines() if l.strip()]
     kept, dropped = [], []
     for f in sorted((d / "work").glob("*.jsonl")):
         for r in read_jsonl(f):
@@ -357,7 +422,7 @@ def cmd_tally():
     rows = read_jsonl(d / "clean" / "kept.jsonl")
     firsts = [r for r in rows if r.get("step") == "first-touch" and r.get("replied") is not None]
     lines = ["# Reply tally", "",
-             f"Built {datetime.now():%Y-%m-%d} from {len(rows)} of your sent messages. A reply means the other person",
+             f"Built {arg('--as-of') or f'{datetime.now():%Y-%m-%d}'} from {len(rows)} of your sent messages. A reply means the other person",
              "wrote anything later in the same conversation. Small groups (n under 10) are a hint, not a finding.", "",
              "## First touches by channel", "", "| Channel | Sent | Replied | Rate | Accepted |", "|---|---|---|---|---|"]
     for ch in sorted({r["channel"] for r in firsts}):
@@ -395,7 +460,7 @@ def cmd_tally():
 def cmd_draft():
     d = data_dir()
     rows = read_jsonl(d / "clean" / "kept.jsonl")
-    st = json.loads((d / "clean" / "stats.json").read_text(encoding="utf-8"))
+    st = json.loads((d / "clean" / "stats.json").read_text(encoding="utf-8-sig"))
     a, rep, no = st["ALL"], st["replied"], st["no_reply"]
     fmt = lambda pairs: ", ".join(f'"{k}" ({v})' for k, v in pairs[:8]) or "none yet"
     md = [

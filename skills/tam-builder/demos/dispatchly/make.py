@@ -10,6 +10,10 @@ owner from the model's owner_rules, then builds ranked.html with the page kit in
 import csv, json, subprocess, sys
 from pathlib import Path
 
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
+
 HERE = Path(__file__).resolve().parent
 S, KIT, D = HERE.parents[1] / "scripts", HERE.parents[1] / "page", HERE / "design"
 sys.path[:0] = [str(S), str(HERE)]

@@ -3,6 +3,11 @@
 # Usage: bash sync-mirror.sh <context-layer clone> <voice skill clone> <mirror dir>
 # Both clones should be on origin/main. Copies authored context and skill rules only (no corpus, no copied material).
 set -euo pipefail
+case "${1-}" in -h|--help)
+  echo "Usage: bash sync-mirror.sh <context-layer clone> <voice skill clone> <mirror dir>"
+  echo "Refresh the read-only mirror of the context layer and the voice skill that drafting tasks read."
+  exit 0;;
+esac
 CL="${1:?context layer clone}"; SK="${2:?voice skill clone}"; LIVE="${3:?mirror dir}"
 TMP="$(mktemp -d)"
 mkdir -p "$TMP/context-layer/context" "$TMP/context-layer/loop" "$TMP/skill/references" "$TMP/skill/agents" "$TMP/skill/scripts"

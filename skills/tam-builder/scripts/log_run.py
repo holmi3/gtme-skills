@@ -30,7 +30,7 @@ def main():
     ap.add_argument("--at", help="when the run happened, ISO date or date-time; default: now")
     ap.add_argument("--agree", type=float, help="percent of hand-checked accounts marked right band (stage 7)")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8"))
+    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
     rows, _ = read(a.file)
     day = dt.date.fromisoformat(a.as_of) if a.as_of else dt.date.today()
     counts = {b: 0 for b in BANDS}
