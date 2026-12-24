@@ -10,7 +10,8 @@
   python3 scripts/voice_corpus.py draft    [--data DIR]   # stats + tally -> voice-profile.draft.md and exemplar candidates
   python3 scripts/voice_corpus.py all <export> [--me ...] [--data DIR]   # linkedin, scrub, stats, tally, draft
 
-DIR defaults to ./my-data. It holds your real messages, so it is git-ignored. Never commit it.
+DIR defaults to ./my-data. It holds your real messages, so my-data, or a new DIR, gets its own .gitignore that keeps all of it out of git.
+Never commit it.
 
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
 dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
@@ -61,6 +62,14 @@ def write_jsonl(path, rows):
 def read_jsonl(path):
     with open(path, encoding="utf-8-sig") as f:
         return [json.loads(l) for l in f if l.strip()]
+
+
+def start_private(d):
+    """my-data, or a new folder that holds nothing but the export zip, keeps itself out of git. A folder used for other things is left alone."""
+    held = [p for p in d.iterdir() if p.suffix.lower() != ".zip"] if d.exists() else []
+    if not (d / ".gitignore").exists() and (d.name == "my-data" or not held):
+        d.mkdir(parents=True, exist_ok=True)
+        (d / ".gitignore").write_text("# Your real messages. Never commit.\n*\n", encoding="utf-8")
 
 
 def add_names(d, names, me):
@@ -221,6 +230,7 @@ def cmd_linkedin(path):
                          "counterpart_names": [to], "meta": {}})
     if not rows:
         sys.exit("error: no messages found for this archive owner (check that messages.csv has rows and --me matches the FROM column)")
+    start_private(d)
     add_names(d, names, me)
     (d / "me.txt").write_text("\n".join(sorted(me)) + "\n", encoding="utf-8")
     write_jsonl(d / "work" / "linkedin.jsonl", rows)
@@ -232,6 +242,7 @@ def cmd_text(path):
     blocks = [b.strip() for b in re.split(r"\n\s*\n", Path(path).read_text(encoding="utf-8-sig")) if b.strip()]
     rows = [{"source": "text", "id": f"{Path(path).stem}:{i}", "date": "", "channel": channel, "step": "first-touch",
              "text": b, "replied": None, "counterpart_names": [], "meta": {}} for i, b in enumerate(blocks)]
+    start_private(d)
     write_jsonl(d / "work" / f"text_{Path(path).stem}.jsonl", rows)
 
 
@@ -336,11 +347,13 @@ def cmd_scrub():
                     cut["sensitive"] += 1
                     continue
                 good.append(s)
-            clean = mask(" ".join(good), names + r.get("counterpart_names", []), me)
+            theirs = names + r.get("counterpart_names", [])
+            clean = mask(" ".join(good), theirs, me)
             if len(clean.split()) < 4:
                 dropped.append({"id": r["id"], "drop_reasons": ["too little left after scrub"] + list(cut)})
                 continue
-            kept.append({**r, "text": clean, "counterpart_names": [], "scrubbed": dict(cut),
+            meta = {k: mask(v, theirs, me) for k, v in (r.get("meta") or {}).items()}
+            kept.append({**r, "text": clean, "meta": meta, "counterpart_names": [], "scrubbed": dict(cut),
                          "weight": 3 if r.get("replied") else 1})
     write_jsonl(d / "clean" / "kept.jsonl", kept)
     write_jsonl(d / "clean" / "dropped.jsonl", dropped)

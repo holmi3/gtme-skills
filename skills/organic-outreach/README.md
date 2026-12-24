@@ -18,7 +18,7 @@ It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent wri
 Out of the box it only knows the basics of a good short message. It starts sounding like you after one short setup:
 
 1. **Export your LinkedIn data** (messages, invitations, connections, profile) from LinkedIn's own settings page. [How](references/linkedin-export.md). Takes a few clicks and usually arrives by email within minutes.
-2. **Run the import.** One command reads only the messages you wrote, masks every name, email and link, and counts your reply rate by channel, message shape, length and opener.
+2. **Run the import.** One command keeps only the messages you wrote, masks the emails, phone numbers, links and names it recognizes, and counts your reply rate by channel, message shape, length and opener.
 3. **Finish your voice profile with the agent,** about 15 minutes: how you open, how long your sentences run, how you ask, your sign-off, and a facts file that is the only source of claims about you. [How](references/voice-setup.md).
 
 No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic until it has real messages to learn from, and they keep improving every time you correct one.
@@ -35,7 +35,7 @@ No export? Paste 15 to 30 messages you sent instead. Drafts stay more generic un
 - **No made-up facts.** Every claim about you comes from your `facts.md`. Anything missing, the agent asks.
 - **Sequence aware.** It reads what you already sent, so a follow-up never repeats the first ask or re-pitches. [Steps](references/sequence.md).
 - **A learning loop.** The [outreach learning loop](skills/outreach-learning-loop/) subskill compares each new export with the last one and proposes rule changes you approve.
-- **Private by default.** Your messages stay in `my-data/`, which is git-ignored. Other people's messages are read once to mark "replied" and never stored.
+- **What stays on your computer.** The import script runs locally and uploads nothing. It writes to `my-data/`, a folder that keeps itself out of git, and it never stores other people's messages. The agent then reads the masked copy of yours, so that text goes to the AI model you use. Messages you paste into the chat go there unmasked. Masking can miss a name, so [check it yourself first](references/linkedin-export.md#check-the-masked-copy-first).
 
 ## Quick start
 
