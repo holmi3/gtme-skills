@@ -489,6 +489,14 @@ class RankedSampleNegation(unittest.TestCase):
         self.assertEqual(check_rows.negated(["open a new hub"], ["it will not open a new hub."]), "open a new hub")
         self.assertIsNone(check_rows.negated(["open a new hub"], ["it will not open a new hub. later: we open a new hub."]))
 
+    def test_true_quotes_pass(self):
+        sys.path.insert(0, str(REPO / "skills" / "tam-builder" / "sample"))
+        import check_rows
+        for page, quote in [("a not-for-profit grocer will open nine sites", "a not-for-profit grocer will open nine sites"),
+                            ("it isn't just opening stores", "isn't just opening stores"), ("it has not only nine stores", "only nine stores"),
+                            ("it will open nine sites without closing any", "open nine sites without closing any")]:
+            self.assertIsNone(check_rows.negated([quote], [page]), quote)
+
     def test_built_in_checks_pass(self):
         res = run_py(REPO / "skills" / "tam-builder" / "sample" / "check_rows.py", "--check")
         self.assertEqual(res.returncode, 0, res.stdout + res.stderr)
@@ -778,12 +786,31 @@ class NameMasking(unittest.TestCase):
             self.assertIn("Hi [NAME], saw", kept)
 
 
+class DataFolderStaysOutOfGit(unittest.TestCase):
+    def test_new_folder_ignores_itself(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            subprocess.run(["git", "init", "-q", str(td)], check=True)
+            (td / "sent.txt").write_text("Hi Priya, saw your post on routing.\n", encoding="utf-8")
+            res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "text", td / "sent.txt", "--data", td / "my-data", cwd=td)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            seen = subprocess.run(["git", "status", "--short", "-uall"], cwd=td, text=True, capture_output=True, check=True).stdout
+            self.assertNotIn("my-data", seen)
+
+    def test_folder_in_use_is_left_alone(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "sent.txt").write_text("Hi Priya, saw your post on routing.\n", encoding="utf-8")
+            run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "text", td / "sent.txt", "--data", td, cwd=td)
+            self.assertFalse((td / ".gitignore").exists())
+
+
 class ReadmeNumbers(unittest.TestCase):
     def test_customer_test_result_matches_the_example(self):
         got = json.loads((REPO / "skills/tam-builder/sample/example/customer_test.json").read_text(encoding="utf-8"))
         for readme in (REPO / "README.md", REPO / "skills/tam-builder/README.md"):
             text = readme.read_text(encoding="utf-8")
-            self.assertIn(f"gets {got['share']}%", text)
+            self.assertIn(f"the score gets {got['share']}%", text)
             self.assertIn(f"size alone gets {got['size_share']}%", text)
 
 

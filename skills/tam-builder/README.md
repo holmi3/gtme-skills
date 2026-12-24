@@ -15,7 +15,7 @@ Most target account lists are a spreadsheet of logos with a score nobody can exp
 
 It's a skill for Claude Code (or any agent that reads `SKILL.md`). The agent reads and writes; small Python scripts check and count, so every fact traces back to a quote on a public page.
 
-**It can be wrong, so there is a test.** [`customer_test.py`](sample/customer_test.py) scores companies the seller names as customers next to companies from the same industries that it doesn't name, and counts how often the customer comes out higher. 50% is a coin flip. The Cordlark example below gets 77% (6 customers, 10 others), and company size alone gets 63%. Those companies are invented, so the numbers show how the test works, not how accurate your list will be. Run it on your own seller and [put the result on the page](references/ranked-sample.md#the-customer-test), good or bad.
+**How the score gets tested.** The [short ranked sample](sample/) comes with [`customer_test.py`](sample/customer_test.py). It scores companies the seller names as customers next to companies from the same industries that it doesn't name, and counts how often the customer comes out higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77% (6 customers, 10 others), and company size alone gets 63%. The test leaves out the reason to call now and the phone system in use, 55 of the 100 points, because a customer has already bought. Invented companies say nothing about real accuracy, so [run it on your own seller](references/ranked-sample.md#the-customer-test).
 
 ## What you get
 
@@ -143,7 +143,7 @@ python3 scripts/render_page.py --model example/model_v3.json --file example/outp
 python3 scripts/fetch_pages.py --domain acme.com --preset client --out pages
 ```
 
-Every script in `scripts/` and `sample/` explains itself with `--help`.
+Every Python script in `scripts/` and `sample/` has `--help`.
 
 ## How it works
 

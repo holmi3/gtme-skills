@@ -26,7 +26,7 @@ Other people's messages are read once to mark "replied" and are never stored. Th
 
 ## Where to put it
 
-Anywhere outside a git repo, or inside `my-data/`, which this skill's `.gitignore` already excludes. The zip holds your whole inbox: treat it like a password file. Delete the zip once the import has run if you don't need it.
+Anywhere outside a git repo, or inside `my-data/`, which keeps itself out of git once the import has created it. The zip holds your whole inbox: treat it like a password file. Delete the zip once the import has run if you don't need it.
 
 ## Limits worth knowing
 
@@ -34,3 +34,13 @@ Anywhere outside a git repo, or inside `my-data/`, which this skill's `.gitignor
 - `Invitations.csv` may only list recent or pending invites, so the accepted count can undercount older notes.
 - Reply rates on fewer than about 10 messages are hints. The tally prints n next to every rate.
 - Messages that started as email or in person are not in the export. Add them with the `text` import if you want them counted.
+
+## Check the masked copy first
+
+The agent reads the masked copy, so what it holds goes to the AI model you use. To look before the agent does, run the import yourself from the skill's folder:
+
+```bash
+python3 scripts/voice_corpus.py all ~/Downloads/Basic_LinkedInDataExport.zip --data my-data
+```
+
+Then skim `my-data/clean/kept.jsonl`. Masking misses people you mention who aren't in your export, names typed in lower case, two-letter names like Bo, some phone numbers outside the US, and links without `https://` or `www.`. To mask one more name, add it on its own line to `my-data/names_to_mask.txt`, then run `scrub`, `stats`, `tally` and `draft` again with the same `--data my-data`.

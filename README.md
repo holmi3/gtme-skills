@@ -7,7 +7,7 @@
 
 Two skills for Claude Code that I built and ran for go-to-market work, cleaned up so anyone can use them.
 
-- **[TAM builder](skills/tam-builder/)** turns a company's website into a ranked list of the accounts it should sell to first, with the reason for every score.
+- **[TAM builder](skills/tam-builder/)** turns a company's website into its TAM (total addressable market): a ranked list of the accounts it should sell to first, with the reason for every score.
 - **[Organic outreach](skills/organic-outreach/)** learns how you write from your own LinkedIn messages and drafts new ones that sound like you. It never touches LinkedIn: you paste and send every message yourself.
 
 In both, the agent reads and writes while small scripts do the counting, so you can check every number. Nothing is sent without a person.
@@ -18,7 +18,7 @@ In both, the agent reads and writes while small scripts do the counting, so you 
 
 Cordlark is an invented phone company. Its website is on the left, and the account page the TAM builder made for it is on the right. Each cord is one account, plugged in as high as its score.
 
-**Does the score find real buyers?** The kit has a test for that. It scores companies the seller names as customers next to companies from the same industries that it doesn't name, then counts how often the customer comes out higher. A coin flip would get 50%. The Cordlark example gets 77%, and company size alone gets 63%. All of those companies are invented, so this shows how the test works, not how accurate the scores are. [How the test works](skills/tam-builder/references/ranked-sample.md#the-customer-test).
+**How the score gets tested.** The kit scores companies the seller names as customers next to companies from the same industries that it doesn't name, then counts how often the customer comes out higher. A coin flip gets 50%. On Cordlark's invented data the score gets 77%, and company size alone gets 63%. Invented companies say nothing about real accuracy; that takes a run on a real seller. [How to run the test](skills/tam-builder/references/ranked-sample.md#the-customer-test).
 
 ## Try it
 

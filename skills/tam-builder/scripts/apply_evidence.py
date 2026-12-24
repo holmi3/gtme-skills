@@ -29,10 +29,11 @@ from score import read, read_json, read_text, write  # noqa: E402
 RANK = {"high": 3, "medium": 2, "low": 1}
 NEG_BEFORE = re.compile(
     r"\b(?:not|no|never|neither|nor|without|cannot|can't|aren't|isn't|wasn't|weren't|"
-    r"don't|doesn't|didn't|won't|wouldn't|haven't|hasn't|hadn't|no longer)\s+(?:currently\s+|actively\s+)?$"
+    r"don't|doesn't|didn't|won't|wouldn't|haven't|hasn't|hadn't|no longer)\s+"
+    r"(?:(?:currently|actively|yet|plans?|planning|expect|expected|intend|going|to|be)\s+)*$"
 )
 NEG_INSIDE = re.compile(
-    r"\b(?:not(?! only\b| just\b)|never|neither|nor|without|cannot|no longer)\b|n't\b|\b(?:has|have|is|are|there's) no\b"
+    r"\b(?:not(?! only\b| just\b|[- ]for[- ]profit)|never|neither|nor|without|cannot|no longer|no plans?)\b|n't\b(?! only\b| just\b)|\b(?:has|have|is|are|there's) no\b"
 )
 EV_COLS = ["domain", "field", "value", "quote", "url", "read_on", "confidence", "event_date"]
 ABSENT = {"none_found", "no"}
@@ -103,7 +104,7 @@ def load_extractions(path):
 def denied(body, start):
     """True when the words just before this spot, in the same sentence, turn it into a "not"."""
     before = re.split(r"[.!?;:\n]", body[max(0, start - 40):start])[-1]
-    return NEG_BEFORE.search(before) is not None
+    return NEG_BEFORE.search(before) is not None and re.match(r"(?:only|just)\b", body[start:]) is None
 
 
 def check(e, pages, rules):

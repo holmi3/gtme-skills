@@ -12,8 +12,8 @@ Stops on: a quote that is not on its page word for word ("..." may join two piec
 date the page doesn't carry, a size whose number is not quoted from a saved page, a company the seller names on its own pages.
 Every fact behind an extra scoring point ("facts") is held the same way: its quote on its own page, the company named, the date.
 A row with a size needs size_q: the page's words that give it, with every number the row uses ("..." joins two pages' words).
-A quote for the event or the size that says "not", or that follows a "not" on its page, stops too. A fact's quote only gets a
-warning, because "we do not book online yet" can be the fact itself.
+A quote for the event or the size that says "not", "never" or "no longer", or that follows one on its page, stops too. A fact's
+quote only gets a warning, because "we do not book online yet" can be the fact itself.
 Optional row fields: date_q (the page's words that give the event's date, when that isn't the day it was published), seller_note
 (why a mention on the seller's site is not about this company), neg_note (why the event is the "not" itself, as in "will not renew
 its phone contract").
@@ -138,10 +138,10 @@ def split(quote):
 
 
 def negated(pieces, texts):
-    """The first piece that says "not", or that follows a "not" everywhere it stands, or None."""
+    """The first piece that says "not", or that follows a "not" everywhere it stands, or None. "Without" is fine here: it seldom undoes an event or a size."""
     for p in pieces:
         spots = [denied(t, m.start()) for t in texts for m in re.finditer(whole(p), t)]
-        if NEG_INSIDE.search(p) or (spots and all(spots)):
+        if any(m.group() != "without" for m in NEG_INSIDE.finditer(p)) or (spots and all(spots)):
             return p
     return None
 
@@ -183,7 +183,7 @@ def size_problem(x, pages):
             return f'size_q is not word for word on any saved page: "{q[:90]}"'
         if not any(named(p["cased"], names(who)) if x.get("unit") else about(p["cased"], who) for p in where):
             return f"size_q is on {where[0]['file']}, which never names it"
-        if negated([q], [p["text"] for p in where]):
+        if negated([q], [source["text"]] if source and says(source["text"], q) else [p["text"] for p in where]):
             return f'the page says "not" about its size: "{q[:90]}". Quote words that state the size, or leave the size out'
     return None if not source or any(sizes[0] in figures(q) and says(source["text"], q) for q in parts) else f"size_q is not on the page it links to, {source['file']}: that page must give the {sizes[0]:,}"
 
@@ -316,12 +316,16 @@ def self_test():
                   ("a fact left empty", {**bank, "facts": {"tools": None}}, "leave out a point"),
                   ("a size typed as text", {**chip, "employees": "1,001,000"}, "whole number"), ("one common word left of the name", {**bank, "n": "First Group"}, "never names it")]
         save("wire.example", "f", "https://wire.example/f", "June 4, 2026. Pellmere Stores said it will not open a new support hub. It does not employ 6,800 people; it employs 5,200 people. Pellmere will not renew its phone contract. It has not only two brands but 90 stores. We do not book online yet.")
+        save("wire.example", "g", "https://wire.example/g", "June 4, 2026. Pellmere Stores, a not-for-profit grocer, will open nine sites without closing any. It has no plans to open a depot this year.")
+        save("wire.example", "h", "https://wire.example/h", "Pellmere Stores and its franchisees employ 6,800 people.")
         shop = {"n": "Pellmere Stores", "tim_url": "https://wire.example/f", "tim_q": "has not only two brands but 90 stores", "pub_date": "2026-06-04", "employees": 5200, "size_q": "it employs 5,200 people"}
         online = {"online": {"value": "phone only", "q": "We do not book online yet", "url": "https://wire.example/f", "date": "2026-06"}}
         cases += [("not only", shop, None), ("an event that is not happening", {**shop, "tim_q": "it will not open a new support hub"}, 'says "not" about this'),
                   ("an event quoted from after the not", {**shop, "tim_q": "open a new support hub"}, 'says "not" about this'), ("a not left out with ...", {**shop, "tim_q": "said it will ... open a new support hub"}, 'says "not" about this'),
                   ("a not that is the event", {**shop, "tim_q": "will not renew its phone contract", "neg_note": "the contract ends"}, None),
-                  ("a size it does not have", {**shop, "employees": 6800, "size_q": "does not employ 6,800 people"}, "about its size"), ("a size quoted from after the not", {**shop, "employees": 6800, "size_q": "employ 6,800 people"}, "about its size"),
+                  ("a size it does not have", {**shop, "employees": 6800, "size_q": "does not employ 6,800 people"}, "about its size"), ("not-for-profit, and without", {**shop, "tim_url": "https://wire.example/g", "tim_q": "a not-for-profit grocer, will open nine sites without closing any"}, None),
+                  ("no plans for the event", {**shop, "tim_url": "https://wire.example/g", "tim_q": "no plans to open a depot"}, 'says "not" about this'), ("an event quoted from after no plans", {**shop, "tim_url": "https://wire.example/g", "tim_q": "open a depot this year"}, 'says "not" about this'),
+                  ("a size its own page denies", {**shop, "employees": 6800, "size_q": "employ 6,800 people", "size_url": "https://wire.example/f"}, "about its size"), ("a size quoted from after the not", {**shop, "employees": 6800, "size_q": "employ 6,800 people", "tim_url": "https://wire.example/f", "size_url": "https://wire.example/f"}, "about its size"),
                   ("a fact that is a not", {**shop, "facts": online}, None)]
         warned = [("a not that is the event", {**shop, "tim_q": "will not renew its phone contract", "neg_note": "the contract ends"}, "the contract ends"), ("a fact that is a not", {**shop, "facts": online}, 'check that "phone only"'),
                   ("several dates on the page", {**chip, "date_q": ""}, "several dates"), ("only the first word matches", inn, "same company"),
