@@ -159,11 +159,31 @@ def main():
     ap.add_argument("--dry-run", action="store_true", help="report only; change no file but the report")
     ap.add_argument("--overwrite", action="store_true", help="let a better-sourced value replace a different one")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    try:
+        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        sys.exit(f"error: model file not found: {a.model}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.model} is not valid UTF-8; re-save it as UTF-8 and retry")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {a.model}: {e}")
+    if not isinstance(model, dict) or "parts" not in model:
+        sys.exit(f"error: {a.model} is not a scoring model (no 'parts' section)")
     key = model.get("key", "domain")
     read_col = (model.get("confidence") or {}).get("read_column")
+    if not Path(a.pages).is_dir():
+        sys.exit(f"error: pages folder not found: {a.pages}")
     pages, rules = load_pages(a.pages), field_rules(model)
-    lines = load_extractions(a.extractions)
+    try:
+        lines = load_extractions(a.extractions)
+    except FileNotFoundError:
+        sys.exit(f"error: extractions file not found: {a.extractions}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.extractions} is not valid UTF-8; re-save it as UTF-8 and retry")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {a.extractions}: {e}")
+    if not Path(a.accounts).is_file():
+        sys.exit(f"error: accounts file not found: {a.accounts}")
 
     report, kept = [], []
     for e in lines:

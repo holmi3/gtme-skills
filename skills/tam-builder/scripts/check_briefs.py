@@ -204,13 +204,40 @@ def main():
     ap.add_argument("--model", required=True); ap.add_argument("--facts", required=True)
     ap.add_argument("--briefs", required=True); ap.add_argument("--apply")
     a = ap.parse_args()
-    model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    try:
+        model = json.loads(Path(a.model).read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        sys.exit(f"error: model file not found: {a.model}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.model} is not valid UTF-8; re-save it as UTF-8 and retry")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: invalid JSON in {a.model}: {e}")
+    if not isinstance(model, dict) or "brief" not in model:
+        sys.exit(f"error: {a.model} is not a scoring model (no 'brief' section)")
     cfg, key = model["brief"], model.get("key", "domain")
     packs = {}
-    for line in open(a.facts, encoding="utf-8-sig"):
-        p = json.loads(line)
-        packs[p[key]] = p
-    briefs = {b[key]: b for b in csv.DictReader(open(a.briefs, newline="", encoding="utf-8-sig"))}
+    try:
+        fact_lines = Path(a.facts).read_text(encoding="utf-8-sig").splitlines()
+    except FileNotFoundError:
+        sys.exit(f"error: facts file not found: {a.facts}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.facts} is not valid UTF-8; re-save it as UTF-8 and retry")
+    try:
+        for line in fact_lines:
+            if line.strip():
+                p = json.loads(line)
+                packs[p[key]] = p
+    except (json.JSONDecodeError, KeyError, TypeError) as e:
+        sys.exit(f"error: {a.facts} is not a facts file written by brief_facts.py ({e})")
+    if not packs:
+        sys.exit(f"error: {a.facts} has no fact packs")
+    try:
+        with open(a.briefs, newline="", encoding="utf-8-sig") as f:
+            briefs = {b.get(key): b for b in csv.DictReader(f)}
+    except FileNotFoundError:
+        sys.exit(f"error: briefs file not found: {a.briefs}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.briefs} is not valid UTF-8; re-save it as UTF-8 CSV and retry")
     banned = [(re.compile(r"\b" + re.escape(w) + r"\b", re.I), w) for w in cfg.get("banned", [])]
     fails, seen = [], {}
 

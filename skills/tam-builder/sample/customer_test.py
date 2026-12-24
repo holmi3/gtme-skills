@@ -268,7 +268,7 @@ def main():
     lack = [x for x in ("customers", "accounts", "rules", "pages", "seller") + (() if a.rows else ("out",)) if not getattr(a, x)]
     if lack:
         ap.error(f"needs --{', --'.join(lack)}")
-    data, listed, rules = (json.loads(p.read_text(encoding="utf-8")) for p in (a.customers, a.accounts, a.rules))
+    data, listed, rules = (json.loads(p.read_text(encoding="utf-8-sig")) for p in (a.customers, a.accounts, a.rules))
     check_points(rules)
     bad = held(data, listed, rules, load(a.pages), canonical_domain(a.seller))
     if bad:
@@ -276,7 +276,7 @@ def main():
     if a.rows:
         print(f"{len(data['customers'])} customers and {len(data['others'])} others match their saved pages. They are scored once the points are final.")
         return 0
-    write(a.out, *score(data, listed, rules, json.loads(a.out.read_text(encoding="utf-8")) if a.out.exists() else None))
+    write(a.out, *score(data, listed, rules, json.loads(a.out.read_text(encoding="utf-8-sig")) if a.out.exists() else None))
 
 
 def write(out, result, say):

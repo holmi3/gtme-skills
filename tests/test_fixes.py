@@ -582,5 +582,106 @@ class TestRound2InternalNegationAndNumberBoundary(TestW3QuoteVerification):
             self.assertEqual(rep[0]["status"], "rejected: the number is not in the quote")
             self.assertFalse(rep[1]["status"].startswith("rejected"), rep[1]["status"])
 
+
+
+class TestRound2SampleKitBomErrorsAndMasking(unittest.TestCase):
+    SAMPLE = REPO / "skills" / "tam-builder" / "sample"
+    EX = SAMPLE / "example"
+
+    @staticmethod
+    def _bom_copy(src, dst):
+        dst.write_bytes(b"\xef\xbb\xbf" + Path(src).read_bytes())
+        return dst
+
+    def test_sample_kit_accepts_utf8_bom_json(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            f = {n: self._bom_copy(self.EX / n, td / n) for n in
+                 ("accounts_in.json", "accounts.json", "rules.json", "customers.json", "page.json", "customer_test.json")}
+            r1 = run_py(self.SAMPLE / "rank_sample.py", "--rules", f["rules.json"], "--accounts", f["accounts_in.json"],
+                        "--out", td / "out.json")
+            self.assertEqual(r1.returncode, 0, r1.stderr)
+            self.assertIn("48 ranked", r1.stdout)
+            r2 = run_py(REPO / "skills" / "tam-builder" / "page" / "from_sample.py", "--accounts", f["accounts.json"],
+                        "--rules", f["rules.json"], "--page", f["page.json"], "--test", f["customer_test.json"],
+                        "--out", td / "data.json")
+            self.assertEqual(r2.returncode, 0, r2.stderr)
+            self.assertTrue((td / "data.json").exists())
+            # customer_test.py reads its JSON inputs before it looks for saved pages; a BOM must not stop it there.
+            r3 = run_py(self.SAMPLE / "customer_test.py", "--customers", f["customers.json"], "--accounts",
+                        f["accounts_in.json"], "--rules", f["rules.json"], "--pages", td / "nopages",
+                        "--seller", "cordlark.example", "--out", td / "ct.json")
+            self.assertNotIn("Traceback", r3.stderr)
+            self.assertNotIn("BOM", r3.stderr)
+
+    def test_missing_empty_and_malformed_inputs_fail_without_traceback(self):
+        E = TAM_EXAMPLE
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            empty = td / "empty.json"
+            empty.write_text("", encoding="utf-8")
+            obj = td / "obj.json"
+            obj.write_text("{}", encoding="utf-8")
+            latin1 = td / "latin1.csv"
+            latin1.write_bytes(b"\xff\xfe abc")
+            missing = td / "missing"
+            cases = [
+                [TAM_SCRIPTS / "check_briefs.py", "--model", E / "model_v3.json", "--facts", E / "output" / "facts.jsonl",
+                 "--briefs", missing],
+                [TAM_SCRIPTS / "check_briefs.py", "--model", E / "model_v3.json", "--facts", missing,
+                 "--briefs", E / "briefs.csv"],
+                [TAM_SCRIPTS / "apply_evidence.py", "--model", E / "model_v3.json", "--extractions", missing,
+                 "--pages", E / "input" / "pages", "--accounts", E / "input" / "accounts.csv",
+                 "--evidence-out", td / "ev.csv", "--report", td / "rep.csv"],
+                [TAM_SCRIPTS / "apply_evidence.py", "--model", E / "model_v3.json", "--extractions", latin1,
+                 "--pages", E / "input" / "pages", "--accounts", E / "input" / "accounts.csv",
+                 "--evidence-out", td / "ev.csv", "--report", td / "rep.csv"],
+                [self.SAMPLE / "check_rows.py", "--accounts", missing, "--pages", E / "input" / "pages"],
+                [self.SAMPLE / "check_rows.py", "--accounts", empty, "--pages", E / "input" / "pages"],
+                [self.SAMPLE / "check_rows.py", "--accounts", obj, "--pages", E / "input" / "pages"],
+                [self.SAMPLE / "check_rows.py", "--accounts", self.EX / "accounts.json", "--pages", missing],
+            ]
+            for c in cases:
+                res = run_py(*c)
+                self.assertNotEqual(res.returncode, 0, c)
+                self.assertNotIn("Traceback", res.stderr, (c, res.stderr))
+                self.assertIn("error:", res.stderr, (c, res.stderr))
+
+    def test_sync_mirror_help(self):
+        sh = REPO / "skills" / "organic-outreach" / "skills" / "outreach-learning-loop" / "references" / "sync-mirror.sh"
+        for flag in ("--help", "-h"):
+            res = subprocess.run(["bash", str(sh), flag], text=True, capture_output=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("Usage:", res.stdout)
+
+    def test_voice_corpus_masks_accented_and_pasted_greeting_names(self):
+        S = OUTREACH_SCRIPTS / "voice_corpus.py"
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            exp = td / "exp"
+            exp.mkdir()
+            (exp / "Profile.csv").write_text("First Name,Last Name\nSam,Rivera\n", encoding="utf-8")
+            cols = ["CONVERSATION ID", "FROM", "TO", "DATE", "SUBJECT", "CONTENT", "FOLDER", "IS MESSAGE DRAFT"]
+            with open(exp / "messages.csv", "w", newline="", encoding="utf-8") as fh:
+                w = csv.writer(fh)
+                w.writerow(cols)
+                w.writerow(["c1", "Sam Rivera", "Zoe Papadopoulos", "2026-01-10 10:00:00 UTC", "",
+                            "Hey Zo\u00eb, loved the caf\u00e9 chat with Jos\u00e9 \u00c1lvarez. Happy to share notes.", "INBOX", "No"])
+            r = run_py(S, "all", exp, "--data", td / "d1")
+            self.assertEqual(r.returncode, 0, r.stderr)
+            kept = (td / "d1" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
+            for name in ("Zo\u00eb", "Jos\u00e9", "\u00c1lvarez"):
+                self.assertNotIn(name, kept)
+            self.assertIn("caf\u00e9", kept)
+            pasted = td / "pasted.txt"
+            pasted.write_text("Hi Priya, saw your post on routing and wanted to ask one question.\n\n"
+                              "Hey Zo\u00eb, loved the caf\u00e9 chat, happy to share the notes.\n", encoding="utf-8")
+            self.assertEqual(run_py(S, "text", pasted, "--data", td / "d2").returncode, 0)
+            self.assertEqual(run_py(S, "scrub", "--data", td / "d2").returncode, 0)
+            kept2 = (td / "d2" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
+            self.assertNotIn("Priya", kept2)
+            self.assertNotIn("Zo\u00eb", kept2)
+            self.assertIn("Hi [NAME]", kept2)
+
 if __name__ == "__main__":
     unittest.main()

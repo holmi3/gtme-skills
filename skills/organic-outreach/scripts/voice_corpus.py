@@ -15,6 +15,7 @@ DIR defaults to ./my-data. It holds your real messages, so it is git-ignored. Ne
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
 dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
 """
+import unicodedata
 import csv, io, json, re, statistics, sys, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
@@ -241,6 +242,21 @@ SENSITIVE = (r"\b(salary|salaries|rent|mortgage|debt|loan|bank|unemploy\w*|laid 
 EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 
+GREETING_NAME = re.compile(
+    r"\b(Hi|Hey|Hello|Dear|Hiya|Heya|Good morning|Good afternoon|Good evening)(\s+)"
+    r"([A-Z][^\W\d_]*(?:[-'’][^\W\d_]+)*(?:\s+[A-Z][^\W\d_]*(?:[-'’][^\W\d_]+)*)?)"
+)
+NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again".split())
+
+
+ACCENTED_WORD = re.compile(r"(?<![^\W\d_])[^\W\d_]+(?![^\W\d_])")
+
+
+def fold(s):
+    """Lowercase and drop accents, so Zoë matches Zoe."""
+    return "".join(c for c in unicodedata.normalize("NFKD", s) if not unicodedata.combining(c)).lower()
+
+
 def mask(text, names, me):
     t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", text)
     t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
@@ -252,11 +268,32 @@ def mask(text, names, me):
     for n in sorted(names, key=len, reverse=True):
         if len(n) < 2 or n.lower() in mine:
             continue
-        t = re.sub(rf"\b{re.escape(n)}\b", "[NAME]", t)
+        t = mask_name(t, n)
         for part in n.split():
             if len(part) > 2 and part.lower() not in mine:
-                t = re.sub(rf"\b{re.escape(part)}\b", "[NAME]", t)
-    return t
+                t = mask_name(t, part)
+    # A greeting names the person even when no export listed them (pasted text has no names list).
+    def greet(m):
+        words = m.group(3).split()
+        if fold(words[0]) in NOT_A_NAME or all(fold(w) in mine for w in words):
+            return m.group(0)
+        return m.group(1) + m.group(2) + "[NAME]"
+    t = GREETING_NAME.sub(greet, t)
+    # A capitalized word written with accented letters (Jose with an accent, say) is a person's name far more
+    # often than not, even when it is not in the greeting or the names list.
+    def accented(m):
+        w = m.group(0)
+        if w.isascii() or not w[0].isupper() or fold(w) in mine or not any(ord(c) > 127 and c.isalpha() for c in w):
+            return w
+        return "[NAME]"
+    return ACCENTED_WORD.sub(accented, t)
+
+
+def mask_name(t, n):
+    """Replace n with [NAME] as a whole word, ignoring case-insensitive accent differences."""
+    want = fold(n)
+    pat = re.compile(r"(?<![^\W\d_])[^\W\d_](?:[^\W\d_]|[\u0300-\u036f'’-])*(?![^\W\d_])")
+    return pat.sub(lambda m: "[NAME]" if fold(m.group(0)) == want else m.group(0), t)
 
 
 def cmd_scrub():

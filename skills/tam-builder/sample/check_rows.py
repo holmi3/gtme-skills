@@ -44,7 +44,7 @@ def load(folder):
     """url_key -> a saved page: file, published, domain, text (lower case, for quotes) and cased (for names)."""
     got = {}
     for f in sorted(Path(folder).glob("*/*.txt")):
-        head, _, body = f.read_text(encoding="utf-8", errors="replace").partition("\n\n")
+        head, _, body = f.read_text(encoding="utf-8-sig", errors="replace").partition("\n\n")
         meta = dict(ln.split(": ", 1) for ln in head.splitlines() if ": " in ln)
         if "URL" in meta:
             body = meta.get("TITLE", "") + " \n " + body
@@ -319,7 +319,18 @@ def main():
         return self_test()
     if not a.accounts or not a.pages:
         ap.error("--accounts and --pages are needed")
-    data = json.loads(a.accounts.read_text(encoding="utf-8"))
+    try:
+        data = json.loads(a.accounts.read_text(encoding="utf-8-sig"))
+    except FileNotFoundError:
+        sys.exit(f"error: accounts file not found: {a.accounts}")
+    except UnicodeDecodeError:
+        sys.exit(f"error: {a.accounts} is not valid UTF-8; re-save it as UTF-8 JSON and retry")
+    except json.JSONDecodeError as e:
+        sys.exit(f"error: {a.accounts} is empty or not valid JSON ({e})")
+    if not isinstance(data, dict) or not isinstance(data.get("accounts"), list):
+        sys.exit(f'error: {a.accounts} has no "accounts" list')
+    if not a.pages.is_dir():
+        sys.exit(f"error: pages folder not found: {a.pages}")
     stop, warn = check(data["accounts"], load(a.pages), root_domain(a.seller) if a.seller else None)
     for w in warn:
         print("warning: " + w)
