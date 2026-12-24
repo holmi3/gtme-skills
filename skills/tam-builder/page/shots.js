@@ -1,6 +1,7 @@
 // node shots.js <page.html> <out-folder> [--beside <site screenshot or page>]...
 // Screenshots for the design check: first screen at 1440, 1280, 768 and 390 px, the list, an open row, the method section, and a
 // moved points bar. With --beside, also a sheet with the first screen next to each reference (the company's homepage, your best earlier page).
+if (process.argv.slice(2).some(a => a === '-h' || a === '--help')) { console.log('usage: node shots.js <page.html> <out-folder> [--beside <png or html>]...\nTakes review screenshots across widths and optional side-by-side comparison sheets.'); process.exit(0); }
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path');
 const args = process.argv.slice(2), refs = []; for (let i; (i = args.indexOf('--beside')) >= 0;) refs.push(args.splice(i, 2)[1]); const [page, out] = args;
 if (!out) { console.error('usage: node shots.js <page.html> <out-folder> [--beside <png or html>]...'); process.exit(2); }

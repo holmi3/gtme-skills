@@ -8,6 +8,10 @@ quote and number. It writes accounts.csv and evidence.csv, scores them with ../.
 owner from the model's owner_rules, then builds ranked.html with the page kit in ../../page.
 """
 import csv, json, subprocess, sys
+
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent

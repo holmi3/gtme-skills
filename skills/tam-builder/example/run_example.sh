@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 # Rebuild every file in output/ from input/ and the three model versions. Standard library Python 3.8+ only.
 set -euo pipefail
+if [[ "${1:-}" == "-h" || "${1:-}" == "--help" ]]; then
+  echo "Usage: bash run_example.sh"
+  echo "Rebuild every file in output/ from input/ and the three model versions (Python 3.8+ stdlib only)."
+  exit 0
+fi
 cd "$(dirname "$0")"
 S=../scripts
 AS_OF=2026-01-15                        # the example's "today", so recency multipliers never drift

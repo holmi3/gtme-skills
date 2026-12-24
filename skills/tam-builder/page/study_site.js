@@ -2,6 +2,7 @@
 // Look before you design: opens the company's homepage in a real browser, screenshots it top to bottom on desktop and phone, and
 // writes study.json with what the page is built from: colors, fonts, letter spacing, corners, borders, shadows, buttons, drawing methods.
 // It reads one page, clicks nothing and signs in nowhere. If a site turns a script away, open it in your own browser tool instead.
+if (process.argv.slice(2).some(a => a === '-h' || a === '--help')) { console.log('usage: node study_site.js <https://company.com | file.html> <out-folder>\nScreenshots a homepage on desktop and phone and writes study.json with its colors, fonts, corners, and buttons.'); process.exit(0); }
 const {chromium} = require('playwright'), fs = require('fs'), path = require('path');
 const [target, out] = process.argv.slice(2); if (!out) { console.error('usage: node study_site.js <url or file.html> <out-folder>'); process.exit(2); }
 const url = /^https?:/.test(target) ? target : 'file://' + path.resolve(target);

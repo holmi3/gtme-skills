@@ -2,6 +2,7 @@
 // Finds what makes a page look unfinished though every control works (tests.js covers those), at 1440, 1280 and 390 px:
 // a big picture that is small or starts too low, names cut off with "...", half-empty cards, tier numbers off their rail,
 // score blocks that hang or float, a points bar far below the picture or with a weight that can't be read. Each line says what to change.
+if (process.argv.slice(2).some(a => a === '-h' || a === '--help')) { console.log('usage: node finish.js <page.html>\nChecks visual finish (picture size, clipped labels, card balance, tier rail, points bar) at 1440, 1280, and 390 px.'); process.exit(0); }
 const {chromium} = require('playwright'), path = require('path');
 const file = process.argv[2]; if (!file) { console.error('usage: node finish.js <page.html>'); process.exit(2); }
 if (!require('fs').existsSync(file)) { console.error(`${file} does not exist`); process.exit(2); }

@@ -8,6 +8,10 @@ evidence.csv, scores them with the skill's own score.py, names a likely owner fr
 companies.txt -> accounts.csv, evidence.csv -> score.py -> from_tam.py (design/data.json) -> build.py (ranked.html)
 """
 import csv, json, re, subprocess, sys
+
+if any(x in ("-h", "--help") for x in sys.argv[1:]):
+    print((__doc__ or "").strip())
+    sys.exit(0)
 from pathlib import Path
 from urllib.parse import quote
 
