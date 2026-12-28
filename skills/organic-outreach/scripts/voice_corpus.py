@@ -14,7 +14,8 @@ DIR defaults to ./my-data. It holds your real messages, so my-data, or a new DIR
 Never commit it.
 
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
-dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
+dropped. Their names, and any connection your messages name in full, are collected into DIR/names_to_mask.txt (local) so
+scrub can mask them in your text.
 """
 import csv, io, json, re, statistics, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
@@ -206,7 +207,8 @@ def cmd_linkedin(path):
 
     # connection notes: Invitations.csv; accepted = the invitee is now in Connections.csv
     connected = set()
-    con = csvs.get("connections.csv")
+    con, inv = csvs.get("connections.csv"), csvs.get("invitations.csv")
+    wrote = plain("\n".join([r["text"] + "\n" + r["meta"]["subject"] for r in rows] + [r.get("message", "") for r in rows_ci(inv or "")])).lower()
     if con:
         for r in rows_ci(con):
             if r.get("url"):
@@ -214,7 +216,8 @@ def cmd_linkedin(path):
             full = f"{r.get('first name', '')} {r.get('last name', '')}".strip()
             if full:
                 connected.add(full.lower())
-    inv = csvs.get("invitations.csv")
+                if " " in full and plain(full).lower() in wrote:  # someone you name in a message, as in "Dana Cole said to ask you"
+                    names.add(full)
     if inv:
         for j, r in enumerate(rows_ci(inv)):
             if r.get("direction", "").upper() != "OUTGOING" or not r.get("message"):

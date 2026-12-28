@@ -806,6 +806,29 @@ class MaskingInRealMessages(unittest.TestCase):
                 self.assertEqual(res.returncode, 0, res.stderr)
             return json.loads((Path(td) / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"]
 
+    def exported(self, to, text, connections=()):
+        """The clean copy of one message to one person, from a LinkedIn export, and the names put on the list."""
+        with tempfile.TemporaryDirectory() as td:
+            exp, data = Path(td) / "export", Path(td) / "d"
+            exp.mkdir()
+            for name, rows in [
+                ("messages.csv", [["CONVERSATION ID", "FROM", "TO", "DATE", "SUBJECT", "CONTENT", "FOLDER"],
+                                  ["c1", "Sam Rivera", to, "2026-03-02 16:10:00 UTC", "", text, "INBOX"]]),
+                ("Connections.csv", [["First Name", "Last Name", "URL"], *(c.split(" ", 1) + [""] for c in connections)]),
+            ]:
+                with open(exp / name, "w", newline="", encoding="utf-8") as f:
+                    csv.writer(f).writerows(rows)
+            res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", exp, "--me", "Sam Rivera", "--data", data)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            return (json.loads((data / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"],
+                    (data / "names_to_mask.txt").read_text(encoding="utf-8").split("\n"))
+
+    def test_connection_named_in_a_message(self):
+        text, listed = self.exported("Priya Oakes", "Hi Priya, Dana Cole said to ask you about routing. Dana says hi. I will write again.",
+                                     ["Dana Cole", "Will Marsh"])
+        self.assertEqual(text, "Hi [NAME], [NAME] said to ask you about routing. [NAME] says hi. I will write again.")
+        self.assertEqual(listed, ["Dana Cole", "Priya Oakes", ""])  # nobody else from the connections file is kept
+
     def test_greeting_on_its_own_line(self):
         for text, want in [
             ("Subject: shared inbox move\nHi Priya,\nSaw your team moved support.", "Subject: shared inbox move Hi [NAME], Saw your team moved support."),
