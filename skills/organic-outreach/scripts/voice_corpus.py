@@ -21,6 +21,7 @@ import csv, io, json, re, statistics, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
 from functools import lru_cache
+from itertools import takewhile
 from pathlib import Path
 
 SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|\n+")
@@ -322,6 +323,11 @@ def mask_greeting(text, mine):
     root = lambda w: re.split("['’]", w.lower())[0]           # "What's" opens a sentence like "What" does, "I'm" like "I"
     is_name = lambda w: w[0].isupper() and root(w) not in NOT_A_NAME | OPENERS | {"i"}
 
+    def goes_on(after):
+        """An ordinary word before the next "and": "Hi Dana Following up!" is a name and a sentence, not a last name."""
+        words = [w.lower() for _, w in takewhile(lambda gw: gw[1].lower() not in ("and", "&"), after) if w[0].islower()]
+        return any(w not in PARTICLES for w in words)
+
     def one(m):
         hello, first, rest = m.group(1), m.group(2), m.group(3) or ""
         closed = m.re is not GREETING or m.group(4) is not None
@@ -333,7 +339,7 @@ def mask_greeting(text, mine):
         out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
         while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word
             at = next((i for i, (_, w) in enumerate(left) if w.lower() not in PARTICLES), len(left))
-            if at < len(left) and is_name(left[at][1]):
+            if at < len(left) and is_name(left[at][1]) and not goes_on(left[at + 1:]):
                 words.append(left[at][1])
                 left = left[at + 1:]
             elif len(left) > 1 and left[0][1].lower() in ("and", "&") and is_name(left[1][1]):

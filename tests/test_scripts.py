@@ -790,6 +790,16 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_sentence_after_a_greeted_name_stays(self):
+        for text, want in [
+            ("Hi Dana Following up!", "Hi [NAME] Following up!"),
+            ("Hi Dana Checking in on this.", "Hi [NAME] Checking in on this."),
+            ("Hi Dana Thought of you!", "Hi [NAME] Thought of you!"),
+            ("Hi Dana Sent it over", "Hi [NAME] Sent it over"),
+            ("Hi Dana Oakes and team, quick one", "Hi [NAME] and team, quick one"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
