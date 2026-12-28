@@ -881,6 +881,13 @@ class CopyLint(unittest.TestCase):
         self.assertIn("S2 no concrete", " ".join(self.fails("nudge", "Thanks for connecting! Does Thursday work?")))
         self.assertIn("H2 colon", " ".join(self.fails("nudge", "One thing: does Thursday at 2:30pm PT work?")))
 
+    def test_every_channel_the_skill_names_can_be_linted(self):
+        skill = (self.LINT.parent.parent / "SKILL.md").read_text(encoding="utf-8")
+        named = next(ln for ln in skill.splitlines() if ln.startswith("- `channel`: ")).split(": ", 1)[1].split(", ")
+        self.assertIn("reply", named)
+        for channel in named:
+            self.assertIn("H1 em dash found (1x)", self.fails(channel, "Saw your post \u2014 how did routing go?"))
+
     def test_nudge_that_asks_for_minutes_again(self):
         for ask in ("15 minutes", "15-minute call", "15min"):
             self.assertIn("S2 repeats", " ".join(self.fails("nudge", f"Thanks for connecting! Got a {ask} Thursday at 2pm PT?")), ask)

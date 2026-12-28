@@ -26,6 +26,10 @@ CHANNELS = {
     "follow-up": (20, 60, None, 1, False),
     "thank-you": (40, 100, None, 1, False),
     "info-ask": (50, 90, None, 1, False),
+    # no length of their own; every other rule still applies
+    "reply": (0, None, None, 1, False),
+    "cover-letter": (0, None, None, 1, False),
+    "application-answer": (0, None, None, 1, False),
 }
 SOFT_VOCAB = ["additionally", "crucial", "foster", "garner", "intricate", "landscape", "interplay", "showcase",
               "underscore", "vibrant", "robust", "utilize", "facilitate", "endeavor", "comprehensive", "innovative",
@@ -108,7 +112,7 @@ def lint(text, channel):
     chars = len(body)
     if maxc and chars > maxc:
         fails.append(f"H11 {chars} characters > {maxc}")
-    if words > mx:
+    if mx and words > mx:
         fails.append(f"H11 {words} words > {mx} for {channel}")
     elif words < mn:
         warns.append(f"length {words} words < suggested {mn} for {channel}")
