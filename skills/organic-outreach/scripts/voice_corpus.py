@@ -271,15 +271,17 @@ OPENING = re.compile(
     rf"congrats|congratulations|(?:good )?morning|happy \w+day)[ \t]+)({WORD})((?:[ \t]+(?:{WORD}|&)){{1,4}})?{CLOSED}", re.M)
 FIRST_LINE = re.compile(rf"(\A(?:(?i:subject:).*\n)?[ \t]*)({WORD})([ \t]+{WORD})?(?=[ \t]*[,–—-][ \t]*\n)")  # "Priya," alone on the first line
 PARTICLES = set("van der den ter de la del di da dos du von bin al el le".split())  # small words inside a last name
-NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world
-                    hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
-                    howdy question update last fyi honestly today tomorrow yesterday
-                    monday tuesday wednesday thursday friday saturday sunday""".split())
+NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world howdy""".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
                  do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
                  noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
-                 when where why would wow yes you your""".split())
+                 when where why would wow yes you your
+                 hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
+                 question update last fyi honestly today tomorrow yesterday
+                 monday tuesday wednesday thursday friday saturday sunday""".split())
+# Openers that are first names too. Right after "Hi" they count as a name even with no comma, except in "Hey Tuesday works".
+DAY_NAMES = set("best welcome monday tuesday wednesday thursday friday saturday sunday".split())
 
 
 STROKES = str.maketrans("ŁłØøĐđĦħŦŧı", "LlOoDdHhTti")  # letters Unicode does not count as a plain one plus an accent
@@ -346,7 +348,8 @@ def mask_greeting(text, mine):
         word = first.lower()
         if len(first) < 2 or not first[0].isupper() or root(first) == "i" or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        if (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
+        greeted = m.re is GREETING and word in DAY_NAMES and not re.match(r"[ \t]+works\b", m.string[m.end(2):])
+        if not greeted and (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
             return m.group(0)
         out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
         while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word

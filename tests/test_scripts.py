@@ -790,6 +790,15 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_first_name_that_is_also_a_day_or_an_opener(self):
+        for text, want in [
+            ("Hi Sunday, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Sunday Oakes, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Sunday saw your post", "Hi [NAME] saw your post"),
+            ("Hi Best, saw your post", "Hi [NAME], saw your post"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
     def test_sentence_after_a_greeted_name_stays(self):
         for text, want in [
             ("Hi Dana Following up!", "Hi [NAME] Following up!"),
