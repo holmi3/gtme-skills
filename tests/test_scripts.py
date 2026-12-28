@@ -840,6 +840,8 @@ class NameMasking(unittest.TestCase):
             ("Hello\nPriya Oakes, saw your post", "Hello\n[NAME], saw your post"),
             ("Hi\nPriya\nSaw your post", "Hi\n[NAME]\nSaw your post"),
             ("Hi\nPriya saw your post", "Hi\n[NAME] saw your post"),
+            ("Hi\nHey Priya hope you are well", "Hi\nHey [NAME] hope you are well"),
+            ("Hi\nDear Oakes saw your post", "Hi\nDear [NAME] saw your post"),
             ("Hi\nHope, saw your post", "Hi\n[NAME], saw your post"),
             ("Hi Linh\nLe, saw your post", "Hi [NAME], saw your post"),
             ("Hi Dana\nThanks, that helps", "Hi [NAME]\nThanks, that helps"),

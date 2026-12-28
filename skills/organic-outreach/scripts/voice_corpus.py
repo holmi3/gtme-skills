@@ -262,7 +262,7 @@ WORD = r"[^\W\d_][\w'’-]*"
 CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
     rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))"
-    rf"(?:[ \t]+|[ \t]*\n[ \t]*)"                                    # "Hi" on its own line, then "Priya"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*(?!(?i:hi|hey|hello|howdy|dear|hiya|heya)\b))"  # "Hi" on its own line, then "Priya"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
     rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
 # Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
