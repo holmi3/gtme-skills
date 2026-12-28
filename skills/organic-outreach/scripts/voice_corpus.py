@@ -348,7 +348,7 @@ def mask_greeting(text, mine):
                 left = left[2:]
             else:
                 break
-        if closed:
+        if closed and (not left or left[0][1].lower() in ("and", "&")):  # "Hi Acme team," greets no one, so Acme stays in the rest
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
         return hello + out + "".join(gap + w for gap, w in left)
 

@@ -800,6 +800,14 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_a_greeted_team_is_not_masked_in_the_rest(self):
+        for text, want in [
+            ("Hi Acme team, Love how Acme ships", "Hi [NAME] team, Love how Acme ships"),
+            ("Hi Customer Success team, how do Customer calls go? Success to you", "Hi [NAME] Success team, how do Customer calls go? Success to you"),
+            ("Hi Dana and team, quick one. Talk soon Dana", "Hi [NAME] and team, quick one. Talk soon [NAME]"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
