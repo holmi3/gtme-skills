@@ -352,6 +352,11 @@ def mask_greeting(text, mine):
         if not greeted and (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
             return m.group(0)
         out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
+        team = False
+        if m.re is GREETING and 1 <= len(left) <= 2 and all(w[0].isupper() and root(w) != "i" for _, w in left):
+            # "Hi Linh Le," or "Hi Dana Long!": only capitals up to the stop, so all of it is the name, ordinary words too.
+            team = any(w.lower() in NOT_A_NAME for _, w in left)
+            words, left = words + [w for _, w in left if is_name(w)], []
         while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word
             at = next((i for i, (_, w) in enumerate(left) if w.lower() not in PARTICLES), len(left))
             if at < len(left) and is_name(left[at][1]) and not goes_on(left[at + 1:]):
@@ -366,7 +371,7 @@ def mask_greeting(text, mine):
         if left and m.re is FIRST_LINE:                       # "Friday update -"
             return m.group(0)
         # "Hi Acme team," greets nobody by name and a first line is a guess, so neither is masked again further down.
-        if m.re is not FIRST_LINE and closed and (not left or left[0][1].lower() in ("and", "&")):
+        if m.re is not FIRST_LINE and closed and not team and (not left or left[0][1].lower() in ("and", "&")):
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
         return hello + out + "".join(gap + w for gap, w in left)
 

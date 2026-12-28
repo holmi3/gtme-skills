@@ -799,6 +799,13 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_last_name_that_is_also_an_ordinary_word(self):
+        for last in ("Le", "Do", "Du", "Long", "Love", "Hope", "Best"):
+            for end in (", saw your post", "\nSaw your post", "! Saw your post"):
+                self.assertEqual(self.mask(f"Hi Dana {last}{end}"), "Hi [NAME]" + end)
+        self.assertEqual(self.mask("Hi Linh Van Le, saw your post"), "Hi [NAME], saw your post")
+        self.assertEqual(self.mask("Hi Acme Team, Love how Acme ships"), "Hi [NAME], Love how Acme ships")
+
     def test_sentence_after_a_greeted_name_stays(self):
         for text, want in [
             ("Hi Dana Following up!", "Hi [NAME] Following up!"),
