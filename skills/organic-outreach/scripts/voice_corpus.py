@@ -209,7 +209,8 @@ def cmd_linkedin(path):
     # connection notes: Invitations.csv; accepted = the invitee is now in Connections.csv
     connected = set()
     con, inv = csvs.get("connections.csv"), csvs.get("invitations.csv")
-    wrote = plain("\n".join([r["text"] + "\n" + r["meta"]["subject"] for r in rows] + [r.get("message", "") for r in rows_ci(inv or "")]))
+    wrote = plain("\n".join([r["text"] + "\n" + r["meta"]["subject"] for r in rows] +
+                            [r.get("message", "") for r in rows_ci(inv or "") if r.get("direction", "").upper() == "OUTGOING"]))
     if con:
         for r in rows_ci(con):
             if r.get("url"):

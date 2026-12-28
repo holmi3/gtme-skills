@@ -848,7 +848,7 @@ class MaskingInRealMessages(unittest.TestCase):
                 self.assertEqual(res.returncode, 0, res.stderr)
             return json.loads((Path(td) / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"]
 
-    def exported(self, to, text, connections=()):
+    def exported(self, to, text, connections=(), invitations=()):
         """The clean copy of one message to one person, from a LinkedIn export, and the names put on the list."""
         with tempfile.TemporaryDirectory() as td:
             exp, data = Path(td) / "export", Path(td) / "d"
@@ -857,12 +857,13 @@ class MaskingInRealMessages(unittest.TestCase):
                 ("messages.csv", [["CONVERSATION ID", "FROM", "TO", "DATE", "SUBJECT", "CONTENT", "FOLDER"],
                                   ["c1", "Sam Rivera", to, "2026-03-02 16:10:00 UTC", "", text, "INBOX"]]),
                 ("Connections.csv", [["First Name", "Last Name", "URL"], *(c.split(" ", 1) + [""] for c in connections)]),
+                ("Invitations.csv", [["From", "To", "Sent At", "Message", "Direction"], *invitations]),
             ]:
                 with open(exp / name, "w", newline="", encoding="utf-8") as f:
                     csv.writer(f).writerows(rows)
             res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", exp, "--me", "Sam Rivera", "--data", data)
             self.assertEqual(res.returncode, 0, res.stderr)
-            return (json.loads((data / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"],
+            return (json.loads((data / "clean" / "kept.jsonl").read_text(encoding="utf-8").split("\n")[0])["text"],
                     (data / "names_to_mask.txt").read_text(encoding="utf-8").split("\n"))
 
     def test_connection_named_in_a_message(self):
@@ -876,6 +877,12 @@ class MaskingInRealMessages(unittest.TestCase):
         text, listed = self.exported("Priya Oakes", said, ["Will Ma", "May Li"])
         self.assertEqual(text, said)
         self.assertEqual(listed, ["Priya Oakes", ""])
+
+    def test_connection_named_only_in_an_invitation_you_received(self):
+        note = "Dana Cole said to write to you."
+        for sent, want in ((["Priya Oakes", "Sam Rivera", "3/1/26, 9:00 AM", note, "INCOMING"], ["Priya Oakes", ""]),
+                           (["Sam Rivera", "Priya Oakes", "3/1/26, 9:00 AM", note, "OUTGOING"], ["Dana Cole", "Priya Oakes", ""])):
+            self.assertEqual(self.exported("Priya Oakes", "Saw your post on routing.", ["Dana Cole"], [sent])[1], want)
 
     def test_closed_account_is_not_a_name(self):
         text, _ = self.exported("LinkedIn Member", "Saw your LinkedIn post on routing and had one question.")
