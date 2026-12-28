@@ -113,7 +113,12 @@ def same_site(page_domain, domain):
     return bool(domain) and (page_domain == domain or page_domain.endswith("." + domain))
 
 
-def check(e, pages, rules):
+def closest_row(page_domain, listed):
+    """The listed domain a page counts for: uk.acme.example's page is not acme.example's when both are listed."""
+    return max((d for d in listed if same_site(page_domain, d)), key=len, default="")
+
+
+def check(e, pages, rules, listed):
     """Returns (status, read_on). status 'ok' means keep."""
     field, value, quote = e.get("field", ""), str(e.get("value", "")).strip(), e.get("quote", "")
     page = pages.get(url_key(e.get("url")))
@@ -122,7 +127,8 @@ def check(e, pages, rules):
     if not page:
         return "rejected: url is not a saved page", ""
     text, read_on, domain = page
-    if not same_site(domain, e.get("domain") or ""):
+    claimed = (e.get("domain") or "").split(":")[0]
+    if not same_site(domain, claimed) or closest_row(domain, listed | {claimed}) != claimed:
         return "rejected: page belongs to another domain", read_on
     kind, allowed = rules[field]
     if kind == "list" and value not in allowed:
@@ -175,16 +181,17 @@ def main():
         sys.exit(f"error: pages folder not found: {a.pages}")
     pages, rules = load_pages(a.pages), field_rules(model)
     lines = load_extractions(a.extractions)
+    rows, cols = read(a.accounts)
+    listed = {r[key].split(":")[0] for r in rows}
 
     report, kept = [], []
     for e in lines:
-        status, read_on = check(e, pages, rules)
+        status, read_on = check(e, pages, rules, listed)
         e = {**e, "value": str(e.get("value", "")).strip(), "read_on": e.get("read_on") or read_on}
         report.append({**{c: e.get(c, "") for c in EV_COLS}, "status": status})
         if status == "ok":
             kept.append((e, report[-1]))
 
-    rows, cols = read(a.accounts)
     by_key = {r[key]: r for r in rows}
     best = {}
     for e, rep in kept:
@@ -212,9 +219,7 @@ def main():
         else:
             rep["status"] = f"conflict: list says '{cur}', left as is"
             conflicts += 1
-    # A page counts for the closest row: uk.acme.example's page is not acme.example's when both are listed.
-    listed = {r[key].split(":")[0] for r in rows}
-    read_domains = {max((k for k in listed if same_site(d, k)), key=len, default="") for _, _, d in pages.values()} - {""}
+    read_domains = {closest_row(d, listed) for _, _, d in pages.values()} - {""}
     marked = 0
     if read_col:
         if read_col not in cols:

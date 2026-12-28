@@ -1068,6 +1068,25 @@ class PageOnASubdomain(unittest.TestCase):
                 with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
                     self.assertEqual([r["page_read"] for r in csv.DictReader(f)], want, host)
 
+    def test_quote_from_a_subdomain_that_has_its_own_row(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            words = "We have 9 open support roles in Leeds"
+            (td / "saved.txt").write_text(f"Careers\n{words} and one shared inbox.\n", encoding="utf-8")
+            res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", "https://uk.acme.example/jobs", "--out", td / "pages")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([["domain", "open_support_roles"], ["acme.example", ""], ["uk.acme.example", ""]])
+            with open(td / "x.jsonl", "w", encoding="utf-8") as f:
+                for domain in ("acme.example", "uk.acme.example"):
+                    f.write(json.dumps({"domain": domain, "field": "open_support_roles", "value": "9", "quote": words,
+                                        "url": "https://uk.acme.example/jobs", "confidence": "high"}) + "\n")
+            res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", td / "pages",
+                         "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "r.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([r["status"] for r in csv.DictReader(f)], ["rejected: page belongs to another domain", "applied (was 'blank')"])
+
 
 class SeparationCheck(unittest.TestCase):
     """--groups decides whether tuning is done, so it must not pass when it compared nothing."""
