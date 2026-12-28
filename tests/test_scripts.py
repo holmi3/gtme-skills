@@ -965,6 +965,30 @@ class ShiftedRow(unittest.TestCase):
                 self.assertEqual(len(list(csv.DictReader(f))), len(lines) - 1)
 
 
+class PageOnASubdomain(unittest.TestCase):
+    def test_careers_page_read_in_a_browser_counts_for_the_company(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            words = "We have 9 open support roles in Denver"
+            (td / "saved.txt").write_text(f"Careers\n{words} and one shared inbox.\n", encoding="utf-8")
+            for host in ("careers.brightpath-crm.example", "notbrightpath-crm.example"):
+                res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", f"https://{host}/jobs", "--out", td / "pages")
+                self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([["domain", "open_support_roles", "page_read"], ["brightpath-crm.example", "", ""], ["quaystack.example", "", ""]])
+            with open(td / "x.jsonl", "w", encoding="utf-8") as f:
+                for host in ("careers.brightpath-crm.example", "notbrightpath-crm.example"):
+                    f.write(json.dumps({"domain": "brightpath-crm.example", "field": "open_support_roles", "value": "9", "quote": words,
+                                        "url": f"https://{host}/jobs", "confidence": "high"}) + "\n")
+            res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", td / "pages",
+                         "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "r.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([r["status"] for r in csv.DictReader(f)], ["applied (was 'blank')", "rejected: page belongs to another domain"])
+            with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([(r["open_support_roles"], r["page_read"]) for r in csv.DictReader(f)], [("9", "yes"), ("", "")])
+
+
 class SeparationCheck(unittest.TestCase):
     """--groups decides whether tuning is done, so it must not pass when it compared nothing."""
 

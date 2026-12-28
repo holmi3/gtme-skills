@@ -107,6 +107,12 @@ def denied(body, start):
     return NEG_BEFORE.search(before) is not None and re.match(r"(?:only|just)\b", body[start:]) is None
 
 
+def same_site(page_domain, domain):
+    """careers.acme.example is acme.example's page, as fetch_pages.py has it when a link leads there."""
+    page_domain, domain = page_domain.split(":")[0], domain.split(":")[0]
+    return bool(domain) and (page_domain == domain or page_domain.endswith("." + domain))
+
+
 def check(e, pages, rules):
     """Returns (status, read_on). status 'ok' means keep."""
     field, value, quote = e.get("field", ""), str(e.get("value", "")).strip(), e.get("quote", "")
@@ -116,7 +122,7 @@ def check(e, pages, rules):
     if not page:
         return "rejected: url is not a saved page", ""
     text, read_on, domain = page
-    if domain.split(":")[0] != e.get("domain", "").split(":")[0]:
+    if not same_site(domain, e.get("domain") or ""):
         return "rejected: page belongs to another domain", read_on
     kind, allowed = rules[field]
     if kind == "list" and value not in allowed:
@@ -212,7 +218,7 @@ def main():
         if read_col not in cols:
             cols.append(read_col)
         for r in rows:
-            if r[key] in read_domains and r.get(read_col) != "yes":
+            if any(same_site(d, r[key]) for d in read_domains) and r.get(read_col) != "yes":
                 r[read_col] = "yes"
                 marked += 1
 
