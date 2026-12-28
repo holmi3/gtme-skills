@@ -796,6 +796,8 @@ class NameMasking(unittest.TestCase):
             ("Hi Sunday Oakes, saw your post", "Hi [NAME], saw your post"),
             ("Hi Sunday saw your post", "Hi [NAME] saw your post"),
             ("Hi Best, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Dr. Last saw your post", "Hi Dr. [NAME] saw your post"),
+            ("Hi No'am saw your post", "Hi [NAME] saw your post"),
         ]:
             self.assertEqual(self.mask(text), want)
 
@@ -836,6 +838,11 @@ class NameMasking(unittest.TestCase):
         for text, want in [
             ("Hi\nPriya,\nSaw your post", "Hi\n[NAME],\nSaw your post"),
             ("Hello\nPriya Oakes, saw your post", "Hello\n[NAME], saw your post"),
+            ("Hi\nPriya\nSaw your post", "Hi\n[NAME]\nSaw your post"),
+            ("Hi\nPriya saw your post", "Hi\n[NAME] saw your post"),
+            ("Hi\nHope, saw your post", "Hi\n[NAME], saw your post"),
+            ("Hi Linh\nLe, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Dana\nThanks, that helps", "Hi [NAME]\nThanks, that helps"),
             ("Hi\nThanks, that helps", "Hi\nThanks, that helps"),
             ("Hi\nSaw your post, nice", "Hi\nSaw your post, nice"),
             ("Hi\n\nPriya, one more", "Hi\n\nPriya, one more"),

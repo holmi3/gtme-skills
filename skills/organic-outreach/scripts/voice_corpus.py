@@ -262,7 +262,7 @@ WORD = r"[^\W\d_][\w'’-]*"
 CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
     rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))"
-    rf"(?:[ \t]+|[ \t]*\n[ \t]*(?={WORD}(?:[ \t]+{WORD})?,))"         # "Hi" on its own line, then "Priya,"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*)"                                    # "Hi" on its own line, then "Priya"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
     rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
 # Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
@@ -276,12 +276,18 @@ NOT_A_NAME = set("""there all everyone everybody team folks both guys friend fri
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
                  do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
                  noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
-                 when where why would wow yes you your
-                 hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
-                 question update last fyi honestly today tomorrow yesterday
-                 monday tuesday wednesday thursday friday saturday sunday""".split())
-# Openers that are first names too. Right after "Hi" they count as a name even with no comma, except in "Hey Tuesday works".
-DAY_NAMES = set("best welcome monday tuesday wednesday thursday friday saturday sunday".split())
+                 when where why would wow yes you your""".split())
+# These open a sentence too, but can be a name (Sunday, Best, Dr. Last). Right after "Hi" they always count as one,
+# except in "Hey Tuesday works for me".
+MAYBE_NAMES = set("""hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
+                     question update last fyi honestly today tomorrow yesterday
+                     monday tuesday wednesday thursday friday saturday sunday""".split())
+OPENERS |= MAYBE_NAMES
+NAMES_TOO = {"hope", "love", "long", "do"}                    # openers that are a name when a comma follows on the next line
+# "Hi Linh" with "Le," wrapped onto the next line.
+WRAPPED = re.compile(
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))(?:[ \t]+|[ \t]*\n[ \t]*)(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)"
+    rf"({WORD})((?:[ \t]+{WORD})?)[ \t]*\n[ \t]*({WORD})(?=((?:[ \t]+{WORD})?)[ \t]*(?:[,!.?:;–—-]|\Z))", re.M)
 
 
 STROKES = str.maketrans("ŁłØøĐđĦħŦŧı", "LlOoDdHhTti")  # letters Unicode does not count as a plain one plus an accent
@@ -333,7 +339,8 @@ def mask_greeting(text, mine):
     """Mask the names a message opens with, and again wherever it repeats them. Pasted messages come with no list of names,
     so this is all that catches them."""
     met = set()
-    root = lambda w: re.split("['’]", w.lower())[0]           # "What's" opens a sentence like "What" does, "I'm" like "I"
+    # "What's" opens a sentence like "What" does, "I'm" like "I", but the first part of No'am is not a word of its own.
+    root = lambda w: re.sub("['’](s|re|ve|d|ll|m|t)$", "", w.lower())
     is_name = lambda w: w[0].isupper() and root(w) not in NOT_A_NAME | OPENERS | {"i"}
 
     def goes_on(after):
@@ -344,11 +351,12 @@ def mask_greeting(text, mine):
     def one(m):
         hello, first, rest = m.group(1), m.group(2), m.group(3) or ""
         closed = m.re is not GREETING or m.group(4) is not None
-        loose = m.re is not GREETING or "\n" in hello
         word = first.lower()
+        # "Hi" and "Thanks, that helps" on the next line is no name, but "Hope," or "Sterling," there is.
+        loose = m.re is not GREETING or "\n" in hello and not word.endswith("ing") and word not in NAMES_TOO
         if len(first) < 2 or not first[0].isupper() or root(first) == "i" or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        greeted = m.re is GREETING and word in DAY_NAMES and not re.match(r"[ \t]+works\b", m.string[m.end(2):])
+        greeted = m.re is GREETING and word in MAYBE_NAMES and not re.match(r"[ \t]+works for\b", m.string[m.end(2):])
         if not greeted and (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
             return m.group(0)
         out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
@@ -375,6 +383,14 @@ def mask_greeting(text, mine):
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
         return hello + out + "".join(gap + w for gap, w in left)
 
+    def unwrap(m):
+        hello, first, second, last, more = m.groups()
+        known = lambda w: is_name(w) or w[0].isupper() and w.lower() in MAYBE_NAMES
+        if known(first) and (known(last) or last.lower() in NAMES_TOO) and all(w[0].isupper() for w in (last + second + more).split()):
+            return f"{hello}{first}{second} {last}"
+        return m.group(0)
+
+    text = WRAPPED.sub(unwrap, text)
     for opening in (GREETING, OPENING, FIRST_LINE):
         text = opening.sub(one, text)
     for name in met:
