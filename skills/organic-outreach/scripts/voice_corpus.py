@@ -335,20 +335,23 @@ def cmd_scrub():
             text = (r.get("text") or "").strip()
             if not text:
                 continue
-            good, cut = [], Counter()
-            for s in SENT_SPLIT.split(text):
-                s = s.strip()
-                if not s:
+            good, cut, gap = [], Counter(), ""
+            for s in re.split(f"({SENT_SPLIT.pattern})", text):
+                if not s.strip():
+                    gap = "\n" if "\n" in s else gap or " "
                     continue
+                s = s.strip()
                 if re.search(EXPLETIVES, s, re.I):
                     cut["expletive"] += 1
                     continue
                 if re.search(SENSITIVE, s, re.I):
                     cut["sensitive"] += 1
                     continue
-                good.append(s)
+                good += [gap if good else "", s]
+                gap = ""
             theirs = names + r.get("counterpart_names", [])
-            clean = mask(" ".join(good), theirs, me)
+            # A greeting is found by where its line starts and ends, so the lines are joined only after masking.
+            clean = mask("".join(good), theirs, me).replace("\n", " ")
             if len(clean.split()) < 4:
                 dropped.append({"id": r["id"], "drop_reasons": ["too little left after scrub"] + list(cut)})
                 continue

@@ -788,6 +788,27 @@ class NameMasking(unittest.TestCase):
             self.assertIn("Hi [NAME], saw", kept)
 
 
+class MaskingInRealMessages(unittest.TestCase):
+    """The import run on whole messages, as people paste them or as LinkedIn exports them."""
+
+    def pasted(self, text):
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "sent.txt").write_text(text, encoding="utf-8")
+            for args in (("text", Path(td) / "sent.txt"), ("scrub",)):
+                res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", *args, "--data", Path(td) / "d")
+                self.assertEqual(res.returncode, 0, res.stderr)
+            return json.loads((Path(td) / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"]
+
+    def test_greeting_on_its_own_line(self):
+        for text, want in [
+            ("Subject: shared inbox move\nHi Priya,\nSaw your team moved support.", "Subject: shared inbox move Hi [NAME], Saw your team moved support."),
+            ("Hi Priya Oakes\nSaw your team moved support.", "Hi [NAME] Saw your team moved support."),
+            ("Hey Hope\nSaw your team moved support.", "Hey [NAME] Saw your team moved support."),
+            ("Hi Dr. Oakes,\nMy rent went up.\nHow is the new role?", "Hi Dr. [NAME], How is the new role?"),
+        ]:
+            self.assertEqual(self.pasted(text), want)
+
+
 class DataFolderStaysOutOfGit(unittest.TestCase):
     def test_new_folder_ignores_itself(self):
         with tempfile.TemporaryDirectory() as td:
