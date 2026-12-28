@@ -1046,6 +1046,23 @@ class PageOnASubdomain(unittest.TestCase):
             with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
                 self.assertEqual([(r["open_support_roles"], r["page_read"]) for r in csv.DictReader(f)], [("9", "yes"), ("", "")])
 
+    def test_page_of_a_subdomain_that_has_its_own_row(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "saved.txt").write_text("Careers\nWe have 9 open support roles in Leeds and one shared inbox.\n", encoding="utf-8")
+            (td / "x.jsonl").write_text("", encoding="utf-8")
+            for host, want in (("uk.acme.example", ["", "yes"]), ("jobs.uk.acme.example", ["", "yes"]), ("careers.acme.example", ["yes", ""])):
+                pages = td / host
+                res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", f"https://{host}/jobs", "--out", pages)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                    csv.writer(f).writerows([["domain", "page_read"], ["acme.example", ""], ["uk.acme.example", ""]])
+                res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", pages,
+                             "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+                self.assertEqual(res.returncode, 0, res.stderr)
+                with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
+                    self.assertEqual([r["page_read"] for r in csv.DictReader(f)], want, host)
+
 
 class SeparationCheck(unittest.TestCase):
     """--groups decides whether tuning is done, so it must not pass when it compared nothing."""

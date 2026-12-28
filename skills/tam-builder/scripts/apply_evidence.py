@@ -212,13 +212,15 @@ def main():
         else:
             rep["status"] = f"conflict: list says '{cur}', left as is"
             conflicts += 1
-    read_domains = {d for _, _, d in pages.values()}
+    # A page counts for the closest row: uk.acme.example's page is not acme.example's when both are listed.
+    listed = {r[key].split(":")[0] for r in rows}
+    read_domains = {max((k for k in listed if same_site(d, k)), key=len, default="") for _, _, d in pages.values()} - {""}
     marked = 0
     if read_col:
         if read_col not in cols:
             cols.append(read_col)
         for r in rows:
-            if any(same_site(d, r[key]) for d in read_domains) and r.get(read_col) != "yes":
+            if r[key].split(":")[0] in read_domains and r.get(read_col) != "yes":
                 r[read_col] = "yes"
                 marked += 1
 
