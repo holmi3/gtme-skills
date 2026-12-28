@@ -257,14 +257,22 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 
 WORD = r"[^\W\d_][\w'’-]*"
+CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
-    rf"((?:^[ \t]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
-    rf"((?:[ \t]+{WORD}){{1,2}}(?=[ \t]*(?:[,!.?:;–—-]|$)))?(?=([ \t]*(?:[,!.?:;–—-]|$))?)", re.M)
-NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world".split())
+    rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
+# Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
+OPENING = re.compile(
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:(?:hi|hey|hello|good (?:morning|afternoon|evening))(?:,| there| again)|thanks|thank you|"
+    rf"congrats|congratulations|(?:good )?morning|happy \w+day)[ \t]+)({WORD})((?:[ \t]+(?:{WORD}|&)){{1,4}})?{CLOSED}", re.M)
+FIRST_LINE = re.compile(rf"(\A(?:(?i:subject:).*\n)?[ \t]*)({WORD})([ \t]+{WORD})?(?=[ \t]*[,–—-][ \t]*\n)")  # "Priya," alone on the first line
+PARTICLES = set("van der den ter de la del di da dos du von bin al el le".split())  # small words inside a last name
+NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world
+                    hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening""".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
-                 do excited fellow first from glad good great happy have hope how huge if in is it just let long looks love loved my nice no not
+                 do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
                  noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
                  when where why would wow yes you your""".split())
 
@@ -308,18 +316,41 @@ def name_parts(name):
 
 
 def mask_greeting(text, mine):
-    """Mask the name after a greeting. Pasted messages come with no list of names, so this is all that catches them."""
+    """Mask the names a message opens with, and again wherever it repeats them. Pasted messages come with no list of names,
+    so this is all that catches them."""
+    met = set()
+    root = lambda w: re.split("['’]", w.lower())[0]           # "What's" opens a sentence like "What" does, "I'm" like "I"
+    is_name = lambda w: w[0].isupper() and root(w) not in NOT_A_NAME | OPENERS | {"i"}
+
     def one(m):
-        hello, first, rest, ends = m.groups()
+        hello, first, rest = m.group(1), m.group(2), m.group(3) or ""
+        closed = m.re is not GREETING or m.group(4) is not None
         word = first.lower()
-        if len(first) < 2 or not first[0].isupper() or word.startswith(("i'", "i’")) or word in NOT_A_NAME or word in mine:
+        if len(first) < 2 or not first[0].isupper() or root(first) == "i" or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        if (word in OPENERS or word.endswith("ing")) and (rest or ends is None):
+        if (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or m.re is not GREETING):
             return m.group(0)
-        if rest and not all(w[0].isupper() for w in rest.split()):
-            return hello + "[NAME]" + rest
-        return hello + "[NAME]"
-    return GREETING.sub(one, text)
+        out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
+        while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word
+            at = next((i for i, (_, w) in enumerate(left) if w.lower() not in PARTICLES), len(left))
+            if at < len(left) and is_name(left[at][1]):
+                words.append(left[at][1])
+                left = left[at + 1:]
+            elif len(left) > 1 and left[0][1].lower() in ("and", "&") and is_name(left[1][1]):
+                out += "".join(left[0]) + left[1][0] + "[NAME]"
+                words.append(left[1][1])
+                left = left[2:]
+            else:
+                break
+        if closed:
+            met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
+        return hello + out + "".join(gap + w for gap, w in left)
+
+    for opening in (GREETING, OPENING, FIRST_LINE):
+        text = opening.sub(one, text)
+    for name in met:
+        text = mask_name(text, name)
+    return text
 
 
 def mask(text, names, me):

@@ -772,11 +772,29 @@ class NameMasking(unittest.TestCase):
             ("Hey Dana Thanks for connecting", "Hey [NAME] Thanks for connecting"),
             ("Hey Hope, quick one", "Hey [NAME], quick one"),
             ("Hi Dr. Patel, thanks", "Hi Dr. [NAME], thanks"),
+            ("Hi Priya and Dana, quick one", "Hi [NAME] and [NAME], quick one"),
+            ("Hi Priya Oakes & Dana Cole, quick one", "Hi [NAME] & [NAME], quick one"),
+            ("Hi Priya van der Oakes, quick one", "Hi [NAME], quick one"),
+            ("Hi Priya and team, quick one", "Hi [NAME] and team, quick one"),
+            ("Hi, Priya! Saw your post", "Hi, [NAME]! Saw your post"),
+            ("Good morning, Priya. Saw your post", "Good morning, [NAME]. Saw your post"),
+            ("Hi there Priya, saw your post", "Hi there [NAME], saw your post"),
+            ("Thanks Priya! See you there", "Thanks [NAME]! See you there"),
+            ("Happy Friday Priya, saw your post", "Happy Friday [NAME], saw your post"),
+            ("- Hi Priya, saw your post", "- Hi [NAME], saw your post"),
+            ('"Hi Priya, saw your post"', '"Hi [NAME], saw your post"'),
+            ("Priya,\nSaw your post", "[NAME],\nSaw your post"),
+            ("Subject: routing\nPriya Oakes -\nSaw your post", "Subject: routing\n[NAME] -\nSaw your post"),
+            ("Subject: idea for Priya\nHi Priya,\nThe Oakes team is new. Talk soon Priya", "Subject: idea for [NAME]\nHi [NAME],\nThe Oakes team is new. Talk soon [NAME]"),
+            ("Hi Priya I'm Sam, nice to meet you. I'm new", "Hi [NAME] I'm Sam, nice to meet you. I'm new"),
         ]:
             self.assertEqual(self.mask(text), want)
 
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
+                     "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
+                     "Happy Friday! Saw your post", "Hi, Quick question. Free?", "Hi there Quick question", "Hey What's up", "Hi team,\nSaw it",
+                     "Subject: Quick question\nHi there,\nSaw it", "Best,\nSam",
                      "Hey Loving your stuff", "Hey Let me know", "Hey Curious how you handle routing", "Hello World", "I said hi Monday.",
                      "Dear Hiring Manager,", "R\u00e9sum\u00e9 attached, thanks", "I moved here from S\u00e3o Paulo",
                      "\u00dcber die L\u00f6sung reden wir Montag"]:
