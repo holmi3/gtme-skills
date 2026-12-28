@@ -808,6 +808,10 @@ class MaskingInRealMessages(unittest.TestCase):
         ]:
             self.assertEqual(self.pasted(text), want)
 
+    def test_phone_numbers_with_a_country_code(self):
+        self.assertEqual(self.pasted("My cell is +14155550199 or 1-415-555-0199, London is +44 20 7946 0958, up +15% since 2025."),
+                         "My cell is [PHONE] or [PHONE], London is [PHONE], up +15% since 2025.")
+
 
 class DataFolderStaysOutOfGit(unittest.TestCase):
     def test_new_folder_ignores_itself(self):

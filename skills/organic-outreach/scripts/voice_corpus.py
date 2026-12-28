@@ -304,7 +304,7 @@ def mask_greeting(text, mine):
 def mask(text, names, me):
     t = unicodedata.normalize("NFC", text)
     t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", t)
-    t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
+    t = re.sub(r"\+\d[\d ().\u00a0-]{6,18}\d\b|\(?\b(?:1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
     t = re.sub(
         r"https?://\S+|www\.\S+|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)\S*",
         "[URL]", t, flags=re.I
