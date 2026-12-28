@@ -829,6 +829,10 @@ class MaskingInRealMessages(unittest.TestCase):
         self.assertEqual(text, "Hi [NAME], [NAME] said to ask you about routing. [NAME] says hi. I will write again.")
         self.assertEqual(listed, ["Dana Cole", "Priya Oakes", ""])  # nobody else from the connections file is kept
 
+    def test_closed_account_is_not_a_name(self):
+        text, _ = self.exported("LinkedIn Member", "Saw your LinkedIn post on routing and had one question.")
+        self.assertEqual(text, "Saw your LinkedIn post on routing and had one question.")
+
     def test_greeting_on_its_own_line(self):
         for text, want in [
             ("Subject: shared inbox move\nHi Priya,\nSaw your team moved support.", "Subject: shared inbox move Hi [NAME], Saw your team moved support."),

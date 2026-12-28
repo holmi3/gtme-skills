@@ -333,7 +333,7 @@ def mask(text, names, me):
     mine = {m.lower() for m in me}
     for n in sorted(names, key=len, reverse=True):
         n = unicodedata.normalize("NFC", n)
-        if len(n) < 2 or n.lower() in mine:
+        if len(n) < 2 or n.lower() in mine or n.lower() == "linkedin member":  # what LinkedIn calls a closed account, not a name
             continue
         t = mask_name(t, n)
         for part in name_parts(n):
