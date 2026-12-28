@@ -266,24 +266,42 @@ OPENERS = set("""absolutely amazing any appreciate are as awesome been big came 
                  when where why would wow yes you your""".split())
 
 
+STROKES = str.maketrans("ŁłØøĐđĦħŦŧı", "LlOoDdHhTti")  # letters Unicode does not count as a plain one plus an accent
+
+
 @lru_cache(maxsize=1 << 16)
 def plain(s):
     """Drop accents, straighten apostrophes and keep the length, so a match in the result points at the same place in the text."""
-    s = s.replace("’", "'")
+    s = s.replace("’", "'").translate(STROKES)
     if s.isascii():
         return s
     split = ((c, unicodedata.normalize("NFD", c)) for c in s)
     return "".join(d[0] if all(map(unicodedata.combining, d[1:])) else c for c, d in split)
 
 
+lowered = lru_cache(maxsize=1 << 16)(str.lower)
+
+
 def mask_name(text, name):
-    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe); case does (Will is not will)."""
+    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe), and an export may hold MAYA or maya for
+    Maya, so any spelling that starts with a capital counts; an ordinary word does not (Will is not will)."""
     name, bare = plain(name), plain(text)
-    if name not in bare:  # most names aren't in most messages, and an export can hold thousands of both
+    if name.lower() not in lowered(bare):  # most names aren't in most messages, and an export can hold thousands of both
         return text
-    for m in reversed(list(re.finditer(rf"\b{re.escape(name)}\b", bare))):
-        text = text[:m.start()] + "[NAME]" + text[m.end():]
+    edge = r"\b" if name.lower() != name.upper() else ""  # Chinese or Korean runs a name into the next word
+    for m in reversed(list(re.finditer(edge + re.escape(name) + edge, bare, re.I))):
+        if m.group() == name or m.group()[0].isupper():
+            text = text[:m.start()] + "[NAME]" + text[m.end():]
     return text
+
+
+def name_parts(name):
+    """The words of a name, without the marks around a nickname (Robert "Bob" Chen), and both halves of Anne-Marie."""
+    for word in name.split():
+        word = word.strip(".,()[]\"“”„«»'‘’")
+        yield word
+        if "-" in word:
+            yield from word.split("-")
 
 
 def mask_greeting(text, mine):
@@ -315,7 +333,7 @@ def mask(text, names, me):
         if len(n) < 2 or n.lower() in mine:
             continue
         t = mask_name(t, n)
-        for part in (p.strip(".,()") for p in n.split()):
+        for part in name_parts(n):
             if len(part) > 2 and part.lower() not in mine:
                 t = mask_name(t, part)
     return mask_greeting(t, mine)

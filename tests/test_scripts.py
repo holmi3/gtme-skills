@@ -753,6 +753,13 @@ class NameMasking(unittest.TestCase):
             ("Ask O\u2019Neil about it.", "Pat O'Neil", "Ask [NAME] about it."),
             ("I will mark it done, Will.", "Will Mark", "I will mark it done, [NAME]."),
             ("\uace0\ubbfc\uc11c met \uae40\ubbfc\uc218", "\uae40\ubbfc\uc218", "\uace0\ubbfc\uc11c met [NAME]"),
+            ("\u4f60\u597d\u738b\u4f1f\uff0c\u8c22\u8c22", "\u738b\u4f1f", "\u4f60\u597d[NAME]\uff0c\u8c22\u8c22"),       # no space around the name
+            ("Thanks Priya, will do. Ask Oakes.", "PRIYA OAKES", "Thanks [NAME], will do. Ask [NAME]."),   # as the export spells it
+            ("Thanks Priya, will do. Ask Oakes.", "priya oakes", "Thanks [NAME], will do. Ask [NAME]."),
+            ("Great chat Bob, thanks.", 'Robert "Bob" Oakes', "Great chat [NAME], thanks."),
+            ("Great chat Bob, thanks.", "Robert \u201cBob\u201d Oakes", "Great chat [NAME], thanks."),
+            ("Thanks Anne. Anne-Marie, one more.", "Anne-Marie Oakes", "Thanks [NAME]. [NAME], one more."),
+            ("Thanks Lukasz and Soren.", "\u0141ukasz S\u00f8ren", "Thanks [NAME] and [NAME]."),
         ]:
             self.assertEqual(self.mask(text, name), want)
 
