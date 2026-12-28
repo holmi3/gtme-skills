@@ -2,6 +2,7 @@
 """Tests for the scripts in skills/. Standard library only: python3 tests/test_scripts.py"""
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -892,6 +893,21 @@ class SeparationCheck(unittest.TestCase):
         res = self.groups(str, scored=False)
         self.assertEqual(res.returncode, 1, res.stdout)
         self.assertIn("no scored set", res.stdout)
+
+
+class SystemEncoding(unittest.TestCase):
+    def test_rank_sample_writes_utf8_whatever_the_system_uses(self):
+        """Windows does not default to UTF-8, so a name like Café or Łódź broke the file or the next step."""
+        with tempfile.TemporaryDirectory() as td:
+            ex, td = REPO / "skills" / "tam-builder" / "sample" / "example", Path(td)
+            data = json.loads((ex / "accounts_in.json").read_text(encoding="utf-8"))
+            data["accounts"][0]["n"] += " \u0141\u00f3d\u017a"
+            (td / "in.json").write_text(json.dumps(data), encoding="utf-8")
+            res = subprocess.run(
+                [sys.executable, str(ex.parent / "rank_sample.py"), "--rules", str(ex / "rules.json"), "--accounts", str(td / "in.json"), "--out", str(td / "out.json")],
+                env={**os.environ, "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}, text=True, capture_output=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("\u0141\u00f3d\u017a", (td / "out.json").read_text(encoding="utf-8"))
 
 
 class ReadmeNumbers(unittest.TestCase):
