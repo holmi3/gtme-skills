@@ -865,6 +865,27 @@ class MaskingInRealMessages(unittest.TestCase):
                          "My cell is [PHONE] or [PHONE], London is [PHONE], up +15% since 2025.")
 
 
+class CopyLint(unittest.TestCase):
+    LINT = REPO / "skills/organic-outreach/skills/copy-review/scripts/lint.py"
+
+    def fails(self, channel, text):
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "m.txt").write_text(text, encoding="utf-8")
+            res = run_py(self.LINT, "--channel", channel, "--json", Path(td) / "m.txt")
+        self.assertIn(res.returncode, (0, 1), res.stderr)
+        return json.loads(res.stdout)["fails"]
+
+    def test_a_clock_time_is_allowed_however_it_is_written(self):
+        for time in ("2pm", "2:30pm", "2:30 pm", "2 p.m.", "2:30 p.m.", "2:30"):
+            self.assertEqual(self.fails("nudge", f"Thanks for connecting! Does Thursday at {time} PT work?"), [], time)
+        self.assertIn("S2 no concrete", " ".join(self.fails("nudge", "Thanks for connecting! Does Thursday work?")))
+        self.assertIn("H2 colon", " ".join(self.fails("nudge", "One thing: does Thursday at 2:30pm PT work?")))
+
+    def test_nudge_that_asks_for_minutes_again(self):
+        for ask in ("15 minutes", "15-minute call", "15min"):
+            self.assertIn("S2 repeats", " ".join(self.fails("nudge", f"Thanks for connecting! Got a {ask} Thursday at 2pm PT?")), ask)
+
+
 class DataFolderStaysOutOfGit(unittest.TestCase):
     def test_new_folder_ignores_itself(self):
         with tempfile.TemporaryDirectory() as td:
