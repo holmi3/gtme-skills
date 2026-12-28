@@ -859,6 +859,41 @@ class ShiftedRow(unittest.TestCase):
                 self.assertEqual(len(list(csv.DictReader(f))), len(lines) - 1)
 
 
+class SeparationCheck(unittest.TestCase):
+    """--groups decides whether tuning is done, so it must not pass when it compared nothing."""
+
+    def groups(self, rename, scored=True):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "test_set.csv"
+            with open(TAM_EXAMPLE / "input" / "accounts.csv", newline="", encoding="utf-8") as fh:
+                rows = [r for r in csv.DictReader(fh) if r["test_group"]]
+            for r in rows:
+                r["test_group"] = rename(r["test_group"])
+            with open(f, "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
+            args = ("--model", TAM_EXAMPLE / "model_v3.json", "--file", f, "--as-of", "2026-01-15")
+            if scored:
+                self.assertEqual(run_py(TAM_SCRIPTS / "score.py", *args, "--write").returncode, 0)
+            return run_py(TAM_SCRIPTS / "score.py", *args, "--groups")
+
+    def test_groups_that_separate_pass(self):
+        for rename in (str, str.title):
+            res = self.groups(rename)
+            self.assertEqual(res.returncode, 0, res.stdout)
+            self.assertIn("strong: 65.0", res.stdout)
+
+    def test_nothing_to_compare_does_not_pass(self):
+        for rename in (lambda g: "", lambda g: "strong", lambda g: "tier 1"):
+            res = self.groups(rename)
+            self.assertEqual(res.returncode, 1, res.stdout)
+            self.assertNotIn("PASS", res.stdout)
+        res = self.groups(str, scored=False)
+        self.assertEqual(res.returncode, 1, res.stdout)
+        self.assertIn("no scored set", res.stdout)
+
+
 class ReadmeNumbers(unittest.TestCase):
     def test_customer_test_result_matches_the_example(self):
         got = json.loads((REPO / "skills/tam-builder/sample/example/customer_test.json").read_text(encoding="utf-8"))

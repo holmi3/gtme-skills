@@ -263,16 +263,22 @@ def set_columns(prefix, parts):
 
 
 def groups_report(rows, cols, gap):
-    ok_all = True
+    ok_all = False                                 # no scored set, or no groups to compare, is not a pass
+    if not sets_in(cols):
+        print("no scored set on the file; run score.py --write first")
     for n in sets_in(cols):
         p = f"S{n}-"
         by = {}
         for r in rows:
-            g, t = r.get("test_group", ""), num(r.get(p + "total"))
+            g, t = r.get("test_group", "").strip().lower(), num(r.get(p + "total"))
             if g and t is not None:
                 by.setdefault(g, []).append(t)
         order = [g for g in ("strong", "decent", "bad") if g in by]
         print(f"\n{p}  " + "  ".join(f"{g}: {min(by[g]):.1f} to {max(by[g]):.1f} (median {sorted(by[g])[len(by[g])//2]:.1f})" for g in order))
+        if len(order) < 2:
+            print("    separation: NOT TESTED, test_group needs at least two of strong, decent and bad")
+            ok_all = False
+            continue
         sep = all(min(by[a]) >= max(by[b]) + gap for a, b in zip(order, order[1:]))
         print(f"    separation (each group's lowest >= next group's highest + {gap}): {'PASS' if sep else 'FAIL'}")
         for a, b in zip(order, order[1:]):
