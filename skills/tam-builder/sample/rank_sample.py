@@ -254,7 +254,7 @@ def main():
 
     public = [{k: a[k] for k in PUBLIC_FIELDS if k in a} for a in kept]
     counts = {t: sum(1 for a in kept if a['tier'] == t) for t in TIER_ORDER}
-    json.dump({'accounts': public, 'excluded': excluded, 'counts': counts, 'tiers': rules['tiers']}, open(args.out, 'w'), indent=1, ensure_ascii=False)
+    json.dump({'accounts': public, 'excluded': excluded, 'counts': counts, 'tiers': rules['tiers']}, open(args.out, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
     print(f'{len(public)} ranked', counts, f'{len(excluded)} excluded')
     for w in flat(kept, rules):
         print('  warning: ' + w)

@@ -2,6 +2,7 @@
 """Tests for the scripts in skills/. Standard library only: python3 tests/test_scripts.py"""
 import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -752,6 +753,13 @@ class NameMasking(unittest.TestCase):
             ("Ask O\u2019Neil about it.", "Pat O'Neil", "Ask [NAME] about it."),
             ("I will mark it done, Will.", "Will Mark", "I will mark it done, [NAME]."),
             ("\uace0\ubbfc\uc11c met \uae40\ubbfc\uc218", "\uae40\ubbfc\uc218", "\uace0\ubbfc\uc11c met [NAME]"),
+            ("\u4f60\u597d\u738b\u4f1f\uff0c\u8c22\u8c22", "\u738b\u4f1f", "\u4f60\u597d[NAME]\uff0c\u8c22\u8c22"),       # no space around the name
+            ("Thanks Priya, will do. Ask Oakes.", "PRIYA OAKES", "Thanks [NAME], will do. Ask [NAME]."),   # as the export spells it
+            ("Thanks Priya, will do. Ask Oakes.", "priya oakes", "Thanks [NAME], will do. Ask [NAME]."),
+            ("Great chat Bob, thanks.", 'Robert "Bob" Oakes', "Great chat [NAME], thanks."),
+            ("Great chat Bob, thanks.", "Robert \u201cBob\u201d Oakes", "Great chat [NAME], thanks."),
+            ("Thanks Anne. Anne-Marie, one more.", "Anne-Marie Oakes", "Thanks [NAME]. [NAME], one more."),
+            ("Thanks Lukasz and Soren.", "\u0141ukasz S\u00f8ren", "Thanks [NAME] and [NAME]."),
         ]:
             self.assertEqual(self.mask(text, name), want)
 
@@ -764,11 +772,104 @@ class NameMasking(unittest.TestCase):
             ("Hey Dana Thanks for connecting", "Hey [NAME] Thanks for connecting"),
             ("Hey Hope, quick one", "Hey [NAME], quick one"),
             ("Hi Dr. Patel, thanks", "Hi Dr. [NAME], thanks"),
+            ("Hi Priya and Dana, quick one", "Hi [NAME] and [NAME], quick one"),
+            ("Hi Priya Oakes & Dana Cole, quick one", "Hi [NAME] & [NAME], quick one"),
+            ("Hi Priya van der Oakes, quick one", "Hi [NAME], quick one"),
+            ("Hi Priya and team, quick one", "Hi [NAME] and team, quick one"),
+            ("Hi, Priya! Saw your post", "Hi, [NAME]! Saw your post"),
+            ("Good morning, Priya. Saw your post", "Good morning, [NAME]. Saw your post"),
+            ("Hi there Priya, saw your post", "Hi there [NAME], saw your post"),
+            ("Thanks Priya! See you there", "Thanks [NAME]! See you there"),
+            ("Happy Friday Priya, saw your post", "Happy Friday [NAME], saw your post"),
+            ("- Hi Priya, saw your post", "- Hi [NAME], saw your post"),
+            ('"Hi Priya, saw your post"', '"Hi [NAME], saw your post"'),
+            ("Priya,\nSaw your post", "[NAME],\nSaw your post"),
+            ("Subject: routing\nPriya Oakes -\nSaw your post", "Subject: routing\n[NAME] -\nSaw your post"),
+            ("Subject: idea for Priya\nHi Priya,\nThe Oakes team is new. Talk soon Priya", "Subject: idea for [NAME]\nHi [NAME],\nThe Oakes team is new. Talk soon [NAME]"),
+            ("Hi Priya I'm Sam, nice to meet you. I'm new", "Hi [NAME] I'm Sam, nice to meet you. I'm new"),
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_first_name_that_is_also_a_day_or_an_opener(self):
+        for text, want in [
+            ("Hi Sunday, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Sunday Oakes, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Sunday saw your post", "Hi [NAME] saw your post"),
+            ("Hi Best, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Dr. Last saw your post", "Hi Dr. [NAME] saw your post"),
+            ("Hi No'am saw your post", "Hi [NAME] saw your post"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
+    def test_last_name_that_is_also_an_ordinary_word(self):
+        for last in ("Le", "Do", "Du", "Long", "Love", "Hope", "Best"):
+            for end in (", saw your post", "\nSaw your post", "! Saw your post"):
+                self.assertEqual(self.mask(f"Hi Dana {last}{end}"), "Hi [NAME]" + end)
+        self.assertEqual(self.mask("Hi Linh Van Le, saw your post"), "Hi [NAME], saw your post")
+        self.assertEqual(self.mask("Hi Acme Team, Love how Acme ships"), "Hi [NAME], Love how Acme ships")
+
+    def test_sentence_after_a_greeted_name_stays(self):
+        for text, want in [
+            ("Hi Dana Following up!", "Hi [NAME] Following up!"),
+            ("Hi Dana Checking in on this.", "Hi [NAME] Checking in on this."),
+            ("Hi Dana Thought of you!", "Hi [NAME] Thought of you!"),
+            ("Hi Dana Sent it over", "Hi [NAME] Sent it over"),
+            ("Hi Dana Oakes and team, quick one", "Hi [NAME] and team, quick one"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
+    def test_a_greeted_team_is_not_masked_in_the_rest(self):
+        for text, want in [
+            ("Hi Acme team, Love how Acme ships", "Hi [NAME] team, Love how Acme ships"),
+            ("Hi Customer Success team, how do Customer calls go? Success to you", "Hi [NAME] Success team, how do Customer calls go? Success to you"),
+            ("Hi Dana and team, quick one. Talk soon Dana", "Hi [NAME] and team, quick one. Talk soon [NAME]"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
+    def test_first_line_that_is_not_a_name(self):
+        for text in ["Howdy,\nHowdy again", "Question,\nQuestion for you", "Update -\nUpdate is in", "Last week,\nLast one was good"]:
+            self.assertEqual(self.mask(text), text)
+        self.assertEqual(self.mask("Invoices,\nInvoices are on my mind"), "[NAME],\nInvoices are on my mind")  # one guess, not repeated
+        self.assertEqual(self.mask("Howdy Priya,\nSaw your post"), "Howdy [NAME],\nSaw your post")
+
+    def test_name_split_over_two_lines(self):
+        self.assertEqual(self.mask("Ask Bo\nChen about it", "Bo Chen"), "Ask [NAME] about it")
+        self.assertEqual(self.mask("Ask Bo  Chen about it", "Bo Chen"), "Ask [NAME] about it")
+        for text, want in [
+            ("Hi\nPriya,\nSaw your post", "Hi\n[NAME],\nSaw your post"),
+            ("Hello\nPriya Oakes, saw your post", "Hello\n[NAME], saw your post"),
+            ("Hi\nPriya\nSaw your post", "Hi\n[NAME]\nSaw your post"),
+            ("Hi\nPriya saw your post", "Hi\n[NAME] saw your post"),
+            ("Hi\nHey Priya hope you are well", "Hi\nHey [NAME] hope you are well"),
+            ("Hi\nDear Oakes saw your post", "Hi\nDear [NAME] saw your post"),
+            ("Hi\nHope, saw your post", "Hi\n[NAME], saw your post"),
+            ("Hi Linh\nLe, saw your post", "Hi [NAME], saw your post"),
+            ("Hi Dana\nThanks, that helps", "Hi [NAME]\nThanks, that helps"),
+            ("Hi\nThanks, that helps", "Hi\nThanks, that helps"),
+            ("Hi\nSaw your post, nice", "Hi\nSaw your post, nice"),
+            ("Hi\n\nPriya, one more", "Hi\n\nPriya, one more"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
+    def test_word_edges_by_script(self):
+        for text, name, want in [
+            ("\u0633\u0644\u0627\u0645\u0629 \u0633\u0644\u0627\u0645", "\u0633\u0644\u0627\u0645", "\u0633\u0644\u0627\u0645\u0629 [NAME]"),   # Arabic: the name also starts a longer word
+            ("\u05d3\u05e0\u05d4 \u05d3\u05e0", "\u05d3\u05e0", "\u05d3\u05e0\u05d4 [NAME]"),                                       # Hebrew
+            ("\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e2a\u0e21\u0e0a\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a", "\u0e2a\u0e21\u0e0a\u0e32\u0e22", "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35[NAME]\u0e04\u0e23\u0e31\u0e1a"),  # Thai
+            ("\u3055\u304f\u3089\u3055\u3093\u3078", "\u3055\u304f\u3089", "[NAME]\u3055\u3093\u3078"),                                      # Japanese
+        ]:
+            self.assertEqual(self.mask(text, name), want)
+
+    def test_days_and_openings_are_not_names(self):
+        for text in ["Friday update -\nWe shipped", "Small world,\nSaw your post", "Yesterday,\nwe shipped", "Honestly,\nI liked it", "FYI,\nwe shipped",
+                     "Thanks Monday works!", "Hey Tuesday works for me"]:
+            self.assertEqual(self.mask(text), text)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
+                     "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
+                     "Happy Friday! Saw your post", "Hi, Quick question. Free?", "Hi there Quick question", "Hey What's up", "Hi team,\nSaw it",
+                     "Subject: Quick question\nHi there,\nSaw it", "Best,\nSam",
                      "Hey Loving your stuff", "Hey Let me know", "Hey Curious how you handle routing", "Hello World", "I said hi Monday.",
                      "Dear Hiring Manager,", "R\u00e9sum\u00e9 attached, thanks", "I moved here from S\u00e3o Paulo",
                      "\u00dcber die L\u00f6sung reden wir Montag"]:
@@ -785,6 +886,99 @@ class NameMasking(unittest.TestCase):
             kept = (td / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8")
             self.assertNotIn("Priya", kept)
             self.assertIn("Hi [NAME], saw", kept)
+
+
+class MaskingInRealMessages(unittest.TestCase):
+    """The import run on whole messages, as people paste them or as LinkedIn exports them."""
+
+    def pasted(self, text):
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "sent.txt").write_text(text, encoding="utf-8")
+            for args in (("text", Path(td) / "sent.txt"), ("scrub",)):
+                res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", *args, "--data", Path(td) / "d")
+                self.assertEqual(res.returncode, 0, res.stderr)
+            return json.loads((Path(td) / "d" / "clean" / "kept.jsonl").read_text(encoding="utf-8"))["text"]
+
+    def exported(self, to, text, connections=(), invitations=()):
+        """The clean copy of one message to one person, from a LinkedIn export, and the names put on the list."""
+        with tempfile.TemporaryDirectory() as td:
+            exp, data = Path(td) / "export", Path(td) / "d"
+            exp.mkdir()
+            for name, rows in [
+                ("messages.csv", [["CONVERSATION ID", "FROM", "TO", "DATE", "SUBJECT", "CONTENT", "FOLDER"],
+                                  ["c1", "Sam Rivera", to, "2026-03-02 16:10:00 UTC", "", text, "INBOX"]]),
+                ("Connections.csv", [["First Name", "Last Name", "URL"], *(c.split(" ", 1) + [""] for c in connections)]),
+                ("Invitations.csv", [["From", "To", "Sent At", "Message", "Direction"], *invitations]),
+            ]:
+                with open(exp / name, "w", newline="", encoding="utf-8") as f:
+                    csv.writer(f).writerows(rows)
+            res = run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "all", exp, "--me", "Sam Rivera", "--data", data)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            return (json.loads((data / "clean" / "kept.jsonl").read_text(encoding="utf-8").split("\n")[0])["text"],
+                    (data / "names_to_mask.txt").read_text(encoding="utf-8").split("\n"))
+
+    def test_connection_named_in_a_message(self):
+        text, listed = self.exported("Priya Oakes", "Hi Priya, Dana Cole said to ask you about routing. Dana says hi. I will write again.",
+                                     ["Dana Cole", "Will Marsh"])
+        self.assertEqual(text, "Hi [NAME], [NAME] said to ask you about routing. [NAME] says hi. I will write again.")
+        self.assertEqual(listed, ["Dana Cole", "Priya Oakes", ""])  # nobody else from the connections file is kept
+
+    def test_connection_whose_name_is_inside_other_words(self):
+        said = "I will make time. You may like the note. Will you be there? May I ask?"
+        text, listed = self.exported("Priya Oakes", said, ["Will Ma", "May Li"])
+        self.assertEqual(text, said)
+        self.assertEqual(listed, ["Priya Oakes", ""])
+
+    def test_connection_named_only_in_an_invitation_you_received(self):
+        note = "Dana Cole said to write to you."
+        for sent, want in ((["Priya Oakes", "Sam Rivera", "3/1/26, 9:00 AM", note, "INCOMING"], ["Priya Oakes", ""]),
+                           (["Sam Rivera", "Priya Oakes", "3/1/26, 9:00 AM", note, "OUTGOING"], ["Dana Cole", "Priya Oakes", ""])):
+            self.assertEqual(self.exported("Priya Oakes", "Saw your post on routing.", ["Dana Cole"], [sent])[1], want)
+
+    def test_closed_account_is_not_a_name(self):
+        text, _ = self.exported("LinkedIn Member", "Saw your LinkedIn post on routing and had one question.")
+        self.assertEqual(text, "Saw your LinkedIn post on routing and had one question.")
+
+    def test_greeting_on_its_own_line(self):
+        for text, want in [
+            ("Subject: shared inbox move\nHi Priya,\nSaw your team moved support.", "Subject: shared inbox move Hi [NAME], Saw your team moved support."),
+            ("Hi Priya Oakes\nSaw your team moved support.", "Hi [NAME] Saw your team moved support."),
+            ("Hey Hope\nSaw your team moved support.", "Hey [NAME] Saw your team moved support."),
+            ("Hi Dr. Oakes,\nMy rent went up.\nHow is the new role?", "Hi Dr. [NAME], How is the new role?"),
+        ]:
+            self.assertEqual(self.pasted(text), want)
+
+    def test_phone_numbers_with_a_country_code(self):
+        self.assertEqual(self.pasted("My cell is +14155550199 or 1-415-555-0199, London is +44 20 7946 0958, up +15% since 2025."),
+                         "My cell is [PHONE] or [PHONE], London is [PHONE], up +15% since 2025.")
+
+
+class CopyLint(unittest.TestCase):
+    LINT = REPO / "skills/organic-outreach/skills/copy-review/scripts/lint.py"
+
+    def fails(self, channel, text):
+        with tempfile.TemporaryDirectory() as td:
+            (Path(td) / "m.txt").write_text(text, encoding="utf-8")
+            res = run_py(self.LINT, "--channel", channel, "--json", Path(td) / "m.txt")
+        self.assertIn(res.returncode, (0, 1), res.stderr)
+        return json.loads(res.stdout)["fails"]
+
+    def test_a_clock_time_is_allowed_however_it_is_written(self):
+        for time in ("2pm", "2:30pm", "2:30 pm", "2 p.m.", "2:30 p.m.", "2:30"):
+            self.assertEqual(self.fails("nudge", f"Thanks for connecting! Does Thursday at {time} PT work?"), [], time)
+        self.assertIn("S2 no concrete", " ".join(self.fails("nudge", "Thanks for connecting! Does Thursday work?")))
+        self.assertIn("H2 colon", " ".join(self.fails("nudge", "One thing: does Thursday at 2:30pm PT work?")))
+
+    def test_every_channel_the_skill_names_can_be_linted(self):
+        skill = (self.LINT.parent.parent / "SKILL.md").read_text(encoding="utf-8")
+        named = next(ln for ln in skill.splitlines() if ln.startswith("- `channel`: ")).split(": ", 1)[1].split(", ")
+        self.assertIn("reply", named)
+        for channel in named:
+            self.assertIn("H1 em dash found (1x)", self.fails(channel, "Saw your post \u2014 how did routing go?"))
+
+    def test_nudge_that_asks_for_minutes_again(self):
+        for ask in ("15 minutes", "15-minute call", "15min"):
+            self.assertIn("S2 repeats", " ".join(self.fails("nudge", f"Thanks for connecting! Got a {ask} Thursday at 2pm PT?")), ask)
 
 
 class DataFolderStaysOutOfGit(unittest.TestCase):
@@ -824,6 +1018,149 @@ class DataFolderStaysOutOfGit(unittest.TestCase):
             (td / "sent.txt").write_text("Hi Priya, saw your post on routing.\n", encoding="utf-8")
             run_py(OUTREACH_SCRIPTS / "voice_corpus.py", "text", td / "sent.txt", "--data", td, cwd=td)
             self.assertFalse((td / ".gitignore").exists())
+
+
+class ShiftedRow(unittest.TestCase):
+    """One unquoted comma gives a row more cells than the header. Writing the list back used to stop halfway and lose every later row."""
+
+    def test_accounts_file_is_left_whole(self):
+        with tempfile.TemporaryDirectory() as td:
+            accounts = Path(td) / "accounts.csv"
+            lines = (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8").splitlines()
+            lines[4] += ",stray"
+            accounts.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            before = accounts.read_bytes()
+            model = ("--model", TAM_EXAMPLE / "model_v3.json")
+            for res in (
+                run_py(TAM_SCRIPTS / "score.py", *model, "--file", accounts, "--as-of", "2026-01-15", "--write"),
+                run_py(TAM_SCRIPTS / "apply_evidence.py", *model, "--extractions", TAM_EXAMPLE / "input" / "extractions.csv",
+                       "--pages", TAM_EXAMPLE / "input" / "pages", "--accounts", accounts,
+                       "--evidence-out", Path(td) / "evidence.csv", "--report", Path(td) / "report.csv"),
+            ):
+                self.assertEqual(accounts.read_bytes(), before)
+                self.assertEqual(res.returncode, 1)
+                self.assertIn("line 5 has more cells than the header", res.stderr)
+
+    def test_empty_cells_past_the_header_are_fine(self):
+        with tempfile.TemporaryDirectory() as td:
+            accounts = Path(td) / "accounts.csv"
+            lines = (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8").splitlines()
+            lines[4] += ",,"
+            accounts.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            res = run_py(TAM_SCRIPTS / "score.py", "--model", TAM_EXAMPLE / "model_v3.json", "--file", accounts, "--as-of", "2026-01-15", "--write")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(accounts, newline="", encoding="utf-8") as f:
+                self.assertEqual(len(list(csv.DictReader(f))), len(lines) - 1)
+
+
+class PageOnASubdomain(unittest.TestCase):
+    def test_careers_page_read_in_a_browser_counts_for_the_company(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            words = "We have 9 open support roles in Denver"
+            (td / "saved.txt").write_text(f"Careers\n{words} and one shared inbox.\n", encoding="utf-8")
+            for host in ("careers.brightpath-crm.example", "notbrightpath-crm.example"):
+                res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", f"https://{host}/jobs", "--out", td / "pages")
+                self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([["domain", "open_support_roles", "page_read"], ["brightpath-crm.example", "", ""], ["quaystack.example", "", ""]])
+            with open(td / "x.jsonl", "w", encoding="utf-8") as f:
+                for host in ("careers.brightpath-crm.example", "notbrightpath-crm.example"):
+                    f.write(json.dumps({"domain": "brightpath-crm.example", "field": "open_support_roles", "value": "9", "quote": words,
+                                        "url": f"https://{host}/jobs", "confidence": "high"}) + "\n")
+            res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", td / "pages",
+                         "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "r.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([r["status"] for r in csv.DictReader(f)], ["applied (was 'blank')", "rejected: page belongs to another domain"])
+            with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([(r["open_support_roles"], r["page_read"]) for r in csv.DictReader(f)], [("9", "yes"), ("", "")])
+
+    def test_page_of_a_subdomain_that_has_its_own_row(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            (td / "saved.txt").write_text("Careers\nWe have 9 open support roles in Leeds and one shared inbox.\n", encoding="utf-8")
+            (td / "x.jsonl").write_text("", encoding="utf-8")
+            for host, want in (("uk.acme.example", ["", "yes"]), ("jobs.uk.acme.example", ["", "yes"]), ("careers.acme.example", ["yes", ""])):
+                pages = td / host
+                res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", f"https://{host}/jobs", "--out", pages)
+                self.assertEqual(res.returncode, 0, res.stderr)
+                with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                    csv.writer(f).writerows([["domain", "page_read"], ["acme.example", ""], ["uk.acme.example", ""]])
+                res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", pages,
+                             "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+                self.assertEqual(res.returncode, 0, res.stderr)
+                with open(td / "accounts.csv", newline="", encoding="utf-8") as f:
+                    self.assertEqual([r["page_read"] for r in csv.DictReader(f)], want, host)
+
+    def test_quote_from_a_subdomain_that_has_its_own_row(self):
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            words = "We have 9 open support roles in Leeds"
+            (td / "saved.txt").write_text(f"Careers\n{words} and one shared inbox.\n", encoding="utf-8")
+            res = run_py(TAM_SCRIPTS / "fetch_pages.py", "--import-text", td / "saved.txt", "--url", "https://uk.acme.example/jobs", "--out", td / "pages")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "accounts.csv", "w", newline="", encoding="utf-8") as f:
+                csv.writer(f).writerows([["domain", "open_support_roles"], ["acme.example", ""], ["uk.acme.example", ""]])
+            with open(td / "x.jsonl", "w", encoding="utf-8") as f:
+                for domain in ("acme.example", "uk.acme.example"):
+                    f.write(json.dumps({"domain": domain, "field": "open_support_roles", "value": "9", "quote": words,
+                                        "url": "https://uk.acme.example/jobs", "confidence": "high"}) + "\n")
+            res = run_py(TAM_SCRIPTS / "apply_evidence.py", "--model", TAM_EXAMPLE / "model_v3.json", "--extractions", td / "x.jsonl", "--pages", td / "pages",
+                         "--accounts", td / "accounts.csv", "--evidence-out", td / "e.csv", "--report", td / "r.csv")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(td / "r.csv", newline="", encoding="utf-8") as f:
+                self.assertEqual([r["status"] for r in csv.DictReader(f)], ["rejected: page belongs to another domain", "applied (was 'blank')"])
+
+
+class SeparationCheck(unittest.TestCase):
+    """--groups decides whether tuning is done, so it must not pass when it compared nothing."""
+
+    def groups(self, rename, scored=True):
+        with tempfile.TemporaryDirectory() as td:
+            f = Path(td) / "test_set.csv"
+            with open(TAM_EXAMPLE / "input" / "accounts.csv", newline="", encoding="utf-8") as fh:
+                rows = [r for r in csv.DictReader(fh) if r["test_group"]]
+            for r in rows:
+                r["test_group"] = rename(r["test_group"])
+            with open(f, "w", newline="", encoding="utf-8") as fh:
+                w = csv.DictWriter(fh, fieldnames=list(rows[0]))
+                w.writeheader()
+                w.writerows(rows)
+            args = ("--model", TAM_EXAMPLE / "model_v3.json", "--file", f, "--as-of", "2026-01-15")
+            if scored:
+                self.assertEqual(run_py(TAM_SCRIPTS / "score.py", *args, "--write").returncode, 0)
+            return run_py(TAM_SCRIPTS / "score.py", *args, "--groups")
+
+    def test_groups_that_separate_pass(self):
+        for rename in (str, str.title):
+            res = self.groups(rename)
+            self.assertEqual(res.returncode, 0, res.stdout)
+            self.assertIn("strong: 65.0", res.stdout)
+
+    def test_nothing_to_compare_does_not_pass(self):
+        for rename in (lambda g: "", lambda g: "strong", lambda g: "tier 1"):
+            res = self.groups(rename)
+            self.assertEqual(res.returncode, 1, res.stdout)
+            self.assertNotIn("PASS", res.stdout)
+        res = self.groups(str, scored=False)
+        self.assertEqual(res.returncode, 1, res.stdout)
+        self.assertIn("no scored set", res.stdout)
+
+
+class SystemEncoding(unittest.TestCase):
+    def test_rank_sample_writes_utf8_whatever_the_system_uses(self):
+        """Windows does not default to UTF-8, so a name like Café or Łódź broke the file or the next step."""
+        with tempfile.TemporaryDirectory() as td:
+            ex, td = REPO / "skills" / "tam-builder" / "sample" / "example", Path(td)
+            data = json.loads((ex / "accounts_in.json").read_text(encoding="utf-8"))
+            data["accounts"][0]["n"] += " \u0141\u00f3d\u017a"
+            (td / "in.json").write_text(json.dumps(data), encoding="utf-8")
+            res = subprocess.run(
+                [sys.executable, str(ex.parent / "rank_sample.py"), "--rules", str(ex / "rules.json"), "--accounts", str(td / "in.json"), "--out", str(td / "out.json")],
+                env={**os.environ, "LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}, text=True, capture_output=True)
+            self.assertEqual(res.returncode, 0, res.stderr)
+            self.assertIn("\u0141\u00f3d\u017a", (td / "out.json").read_text(encoding="utf-8"))
 
 
 class ReadmeNumbers(unittest.TestCase):

@@ -19,10 +19,10 @@ You download your own archive through LinkedIn's settings, the same way anyone c
 |---|---|---|
 | `messages.csv` | your sent messages, and whether the other person wrote back later in the same conversation | your text only, names masked |
 | `Invitations.csv` | the notes on invites you sent | your note text only |
-| `Connections.csv` | whether an invite was accepted | no, only matched and dropped |
+| `Connections.csv` | whether an invite was accepted, and the names of connections you mention | no, only matched and dropped, except the names you mention, which are masked |
 | `Profile.csv` | your own name | no |
 
-Other people's messages are read once to mark "replied" and are never stored. Their names go into `my-data/names_to_mask.txt` so scrub can mask them where you used them. Drafts LinkedIn saved but you never sent are skipped.
+Other people's messages are read once to mark "replied" and are never stored. Their names, and any connection you name in full ("Dana Cole said to ask you"), go into `my-data/names_to_mask.txt` so scrub can mask them where you used them. Drafts LinkedIn saved but you never sent are skipped.
 
 ## Where to put it
 
@@ -43,4 +43,4 @@ The agent reads the masked copy, so what it holds goes to the AI model you use. 
 python3 scripts/voice_corpus.py all ~/Downloads/Basic_LinkedInDataExport.zip --data my-data
 ```
 
-Then skim `my-data/clean/kept.jsonl`. Masking misses people you mention who aren't in your export, names typed in lower case, two-letter names like Bo, some phone numbers outside the US, and links without `https://` or `www.`. To mask one more name, add it on its own line to `my-data/names_to_mask.txt`, then run `scrub`, `stats`, `tally` and `draft` again with the same `--data my-data`. When you ask the agent to draft, tell it where that `my-data` folder is.
+Then skim `my-data/clean/kept.jsonl`. Masking misses people you mention who aren't in your export, connections you never messaged and mention by first name only, names typed in lower case, two-letter names like Bo, phone numbers outside the US written without a `+`, and links without `https://` or `www.`. Messages you pasted come with no list of names, so there it masks only the people a message greets. To mask one more name, add it on its own line to `my-data/names_to_mask.txt`, then run `scrub`, `stats`, `tally` and `draft` again with the same `--data my-data`. When you ask the agent to draft, tell it where that `my-data` folder is.

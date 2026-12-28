@@ -13,6 +13,8 @@ Defaults; the numbers match `CHANNELS` in `scripts/lint.py`. Change both togethe
 | thank-you | 40 to 100 | | one specific thing from the conversation, one next step | |
 | info-ask | 50 to 90 | | why them, what you want to learn, how long | 15 minutes, or two questions by message |
 
+A reply, a cover letter and an application answer have no word limit here; every other rule applies to them (`--channel reply`, `cover-letter`, `application-answer`).
+
 ## Shape rules for every channel
 - Open with the single most specific true thing about the recipient. No warm-up.
 - At most one fact about you, from the facts file. Not a résumé.

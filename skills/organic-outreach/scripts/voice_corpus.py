@@ -14,12 +14,14 @@ DIR defaults to ./my-data. It holds your real messages, so my-data, or a new DIR
 Never commit it.
 
 What is kept: only text YOU wrote. Other people's messages are read once to tell whether you got a reply, then
-dropped. Their names are collected into DIR/names_to_mask.txt (local) so scrub can mask them in your text.
+dropped. Their names, and any connection your messages name in full, are collected into DIR/names_to_mask.txt (local) so
+scrub can mask them in your text.
 """
 import csv, io, json, re, statistics, sys, unicodedata, zipfile
 from collections import Counter, defaultdict
 from datetime import datetime
 from functools import lru_cache
+from itertools import takewhile
 from pathlib import Path
 
 SENT_SPLIT = re.compile(r"(?<=[.?!])\s+|\n+")
@@ -206,7 +208,9 @@ def cmd_linkedin(path):
 
     # connection notes: Invitations.csv; accepted = the invitee is now in Connections.csv
     connected = set()
-    con = csvs.get("connections.csv")
+    con, inv = csvs.get("connections.csv"), csvs.get("invitations.csv")
+    wrote = plain("\n".join([r["text"] + "\n" + r["meta"]["subject"] for r in rows] +
+                            [r.get("message", "") for r in rows_ci(inv or "") if r.get("direction", "").upper() == "OUTGOING"]))
     if con:
         for r in rows_ci(con):
             if r.get("url"):
@@ -214,7 +218,8 @@ def cmd_linkedin(path):
             full = f"{r.get('first name', '')} {r.get('last name', '')}".strip()
             if full:
                 connected.add(full.lower())
-    inv = csvs.get("invitations.csv")
+                if " " in full and mask_name(wrote, full) != wrote:  # someone you name in a message, as in "Dana Cole said to ask you"
+                    names.add(full)
     if inv:
         for j, r in enumerate(rows_ci(inv)):
             if r.get("direction", "").upper() != "OUTGOING" or not r.get("message"):
@@ -254,57 +259,149 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 
 
 WORD = r"[^\W\d_][\w'’-]*"
+CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
-    rf"((?:^[ \t]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*(?!(?i:hi|hey|hello|howdy|dear|hiya|heya)\b))"  # "Hi" on its own line, then "Priya"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
-    rf"((?:[ \t]+{WORD}){{1,2}}(?=[ \t]*(?:[,!.?:;–—-]|$)))?(?=([ \t]*(?:[,!.?:;–—-]|$))?)", re.M)
-NOT_A_NAME = set("there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world".split())
+    rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
+# Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
+OPENING = re.compile(
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:(?:hi|hey|hello|good (?:morning|afternoon|evening))(?:,| there| again)|thanks|thank you|"
+    rf"congrats|congratulations|(?:good )?morning|happy \w+day)[ \t]+)({WORD})((?:[ \t]+(?:{WORD}|&)){{1,4}})?{CLOSED}", re.M)
+FIRST_LINE = re.compile(rf"(\A(?:(?i:subject:).*\n)?[ \t]*)({WORD})([ \t]+{WORD})?(?=[ \t]*[,–—-][ \t]*\n)")  # "Priya," alone on the first line
+PARTICLES = set("van der den ter de la del di da dos du von bin al el le".split())  # small words inside a last name
+NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world howdy""".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
-                 do excited fellow first from glad good great happy have hope how huge if in is it just let long looks love loved my nice no not
+                 do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
                  noticed on quick random read really same saw so sorry sounds super thank thanks that the this totally wanted was we what
                  when where why would wow yes you your""".split())
+# These open a sentence too, but can be a name (Sunday, Best, Dr. Last). Right after "Hi" they always count as one,
+# except in "Hey Tuesday works for me".
+MAYBE_NAMES = set("""hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
+                     question update last fyi honestly today tomorrow yesterday
+                     monday tuesday wednesday thursday friday saturday sunday""".split())
+OPENERS |= MAYBE_NAMES
+NAMES_TOO = {"hope", "love", "long", "do"}                    # openers that are a name when a comma follows on the next line
+# "Hi Linh" with "Le," wrapped onto the next line.
+WRAPPED = re.compile(
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))(?:[ \t]+|[ \t]*\n[ \t]*)(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)"
+    rf"({WORD})((?:[ \t]+{WORD})?)[ \t]*\n[ \t]*({WORD})(?=((?:[ \t]+{WORD})?)[ \t]*(?:[,!.?:;–—-]|\Z))", re.M)
+
+
+STROKES = str.maketrans("ŁłØøĐđĦħŦŧı", "LlOoDdHhTti")  # letters Unicode does not count as a plain one plus an accent
 
 
 @lru_cache(maxsize=1 << 16)
 def plain(s):
     """Drop accents, straighten apostrophes and keep the length, so a match in the result points at the same place in the text."""
-    s = s.replace("’", "'")
+    s = s.replace("’", "'").translate(STROKES)
     if s.isascii():
         return s
     split = ((c, unicodedata.normalize("NFD", c)) for c in s)
     return "".join(d[0] if all(map(unicodedata.combining, d[1:])) else c for c, d in split)
 
 
+@lru_cache(maxsize=1 << 16)
+def lowered(s):
+    """Lower case, with one space for every gap, so a name split over two lines is found too."""
+    return " ".join(s.lower().split())
+
+
+# Thai, Lao, Chinese, Japanese and Korean run a name into the next word, so there is no word edge to look for.
+NO_SPACES = re.compile("[\u0e00-\u0eff\u1100-\u11ff\u3005-\u30ff\u3130-\u318f\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\U00020000-\U0003ffff]")
+
+
 def mask_name(text, name):
-    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe); case does (Will is not will)."""
-    name, bare = plain(name), plain(text)
-    if name not in bare:  # most names aren't in most messages, and an export can hold thousands of both
+    """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe), and an export may hold MAYA or maya for
+    Maya, so any spelling that starts with a capital counts; an ordinary word does not (Will is not will)."""
+    name, bare = " ".join(plain(name).split()), plain(text)
+    if name.lower() not in lowered(bare):  # most names aren't in most messages, and an export can hold thousands of both
         return text
-    for m in reversed(list(re.finditer(rf"\b{re.escape(name)}\b", bare))):
-        text = text[:m.start()] + "[NAME]" + text[m.end():]
+    edge = "" if NO_SPACES.search(name) else r"\b"
+    for m in reversed(list(re.finditer(edge + r"\s+".join(map(re.escape, name.split())) + edge, bare, re.I))):
+        if " ".join(m.group().split()) == name or m.group()[0].isupper():
+            text = text[:m.start()] + "[NAME]" + text[m.end():]
     return text
 
 
+def name_parts(name):
+    """The words of a name, without the marks around a nickname (Robert "Bob" Chen), and both halves of Anne-Marie."""
+    for word in name.split():
+        word = word.strip(".,()[]\"“”„«»'‘’")
+        yield word
+        if "-" in word:
+            yield from word.split("-")
+
+
 def mask_greeting(text, mine):
-    """Mask the name after a greeting. Pasted messages come with no list of names, so this is all that catches them."""
+    """Mask the names a message opens with, and again wherever it repeats them. Pasted messages come with no list of names,
+    so this is all that catches them."""
+    met = set()
+    # "What's" opens a sentence like "What" does, "I'm" like "I", but the first part of No'am is not a word of its own.
+    root = lambda w: re.sub("['’](s|re|ve|d|ll|m|t)$", "", w.lower())
+    is_name = lambda w: w[0].isupper() and root(w) not in NOT_A_NAME | OPENERS | {"i"}
+
+    def goes_on(after):
+        """An ordinary word before the next "and": "Hi Dana Following up!" is a name and a sentence, not a last name."""
+        words = [w.lower() for _, w in takewhile(lambda gw: gw[1].lower() not in ("and", "&"), after) if w[0].islower()]
+        return any(w not in PARTICLES for w in words)
+
     def one(m):
-        hello, first, rest, ends = m.groups()
+        hello, first, rest = m.group(1), m.group(2), m.group(3) or ""
+        closed = m.re is not GREETING or m.group(4) is not None
         word = first.lower()
-        if len(first) < 2 or not first[0].isupper() or word.startswith(("i'", "i’")) or word in NOT_A_NAME or word in mine:
+        # "Hi" and "Thanks, that helps" on the next line is no name, but "Hope," or "Sterling," there is.
+        loose = m.re is not GREETING or "\n" in hello and not word.endswith("ing") and word not in NAMES_TOO
+        if len(first) < 2 or not first[0].isupper() or root(first) == "i" or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        if (word in OPENERS or word.endswith("ing")) and (rest or ends is None):
+        greeted = m.re is GREETING and word in MAYBE_NAMES and not re.match(r"[ \t]+works for\b", m.string[m.end(2):])
+        if not greeted and (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
             return m.group(0)
-        if rest and not all(w[0].isupper() for w in rest.split()):
-            return hello + "[NAME]" + rest
-        return hello + "[NAME]"
-    return GREETING.sub(one, text)
+        out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
+        team = False
+        if m.re is GREETING and 1 <= len(left) <= 2 and all(w[0].isupper() and root(w) != "i" for _, w in left):
+            # "Hi Linh Le," or "Hi Dana Long!": only capitals up to the stop, so all of it is the name, ordinary words too.
+            team = any(w.lower() in NOT_A_NAME for _, w in left)
+            words, left = words + [w for _, w in left if is_name(w)], []
+        while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word
+            at = next((i for i, (_, w) in enumerate(left) if w.lower() not in PARTICLES), len(left))
+            if at < len(left) and is_name(left[at][1]) and not goes_on(left[at + 1:]):
+                words.append(left[at][1])
+                left = left[at + 1:]
+            elif len(left) > 1 and left[0][1].lower() in ("and", "&") and is_name(left[1][1]):
+                out += "".join(left[0]) + left[1][0] + "[NAME]"
+                words.append(left[1][1])
+                left = left[2:]
+            else:
+                break
+        if left and m.re is FIRST_LINE:                       # "Friday update -"
+            return m.group(0)
+        # "Hi Acme team," greets nobody by name and a first line is a guess, so neither is masked again further down.
+        if m.re is not FIRST_LINE and closed and not team and (not left or left[0][1].lower() in ("and", "&")):
+            met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
+        return hello + out + "".join(gap + w for gap, w in left)
+
+    def unwrap(m):
+        hello, first, second, last, more = m.groups()
+        known = lambda w: is_name(w) or w[0].isupper() and w.lower() in MAYBE_NAMES
+        if known(first) and (known(last) or last.lower() in NAMES_TOO) and all(w[0].isupper() for w in (last + second + more).split()):
+            return f"{hello}{first}{second} {last}"
+        return m.group(0)
+
+    text = WRAPPED.sub(unwrap, text)
+    for opening in (GREETING, OPENING, FIRST_LINE):
+        text = opening.sub(one, text)
+    for name in met:
+        text = mask_name(text, name)
+    return text
 
 
 def mask(text, names, me):
     t = unicodedata.normalize("NFC", text)
     t = re.sub(r"\S+@\S+\.\w+", "[EMAIL]", t)
-    t = re.sub(r"\(?\b\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
+    t = re.sub(r"\+\d[\d ().\u00a0-]{6,18}\d\b|\(?\b(?:1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}\b", "[PHONE]", t)
     t = re.sub(
         r"https?://\S+|www\.\S+|\b(?:linkedin\.com/(?:in|pub|company|sales)/|(?:x|twitter)\.com/[A-Za-z0-9_]+|github\.com/[A-Za-z0-9_-]+)\S*",
         "[URL]", t, flags=re.I
@@ -312,10 +409,10 @@ def mask(text, names, me):
     mine = {m.lower() for m in me}
     for n in sorted(names, key=len, reverse=True):
         n = unicodedata.normalize("NFC", n)
-        if len(n) < 2 or n.lower() in mine:
+        if len(n) < 2 or n.lower() in mine or n.lower() == "linkedin member":  # what LinkedIn calls a closed account, not a name
             continue
         t = mask_name(t, n)
-        for part in (p.strip(".,()") for p in n.split()):
+        for part in name_parts(n):
             if len(part) > 2 and part.lower() not in mine:
                 t = mask_name(t, part)
     return mask_greeting(t, mine)
@@ -335,20 +432,23 @@ def cmd_scrub():
             text = (r.get("text") or "").strip()
             if not text:
                 continue
-            good, cut = [], Counter()
-            for s in SENT_SPLIT.split(text):
-                s = s.strip()
-                if not s:
+            good, cut, gap = [], Counter(), ""
+            for s in re.split(f"({SENT_SPLIT.pattern})", text):
+                if not s.strip():
+                    gap = "\n" if "\n" in s else gap or " "
                     continue
+                s = s.strip()
                 if re.search(EXPLETIVES, s, re.I):
                     cut["expletive"] += 1
                     continue
                 if re.search(SENSITIVE, s, re.I):
                     cut["sensitive"] += 1
                     continue
-                good.append(s)
+                good += [gap if good else "", s]
+                gap = ""
             theirs = names + r.get("counterpart_names", [])
-            clean = mask(" ".join(good), theirs, me)
+            # A greeting is found by where its line starts and ends, so the lines are joined only after masking.
+            clean = mask("".join(good), theirs, me).replace("\n", " ")
             if len(clean.split()) < 4:
                 dropped.append({"id": r["id"], "drop_reasons": ["too little left after scrub"] + list(cut)})
                 continue

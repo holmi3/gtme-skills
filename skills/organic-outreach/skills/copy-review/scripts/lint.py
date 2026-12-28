@@ -26,6 +26,10 @@ CHANNELS = {
     "follow-up": (20, 60, None, 1, False),
     "thank-you": (40, 100, None, 1, False),
     "info-ask": (50, 90, None, 1, False),
+    # no length of their own; every other rule still applies
+    "reply": (0, None, None, 1, False),
+    "cover-letter": (0, None, None, 1, False),
+    "application-answer": (0, None, None, 1, False),
 }
 SOFT_VOCAB = ["additionally", "crucial", "foster", "garner", "intricate", "landscape", "interplay", "showcase",
               "underscore", "vibrant", "robust", "utilize", "facilitate", "endeavor", "comprehensive", "innovative",
@@ -73,7 +77,7 @@ def lint(text, channel):
     if re.search(r"\w\s+-{1,2}\s+\w", no_urls) or "--" in no_urls:
         fails.append("H1 spaced hyphen or double hyphen used as a dash")
     # H2 colons
-    c = re.sub(r"\b\d{1,2}:\d{2}\b", " ", no_urls)
+    c = re.sub(r"\b\d{1,2}:\d{2}(?!\d)", " ", no_urls)
     if ":" in c:
         fails.append(f"H2 colon in body prose ({c.count(':')}x)")
     # H3 hyphen compounds
@@ -108,7 +112,7 @@ def lint(text, channel):
     chars = len(body)
     if maxc and chars > maxc:
         fails.append(f"H11 {chars} characters > {maxc}")
-    if words > mx:
+    if mx and words > mx:
         fails.append(f"H11 {words} words > {mx} for {channel}")
     elif words < mn:
         warns.append(f"length {words} words < suggested {mn} for {channel}")
@@ -129,11 +133,11 @@ def lint(text, channel):
         warns.append(f"H12 {q} question marks; likely more than one ask")
     # nudge: the earlier note already asked for time, so offer a concrete time instead
     if channel == "nudge":
-        m = re.search(r"\b(\d+|five|fifteen|ten) min(ute)?s?\b|\blearn more\b|\bshare the idea\b|\bpick your brain\b", body, re.I)
+        m = re.search(r"\b(\d+|five|fifteen|ten)[\s-]?min(ute)?s?\b|\blearn more\b|\bshare the idea\b|\bpick your brain\b", body, re.I)
         if m:
             fails.append(f"S2 repeats the earlier ask or pitch: '{m.group(0)}' (offer a concrete time instead)")
         day = re.search(r"\b(mon|tues?|wed(nes)?|thu(rs)?|fri)(day)?\b|\btomorrow\b", body, re.I)
-        clock = re.search(r"\b\d{1,2}(:\d{2})?\s?(am|pm)\b|\bnoon\b", body, re.I)
+        clock = re.search(r"\b\d{1,2}(:\d{2})?\s?(am\b|pm\b|a\.m\.|p\.m\.)|\b\d{1,2}:\d{2}\b|\bnoon\b", body, re.I)
         if not (day and clock):
             fails.append("S2 no concrete time (needs a day and a clock time, e.g. 'Thursday at 10am PT')")
         elif not re.search(r"\b(PT|PST|PDT|ET|EST|EDT|CT|CST|CDT|MT|your time)\b", body):
