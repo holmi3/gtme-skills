@@ -808,6 +808,12 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_first_line_that_is_not_a_name(self):
+        for text in ["Howdy,\nHowdy again", "Question,\nQuestion for you", "Update -\nUpdate is in", "Last week,\nLast one was good"]:
+            self.assertEqual(self.mask(text), text)
+        self.assertEqual(self.mask("Invoices,\nInvoices are on my mind"), "[NAME],\nInvoices are on my mind")  # one guess, not repeated
+        self.assertEqual(self.mask("Howdy Priya,\nSaw your post"), "Howdy [NAME],\nSaw your post")
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",

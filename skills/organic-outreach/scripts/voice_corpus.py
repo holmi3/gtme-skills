@@ -260,7 +260,7 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 WORD = r"[^\W\d_][\w'’-]*"
 CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
-    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
     rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
 # Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
@@ -270,7 +270,8 @@ OPENING = re.compile(
 FIRST_LINE = re.compile(rf"(\A(?:(?i:subject:).*\n)?[ \t]*)({WORD})([ \t]+{WORD})?(?=[ \t]*[,–—-][ \t]*\n)")  # "Priya," alone on the first line
 PARTICLES = set("van der den ter de la del di da dos du von bin al el le".split())  # small words inside a last name
 NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world
-                    hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening""".split())
+                    hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
+                    howdy question update last""".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
                  do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
@@ -348,7 +349,7 @@ def mask_greeting(text, mine):
                 left = left[2:]
             else:
                 break
-        if closed and (not left or left[0][1].lower() in ("and", "&")):  # "Hi Acme team," greets no one, so Acme stays in the rest
+        if m.re is not FIRST_LINE and closed and (not left or left[0][1].lower() in ("and", "&")):  # "Hi Acme team," greets no one, so Acme stays in the rest
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
         return hello + out + "".join(gap + w for gap, w in left)
 
