@@ -826,6 +826,39 @@ class DataFolderStaysOutOfGit(unittest.TestCase):
             self.assertFalse((td / ".gitignore").exists())
 
 
+class ShiftedRow(unittest.TestCase):
+    """One unquoted comma gives a row more cells than the header. Writing the list back used to stop halfway and lose every later row."""
+
+    def test_accounts_file_is_left_whole(self):
+        with tempfile.TemporaryDirectory() as td:
+            accounts = Path(td) / "accounts.csv"
+            lines = (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8").splitlines()
+            lines[4] += ",stray"
+            accounts.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            before = accounts.read_bytes()
+            model = ("--model", TAM_EXAMPLE / "model_v3.json")
+            for res in (
+                run_py(TAM_SCRIPTS / "score.py", *model, "--file", accounts, "--as-of", "2026-01-15", "--write"),
+                run_py(TAM_SCRIPTS / "apply_evidence.py", *model, "--extractions", TAM_EXAMPLE / "input" / "extractions.csv",
+                       "--pages", TAM_EXAMPLE / "input" / "pages", "--accounts", accounts,
+                       "--evidence-out", Path(td) / "evidence.csv", "--report", Path(td) / "report.csv"),
+            ):
+                self.assertEqual(accounts.read_bytes(), before)
+                self.assertEqual(res.returncode, 1)
+                self.assertIn("line 5 has more cells than the header", res.stderr)
+
+    def test_empty_cells_past_the_header_are_fine(self):
+        with tempfile.TemporaryDirectory() as td:
+            accounts = Path(td) / "accounts.csv"
+            lines = (TAM_EXAMPLE / "input" / "accounts.csv").read_text(encoding="utf-8").splitlines()
+            lines[4] += ",,"
+            accounts.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            res = run_py(TAM_SCRIPTS / "score.py", "--model", TAM_EXAMPLE / "model_v3.json", "--file", accounts, "--as-of", "2026-01-15", "--write")
+            self.assertEqual(res.returncode, 0, res.stderr)
+            with open(accounts, newline="", encoding="utf-8") as f:
+                self.assertEqual(len(list(csv.DictReader(f))), len(lines) - 1)
+
+
 class ReadmeNumbers(unittest.TestCase):
     def test_customer_test_result_matches_the_example(self):
         got = json.loads((REPO / "skills/tam-builder/sample/example/customer_test.json").read_text(encoding="utf-8"))

@@ -238,8 +238,13 @@ def read_json(path, needs):
 
 
 def read(path):
-    r = csv.DictReader(io.StringIO(read_text(path), newline=""))
-    return list(r), list(r.fieldnames or [])
+    """Rows and header of a CSV. A row with more cells than the header has shifted cells, and could not be written back, so it stops here."""
+    r, rows = csv.DictReader(io.StringIO(read_text(path), newline=""), restval=""), []
+    for row in r:
+        if any(row.pop(None, [])):
+            sys.exit(f'error: {path} line {r.line_num} has more cells than the header; put "quotes" around the cell that holds a comma')
+        rows.append(row)
+    return rows, list(r.fieldnames or [])
 
 
 def write(path, rows, cols):

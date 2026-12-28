@@ -19,7 +19,7 @@ Kept lines go to --evidence-out (merged with what is already there). For each do
 holds a different value is reported as a conflict and left alone (out of the evidence file too) unless --overwrite. Domains with a saved page get the
 model's read column (for example page_read) set to yes. --report lists every line with what happened to it.
 """
-import argparse, csv, json, re, sys, unicodedata
+import argparse, csv, io, json, re, sys, unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -94,7 +94,7 @@ def field_rules(model):
 
 def load_extractions(path):
     if Path(path).suffix.lower() != ".jsonl":
-        return read(path)[0]
+        return list(csv.DictReader(io.StringIO(read_text(path), newline=""), restval=""))   # a broken line is rejected in the report, not a reason to stop
     try:
         return [json.loads(ln) for ln in read_text(path).split("\n") if ln.strip()]
     except json.JSONDecodeError as e:
