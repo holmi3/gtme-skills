@@ -273,7 +273,8 @@ FIRST_LINE = re.compile(rf"(\A(?:(?i:subject:).*\n)?[ \t]*)({WORD})([ \t]+{WORD}
 PARTICLES = set("van der den ter de la del di da dos du von bin al el le".split())  # small words inside a last name
 NOT_A_NAME = set("""there all everyone everybody team folks both guys friend friends again hiring recruiting sir madam world
                     hi hey hello dear hiya heya greetings regards best cheers sincerely welcome morning afternoon evening
-                    howdy question update last""".split())
+                    howdy question update last fyi honestly today tomorrow yesterday
+                    monday tuesday wednesday thursday friday saturday sunday""".split())
 # Capitalized words that open a sentence right after "Hey" with no comma. "Hey Hope," still counts as a name.
 OPENERS = set("""absolutely amazing any appreciate are as awesome been big came can congrats congratulations could curious did
                  do excited fellow first from glad good great happy have here hope how huge if in is it just let long looks love loved my nice no not
@@ -359,6 +360,8 @@ def mask_greeting(text, mine):
                 left = left[2:]
             else:
                 break
+        if left and m.re is FIRST_LINE:                       # "Friday update -"
+            return m.group(0)
         # "Hi Acme team," greets nobody by name and a first line is a guess, so neither is masked again further down.
         if m.re is not FIRST_LINE and closed and (not left or left[0][1].lower() in ("and", "&")):
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)

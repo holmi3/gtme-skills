@@ -835,6 +835,11 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text, name), want)
 
+    def test_days_and_openings_are_not_names(self):
+        for text in ["Friday update -\nWe shipped", "Small world,\nSaw your post", "Yesterday,\nwe shipped", "Honestly,\nI liked it", "FYI,\nwe shipped",
+                     "Thanks Monday works!", "Hey Tuesday works for me"]:
+            self.assertEqual(self.mask(text), text)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
