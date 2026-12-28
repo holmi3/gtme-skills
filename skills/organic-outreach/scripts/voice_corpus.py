@@ -300,13 +300,17 @@ def lowered(s):
     return " ".join(s.lower().split())
 
 
+# Thai, Lao, Chinese, Japanese and Korean run a name into the next word, so there is no word edge to look for.
+NO_SPACES = re.compile("[\u0e00-\u0eff\u1100-\u11ff\u3005-\u30ff\u3130-\u318f\u3400-\u9fff\uac00-\ud7af\uf900-\ufaff\U00020000-\U0003ffff]")
+
+
 def mask_name(text, name):
     """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe), and an export may hold MAYA or maya for
     Maya, so any spelling that starts with a capital counts; an ordinary word does not (Will is not will)."""
     name, bare = " ".join(plain(name).split()), plain(text)
     if name.lower() not in lowered(bare):  # most names aren't in most messages, and an export can hold thousands of both
         return text
-    edge = r"\b" if name.lower() != name.upper() else ""  # Chinese or Korean runs a name into the next word
+    edge = "" if NO_SPACES.search(name) else r"\b"
     for m in reversed(list(re.finditer(edge + r"\s+".join(map(re.escape, name.split())) + edge, bare, re.I))):
         if " ".join(m.group().split()) == name or m.group()[0].isupper():
             text = text[:m.start()] + "[NAME]" + text[m.end():]

@@ -826,6 +826,15 @@ class NameMasking(unittest.TestCase):
         ]:
             self.assertEqual(self.mask(text), want)
 
+    def test_word_edges_by_script(self):
+        for text, name, want in [
+            ("\u0633\u0644\u0627\u0645\u0629 \u0633\u0644\u0627\u0645", "\u0633\u0644\u0627\u0645", "\u0633\u0644\u0627\u0645\u0629 [NAME]"),   # Arabic: the name also starts a longer word
+            ("\u05d3\u05e0\u05d4 \u05d3\u05e0", "\u05d3\u05e0", "\u05d3\u05e0\u05d4 [NAME]"),                                       # Hebrew
+            ("\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35\u0e2a\u0e21\u0e0a\u0e32\u0e22\u0e04\u0e23\u0e31\u0e1a", "\u0e2a\u0e21\u0e0a\u0e32\u0e22", "\u0e2a\u0e27\u0e31\u0e2a\u0e14\u0e35[NAME]\u0e04\u0e23\u0e31\u0e1a"),  # Thai
+            ("\u3055\u304f\u3089\u3055\u3093\u3078", "\u3055\u304f\u3089", "[NAME]\u3055\u3093\u3078"),                                      # Japanese
+        ]:
+            self.assertEqual(self.mask(text, name), want)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",
