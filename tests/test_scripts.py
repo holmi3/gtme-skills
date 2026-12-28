@@ -814,6 +814,18 @@ class NameMasking(unittest.TestCase):
         self.assertEqual(self.mask("Invoices,\nInvoices are on my mind"), "[NAME],\nInvoices are on my mind")  # one guess, not repeated
         self.assertEqual(self.mask("Howdy Priya,\nSaw your post"), "Howdy [NAME],\nSaw your post")
 
+    def test_name_split_over_two_lines(self):
+        self.assertEqual(self.mask("Ask Bo\nChen about it", "Bo Chen"), "Ask [NAME] about it")
+        self.assertEqual(self.mask("Ask Bo  Chen about it", "Bo Chen"), "Ask [NAME] about it")
+        for text, want in [
+            ("Hi\nPriya,\nSaw your post", "Hi\n[NAME],\nSaw your post"),
+            ("Hello\nPriya Oakes, saw your post", "Hello\n[NAME], saw your post"),
+            ("Hi\nThanks, that helps", "Hi\nThanks, that helps"),
+            ("Hi\nSaw your post, nice", "Hi\nSaw your post, nice"),
+            ("Hi\n\nPriya, one more", "Hi\n\nPriya, one more"),
+        ]:
+            self.assertEqual(self.mask(text), want)
+
     def test_ordinary_words_stay(self):
         for text in ["Hey I saw your post", "Hey I'm Sam, nice to meet you", "Hi there, all good", "Hey Quick question about routing",
                      "Hi,\nSaw your post", "Hello,\nThanks for that", "Good Morning,\nQuick one", "Thanks, that helps", "Thanks Again!", "Thanks!\nSam",

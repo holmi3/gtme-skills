@@ -261,7 +261,8 @@ EXPLETIVES = r"\b(f+u+c+k\w*|sh[i1]t\w*|bullshit|damn\w*|wtf|lmao)\b"
 WORD = r"[^\W\d_][\w'’-]*"
 CLOSED = r"(?=[ \t]*(?:[,!.?:;–—-]|$))"
 GREETING = re.compile(
-    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))[ \t]+"
+    rf"((?:^[^\w\n]*|[.!?][ \t]+)(?i:hi|hey|hello|howdy|dear|hiya|heya|good (?:morning|afternoon|evening))"
+    rf"(?:[ \t]+|[ \t]*\n[ \t]*(?={WORD}(?:[ \t]+{WORD})?,))"         # "Hi" on its own line, then "Priya,"
     rf"(?:(?:Dr|Mr|Mrs|Ms|Prof)\.?[ \t]+)?)({WORD})"
     rf"((?:[ \t]+(?:{WORD}|&)){{1,4}}{CLOSED})?({CLOSED})?", re.M)
 # Looser openings, where the word is a name only when a comma, a stop or the line's end follows it.
@@ -293,18 +294,21 @@ def plain(s):
     return "".join(d[0] if all(map(unicodedata.combining, d[1:])) else c for c, d in split)
 
 
-lowered = lru_cache(maxsize=1 << 16)(str.lower)
+@lru_cache(maxsize=1 << 16)
+def lowered(s):
+    """Lower case, with one space for every gap, so a name split over two lines is found too."""
+    return " ".join(s.lower().split())
 
 
 def mask_name(text, name):
     """Replace name with [NAME] as a whole word. Accents don't count (Zoë is Zoe), and an export may hold MAYA or maya for
     Maya, so any spelling that starts with a capital counts; an ordinary word does not (Will is not will)."""
-    name, bare = plain(name), plain(text)
+    name, bare = " ".join(plain(name).split()), plain(text)
     if name.lower() not in lowered(bare):  # most names aren't in most messages, and an export can hold thousands of both
         return text
     edge = r"\b" if name.lower() != name.upper() else ""  # Chinese or Korean runs a name into the next word
-    for m in reversed(list(re.finditer(edge + re.escape(name) + edge, bare, re.I))):
-        if m.group() == name or m.group()[0].isupper():
+    for m in reversed(list(re.finditer(edge + r"\s+".join(map(re.escape, name.split())) + edge, bare, re.I))):
+        if " ".join(m.group().split()) == name or m.group()[0].isupper():
             text = text[:m.start()] + "[NAME]" + text[m.end():]
     return text
 
@@ -333,10 +337,11 @@ def mask_greeting(text, mine):
     def one(m):
         hello, first, rest = m.group(1), m.group(2), m.group(3) or ""
         closed = m.re is not GREETING or m.group(4) is not None
+        loose = m.re is not GREETING or "\n" in hello
         word = first.lower()
         if len(first) < 2 or not first[0].isupper() or root(first) == "i" or word in NOT_A_NAME or word in mine:
             return m.group(0)
-        if (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or m.re is not GREETING):
+        if (root(first) in OPENERS or word.endswith("ing")) and (rest or not closed or loose):
             return m.group(0)
         out, words, left = "[NAME]", [first], re.findall(r"([ \t]+)(\S+)", rest)
         while left:                                           # "Dana van der Berg and Priya": every name, up to the first other word
@@ -350,7 +355,8 @@ def mask_greeting(text, mine):
                 left = left[2:]
             else:
                 break
-        if m.re is not FIRST_LINE and closed and (not left or left[0][1].lower() in ("and", "&")):  # "Hi Acme team," greets no one, so Acme stays in the rest
+        # "Hi Acme team," greets nobody by name and a first line is a guess, so neither is masked again further down.
+        if m.re is not FIRST_LINE and closed and (not left or left[0][1].lower() in ("and", "&")):
             met.update(w for w in words if len(w) > 2 and w.lower() not in mine)
         return hello + out + "".join(gap + w for gap, w in left)
 
